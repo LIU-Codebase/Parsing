@@ -1,0 +1,4 @@
+# Zurich Impresa: a "Definizioni" list also appears inside a numbered clause (2.9.3),
+# so a numbered clause heading closes a glossary too.
+definitions:
+  end_markers: [clause]

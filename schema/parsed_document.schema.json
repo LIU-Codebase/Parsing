@@ -1,0 +1,195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Navisio parsed document",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "doc_id",
+    "parser",
+    "pages",
+    "blocks"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "doc_id": {
+      "type": "string"
+    },
+    "carrier": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "parser": {
+      "type": "string"
+    },
+    "mode": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "pages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "integer"
+          },
+          "width": {
+            "type": "number"
+          },
+          "height": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "blocks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "text",
+          "prov"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "heading",
+              "text",
+              "list_item",
+              "table",
+              "caption",
+              "footnote",
+              "figure",
+              "page_header",
+              "page_footer",
+              "definition"
+            ]
+          },
+          "text": {
+            "type": "string",
+            "description": "verbatim text; only whitespace and line-break hyphens fixed. For a definition: the definition, without the term and its separator"
+          },
+          "term": {
+            "type": "string",
+            "description": "definitions only: the defined term, verbatim from the PDF (separator dropped)"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "heading_hint": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "marker": {
+                "enum": [
+                  "section",
+                  "article",
+                  "clause",
+                  "other"
+                ]
+              },
+              "number": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "prov": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "page",
+                "bbox"
+              ],
+              "properties": {
+                "page": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "bbox": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 4,
+                  "maxItems": 4,
+                  "description": "[x0, y0, x1, y1] in PDF points, top-left origin"
+                }
+              }
+            },
+            "minItems": 1,
+            "description": "more than one entry when the block was merged across pages/columns"
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "kind",
+                "raw",
+                "value"
+              ],
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "amount",
+                    "percent",
+                    "date",
+                    "days"
+                  ]
+                },
+                "raw": {
+                  "type": "string"
+                },
+                "value": {},
+                "start": {
+                  "type": "integer"
+                },
+                "end": {
+                  "type": "integer"
+                },
+                "row": {
+                  "type": "integer"
+                },
+                "col": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "flags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "report": {
+      "type": "object"
+    }
+  }
+}

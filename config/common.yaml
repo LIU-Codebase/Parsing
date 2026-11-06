@@ -1,0 +1,65 @@
+# Rules shared by every carrier. A carrier file (config/carriers/<name>.yaml)
+# only adds or overrides what is different: list values are appended,
+# scalar values are replaced. Keep this file generic.
+
+margins:
+  top: 0.08              # top band (fraction of page height) where headers live
+  bottom: 0.08           # bottom band where footers live
+  repeat_min_pages: 3    # a margin text must repeat on at least N pages...
+  repeat_min_ratio: 0.3  # ...and on at least this share of pages
+margin_patterns:         # removed in the margin bands even if not repeated
+  - '^\s*pag(\.|ina)?\s*\d+(\s*(di|/)\s*\d+)?\s*$'
+  - '^\s*\d+\s*(di|/)\s*\d+\s*$'
+  - '^\s*-?\s*\d{1,3}\s*-?\s*$'
+boilerplate_patterns: [] # removed anywhere (e.g. a carrier's final GDPR page)
+
+reading_order:
+  apply_to: [pymupdf, docling]  # parsers whose order we rebuild
+  full_width_ratio: 0.6         # block wider than this share of page = full width
+  min_blocks_per_column: 2      # to call a page two-column
+
+heading_patterns:
+  - {marker: section, regex: '^(?:SEZIONE|Sezione|SEZ\.|Sez\.|CAPITOLO|Capitolo|PARTE|Parte)\s+([IVXLC]+|\d+|[A-Z])\b'}
+  - {marker: article, regex: '^(?:ART\.|Art\.|ARTICOLO|Articolo)\s*(\d+(?:[.\-/]\d+)*(?:\s*(?:bis|ter|quater))?)'}
+  - {marker: clause,  regex: '^(\d+\.\d+(?:\.\d+)*)\.?\s+\S', max_chars: 120}
+heading_style:
+  size_ratio: 1.15       # font size vs page body median to count as heading
+  max_chars: 160         # longer blocks are never headings
+  style_only_confidence: 0.6   # headings found only by style are "uncertain"
+
+definitions:             # glossary ("Definizioni") entries -> blocks of type "definition"
+  enabled: true
+  section_patterns:      # heading that opens a glossary; it closes at the next section/article heading
+    - '^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\b'
+    - '^(?:ART\.|Art\.|ARTICOLO|Articolo)\s*\d+\s*[-–.:]?\s*(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\b'
+  section_max_chars: 80  # the opening heading is a short block
+  end_markers: [section, article]  # heading_patterns markers that close the glossary (a carrier can add: clause)
+  entry_patterns:        # "Term: definition" / "Term – definition" at block start; group "term" = the term
+    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^:\n]*?)\s*:\s+(?=\S)'
+    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^\n]*?)\s+[–—-]\s+(?=\S)'
+    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^\n:]*?)\s+(?=(?:indica|indicano|significa|significano)\b)'  # no separator: the verb stays in the text
+  term_max_chars: 60     # longer terms are never accepted
+  pair_min_vertical_overlap: 0.5  # two-column glossaries: share of the shorter block's height
+
+dehyphenate_space: true  # also join "indenniz- zo" (parsers that already joined lines)
+
+paragraph_merge:
+  enabled: true
+  terminal_chars: '.;:!?»"”)'
+
+table_merge:
+  enabled: true
+
+values:
+  enabled: true
+
+recover_missing_text:
+  enabled: true          # only when the parser is not PyMuPDF and the PDF is given
+  min_chars: 15          # ignore tiny fragments
+  min_similarity: 80     # fuzzy score below which a raw block counts as missing
+
+page_check:
+  min_coverage: 0.95     # pages under this share of raw text are flagged
+
+hybrid:
+  confidence_threshold: 0.8    # blocks below this go to the SLM in hybrid mode

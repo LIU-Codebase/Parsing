@@ -1,0 +1,8 @@
+# Example carrier file: only what differs from common.yaml.
+# Copy it for each carrier and count how many lines you needed:
+# that number (and the time spent) is the "effort per carrier" for the economics.
+
+margin_patterns:
+  - '^Condizioni di Assicurazione\s*-\s*Ed\.'
+boilerplate_patterns: []
+heading_patterns: []
