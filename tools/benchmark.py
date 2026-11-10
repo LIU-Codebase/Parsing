@@ -1,0 +1,140 @@
+"""Benchmark of every parser on the silver standard, in one comparable file.
+
+    PYTHONPATH=. .venv/bin/python tools/benchmark.py            # rerun the rules for every system, then report
+    PYTHONPATH=. .venv/bin/python tools/benchmark.py --no-run   # report on the outputs already in out/bench/
+
+For each system (parser + rules) and each of the 5 PDFs it writes out/bench/<system>/<doc>.json, then
+benchmarks/BENCHMARK.md and benchmarks/results.csv with:
+- accuracy on the silver standard (silver/gold, 40 pages): blocks, types, headings, definitions, order, text;
+- quality without gold on the whole PDF (quality.py): text kept, verbatim, margin residue, suspect definitions;
+- cost of the parsing step from benchmarks/cost/<parser>.jsonl (tools/parser_cost.py output).
+A new parser is one more entry in SYSTEMS (and one cost file).
+"""
+import argparse
+import csv
+import json
+import subprocess
+import sys
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "silver"))
+from silver_tools import D, PDF  # noqa: E402
+
+from navisio_parsing.config import load_config  # noqa: E402
+from navisio_parsing.evaluate import evaluate  # noqa: E402
+from navisio_parsing.parsers import page_texts  # noqa: E402
+from navisio_parsing.pipeline import run  # noqa: E402
+from navisio_parsing.quality import quality  # noqa: E402
+
+CARRIER = {"allianz_periodical4life": "allianz", "generali_immagina_adesso": "generali",
+           "italiana_risparmio": "italiana", "zurich_impresa": "zurich", "zurich_salute": "zurich"}
+# (label, slug, parser, folder of saved conversions or None for the PDF, cost file, config overrides)
+SYSTEMS = [
+    ("PyMuPDF + regole", "pymupdf", "pymupdf", None, "pymupdf", None),
+    ("Docling + regole", "docling", "docling", "out/products/docling_json", "docling", None),
+    ("Granite-Docling, testo del modello + regole", "granite_raw", "granite", "out/granite/json", "granite",
+     {"granite": {"text_from_layer": "off"}}),
+    ("Granite-Docling, testo dal PDF + regole", "granite", "granite", "out/granite/json", "granite", None),
+]
+ACC = [("block_f1", "Blocchi F1"), ("type_accuracy", "Tipi"), ("heading_f1", "Titoli F1"),
+       ("definition_f1", "Definizioni F1"), ("term_accuracy", "Termini"), ("order_kendall_tau", "Ordine"),
+       ("text_similarity", "Testo"), ("table_cell_accuracy", "Celle tabelle")]
+QUAL = [("text_kept", "Testo conservato"), ("verbatim_rate", "Verbatim"), ("margin_residue_share", "Margini residui"),
+        ("definitions_suspect_share", "Definizioni sospette")]
+
+
+def mean(xs):
+    xs = [x for x in xs if x is not None]
+    return sum(xs) / len(xs) if xs else None
+
+
+def fmt(v, pct=False):
+    if v is None:
+        return "–"
+    return f"{v:.3f}".replace(".", ",")
+
+
+def cost(name):
+    f = ROOT / "benchmarks" / "cost" / f"{name}.jsonl"
+    if not f.exists():
+        return None
+    rows = [json.loads(l) for l in f.read_text().splitlines() if l.startswith("{")]
+    pages = sum(r["pages"] for r in rows)
+    return {"pages": pages, "s_per_page": sum(r["wall_s"] for r in rows) / pages,
+            "gpu_mb": max(r["peak_gpu_mb"] for r in rows), "ram_mb": max(r["peak_ram_mb_max_so_far"] for r in rows)}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--no-run", action="store_true", help="use the outputs already in out/bench/")
+    a = ap.parse_args()
+    rows = []
+    for label, slug, parser, folder, cost_name, overrides in SYSTEMS:
+        for doc, carrier in CARRIER.items():
+            pdf = D + PDF[doc]
+            out = ROOT / "out" / "bench" / slug / f"{doc}.json"
+            if not a.no_run:
+                src = (ROOT / folder / f"{doc}.json") if folder else Path(pdf)
+                if not src.exists():
+                    print(f"skip {slug}/{doc}: no {src}")
+                    continue
+                out.parent.mkdir(parents=True, exist_ok=True)
+                out.write_text(json.dumps(run(src, parser, "rules", carrier, pdf=pdf, cfg_overrides=overrides).to_dict(),
+                                           ensure_ascii=False))
+            if not out.exists():
+                continue
+            pred = json.loads(out.read_text(encoding="utf-8"))
+            ev = evaluate(pred, json.loads((ROOT / "silver" / "gold" / f"{doc}.json").read_text(encoding="utf-8")))
+            q = quality(pred, page_texts(pdf), load_config(carrier).get("quality", {}))["metrics"]
+            rows.append({"system": label, "doc": doc, **{k: ev.get(k) for k, _ in ACC}, **{k: q.get(k) for k, _ in QUAL}})
+            print(f"{slug:8} {doc:26} blocks {fmt(ev['block_f1'])} defs {fmt(ev['definition_f1'])}")
+
+    bdir = ROOT / "benchmarks"
+    bdir.mkdir(exist_ok=True)
+    with open(bdir / "results.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows(rows)
+
+    commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True, cwd=ROOT).stdout.strip()
+    labels = [s[0] for s in SYSTEMS if any(r["system"] == s[0] for r in rows)]
+    by = lambda s, d=None: [r for r in rows if r["system"] == s and (d is None or r["doc"] == d)]
+    L = [f"# Benchmark dei parser", "",
+         f"Generato da `tools/benchmark.py` il {date.today():%d/%m/%Y} (commit {commit} più modifiche locali). "
+         "Tutti i sistemi usano le stesse regole e gli stessi file carrier; cambia solo il parser.", "",
+         "## Accuratezza sul silver standard (media sui 5 PDF, 40 pagine)", "",
+         "| Sistema | " + " | ".join(h for _, h in ACC) + " |", "|---" * (len(ACC) + 1) + "|"]
+    for s in labels:
+        L.append(f"| {s} | " + " | ".join(fmt(mean([r[k] for r in by(s)])) for k, _ in ACC) + " |")
+    L += ["", "## Per PDF: blocchi F1 / titoli F1 / definizioni F1", "",
+          "| Sistema | " + " | ".join(CARRIER) + " |", "|---" * (len(CARRIER) + 1) + "|"]
+    for s in labels:
+        cells = []
+        for d in CARRIER:
+            r = by(s, d)
+            cells.append(" / ".join(fmt(r[0][k]) for k in ("block_f1", "heading_f1", "definition_f1")) if r else "–")
+        L.append(f"| {s} | " + " | ".join(cells) + " |")
+    L += ["", "## Qualità senza gold (PDF interi, media sui 5)", "",
+          "| Sistema | " + " | ".join(h for _, h in QUAL) + " |", "|---" * (len(QUAL) + 1) + "|"]
+    for s in labels:
+        L.append(f"| {s} | " + " | ".join(fmt(mean([r[k] for r in by(s)])) for k, _ in QUAL) + " |")
+    L += ["", "## Costo del parsing (5 PDF, 560 pagine, RTX 5070 Ti 16 GB)", "",
+          "| Sistema | Secondi per pagina | Memoria GPU (picco) | RAM (picco) |", "|---|---|---|---|"]
+    for label, _, _, _, cost_name, _ in SYSTEMS:
+        c = cost(cost_name)
+        if c and label in labels:
+            L.append(f"| {label} | {fmt(c['s_per_page'])} | {c['gpu_mb'] / 1024:.1f} GB | {c['ram_mb'] / 1024:.1f} GB |"
+                     .replace(".", ","))
+    L += ["", "Le regole aggiungono circa 0,01 s per pagina. Il costo è misurato con `tools/parser_cost.py`, un processo "
+          "per PDF (avvio a freddo incluso). Dettagli per PDF in `results.csv`.", ""]
+    notes = bdir / "NOTE.md"
+    if notes.exists():
+        L += [notes.read_text(encoding="utf-8")]
+    (bdir / "BENCHMARK.md").write_text("\n".join(L), encoding="utf-8")
+    print(f"written {bdir / 'BENCHMARK.md'}")
+
+
+if __name__ == "__main__":
+    main()

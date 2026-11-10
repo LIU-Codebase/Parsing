@@ -204,7 +204,9 @@ def page_texts(pdf_path: str | Path) -> dict[int, str]:
 
 # Docling
 
-def _load_docling(source: str | Path, ocr: bool = True):
+def _load_docling(source: str | Path, ocr: bool = True, vlm: bool = False):
+    """vlm: Granite-Docling (258M vision-language model, one pass per page image) instead of Docling's
+    standard pipeline (layout model + text cells from the PDF). Both return a DoclingDocument."""
     source = Path(source)
     if source.suffix.lower() == ".json":
         from docling_core.types.doc import DoclingDocument
@@ -212,16 +214,25 @@ def _load_docling(source: str | Path, ocr: bool = True):
     from docling.datamodel.base_models import InputFormat
     from docling.datamodel.pipeline_options import PdfPipelineOptions
     from docling.document_converter import DocumentConverter, PdfFormatOption
-    opts = PdfPipelineOptions(do_ocr=ocr)
-    conv = DocumentConverter(format_options={InputFormat.PDF: PdfFormatOption(pipeline_options=opts)})
+    if vlm:
+        from docling.datamodel import vlm_model_specs
+        from docling.datamodel.pipeline_options import VlmPipelineOptions
+        from docling.pipeline.vlm_pipeline import VlmPipeline
+        opts = VlmPipelineOptions(vlm_options=vlm_model_specs.GRANITEDOCLING_TRANSFORMERS)
+        fmt = PdfFormatOption(pipeline_cls=VlmPipeline, pipeline_options=opts)
+    else:
+        fmt = PdfFormatOption(pipeline_options=PdfPipelineOptions(do_ocr=ocr))
+    conv = DocumentConverter(format_options={InputFormat.PDF: fmt})
     return conv.convert(str(source)).document
 
 
-def parse_docling(source: str | Path, doc_id: str | None = None, ocr: bool = True) -> Document:
-    """ocr: run Docling's OCR on a PDF source (off for PDFs with a text layer: faster, fewer models)."""
+def parse_docling(source: str | Path, doc_id: str | None = None, ocr: bool = True, vlm: bool = False,
+                  name: str = "docling") -> Document:
+    """ocr: run Docling's OCR on a PDF source (off for PDFs with a text layer: faster, fewer models).
+    vlm/name: Granite-Docling (see _load_docling); a saved JSON is read the same way whatever made it."""
     from docling_core.types.doc import ContentLayer
 
-    ddoc = _load_docling(source, ocr)
+    ddoc = _load_docling(source, ocr, vlm)
     pages = {int(no): (p.size.width, p.size.height) for no, p in ddoc.pages.items()}
     blocks, n = [], 0
     layers = {ContentLayer.BODY, ContentLayer.FURNITURE}
@@ -249,8 +260,13 @@ def parse_docling(source: str | Path, doc_id: str | None = None, ocr: bool = Tru
         if getattr(item, "formatting", None) is not None and item.formatting.bold:
             style["bold"] = True
         blocks.append(Block(f"r{n}", btype, text.strip(), provs, rows=rows, style=style))
-    name = doc_id or Path(source).stem
-    return Document(doc_id=name, parser="docling", pages=pages, blocks=blocks)
+    return Document(doc_id=doc_id or Path(source).stem, parser=name, pages=pages, blocks=blocks)
+
+
+def parse_granite(source: str | Path, doc_id: str | None = None, ocr: bool = True) -> Document:
+    """Granite-Docling: a PDF is converted page by page by the VLM (ocr is not used); a JSON saved from such a
+    conversion is read like any DoclingDocument."""
+    return parse_docling(source, doc_id, vlm=True, name="granite")
 
 
 # Structure from one parser, text from the PDF's text layer
@@ -353,44 +369,79 @@ def _cut_terms(line: str, shorts: list[str]) -> list[tuple[str, str | None]]:
     return [(line, None)]
 
 
-def text_from_layer(doc: Document, pdf_path: str | Path, min_text_share: float) -> tuple[Document, int]:
-    """Keep the blocks, types and order of a layout parser (Docling, with OCR on such pages) and take their text
-    from the PDF's text layer, on the pages where the font-aware extraction keeps less than min_text_share of the
-    plain text. A layer line that starts with the whole text of a short block and goes on with a capital
-    ("AppendiceDocumento": term glued to the first word of its definition) is cut there first; then the lines are
-    aligned to the blocks (_align). A block that gets no line is dropped: its OCR text has nothing behind it in
-    the PDF. Returns the document and the number of blocks whose text now comes from the layer."""
+def text_from_layer(doc: Document, pdf_path: str | Path, min_text_share: float,
+                    all_pages: bool = False) -> tuple[Document, int]:
+    """Keep the blocks, types and order of a layout parser and take their text from the PDF's text layer: on the
+    pages where the font-aware extraction keeps less than min_text_share of the plain text (Docling with OCR on
+    text drawn as images), or on every page with all_pages (a vision-language parser such as Granite-Docling,
+    whose text is regenerated from the image and not always verbatim).
+    A layer line that starts with the whole text of a short block and goes on with a capital ("AppendiceDocumento":
+    term glued to the first word of its definition) is cut there first; then the lines are aligned to the blocks
+    (_align). Lines inside a table are left to the table. A text block that gets no line is dropped (its text has
+    nothing behind it in the PDF); a figure that gets lines becomes text (a title drawn big enough to be taken for
+    a picture). Returns the document and the number of blocks whose text now comes from the layer."""
     import pymupdf
     n_fused = 0
+    inside = lambda r, b: b.bbox[0] - 2 <= (r[0] + r[2]) / 2 <= b.bbox[2] + 2 and b.bbox[1] - 2 <= (r[1] + r[3]) / 2 <= b.bbox[3] + 2
     with pymupdf.open(pdf_path) as pdf:
         for pno in sorted(doc.pages):
             page = pdf[pno - 1]
             plain = len("".join(page.get_text().split()))
-            if not plain or _span_chars(page.get_text("dict")["blocks"]) / plain >= min_text_share:
+            failing = bool(plain) and _span_chars(page.get_text("dict")["blocks"]) / plain < min_text_share
+            if not plain or not (failing or all_pages):
                 continue
-            pb = [b for b in doc.blocks if b.page == pno and b.type in _LAYER_KINDS]
-            if not pb:
+            pb = [b for b in doc.blocks if b.page == pno and (b.type in _LAYER_KINDS or b.type == "figure")]
+            tables = [b for b in doc.blocks if b.page == pno and b.type == "table"]
+            if not any(b.type != "figure" for b in pb):
                 continue
-            shorts = sorted({b.text.strip() for b in pb if 3 <= len(b.text.strip()) <= 60}, key=len, reverse=True)
-            lines = []
-            for line, rects in _layer_lines(page):
-                pieces = _cut_terms(line, shorts)
-                # the first piece keeps the line's position; the others have none (the alignment uses words)
-                lines += [(p, rects[:1] if k == 0 else [], banned) for k, (p, banned) in enumerate(pieces)]
             got = {b.id: [] for b in pb}
-            for (line, _, _), j in zip(lines, _align(lines, pb)):
-                got[pb[j].id].append(line)
+            if failing:     # no reliable positions: monotone alignment of the plain lines (_align)
+                shorts = sorted({b.text.strip() for b in pb if 3 <= len(b.text.strip()) <= 60}, key=len, reverse=True)
+                lines = []
+                for line, rects in _layer_lines(page):
+                    if rects and any(inside(rects[0], t) for t in tables):
+                        continue
+                    pieces = _cut_terms(line, shorts)
+                    # the first piece keeps the line's position; the others have none (the alignment uses words)
+                    lines += [(p, rects[:1] if k == 0 else [], banned) for k, (p, banned) in enumerate(pieces)]
+                for (line, _, _), j in zip(lines, _align(lines, pb) if lines else []):
+                    got[pb[j].id].append(line)
+            else:           # exact line boxes: each line goes to the smallest block that contains it
+                area = lambda b: (b.bbox[2] - b.bbox[0]) * (b.bbox[3] - b.bbox[1])
+                loose = []
+                for blk in page.get_text("dict")["blocks"]:
+                    for ln in blk.get("lines", []):
+                        text = "".join(s["text"] for s in ln["spans"]).strip()
+                        r = ln["bbox"]
+                        if not text or any(inside(r, t) for t in tables):
+                            continue
+                        hits = [b for b in pb if inside(r, b)]
+                        if hits:
+                            got[min(hits, key=area).id].append((r[1], r[0], text))
+                        else:
+                            loose.append((r, text))
+                for k in got:      # reading order inside a block: top to bottom, left to right
+                    got[k] = [t for _, _, t in sorted(got[k])]
+                for r, text in loose:    # text the parser did not place in any block
+                    nb = Block(f"L{pno}_{len(doc.blocks)}", "text", text, [Prov(pno, list(r))], flags=["text_from_layer"])
+                    doc.blocks.append(nb)
+            # failing pages: layer lines break anywhere; elsewhere they are the visual lines
+            sep = " " if failing else "\n"
             keep = []
             for b in doc.blocks:
                 if b.page != pno or b.id not in got:
                     keep.append(b)
                 elif got[b.id]:
-                    b.text = " ".join(got[b.id])          # layer lines break anywhere: they are no visual lines
+                    b.text = sep.join(got[b.id])
+                    if b.type == "figure":
+                        b.type = "text"
                     b.flags.append("text_from_layer")
                     keep.append(b)
                     n_fused += 1
+                elif b.type == "figure":
+                    keep.append(b)
             doc.blocks = keep
     return doc, n_fused
 
 
-PARSERS = {"pymupdf": parse_pymupdf, "docling": parse_docling}
+PARSERS = {"pymupdf": parse_pymupdf, "docling": parse_docling, "granite": parse_granite}

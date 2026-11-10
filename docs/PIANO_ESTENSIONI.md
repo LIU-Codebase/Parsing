@@ -57,6 +57,10 @@ Punti di progetto:
   clienti; in produzione invece contrasta con l'obiettivo di elaborazione privata (lo stesso punto sollevato da
   Orbis e CHAOS). La chiave API va impostata da voi come variabile d'ambiente.
 - **Ordine consigliato**: Granite-Docling (minimo sforzo), MinerU, PaddleOCR-VL, PP-StructureV3, Mistral OCR.
+- **Granite-Docling — fatto (10/11/2026)**: parser `granite`, testo preso dal PDF su ogni pagina
+  (`granite.text_from_layer: all`). Sul silver standard resta sotto Docling (definizioni 0,84 contro 0,92,
+  titoli 0,71 contro 0,78) ed è circa 19 volte più lento (5 s per pagina, 3,3 GB di memoria GPU). Confronto
+  completo in [`benchmarks/BENCHMARK.md`](../benchmarks/BENCHMARK.md), generato da `tools/benchmark.py`.
 
 ## 3. Coppie di parser
 

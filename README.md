@@ -248,7 +248,7 @@ not separated: PyMuPDF gives no position for their lines. Set it to 0 to turn th
 
 On Allianz these pages draw the text as images over an invisible text layer, so Docling without OCR sees
 nothing there. With OCR Docling finds the layout (each glossary term as a heading, its definition below) but
-part of the recognised text is garbage. `docling.text_from_layer` (on by default) combines the two: on the
+part of the recognised text is garbage. `docling.text_from_layer: failing` (the default) combines the two: on the
 pages that fail `min_text_share`, Docling's blocks, types and order are kept and their text is replaced by the
 lines of the PDF's text layer (`parsers.text_from_layer`):
 
@@ -276,6 +276,29 @@ many times, save the Docling JSON and parse that, passing the PDF for the checks
 python -m navisio_parsing parse out/docling_json/doc.json --parser docling --pdf doc.pdf --carrier zurich -o out/doc.json
 ```
 
+## Granite-Docling
+
+`--parser granite` converts a PDF with Granite-Docling (IBM, 258M vision-language model, Apache 2.0) through
+Docling's VLM pipeline with the transformers backend: one pass per page image, about 0.5 GB downloaded on first
+use. The output is a DoclingDocument, so a saved conversion is parsed like Docling's
+(`parse out/granite/json/doc.json --parser granite --pdf doc.pdf`; `bench --granite-json folder`).
+
+The model regenerates the text from the image, so it is not always verbatim (normalised apostrophes, a wrong
+letter here and there), and it reads very large titles ("Glossario") as pictures. `granite.text_from_layer: all`
+(the default) keeps its blocks, types and order and takes the text from the PDF on every page: on pages with a
+normal text layer each line of PyMuPDF's font-aware extraction goes to the smallest block containing it (exact
+boxes, no alignment needed), lines inside a table are left to the table, a figure that gets lines becomes text,
+a block with no line is dropped, and lines outside every block become new text blocks. Set it to `off` to keep
+the model's text. Results and cost: `benchmarks/BENCHMARK.md`.
+
+## Benchmark
+
+`tools/benchmark.py` reruns the rules for every system (PyMuPDF, Docling, Granite-Docling with and without the
+PDF's text) on the 5 PDFs and writes `benchmarks/BENCHMARK.md` and `benchmarks/results.csv`: accuracy on the
+silver standard, quality without gold on the whole PDFs, and the cost of the parsing step read from
+`benchmarks/cost/<parser>.jsonl` (written by `tools/parser_cost.py`). A new parser is one more entry in
+`SYSTEMS` and one cost file, so every parser is compared on the same table.
+
 `quality --compare` then scores the Docling output against the PyMuPDF one. Docling labels list items
 (`list_item`) and figures, which the PyMuPDF path never does, so the type agreement between the two is low
 on lists by construction. Headings that Docling labels are not "uncertain" for `headings_uncertain_share`,
@@ -291,8 +314,9 @@ effort per carrier against the savings over an LLM approach.
 ## Adding a parser
 
 Write one function in `parsers.py` that returns a `Document` of raw blocks
-(type, text, rows, page, bbox) and add it to `PARSERS`. Candidates: MinerU,
-PP-StructureV3 / PaddleOCR-VL, Granite-Docling, Mistral OCR (current Navisio baseline).
+(type, text, rows, page, bbox) and add it to `PARSERS`, then add it to `SYSTEMS` in `tools/benchmark.py`.
+Done: PyMuPDF, Docling, Granite-Docling. Next candidates: MinerU, PP-StructureV3 / PaddleOCR-VL, Mistral OCR
+(see `docs/PIANO_ESTENSIONI.md`).
 
 ## Choosing the SLM
 

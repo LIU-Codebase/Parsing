@@ -12,12 +12,13 @@ the parser dropped, tables split across pages, value extraction.
 """
 from __future__ import annotations
 
+import copy
 import re
 import time
 from pathlib import Path
 
 from .checks import page_coverage
-from .config import load_config
+from .config import _merge, load_config
 from .models import Document
 from .parsers import PARSERS, page_texts, parse_pymupdf, text_from_layer
 from .rules import RuleNormalizer
@@ -29,7 +30,7 @@ MODES = ("rules", "slm", "hybrid")
 def run(source: str | Path, parser: str = "pymupdf", mode: str = "rules",
         carrier: str | None = None, pdf: str | Path | None = None,
         slm_cfg: SLMConfig | None = None, slm_client=None,
-        config_dir: str | Path | None = None) -> Document:
+        config_dir: str | Path | None = None, cfg_overrides: dict | None = None) -> Document:
     """source: PDF path (or Docling JSON when parser='docling').
     pdf: the original PDF when source is a Docling JSON (for checks/recovery)."""
     if mode not in MODES:
@@ -37,6 +38,8 @@ def run(source: str | Path, parser: str = "pymupdf", mode: str = "rules",
     source = Path(source)
     pdf = Path(pdf) if pdf else (source if source.suffix.lower() == ".pdf" else None)
     cfg = load_config(carrier, config_dir)
+    if cfg_overrides:                          # e.g. a benchmark variant: {"granite": {"text_from_layer": "off"}}
+        cfg = _merge(cfg, copy.deepcopy(cfg_overrides))
     timings = {}
 
     t = time.perf_counter()
@@ -44,8 +47,11 @@ def run(source: str | Path, parser: str = "pymupdf", mode: str = "rules",
     opts = extract if parser == "pymupdf" else {"ocr": cfg.get("docling", {}).get("ocr", True)}
     doc = PARSERS[parser](source, **opts)
     n_layer = 0
-    if parser != "pymupdf" and pdf and cfg.get("docling", {}).get("text_from_layer", True):
-        doc, n_layer = text_from_layer(doc, pdf, extract["min_text_share"])
+    # text_from_layer: failing (pages whose font extraction fails), all (every page), off
+    tfl = (cfg.get(parser) or {}).get("text_from_layer", "off") if parser != "pymupdf" else "off"
+    tfl = {True: "failing", False: "off"}.get(tfl, tfl)
+    if pdf and tfl in ("failing", "all"):
+        doc, n_layer = text_from_layer(doc, pdf, extract["min_text_share"], all_pages=tfl == "all")
     timings["parse_s"] = time.perf_counter() - t
     n_raw = len(doc.blocks)
 

@@ -35,7 +35,7 @@ def _slm_cfg(a) -> SLMConfig:
 
 
 def _add_common(p):
-    p.add_argument("--parser", default="pymupdf", choices=["pymupdf", "docling"])
+    p.add_argument("--parser", default="pymupdf", choices=["pymupdf", "docling", "granite"])
     p.add_argument("--mode", default="rules", choices=MODES)
     p.add_argument("--carrier", default=None, help="name of config/carriers/<name>.yaml")
     p.add_argument("--pdf", default=None, help="original PDF when the source is a Docling JSON")
@@ -156,10 +156,9 @@ def cmd_bench(a):
         gold = json.loads(gold_path.read_text(encoding="utf-8")) if gold_path and gold_path.exists() else None
         for parser in a.parsers:
             src = pdf
-            if parser == "docling" and a.docling_json:
-                cand = Path(a.docling_json) / f"{pdf.stem}.json"
-                if cand.exists():
-                    src = cand
+            saved = {"docling": a.docling_json, "granite": a.granite_json}.get(parser)
+            if saved and (Path(saved) / f"{pdf.stem}.json").exists():
+                src = Path(saved) / f"{pdf.stem}.json"
             for mode in a.modes:
                 if mode == "rules":
                     variants = [("-", False, "-")]
@@ -268,7 +267,7 @@ def main(argv=None):
     p = sub.add_parser("check-carrier", help="validate config/carriers/<name>.yaml; with --pdf also run the rules")
     p.add_argument("carrier")
     p.add_argument("--pdf", nargs="+", default=None, help="sample PDFs of the carrier: parse and print the scorecard")
-    p.add_argument("--parser", default="pymupdf", choices=["pymupdf", "docling"])
+    p.add_argument("--parser", default="pymupdf", choices=["pymupdf", "docling", "granite"])
     p.add_argument("--config-dir", default=None)
     p.set_defaults(func=cmd_check_carrier)
 
@@ -276,6 +275,7 @@ def main(argv=None):
     p.add_argument("folder")
     p.add_argument("--gold", default=None, help="folder of gold files named <pdf stem>.json")
     p.add_argument("--docling-json", default=None, help="folder of Docling JSON named <pdf stem>.json")
+    p.add_argument("--granite-json", default=None, help="folder of Granite-Docling JSON named <pdf stem>.json")
     p.add_argument("--parsers", nargs="+", default=["pymupdf"])
     p.add_argument("--modes", nargs="+", default=["rules"])
     p.add_argument("--both-slm", action="store_true", help="run SLM modes both plain and constrained")

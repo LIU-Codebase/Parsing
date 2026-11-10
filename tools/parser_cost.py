@@ -2,9 +2,11 @@
 
     .venv/bin/python tools/parser_cost.py pymupdf doc1.pdf doc2.pdf ...
     .venv/bin/python tools/parser_cost.py docling doc1.pdf ...            (CUDA_VISIBLE_DEVICES= for CPU only)
+    parsers: pymupdf | docling | docling-ocr | granite
 
 Each PDF runs in a fresh process (cold start included, as in a batch job) while nvidia-smi is polled for that
-process's GPU memory. Prints one JSON line per PDF.
+process's GPU memory. Prints one JSON line per PDF. With SAVE_JSON_DIR set, the Docling/Granite conversion is
+also saved there as <pdf stem>.json (SAVE_JSON_NAME overrides the name for a single PDF).
 """
 import json
 import resource
@@ -21,10 +23,16 @@ if parser == "pymupdf":
     from navisio_parsing.parsers import parse_pymupdf
     doc = parse_pymupdf(pdf, min_text_share=0.9)
     pages = len(doc.pages)
-elif parser == "docling":
+else:
+    import os
+    from pathlib import Path
     from navisio_parsing.parsers import _load_docling
-    d = _load_docling(pdf, ocr=False)
+    d = _load_docling(pdf, ocr=parser == "docling-ocr", vlm=parser == "granite")
     pages = len(d.pages)
+    if os.environ.get("SAVE_JSON_DIR"):        # keep the conversion: the rules can then run on the JSON
+        out = Path(os.environ["SAVE_JSON_DIR"]) / os.environ.get("SAVE_JSON_NAME", Path(pdf).stem + ".json")
+        out.parent.mkdir(parents=True, exist_ok=True)
+        d.save_as_json(out)
 t1 = time.time()
 print(f"{pages} {t1 - t0:.2f}")
 """

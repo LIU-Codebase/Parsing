@@ -640,6 +640,36 @@ def test_text_layer_lines_are_cut_at_glued_terms_and_aligned_to_the_layout_block
     assert _align(lines, blocks) == [0, 1, 1, 1, 1, 2, 3, 3]
 
 
+def test_text_from_layer_on_every_page_replaces_vlm_text_by_the_pdf_lines_inside_each_block():
+    """Granite-Docling: blocks and types from the VLM, text from the PDF; a title taken for a picture becomes text,
+    a block with nothing behind it is dropped, a table keeps its rows."""
+    import tempfile
+    import pymupdf
+    from navisio_parsing.models import Document
+    from navisio_parsing.parsers import text_from_layer
+    with tempfile.TemporaryDirectory() as tmp:
+        pdf = Path(tmp) / "p.pdf"
+        d = pymupdf.open()
+        pg = d.new_page(width=595, height=842)
+        pg.insert_text((50, 60), "Glossario", fontsize=24)
+        pg.insert_text((50, 120), "Assicurato - il soggetto il cui interesse", fontsize=10)
+        pg.insert_text((50, 134), "è protetto dall'Assicurazione.", fontsize=10)   # base-14 font: no ’
+        pg.insert_text((50, 300), "Cella A", fontsize=10)
+        d.save(pdf)
+        doc = Document("p", "granite", {1: (595.0, 842.0)}, [
+            Block("f", "figure", "", [Prov(1, [45, 35, 200, 66])]),
+            Block("t", "text", "Assicurato - il soggetto il cui interese e protetto dall'Assicurazione.",
+                  [Prov(1, [45, 108, 400, 140])]),
+            Block("x", "text", "testo inventato", [Prov(1, [45, 500, 300, 520])]),
+            Block("tb", "table", "", [Prov(1, [45, 290, 300, 305])], rows=[["Cella A"]])])
+        out, n = text_from_layer(doc, pdf, 0.9, all_pages=True)
+    assert [(b.type, b.text) for b in out.blocks] == [
+        ("text", "Glossario"),
+        ("text", "Assicurato - il soggetto il cui interesse\nè protetto dall'Assicurazione."),
+        ("table", "")]
+    assert n == 2
+
+
 def test_pattern_entry_below_a_term_heading_is_that_terms_definition():
     blocks = [Block("g", "heading", "Glossario", [Prov(1, [63, 60, 150, 72])]),
               Block("a", "heading", "Scheda di polizza", [Prov(1, [64, 140, 150, 152])]),
