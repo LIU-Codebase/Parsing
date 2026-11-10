@@ -1,0 +1,44 @@
+# Standard carrier file. Copy it to config/carriers/<carrier>.yaml when a new insurer's PDFs enter the system,
+# fill `meta`, and add only the sections that differ from common.yaml (delete the others).
+# Merge rules: lists are appended to common.yaml, scalars replace it, so never repeat common entries.
+# Check it with:  python -m navisio_parsing check-carrier <carrier> [--pdf sample.pdf]
+#
+# Onboarding order (stop at the first step whose quality scorecard has no warning):
+#   1. meta + parsers  2. margins  3. headings  4. definitions  5. quality / hybrid (rarely needed)
+
+meta:                                  # required; ignored by the pipeline, read by check-carrier
+  name: Example Assicurazioni S.p.A.   # legal name as printed in the PDFs
+  products: [Example Casa]             # products whose PDFs were used to write this file
+  documents: [example_casa_set_informativo.pdf]  # files checked with check-carrier --pdf
+  text_layer: true                     # false if the PDFs are scans (then parsers.docling.ocr: true)
+  onboarded: 2026-11-10                # date of the first version
+  effort_minutes: 30                   # time spent writing and checking the file (economics of onboarding)
+  notes: ""                            # layout quirks worth knowing (two-column glossary, KID footer ...)
+
+# 1. Parsers ------------------------------------------------------------------------------------------
+docling:
+  ocr: false                           # true only for scanned PDFs (slower)
+pymupdf:
+  min_text_share: 0.9                  # lower only if the plain-text fallback triggers on good pages
+
+# 2. Headers, footers, boilerplate --------------------------------------------------------------------
+margins:
+  repeat_min_ratio: 0.3                # lower when the running header changes along the document
+margin_patterns: []                    # regex for footer/header lines in the top/bottom bands, e.g.
+                                       # 'Edizione\s+\d{2}\.\d{2}\.\d{4}\s+Pagina\s+\d+\s+di\s+\d+\s*$'
+boilerplate_patterns: []               # regex for text removed anywhere (final GDPR page ...)
+
+# 3. Headings -----------------------------------------------------------------------------------------
+heading_patterns: []                   # extra {marker, regex} for numbering schemes common.yaml misses
+                                       # marker: section | article | clause; group 1 = the number
+
+# 4. Glossary -----------------------------------------------------------------------------------------
+definitions:
+  section_patterns: []                 # heading that opens the glossary, if not "Definizioni"/"Glossario"
+  end_markers: []                      # extra heading markers that close it (e.g. clause)
+  end_patterns: []                     # first line of the block that follows the glossary when it is no heading
+  entry_patterns: []                   # extra "term ... definition" shapes; named group (?P<term>...) required
+
+# 5. Rarely needed ------------------------------------------------------------------------------------
+# quality:  {max_suspect_definitions: 0.05}
+# hybrid:   {confidence_threshold: 0.8}

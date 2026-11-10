@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import re
 import statistics
+import unicodedata
 from collections import Counter, defaultdict
 from copy import deepcopy
 from datetime import date
@@ -102,6 +103,12 @@ class RuleNormalizer:
         self.removed_margin_keys: set[str] = set()
 
     # ---------------- helpers ----------------
+    def note_removed(self, text: str):
+        """Remember a removed header/footer, whole and line by line: the page checker compares raw text lines,
+        and a footer of two lines must not count as lost text."""
+        self.removed_margin_keys.add(_key(text))
+        self.removed_margin_keys.update(_key(l) for l in text.splitlines() if l.strip())
+
     def _in_margin(self, b: Block, pages) -> bool:
         h = pages[b.page][1] or 1
         m = self.cfg["margins"]
@@ -116,10 +123,29 @@ class RuleNormalizer:
         return None
 
     # ---------------- 1. split "Art. 4 - Title\nbody..." ----------------
+    def _split_plain(self, b: Block) -> list[Block]:
+        """A page read with the plain text extraction is one block with no layout: cut it before every line
+        that opens a section or an article (a clause number alone is too easily a decimal)."""
+        if b.type != "text" or not b.style.get("plain_text"):
+            return [b]
+        lines = b.text.split("\n")
+        cuts = [0] + [i for i, ln in enumerate(lines)
+                      if i and (h := self._match_heading(ln)) and h[0] in ("section", "article")]
+        if len(cuts) == 1:
+            return [b]
+        x0, y0, x1, y1 = b.bbox
+        ys = [y0 + (y1 - y0) * c / len(lines) for c in cuts] + [y1]
+        out = []
+        for k, (a, z) in enumerate(zip(cuts, cuts[1:] + [len(lines)])):
+            out.append(Block(f"{b.id}p{k}", "text", "\n".join(lines[a:z]), [Prov(b.page, [x0, ys[k], x1, ys[k + 1]])],
+                             style={**b.style, "n_lines": z - a}))
+        self.report["split_plain_page"] += 1
+        return out
+
     def split_inline_headings(self, blocks: list[Block]) -> list[Block]:
         out = []
         max_chars = self.cfg["heading_style"]["max_chars"]
-        for b in blocks:
+        for b in [piece for blk in blocks for piece in self._split_plain(blk)]:
             if b.type == "text" and "\n" in b.text:
                 hit = self._match_heading(b.text)
                 head, rest = b.text.split("\n", 1)
@@ -153,7 +179,7 @@ class RuleNormalizer:
             text = b.text or ""
             if b.type in ("page_header", "page_footer"):
                 self.report["margin_removed_parser_label"] += 1
-                self.removed_margin_keys.add(_key(text))
+                self.note_removed(text)
                 continue
             if self.boiler_rx and any(rx.search(text) for rx in self.boiler_rx):
                 self.report["boilerplate_removed"] += 1
@@ -162,17 +188,43 @@ class RuleNormalizer:
                 k = _key(text)
                 if k in repeated:
                     self.report["margin_removed_repeated"] += 1
-                    self.removed_margin_keys.add(k)
+                    self.note_removed(text)
                     continue
                 if any(rx.search(text.strip()) for rx in self.margin_rx):
                     self.report["margin_removed_pattern"] += 1
-                    self.removed_margin_keys.add(k)
+                    self.note_removed(text)
                     continue
                 if len(text) < 120:          # short, in the margin, not repeated
                     b.flags.append("margin_candidate")
                     b.confidence = min(b.confidence, 0.5)
                     self.report["margin_candidate_kept"] += 1
             out.append(b)
+        return out
+
+    def propagate_drops(self, blocks: list[Block], dropped: list[Block], pages) -> list[Block]:
+        """Second rules pass, after the SLM: a header/footer the model removed is removed everywhere it
+        repeats with other digits ("3 di 52 modello X" -> "4 di 52 ..."). Only blocks in the margin bands
+        are touched, so body text that happens to read the same stays.
+        The page checker only forgives removed text that repeats on enough pages (what makes it a header or
+        footer): a title the model dropped once is still counted as lost text."""
+        keys = {_key(b.text) for b in dropped if b.text}
+        if not keys:
+            return blocks
+        out, removed = [], list(dropped)
+        for b in blocks:
+            if (b.type not in ("table", "figure", "definition") and b.text and _key(b.text) in keys
+                    and self._in_margin(b, pages)):
+                self.report["slm_drops_propagated"] += 1
+                removed.append(b)
+                continue
+            out.append(b)
+        pages_of = defaultdict(set)
+        for b in removed:
+            pages_of[_key(b.text)].add(b.page)
+        need = self.cfg["margins"]["repeat_min_pages"]
+        for b in removed:
+            if len(pages_of[_key(b.text)]) >= need:
+                self.note_removed(b.text)
         return out
 
     # ---------------- 3. text the parser dropped (e.g. text boxes) ----------------
@@ -226,17 +278,19 @@ class RuleNormalizer:
     def _glossary_zones(self, texts: list[Block], pages, dc: dict, skip_margins: bool) -> list[tuple]:
         """(start, end) positions of glossary zones; end is None if it runs to the document end.
         A zone opens at a section_patterns heading and closes at the next heading whose marker is in
-        end_markers (section and article by default).
+        end_markers (section and article by default) or at the next block matching end_patterns.
         With skip_margins (headers/footers not removed yet) only openers must be clear of the margin
         bands: a section title often sits in the top band of its page, and it must still close the zone."""
         open_rx = [re.compile(p) for p in dc["section_patterns"]]
         max_head = self.cfg["heading_style"]["max_chars"]
         ends = dc["end_markers"]
+        end_rx = [re.compile(p) for p in dc.get("end_patterns", [])]
         zones, start = [], None
         for b in sorted(texts, key=self._pos):
             if start is not None:
                 hit = self._match_heading(b.text)
-                if hit and hit[0] in ends and len(hit[2]) <= max_head:
+                first = b.text.strip().split("\n", 1)[0].strip()
+                if (hit and hit[0] in ends and len(hit[2]) <= max_head) or any(rx.match(first) for rx in end_rx):
                     zones.append((start, self._pos(b)))
                     start = None
             first = b.text.strip().split("\n", 1)[0].strip()
@@ -305,8 +359,8 @@ class RuleNormalizer:
         b.flags.append(flag)
         self.report["definitions_found"] += 1
 
-    def _pair(self, term_b: Block, def_b: Block, consumed: set):
-        """Join a term and its definition (other column or next page) into one block.
+    def _pair(self, term_b: Block, def_b: Block, consumed: set, how: str = "columns"):
+        """Join a term and its definition (other column, next page, or the block below) into one block.
         prov keeps one entry per page; its bbox spans both parts, so reading order sees one row."""
         sh = self.cfg.get("dehyphenate_space", True)
         term, text = clean_text(term_b.text, sh), clean_text(def_b.text, sh)
@@ -316,9 +370,96 @@ class RuleNormalizer:
             boxes[pr.page] = list(pr.bbox) if o is None else [
                 min(o[0], pr.bbox[0]), min(o[1], pr.bbox[1]), max(o[2], pr.bbox[2]), max(o[3], pr.bbox[3])]
         term_b.prov = [Prov(p, bb) for p, bb in sorted(boxes.items())]
-        self._make_definition(term_b, term, text, f"{term} {text}", 0.7, "definition_columns")
+        self._make_definition(term_b, term, text, f"{term} {text}", 0.7, f"definition_{how}")
         consumed.add(def_b.id)
-        self.report["definitions_paired_columns"] += 1
+        self.report[f"definitions_paired_{how}"] += 1
+
+    def _is_term(self, text: str, dc: dict) -> bool:
+        """A standalone glossary term: short, one line, not a sentence, a question or a list opener."""
+        t = clean_text(text)
+        return (self._valid_term(t, dc["term_max_chars"]) and "\n" not in text.strip()
+                and not t.endswith((".", ":", "?", "!")) and t[:1].isupper()
+                and not any(re.match(p, t) for p in dc.get("term_stoplist", []))
+                and not self._match_heading(t))
+
+    def _term_lines(self, zb: list[Block], dc: dict) -> list[tuple]:
+        """"TERM\\ndefinition..." in one block: the first line is a term when it is in capitals or clearly
+        shorter than the lines below it (a wrapped sentence fills the column). Returns (block, term, text)."""
+        ratio, found = dc["term_line_max_ratio"], []
+        for b in zb:
+            # a bulleted line is a list item, not a term; plain-text pages have arbitrary line breaks
+            if b.type != "text" or b.style.get("plain_text"):
+                continue
+            lines = [l for l in b.text.strip().split("\n") if l.strip()]
+            if len(lines) < 2 or not self._is_term(lines[0], dc):
+                continue
+            first, longest = lines[0].strip(), max(len(l.strip()) for l in lines[1:])
+            text = "\n".join(lines[1:])
+            # a definition starts a new sentence; a wrapped sentence goes on in lower case
+            if ((first.isupper() or len(first) <= ratio * longest) and len(text) > len(first)
+                    and not lines[1].strip()[:1].islower()):
+                found.append((b, first, text))
+        return found
+
+    def _stacked_terms(self, zb: list[Block], dc: dict, consumed: set) -> list[tuple]:
+        """A term block with its definition right below it, left-aligned (the parser split them).
+        Returns (term block, definition block)."""
+        gap, found = dc["stacked_max_gap"], []
+        items = sorted((b for b in zb if b.id not in consumed and b.type != "definition"), key=self._pos)
+        for a, b in zip(items, items[1:]):
+            if (a.type not in ("text", "heading") or b.type not in ("text", "list_item")
+                    or a.style.get("plain_text") or b.style.get("plain_text")
+                    or a.page != b.page or not self._is_term(a.text, dc) or len(b.text) <= len(a.text)
+                    or abs(a.bbox[0] - b.bbox[0]) > gap or not 0 <= b.bbox[1] - a.bbox[3] <= gap
+                    or (found and found[-1][1] is a)):     # a block is the definition of the term above it
+                continue
+            found.append((a, b))
+        return found
+
+    @staticmethod
+    def _alphabetical(terms: list[str], min_run: int) -> set[int]:
+        """Indices of the terms that sit in a run of at least min_run terms in alphabetical order:
+        glossaries are sorted, while headings or explanations that merely look like terms are not."""
+        key = lambda t: unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode().casefold()
+        keep, run = set(), [0] if terms else []
+        for i in range(1, len(terms) + 1):
+            if i < len(terms) and key(terms[i]) >= key(terms[i - 1]):
+                run.append(i)
+                continue
+            if len(run) >= min_run:
+                keep.update(run)
+            run = [i]
+        return keep
+
+    def _glossary_table(self, t: Block, dc: dict) -> list[Block] | None:
+        """A two-column glossary read as a table (term | definition): one definition block per row.
+        A row with an empty term continues the previous definition. The bbox is cut by row."""
+        rows = [[clean_text(c) for c in r] for r in (t.rows or []) if any(c.strip() for c in r)]
+        if not rows or any(len(r) != 2 for r in rows):
+            return None
+        # a definition is a sentence: tables of amounts, age bands or fund names in the zone are not glossaries
+        terms = [r for r in rows if r[0] and self._is_term(r[0], dc) and len(re.findall(r"[^\W\d_]{3,}", r[1])) >= 3]
+        if len(terms) < max(2, dc["table_min_term_rows"] * len(rows)):
+            return None
+        x0, y0, x1, y1 = t.bbox
+        h, out = (y1 - y0) / len(rows), []
+        for i, (term, text) in enumerate(rows):
+            if not term and out:
+                out[-1].text += " " + text
+                continue
+            if not (term and text):
+                continue
+            # a cell holds the whole entry: "definition: - item; - item." -> definition + list items
+            parts = re.split(r"(?<=[:;,.])\s+(?=[-•]\s+\S)", text) if re.search(r":\s+[-•]\s+\S", text) else [text]
+            k = h / len(parts)
+            for j, part in enumerate(parts):
+                nb = Block(f"{t.id}g{i}_{j}", "text" if j == 0 else "list_item", part,
+                           [Prov(t.page, [x0, y0 + i * h + j * k, x1, y0 + i * h + (j + 1) * k])])
+                if j == 0:
+                    self._make_definition(nb, term, part, f"{term} {text}", 0.8, "definition_table")
+                    self.report["definitions_found"] -= 1    # counted when the table is accepted
+                out.append(nb)
+        return out
 
     def _pair_columns(self, zb: list[Block], pages, dc: dict, consumed: set):
         """Two-column glossaries (terms left, definitions right), also across a page break."""
@@ -372,26 +513,70 @@ class RuleNormalizer:
         if not dc.get("enabled"):
             return blocks
         texts = [b for b in blocks if b.type in ("text", "heading", "list_item") and b.text.strip()]
-        cands = [b for b in texts if margins_removed or not self._in_margin(b, pages)]
+        # text recovered from the raw layer inside the margin bands is a header/footer the parser dropped
+        cands = [b for b in texts if (margins_removed or not self._in_margin(b, pages))
+                 and not ("recovered" in b.flags and self._in_margin(b, pages))]
         zones = self._glossary_zones(texts, pages, dc, skip_margins=not margins_removed)
         patterns = [re.compile(p) for p in dc["entry_patterns"]]
+        open_rx = [re.compile(p) for p in dc["section_patterns"]]
         consumed: set[str] = set()
         splits: dict[str, list[Block]] = {}
+        layouts = dc.get("layouts", [])
+        inside = lambda b, start, end: self._pos(b) > start and (end is None or self._pos(b) < end)
         for start, end in zones:
             zb = []
             for b in cands:
-                if self._pos(b) > start and (end is None or self._pos(b) < end):
+                if inside(b, start, end):
                     pieces = (self._split_entries(b, patterns, dc["term_max_chars"])
                               if b.type in ("text", "list_item") else [b])
                     if len(pieces) > 1:
                         splits[b.id] = pieces
                     zb.extend(pieces)
+            # a block right below a standalone term heading is that term's definition, even if it reads
+            # "Something: ..." (Allianz "Set informativo" / "Documentazione precontrattuale composto da: ...")
+            under_term = set()
+            if "stacked" in layouts:
+                gap, srt = dc["stacked_max_gap"], sorted(zb, key=self._pos)
+                under_term = {b.id for a, b in zip(srt, srt[1:])
+                              if a.type == "heading" and a.page == b.page and self._is_term(a.text, dc)
+                              and not any(rx.match(clean_text(a.text)) for rx in open_rx)
+                              and abs(a.bbox[0] - b.bbox[0]) <= gap and 0 <= b.bbox[1] - a.bbox[3] <= gap}
             for b in zb:
+                if b.id in under_term:
+                    continue
                 hit = self._entry(b, patterns, dc["term_max_chars"])
                 if hit:
                     term, text, how = hit
                     self._make_definition(b, term, text, clean_text(b.text), 0.9, f"definition_{how}")
-            self._pair_columns(zb, pages, dc, consumed)
+            # the other shapes are candidates until the alphabetical order of the zone's terms confirms them
+            tables = [(t, rows) for t in blocks if "table" in layouts and t.type == "table" and inside(t, start, end)
+                      and (rows := self._glossary_table(t, dc))]
+            lines = self._term_lines(zb, dc) if "term_line" in layouts else []
+            stacked = self._stacked_terms(zb, dc, consumed) if "stacked" in layouts else []
+            seq = sorted([(self._pos(b), b.term, "def", b) for b in zb if b.type == "definition"]
+                         + [(self._pos(r), r.term, "table", t) for t, rows in tables for r in rows
+                            if r.type == "definition"]
+                         + [(self._pos(b), term, "line", (b, term, text)) for b, term, text in lines]
+                         + [(self._pos(a), clean_text(a.text), "stacked", (a, b)) for a, b in stacked],
+                         key=lambda x: x[0])
+            ok = self._alphabetical([s[1] for s in seq], dc["alphabetical_min_run"])
+            for i, (_, _, kind, item) in enumerate(seq):
+                if i not in ok:
+                    self.report[f"definitions_rejected_{kind}"] += kind != "def"
+                elif kind == "line":
+                    b, term, text = item
+                    self._make_definition(b, term, text, clean_text(b.text), 0.8, "definition_term_line")
+                    self.report["definitions_term_line"] += 1
+                elif kind == "stacked":
+                    self._pair(*item, consumed, how="stacked")
+            for t, rows in tables:          # a table is kept whole when most of its rows are in order
+                idx = [i for i, s in enumerate(seq) if s[2] == "table" and s[3] is t]
+                if sum(i in ok for i in idx) >= dc["table_min_term_rows"] * len(idx):
+                    splits[t.id] = rows
+                    self.report["definitions_from_table"] += len(idx)
+                    self.report["definitions_found"] += len(idx)
+            if "columns" in layouts:
+                self._pair_columns(zb, pages, dc, consumed)
         return [x for b in blocks for x in splits.get(b.id, [b]) if x.id not in consumed]
 
     # ---------------- 4. reading order (two columns) ----------------

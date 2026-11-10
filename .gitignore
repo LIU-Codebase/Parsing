@@ -2,3 +2,14 @@
 Guida al codice navisio_parsing.md
 samples/
 ZURICH-Zurich_Impresa-SET_INFORMATIVO-8435ac.pdf
+
+# generated: bytecode, parser outputs, benchmarks, page images, review sheet
+__pycache__/
+*.pyc
+out/
+prova/*
+!prova/gold/
+silver/pages/
+silver/revisione/
+silver/results.json
+*.pdf

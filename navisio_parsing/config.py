@@ -29,8 +29,22 @@ def load_config(carrier: str | None = None, config_dir: str | Path | None = None
         if not path.exists():
             raise FileNotFoundError(f"No carrier config: {path}")
         text = path.read_text(encoding="utf-8")
-        cfg = _merge(copy.deepcopy(cfg), yaml.safe_load(text) or {})
-        # rough effort measure: non-empty, non-comment lines in the carrier file
-        cfg["_carrier_lines"] = sum(1 for l in text.splitlines()
-                                    if l.strip() and not l.strip().startswith("#"))
+        data = yaml.safe_load(text) or {}
+        meta = data.pop("meta", None)          # descriptive only (see carriers/_template.yaml)
+        cfg = _merge(copy.deepcopy(cfg), data)
+        cfg["_meta"] = meta
+        cfg["_carrier_lines"] = _rule_lines(text)
     return cfg
+
+
+def _rule_lines(text: str) -> int:
+    """Rough effort measure: non-empty, non-comment lines of the carrier file, the `meta` block excluded."""
+    n, in_meta = 0, False
+    for line in text.splitlines():
+        s = line.strip()
+        if not s or s.startswith("#"):
+            continue
+        if not line[0].isspace():              # a top-level key starts a new section
+            in_meta = s.startswith("meta:")
+        n += not in_meta
+    return n

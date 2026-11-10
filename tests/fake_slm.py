@@ -15,10 +15,13 @@ class FakeSLM:
         self.reword_one = reword_one
         self.veto_definitions = veto_definitions      # answer "not a definition" for glossary entries
         self.calls = 0
+        self.max_tokens = []                          # budget asked on each call
+        self.finish_reason = "stop"                   # set to "length" to simulate a cut-off answer
         self.chat = SimpleNamespace(completions=SimpleNamespace(create=self.create))
 
     def create(self, **kw):
         self.calls += 1
+        self.max_tokens.append(kw.get("max_tokens"))
         constrained = "response_format" in kw or "extra_body" in kw
         user = json.loads(kw["messages"][1]["content"])
         rewrite = "- text:" in kw["messages"][0]["content"]
@@ -55,4 +58,4 @@ class FakeSLM:
             content = content[:-2]                                  # broken JSON
         usage = SimpleNamespace(prompt_tokens=len(kw["messages"][1]["content"]) // 4,
                                 completion_tokens=len(content) // 4)
-        return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=content))], usage=usage)
+        return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=content), finish_reason=self.finish_reason)], usage=usage)

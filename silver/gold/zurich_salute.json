@@ -1,0 +1,3386 @@
+{
+ "doc_id": "zurich_salute",
+ "annotator": "claude-opus-5-5 (silver standard, from page images and text layer)",
+ "note": "Headers, footers and page numbers excluded. bbox not annotated (evaluation uses pages only).",
+ "blocks": [
+  {
+   "type": "heading",
+   "text": "Assicurazione per la copertura delle spese sanitarie ed extraospedaliere, diaria da Ricovero, Assistenza e Tutela legale",
+   "prov": [
+    {
+     "page": 2,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "heading",
+   "text": "Documento informativo relativo al prodotto assicurativo",
+   "prov": [
+    {
+     "page": 2,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "Zurich Insurance Europe AG Rappresentanza Generale per l’Italia",
+   "prov": [
+    {
+     "page": 2,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Zurich Salute",
+   "prov": [
+    {
+     "page": 2,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "Sede a Francoforte sul Meno, Platz der Einheit 2, 60327 Frankfurt, Germania - Registro del Tribunale di Francoforte HRB 133359 - Sottoposta alla vigilanza di BaFin, Autorità Federale di Supervisione dei Servizi Finanziari - Operante in regime di stabilimento tramite la Rappresentanza Generale per l’Italia: Via Benigno Crespi, 23 - 20159 Milano - Iscritta all’Albo Imprese IVASS (Elenco I) il 3.1.08 al n. I.00066",
+   "prov": [
+    {
+     "page": 2,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "Le informazioni precontrattuali e contrattuali complete relative al prodotto sono fornite in altri documenti.",
+   "prov": [
+    {
+     "page": 2,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Che tipo di assicurazione è?",
+   "prov": [
+    {
+     "page": 2,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "La Polizza assicura, in caso di Infortunio o Malattia, le spese sanitarie per Ricovero Day Surgery e Intervento chirurgico, le spese per visite specialistiche, cure dentarie, prestazioni di alta diagnostica e offre una diaria da Ricovero per ciascun giorno di Ricovero in un Istituto di cura. La Polizza assicura inoltre gli Esami di routine, l’Assistenza e la Tutela Legale.",
+   "prov": [
+    {
+     "page": 2,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Che cosa è assicurato?",
+   "prov": [
+    {
+     "page": 2,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "list_item",
+   "text": "Spese sanitarie: spese sostenute presso Istituti di cura e documentate dall’Assicurato per: Day Surgery, Ricovero con o senza Intervento chirurgico, Intervento chirurgico ambulatoriale resi necessari da Malattia o Infortunio e nei casi di parto, aborto e trapianto di organi. Sono comprese le spese sostenute durante il Ricovero, prima e dopo il Ricovero stesso nel limite dei giorni indicati in Polizza (incluse le spese di trasporto). È possibile scegliere tra Forma Base e Forma Plus.",
+   "prov": [
+    {
+     "page": 2,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "Alta Diagnostica: spese sostenute per un set di esami diagnostici indipendentemente da un Ricovero e rese necessarie da Malattia o Infortunio. È possibile scegliere tra Forma Base e Forma Plus.",
+   "prov": [
+    {
+     "page": 2,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "Visite specialistiche: spese sostenute per Visite specialistiche indipendentemente da un Ricovero e rese necessarie da Malattia o Infortunio.",
+   "prov": [
+    {
+     "page": 2,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "Cure dentarie: prevede una seduta di ablazione del tartaro e di applicazione topica di fluoro nel Periodo assicurativo; prevede il pagamento di visite odontoiatriche e prestazioni odontoiatriche a seguito di Infortunio o neoplasie maligne.",
+   "prov": [
+    {
+     "page": 2,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "Esami di routine: prevede il pagamento, una volta nel Periodo assicurativo od ogni due Periodi assicurativi in base al tipo di prestazione, di un set di esami di medicina preventiva profilati per età e sesso e svolti in modo esclusivo presso le strutture convenzionate. È possibile scegliere tra Forma Base e Forma Plus.",
+   "prov": [
+    {
+     "page": 2,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "Diaria da Ricovero: il pagamento di un importo giornaliero (diaria) per ogni giorno di Ricovero presso Istituti di cura, fino ad un massimo di 300 giorni, reso necessario da Malattia, Infortunio e trapianto di organi.",
+   "prov": [
+    {
+     "page": 2,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "Assistenza: a seguito di Malattia o Infortunio vengono fornite prestazioni di Assistenza all’Assicurato. È possibile scegliere tra Forma Base, Plus e Top.",
+   "prov": [
+    {
+     "page": 2,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "Tutela Legale: prevede servizi di consulenza legale telefonica ed il rimborso delle spese legali.",
+   "prov": [
+    {
+     "page": 2,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "Le garanzie prestate sono operanti fino ai limiti di Indennizzo e Massimali convenuti, e possono essere soggette ad applicazione di Scoperti.",
+   "prov": [
+    {
+     "page": 2,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Che cosa non è assicurato?",
+   "prov": [
+    {
+     "page": 2,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "list_item",
+   "text": "Persone residenti al di fuori del territorio della Repubblica Italiana, della Città del Vaticano e della Repubblica di San Marino. Nel caso in cui l’Assicurato traferisca la sua residenza all’estero, l’Assicurazione termina il giorno del trasferimento della residenza.",
+   "prov": [
+    {
+     "page": 2,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "Persone affette da insulinodipendenza, alcolismo, tossicodipendenza, sieropositività HIV. Se l’Assicurato è colpito da queste patologie nel corso del contratto, l’Assicurazione termina alla prima scadenza annuale dopo la Diagnosi.",
+   "prov": [
+    {
+     "page": 2,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "Gli Scoperti di Polizza e i danni che eccedono i Massimali o i limiti di Indennizzo pattuiti.",
+   "prov": [
+    {
+     "page": 2,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Ci sono limiti di copertura?",
+   "prov": [
+    {
+     "page": 2,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "Principali esclusioni con riferimento alle garanzie Spese sanitarie, Alta Diagnostica, Visite specialistiche, Esami di routine, Cure dentarie e Diaria da Ricovero.",
+   "prov": [
+    {
+     "page": 2,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "Sono esclusi i Sinistri conseguenti a:",
+   "prov": [
+    {
+     "page": 2,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "Infortuni, Malattie, o stati patologici avvenuti, riscontrati o clinicamente diagnosticati anteriormente alla stipula della Polizza;",
+   "prov": [
+    {
+     "page": 2,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "cure e Interventi per l’eliminazione o la correzione di Difetti fisici preesistenti alla stipula della Polizza;",
+   "prov": [
+    {
+     "page": 2,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "cure e Interventi per l’eliminazione o la correzione di Malformazioni note, o riconoscibili con l’ordinaria diligenza, o diagnosticate prima della stipula della Polizza;",
+   "prov": [
+    {
+     "page": 2,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "Interventi chirurgici a cui l’Assicurato si sia sottoposto negli ultimi 10 anni (ad eccezione di quanto previsto dalle condizioni contrattuali);",
+   "prov": [
+    {
+     "page": 2,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "Malattie da gravidanza o puerperio, se la gravidanza stessa ha avuto inizio anteriormente alla stipula della Polizza;",
+   "prov": [
+    {
+     "page": 2,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "Infortuni ed intossicazioni dovuti ad alcolismo e abuso di psicofarmaci, uso non terapeutico di stupefacenti, allucinogeni e simili, nonché quelli avvenuti alla guida di veicoli e natanti in stato di ebbrezza;",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "Infortuni conseguenti alla pratica di sport aerei in genere e alla partecipazione a corse o gare motoristiche e alle relative prove ed allenamenti;",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "Infortuni conseguenti alla pratica di Sport professionistico;",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "Infortuni e Malattie derivanti da Malattie mentali e disturbi psichici in genere;",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "Relativamente alle Spese Sanitarie, sono previsti dei limiti temporali per i giorni di copertura PRIMA e DOPO il Ricovero o Day Surgery o Intervento chirurgico ambulatoriale in base a quanto indicato in Polizza.",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "Principali esclusioni con riferimento alla garanzia Assistenza",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "La copertura non opera in caso di:",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "Dimissioni volontarie dell'Assicurato contro il parere dei sanitari dell’Istituto di Cura presso il quale si trova ricoverato;",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "Rinuncia o ritardo da parte dell’Assicurato nell’accettare le Prestazioni proposte dalla Struttura Organizzativa;",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "Circostanze eccezionali di entità e gravità tale da richiedere misure restrittive da parte delle autorità competenti (nazionali e/o internazionali) al fine di ridurre il rischio alla popolazione civile. A solo titolo esemplificativo e non limitativo: chiusura di scuole e aree pubbliche, limitazione di trasporti pubblici in città, limitazione al trasporto aereo. Pertanto, tutte le Prestazioni erogate per il tramite della Struttura Organizzativa saranno compiute in conformità e nei limiti fissati dalle leggi e/o dalle disposizioni amministrative nazionali ed internazionali, salvo cause di forza maggiore.",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "La copertura è sospesa in caso di permanenza continuativa dell’Assicurato al di fuori del Territorio Italiano per un periodo superiore a 90 giorni.",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Dove vale la copertura?",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "list_item",
+   "text": "Garanzie Spese sanitarie, Alta Diagnostica, Visite specialistiche e Diaria da Ricovero: la copertura vale in tutto il mondo.",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "Garanzia Esami di routine: la copertura vale in Italia nei centri convenzionati con MYAssistance.",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "Garanzia Cure dentarie: la copertura vale nel Territorio Italiano solo nei centri convenzionati con MyYAssistance in riferimento alle prestazioni “seduta di ablazione del tartaro” e “seduta di applicazione topica del fluoro”; in tutto il mondo per tutte le altre prestazioni.",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "Garanzia Assistenza: salvo diverse indicazioni specificate all’interno delle singole prestazioni, la garanzia Assistenza vale negli Stati Membri dell’Unione Europea, in Svizzera e in Gran Bretagna.",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "Garanzia Tutela Legale: In riferimento alla garanzia Consulenza legale telefonica la consulenza è valida solo in relazione a leggi e normative italiane. In riferimento alla garanzia Spese legali le garanzie riguardano i Sinistri che insorgano e debbano essere processualmente trattati ed eseguiti in Unione Europea, Gran Bretagna, Svizzera, Principato di Monaco, Liechtenstein.",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Che obblighi ho?",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "list_item",
+   "text": "•\t Alla firma della Polizza, il Contraente e l’Assicurato devono fornire a Zurich informazioni precise e complete sul rischio da assicurare, fornendo con attenzione e precisione – fra le altre - le dichiarazioni rilasciate nel Questionario anamnestico. Nel corso della Polizza il Contraente e l’Assicurato devono subito comunicare per iscritto all’Intermediario assicurativo o a Zurich eventuali modifiche alle informazioni rese in precedenza, prestando particolare attenzione al cambiamento della residenza, che deve essere comunicato alla Compagnia entro 60 giorni. Se non rispettano tale obbligo possono perdere del tutto o in parte il diritto all’Indennizzo e la Polizza può essere annullata.",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "•\t Il Contraente e l’Assicurato devono comunicare alla Compagnia l’esistenza o la successiva stipulazione di altre Assicurazioni per il medesimo rischio e, in caso di Sinistro, devono darne avviso a tutti gli assicuratori, indicando a ciascuno il nome degli altri. Se non rispettano questo obbligo possono perdere del tutto il diritto all’Indennizzo.",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Quando e come devo pagare?",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "Il Premio deve essere pagato alla Compagnia o all’Intermediario assicurativo al momento della firma della Polizza. A seguito di valutazione da parte di Zurich, il pagamento può essere suddiviso in rate semestrali, quadrimestrali, trimestrali, bimestrali e menssili senza alcun onere aggiuntivo. Le rate vanno pagate alle scadenze stabilite. Il Premio è comprensivo di imposte e interamente dovuto per tutta la durata della Polizza e può essere pagato tramite assegno bancario o circolare, bonifico bancario, carte di debito o credito e denaro contante per l’importo massimo stabilito dalla legge. In caso di pagamento suddiviso in rate mensili, il Premio può essere pagato solo con addebito ricorrente su carta di credito.",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "La Polizza prevede meccanismi di indicizzazione e adeguamento del Premio.",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Quando comincia la copertura e quando finisce?",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "La copertura comincia dalla data indicata in Polizza oppure dalla data del pagamento del Premio o della prima rata di Premio, se successiva. Il contratto può avere durata annuale o annuale più frazione e finisce alla data di scadenza indicata in Polizza. Il contratto può prevedere o meno il tacito rinnovo annuale, in funzione dell'opzione scelta; per le Polizze che prevedono il tacito rinnovo annuale, la copertura si rinnova automaticamente, salvo il caso di disdetta inviata da una delle parti con le modalità indicate alla sezione successiva. In fase di tacito rinnovo la Compagnia può, anche per il tramite dell'Intermediario assicurativo, proporre per iscritto nuove condizioni di Premio e/o degli elementi contrattuali indicati in Polizza (ad esempio: Massimali, limiti, Scoperti, Franchigie), alle stesse condizioni di cui al presente Set Informativo. In tal caso il mancato pagamento del Premio comporta la cessazione automatica del contratto per disdetta alla data di scadenza. Sono previsti dei periodi di Carenza, in base al tipo di Sinistro, durante i quali la copertura non opera..",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Come posso disdire la polizza?",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "Il Contraente e la Compagnia possono disdire la Polizza con lettera raccomandata con ricevuta di ritorno o posta elettronica certificata (PEC) da inviare entro 30 (trenta) giorni prima della scadenza annuale della Polizza.",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "Non è prevista invece la possibilità per le parti di recedere in caso di Sinistro.",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Assicurazione per la copertura delle spese sanitarie ed extraospedaliere, diaria da Ricovero, Assistenza e Tutela legale",
+   "prov": [
+    {
+     "page": 4,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "heading",
+   "text": "Documento informativo precontrattuale aggiuntivo per i prodotti assicurativi danni (DIP aggiuntivo Danni)",
+   "prov": [
+    {
+     "page": 4,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "Prodotto: Zurich Salute",
+   "prov": [
+    {
+     "page": 4,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "Data di ultimo aggiornamento: luglio 2025. Questo documento rappresenta l’ultima versione aggiornata.",
+   "prov": [
+    {
+     "page": 4,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Scopo",
+   "prov": [
+    {
+     "page": 4,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "Il presente documento contiene informazioni aggiuntive e complementari rispetto a quelle contenute nel documento informativo precontrattuale per i prodotti assicurativi danni (DIP Danni), per aiutare il potenziale Contraente a capire più nel dettaglio le caratteristiche del prodotto, con particolare riguardo alle coperture assicurative, alle limitazioni, alle esclusioni, ai costi nonché alla situazione patrimoniale dell’impresa.",
+   "prov": [
+    {
+     "page": 4,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "Il Contraente deve prendere visione delle condizioni di Assicurazione prima della sottoscrizione del contratto.",
+   "prov": [
+    {
+     "page": 4,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Società",
+   "prov": [
+    {
+     "page": 4,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "Zurich Insurance Europe AG. Sede a Francoforte sul Meno, Platz der Einheit 2, 60327 Frankfurt, Germania Registro del Tribunale di Francoforte HRB 133359 - Sottoposta alla vigilanza di BaFin, Autorità Federale di Supervisione dei Servizi Finanziari - Operante in regime di stabilimento tramite la Rappresentanza Generale per l’Italia: Via Benigno Crespi, 23 - 20159 Milano - Tel. +39.0259661 Fax +39.0259662603. Iscritta all’Albo Imprese IVASS (Elenco I) il 3.1.08 al n. I.00066. C.F./P.IVA/R.I. Milano 05380900968. Sito: www.zurich.it - Indirizzo PEC: zurich.insurance.europe@pec.zurich.it.",
+   "prov": [
+    {
+     "page": 4,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "Con riferimento al bilancio di esercizio 2024 della Zurich Insurance Europe AG, il patrimonio netto, definito applicando i principi contabili tedeschi, è pari a 546,5 milioni di euro, mentre il risultato economico di periodo è pari a 23,25 milioni di euro. Con riferimento alla situazione di solvibilità, l’indice di solvibilità (solvency ratio) di Zurich Insurance Europe AG è pari al 141%.",
+   "prov": [
+    {
+     "page": 4,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "Per le informazioni sulla società è disponibile la relazione sulla solvibilità e sulla condizione finanziaria dell’impresa (SFCR) al seguente indirizzo: http: //www.zurich.it/avvisi-clienti/SFCRReport.htm.",
+   "prov": [
+    {
+     "page": 4,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "Al contratto si applica la legge italiana.",
+   "prov": [
+    {
+     "page": 4,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Prodotto",
+   "prov": [
+    {
+     "page": 4,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "heading",
+   "text": "Che cosa è assicurato?",
+   "prov": [
+    {
+     "page": 4,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "heading",
+   "text": "GARANZIE SEMPRE ATTIVE",
+   "prov": [
+    {
+     "page": 4,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "SEZIONE GARANZIA SPESE SANITARIE - Estensione della garanzia: (1) per rimborso spese relative a: parto, aborto e interruzione volontaria di gravidanza a seguito di violenza; (2) a figli neonati con stesse garanzie e massimali della madre alla nascita, incluse spese per correzione o eliminazione di malformazioni e interventi di chirurgia plastica ricostruttiva; (3) a figli e minori in affidamento preadottivo di età inferiore ad otto anni, previa richiesta e valutazione questionario anamnestico; (4) per infortunio senza ricovero: rimborso spese di pronto soccorso, medicinali, apparecchi gessati, accertamenti diagnostici e trasporto in ambulanza; Cure mediche, gessatura,Trattamenti fisioterapici e rieducativi, acquisto di apparecchi protesici ortopedici e di tutori preconfezionati (5) per rimborso spese relative a: trapianti, chirurgia plastica o stomatologica ricostruttiva post neoplasie e infortuni, cure oncologiche in assenza di ricovero, ricovero all’estero per malattia o infortunio li avvenuto; (6) per indennità sostitutiva relativa al ricovero in sistema sanitario nazionale inclusi parto o aborto; (7) per diaria giornaliera relativa alla convalescenza post-dimissioni.",
+   "prov": [
+    {
+     "page": 4,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "SEZIONE GARANZIA ALTA DIAGNOSTICA - Estensione della garanzia a: (1) figli neonati con stessi massimali e sotto limiti della madre alla nascita; (2) figli e minori in affidamento preadottivo di età inferiore ad otto anni, previa richiesta e valutazione questionario anamnestico.",
+   "prov": [
+    {
+     "page": 4,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "SEZIONE GARANZIA VISITE SPECIALISTICHE - Estensione della garanzia a: (1) figli neonati con stesso massimale della madre alla nascita; (2) figli e minori in affidamento preadottivo di età inferiore ad otto anni, previa richiesta e valutazione questionario anamnestico.",
+   "prov": [
+    {
+     "page": 4,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "SEZIONE GARANZIA CURE DENTARIE - Estensione della garanzia a figli e minori in affidamento preadottivo di età inferiore ad otto anni, previa richiesta e valutazione questionario anamnestico.",
+   "prov": [
+    {
+     "page": 4,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "SEZIONE GARANZIA ESAMI DI ROUTINE - Servizio di medicina preventiva che include: (1) Forma Base: visita odontoiatrica ed esami di laboratorio; (2) Forma Plus: pacchetto a scelta tra prevenzione tumorale, funzione tiroidea, esami cardiologici, esami celiachia.",
+   "prov": [
+    {
+     "page": 4,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "SEZIONE GARANZIA DIARIA DA RICOVERO - Estensione della garanzia: (1) in assenza di fratture ossee, di bacino o vertebrali, è prevista una diaria per il ricovero in istituto di cura dovuto a infortunio o malattia; (2) in caso di frattura ossee, di bacino e  vertebrali, è corrisposta la diaria indicata in polizza; (3) diaria giornaliera per ogni giorno di ricovero nei casi di: (a) parto; (b) aborto spontaneo o terapeutico; (c) aborto da traumi fetali dovuti a violenza; (d) interruzione volontaria di gravidanza se avvenuta per di violenza sessuale; (4) copertura ai figli neonati, per le medesime garanzie del la madre; (5) copertura anche in caso di infortuni derivanti da enti sociopolitici avvenuti per un periodo massimo di 14 giorni dall’inizio delle ostilità; (6) per la copertura Diaria da convalescenza, è corrisposta una diaria giornaliera.",
+   "prov": [
+    {
+     "page": 4,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "SEZIONE GARANZIA ASSISTENZA - La garanzia prevede per tramite di Mapfre: (1) Forma Base: consulto medico telefonico e video, invio medico a domicilio, trasferimento sanitario, consegna farmaci; (2) Forma Plus: in aggiunta servizi aggiuntivi post-ricovero; (3) Forma Top: in aggiunta ulteriori servizi incluso video consulto specialistico e secondo parere medico.",
+   "prov": [
+    {
+     "page": 4,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "Inoltre, la copertura si estende a figli neonati e minori in affidamento preadottivo di età inferiore ad otto anni.",
+   "prov": [
+    {
+     "page": 4,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "SEZIONE GARANZIA TUTELA LEGALE - La garanzia prevede: (1) consulenza legale telefonica tramite DAS per: affrontare controversie legali, impostare comunicazioni verso controparti, ottenere chiarimenti su leggi, decreti e normative; (2) spese legali tramite DAS per assistenza stragiudiziale e giudiziale necessaria alla tutela dei diritti nella vita privata extraprofessionale in caso di infortunio o malattia.",
+   "prov": [
+    {
+     "page": 4,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Glossario",
+   "prov": [
+    {
+     "page": 10,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "definition",
+   "text": "Accesso o utilizzo di un Sistema informativo o di un’infrastruttura di rete da parte di persone non autorizzate.",
+   "prov": [
+    {
+     "page": 10,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "term": "Accesso non autorizzato"
+  },
+  {
+   "type": "definition",
+   "text": "è una procedura alternativa al ricorso alla giurisdizione civile ordinaria, che le parti possono adire per definire una controversia o evitarne l’insorgenza.",
+   "prov": [
+    {
+     "page": 10,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "term": "Arbitrato"
+  },
+  {
+   "type": "definition",
+   "text": "Il soggetto il cui interesse è protetto dall’Assicurazione.",
+   "prov": [
+    {
+     "page": 10,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "term": "Assicurato/a"
+  },
+  {
+   "type": "definition",
+   "text": "Il contratto di Assicurazione.",
+   "prov": [
+    {
+     "page": 10,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "term": "Assicurazione"
+  },
+  {
+   "type": "definition",
+   "text": "assistenza prestata da personale in possesso di specifico diploma o da organizzazioni, strutture sanitarie specializzate e legalmente riconosciute.",
+   "prov": [
+    {
+     "page": 10,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "term": "Assistenza infermieristica"
+  },
+  {
+   "type": "definition",
+   "text": "Azione di tipo informatico posta in essere da terzi allo scopo di arrecare danni a cose o persone.",
+   "prov": [
+    {
+     "page": 10,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "term": "Attacco Cyber"
+  },
+  {
+   "type": "definition",
+   "text": "Azione o istruzione concepita o generata allo scopo di danneggiare, interferire o colpire la disponibilità di reti, servizi di rete, connettività di rete o Sistemi informativi, ivi inclusa, a titolo esemplificativo ma non esaustivo, la creazione di traffico di rete eccessivo negli indirizzi di rete, lo sfruttamento delle debolezze dei sistemi o delle reti e la creazione di traffico eccessivo o non genuino tra reti.",
+   "prov": [
+    {
+     "page": 10,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "term": "Attacco DoS"
+  },
+  {
+   "type": "definition",
+   "text": "Periodo iniziale del rapporto contrattuale nel corso del quale la copertura assicurativa per le prestazioni indicate non è operante. Le Malattie che si Manifestano nel periodo di Carenza non danno diritto ad alcun Indennizzo derivante dalla copertura assicurativa anche se la Diagnosi viene certificata a periodo di Carenza compiuto. Anche il Ricovero iniziato durante il periodo di Carenza e proseguito oltre lo stesso non dà diritto alla prestazione prevista dall’Assicurazione.",
+   "prov": [
+    {
+     "page": 10,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "term": "Carenza - Termini di Carenza"
+  },
+  {
+   "type": "definition",
+   "text": "Il centro, anche non adibito al Ricovero dei malati, regolarmente autorizzato all’erogazione di prestazioni mediche, esami radiografici e diagnostici, analisi, Trattamenti fisioterapici e rieducativi, cure termali.",
+   "prov": [
+    {
+     "page": 10,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "term": "Centro medico"
+  },
+  {
+   "type": "definition",
+   "text": "(detta anche “chirurgia dell’obesità“) - Interventi chirurgici aventi la finalità di ridurre l’assunzione di cibo attraverso la diminuzione della capacità gastrica (interventi restrittivi) o della capacità di assorbimento dei cibi da parte dell’intestino (interventi malassorbitivi).",
+   "prov": [
+    {
+     "page": 10,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "term": "Chirurgia bariatrica"
+  },
+  {
+   "type": "definition",
+   "text": "Rete di server e/o sistemi di storage remoti, collegati tra loro e/o alla rete Internet al fine di archiviare Dati elettronici e/o Contenuti digitali, che operano come un unico ecosistema e che consentono l’accesso on line ai propri dati/contenuti attraverso qualsiasi dispositivo con connessione Internet.",
+   "prov": [
+    {
+     "page": 10,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "term": "Cloud"
+  },
+  {
+   "type": "definition",
+   "text": "la Società Assicuratrice ovvero Zurich Insurance Europe AG - Rappresentanza Generale per l’Italia..",
+   "prov": [
+    {
+     "page": 10,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "term": "Compagnia"
+  },
+  {
+   "type": "definition",
+   "text": "Dati elettronici, Software, file audio e file di immagini salvati nel Sistema informativo dell’Assicurato o salvati su Cloud, inclusi qualsiasi conti, fatture, ricevute di debito, denaro, documenti di valore, registri, estratti, atti, manoscritti o altri documenti in formato elettronico.",
+   "prov": [
+    {
+     "page": 10,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "term": "Contenuti digitali"
+  },
+  {
+   "type": "definition",
+   "text": "Il soggetto che stipula il contratto di Assicurazione nell’interesse proprio o di altre persone.",
+   "prov": [
+    {
+     "page": 10,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "term": "Contraente"
+  },
+  {
+   "type": "definition",
+   "text": "Il periodo di tempo successivo alla dimissione dall’Istituto di cura, necessario per la guarigione clinica oppure per la stabilizzazione dei postumi.",
+   "prov": [
+    {
+     "page": 10,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "term": "Convalescenza"
+  },
+  {
+   "type": "definition",
+   "text": "L’utilizzo di strumenti di information technology per mettere in atto attacchi o minacce verso i Sistemi informativi dell’Assicurato e che abbiano quale diretta conseguenza: i) un Evento relativo alla sicurezza, o ii) un Evento relativo alla violazione dei Dati personali, o iii) l’alterazione o distruzione di Contenuti digitali riguardanti un Evento relativo alla sicurezza. Tali attacchi o minacce dovranno essere perpetrati da parte di qualsiasi soggetto o gruppo, la cui attività venga svolta sia in modo autonomo che per conto o in connessione con qualsiasi individuo, organizzazione, governo, allo scopo di perseguire finalità di natura finanziaria, sociale, ideologica, religiosa o politica e con l’intenzione di:",
+   "prov": [
+    {
+     "page": 10,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "term": "Cyberterrorismo"
+  },
+  {
+   "type": "list_item",
+   "text": "1. causare danni;",
+   "prov": [
+    {
+     "page": 10,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "2.\t minacciare qualsiasi persona o società;",
+   "prov": [
+    {
+     "page": 10,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "3.\t distruggere o danneggiare infrastrutture critiche o dati.",
+   "prov": [
+    {
+     "page": 10,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "definition",
+   "text": "ogni prestazione di carattere sanitario con finalità curativa erogata da personale medico o equiparato con specifica esclusione di Visite specialistiche, accertamenti diagnostici, esami e medicinali.",
+   "prov": [
+    {
+     "page": 10,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "term": "Cure mediche"
+  },
+  {
+   "type": "definition",
+   "text": "è il danno ingiusto conseguente al Fatto illecito: tipicamente è il danno subito alla persona o a cose in conseguenza di un comportamento colposo di altre persone: ad esempio il danno subito alla propria abitazione, ma anche il danno subito dal derubato, dal truffato, ecc. Tra il danneggiato e il responsabile non esiste alcun rapporto contrattuale o, se esiste, non ha alcun nesso con l’Evento dannoso.",
+   "prov": [
+    {
+     "page": 10,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "term": "Danno extracontrattuale"
+  },
+  {
+   "type": "definition",
+   "text": "Informazioni salvate o trasmesse in formato digitale.",
+   "prov": [
+    {
+     "page": 10,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "term": "Dati elettronici"
+  },
+  {
+   "type": "definition",
+   "text": "Qualsiasi informazione riguardante una persona fisica identificata o identificabile (interessato); si considera identificabile la persona fisica che può essere identificata, direttamente o indirettamente, con particolare riferimento a un identificativo come il nome, un numero di identificazione, dati relativi all’ubicazione, un identificativo online o a uno o più elementi caratteristici della sua identità fisica, fisiologica, genetica, psichica, economica, culturale o sociale.",
+   "prov": [
+    {
+     "page": 10,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "page": 11,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "term": "Dati personali"
+  },
+  {
+   "type": "text",
+   "text": "Per ‘dati genetici’ si intendono i Dati personali relativi alle caratteristiche genetiche ereditarie o acquisite di una persona fisica che forniscono informazioni univoche sulla fisiologia o sulla salute di detta persona fisica, e che risultano in particolare dall’analisi di un campione biologico della persona fisica in questione;",
+   "prov": [
+    {
+     "page": 11,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "Per ‘dati biometrici’ si intendono i Dati personali ottenuti da un trattamento tecnico specifico relativi alle caratteristiche fisiche, fisiologiche o comportamentali di una persona fisica che ne consentono o confermano l’identificazione univoca, quali l’immagine facciale o i dati dattiloscopici;",
+   "prov": [
+    {
+     "page": 11,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "Per ‘dati relativi alla salute’ si intendono i Dati personali attinenti alla salute fisica o mentale di una persona fisica, compresa la prestazione di servizi di assistenza sanitaria, che rivelano informazioni relative al suo stato di salute.",
+   "prov": [
+    {
+     "page": 11,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "definition",
+   "text": "La degenza diurna senza pernottamento in un Istituto di cura non comportante Intervento chirurgico, per terapie mediche di durata limitata e documentate da cartella clinica completa di Scheda di Dimissione Ospedaliera (S.D.O.). Non è considerato Day Hospital la permanenza in un Istituto di cura presso il pronto soccorso.",
+   "prov": [
+    {
+     "page": 11,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "term": "Day Hospital"
+  },
+  {
+   "type": "definition",
+   "text": "La degenza diurna senza pernottamento in un Istituto di cura e comportante Intervento chirurgico e documentata da cartella clinica.",
+   "prov": [
+    {
+     "page": 11,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "term": "Day Surgery"
+  },
+  {
+   "type": "definition",
+   "text": "determinazione da parte del medico, in base alla valutazione dei sintomi, della natura o della sede di:",
+   "prov": [
+    {
+     "page": 11,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "term": "Diagnosi"
+  },
+  {
+   "type": "list_item",
+   "text": "•\t una Malattia;",
+   "prov": [
+    {
+     "page": 11,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "•\t una lesione a seguito di Infortunio.",
+   "prov": [
+    {
+     "page": 11,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "definition",
+   "text": "deviazione dal normale assetto morfologico di un organismo o di parti di suoi organi per condizioni morbose o traumatiche acquisite.",
+   "prov": [
+    {
+     "page": 11,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "term": "Difetto Fisico"
+  },
+  {
+   "type": "definition",
+   "text": "è il complesso di norme che regola i rapporti tra privati (aziende o persone): quando nasce un contrasto tra due soggetti privati questi si rivolgono al giudice perché, in base al Diritto civile, decida chi ha ragione e chi ha torto. Nelle cause civili il giudice decide esclusivamente sulla base degli elementi forniti dalle parti ed è stabilito che chi afferma qualcosa è tenuto a provarlo.",
+   "prov": [
+    {
+     "page": 11,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "term": "Diritto civile"
+  },
+  {
+   "type": "definition",
+   "text": "(solo per la sezione 4 Tutela Legale) - fatto dannoso che dà origine al Sinistro.",
+   "prov": [
+    {
+     "page": 11,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "term": "Evento"
+  },
+  {
+   "type": "definition",
+   "text": "Evento che comporta accidentalmente o in modo illecito la distruzione, la perdita, la modifica, la divulgazione non autorizzata, o l’accesso effettivo o presunto, di:",
+   "prov": [
+    {
+     "page": 11,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "term": "Evento relativo alla violazione dei Dati personali"
+  },
+  {
+   "type": "list_item",
+   "text": "a)\t Dati personali trasmessi, conservati o comunque trattati soggetti alla cura, custodia o controllo dell’Assicurato, o alla cura, custodia o controllo di un fornitore di servizi dell’Assicurato;",
+   "prov": [
+    {
+     "page": 11,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "b)\t informazioni aziendali soggette alla cura, custodia o controllo dell’Assicurato o alla cura, custodia o controllo di un fornitore di servizi espressamente identificate come riservate e protette da un accordo di riservatezza o contratto analogo.",
+   "prov": [
+    {
+     "page": 11,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "definition",
+   "text": "Accesso non autorizzato, introduzione di un Malware, o Attacco DoS al Sistema informativo dell’Assicurato che determina:",
+   "prov": [
+    {
+     "page": 11,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "term": "Evento relativo alla sicurezza"
+  },
+  {
+   "type": "list_item",
+   "text": "a)\t un’interruzione, sospensione, incidente, deterioramento o ritardo, effettivo e misurabile, del funzionamento del Sistema informativo dell’Assicurato;",
+   "prov": [
+    {
+     "page": 11,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "b)\t un’alterazione, corruzione o distruzione di informazioni aziendali soggette alla cura, custodia o controllo di un Assicurato espressamente identificate come riservate e protette da un accordo di riservatezza o contratto analogo.",
+   "prov": [
+    {
+     "page": 11,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "definition",
+   "text": "è l’attività che viene svolta tentando una mediazione tra le parti, al fine di comporre bonariamente una controversia ed evitare quindi il ricorso al giudice. Comprende procedure quali la mediazione civile, la negoziazione assistita, l’Arbitrato, la conciliazione paritetica.",
+   "prov": [
+    {
+     "page": 11,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "term": "Fase stragiudiziale"
+  },
+  {
+   "type": "definition",
+   "text": "consiste nella inosservanza di una norma di legge posta a tutela della collettività o in un comportamento che violi un diritto assoluto del singolo. Non si considera Fatto illecito la violazione di un obbligo contrattuale assunto nei confronti di soggetti particolari.",
+   "prov": [
+    {
+     "page": 11,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "term": "Fatto illecito"
+  },
+  {
+   "type": "definition",
+   "text": "L’importo prestabilito che, in caso di Sinistro, viene detratto dall’ammontare delle spese indennizzabili a termini di contratto e che rimane a carico dell’Assicurato.",
+   "prov": [
+    {
+     "page": 11,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "term": "Franchigia"
+  },
+  {
+   "type": "definition",
+   "text": "La rottura di un osso, in genere conseguente ad una causa lesiva che abbia agito più o meno intensamente sul punto della frattura (frattura diretta) o a distanza (frattura indiretta). Sono parificate alle Fratture ossee:",
+   "prov": [
+    {
+     "page": 11,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "term": "Frattura ossea"
+  },
+  {
+   "type": "list_item",
+   "text": "-\t le Fratture ossee incomplete (incrinature o infrazioni);",
+   "prov": [
+    {
+     "page": 11,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "-\t le rotture dei legamenti crociati del ginocchio.",
+   "prov": [
+    {
+     "page": 11,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "definition",
+   "text": "La somma dovuta dalla Compagnia all’Assicurato in caso di Sinistro.",
+   "prov": [
+    {
+     "page": 11,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "term": "Indennizzo"
+  },
+  {
+   "type": "definition",
+   "text": "Ogni Evento dovuto a causa fortuita, violenta ed esterna che produca lesioni corporali oggettivamente constatabili.",
+   "prov": [
+    {
+     "page": 11,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "term": "Infortunio"
+  },
+  {
+   "type": "definition",
+   "text": "La persona fisica o la Società, iscritta nel registro unico degli Intermediari assicurativi e riassicurativi (RUI) di cui all’art. 109 del D. lgs. 7 settembre 2005, n. 209 e s.m.i, che svolge a titolo oneroso l’attività di intermediazione assicurativa.",
+   "prov": [
+    {
+     "page": 11,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "term": "Intermediario assicurativo"
+  },
+  {
+   "type": "definition",
+   "text": "Ogni intervento terapeutico o diagnostico mediante l’uso di strumenti chirurgici, diatermocoagulazione, tecnica laser o criotecnica.",
+   "prov": [
+    {
+     "page": 11,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "term": "Intervento chirurgico"
+  },
+  {
+   "type": "definition",
+   "text": "Ogni intervento di piccola chirurgia non in regime di Ricovero, Day Hospital e Day Surgery ed eseguito presso Istituti di cura, ambulatori o Centri medici chirurgici.",
+   "prov": [
+    {
+     "page": 11,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "term": "Intervento chirurgico ambulatoriale"
+  },
+  {
+   "type": "definition",
+   "text": "Ospedale, clinica universitaria, istituto universitario o clinica privata regolarmente autorizzati, in base ai requisiti di",
+   "prov": [
+    {
+     "page": 11,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "term": "Istituto di cura"
+  },
+  {
+   "type": "heading",
+   "text": "Sezione 4 Tutela Legale",
+   "prov": [
+    {
+     "page": 43,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "section",
+    "number": "4"
+   }
+  },
+  {
+   "type": "heading",
+   "text": "Premessa",
+   "prov": [
+    {
+     "page": 43,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "La Compagnia ha scelto di affidare la gestione dei Sinistri di Tutela legale ad una Compagnia specializzata, così come previsto dalla normativa introdotta dal D. Lgs. N° 209 del 7 Settembre 2005 – Titolo XI, Capo II, Art.163 e Art 164.",
+   "prov": [
+    {
+     "page": 43,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "La gestione è affidata a:",
+   "prov": [
+    {
+     "page": 43,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "D.A.S. Difesa Automobilistica Sinistri S.p.A., con sede in Via Enrico Fermi 9/b – 37135 Verona Tel. (045) 8378901 - Fax (045) 8351023, sito internet: www.das.it, in seguito detta D.A.S..",
+   "prov": [
+    {
+     "page": 43,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "A D.A.S., in via preferenziale, dovranno pertanto essere inviate tutte le denunce, i documenti ed ogni altra comunicazione relativa ai Sinistri.",
+   "prov": [
+    {
+     "page": 43,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "La Compagnia ha la facoltà di modificare in qualsiasi momento il soggetto fornitore della garanzia Tutela Legale. Tale modifica sarà comunicata mediante pubblicazione sul sito internet della Compagnia o nell’area riservata. La sostituzione del fornitore avverrà senza modifiche in peggioramento delle condizioni contrattuali e di Premio pattuite con il Contraente.",
+   "prov": [
+    {
+     "page": 43,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Che cosa è assicurato e come?",
+   "prov": [
+    {
+     "page": 43,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "heading",
+   "text": "4.1 Oggetto dell’Assicurazione",
+   "prov": [
+    {
+     "page": 43,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "clause",
+    "number": "4.1"
+   }
+  },
+  {
+   "type": "text",
+   "text": "La sezione Tutela Legale si compone di due garanzie specifiche: Consulenza legale telefonica e Spese Legali.",
+   "prov": [
+    {
+     "page": 43,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Consulenza Legale Telefonica",
+   "prov": [
+    {
+     "page": 43,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "La garanzia è sempre operante per tutti gli Assicurati indicati in Polizza.",
+   "prov": [
+    {
+     "page": 43,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "La Compagnia offre l’accesso, tramite DAS, a un servizio assicurativo di consulenza legale telefonica erogato da consulenti legali esperti, allo scopo di:",
+   "prov": [
+    {
+     "page": 43,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "·\t affrontare in modo corretto controversie di natura legale;",
+   "prov": [
+    {
+     "page": 43,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "·\t impostare correttamente comunicazioni rivolte a controparti, come ad esempio richieste di risarcimento o diffide;",
+   "prov": [
+    {
+     "page": 43,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "·\t ottenere chiarimenti su leggi, decreti e normative vigenti.",
+   "prov": [
+    {
+     "page": 43,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "La Consulenza legale telefonica opera nel caso in cui il Contraente e l’Assicurato, nell’ambito della propria vita privata extraprofessionale siano rimasti vittime di Infortunio o Malattia indennizzabile secondo quanto disciplinato dalla Sezione 2 - Protezione Salute:",
+   "prov": [
+    {
+     "page": 43,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "a)\t per sostenere controversie nei confronti di ospedali, case di cura o medici per danni subiti dovuti a negligenza o inadeguatezza dell’attività professionale ad esso prestata in qualità di paziente;",
+   "prov": [
+    {
+     "page": 43,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "b)\t per sostenere richieste di risarcimento danni alla persona o a cose di sua proprietà, dovuti a Fatto illecito di terzi;",
+   "prov": [
+    {
+     "page": 43,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "c)\t per sostenere controversie di natura contrattuale relative all’acquisto di beni e di servizi, in relazione all’ambito salute;",
+   "prov": [
+    {
+     "page": 43,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "d)\t per difendersi in un procedimento penale correlato all’Infortunio indennizzabile a termini di Polizza.",
+   "prov": [
+    {
+     "page": 43,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "Il servizio fornisce inoltre informazioni specifiche in merito alla normativa sulla protezione dei Dati personali.",
+   "prov": [
+    {
+     "page": 43,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Spese Legali",
+   "prov": [
+    {
+     "page": 43,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "La garanzia è operante solo se richiamata in Polizza.",
+   "prov": [
+    {
+     "page": 43,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "La Compagnia assicura il rischio dell’assistenza stragiudiziale e giudiziale, che si rendono necessarie per la tutela dei diritti dell’Assicurato nell’ambito della propria vita privata extraprofessionale nel caso in cui sia rimasto vittima di Infortunio o Malattia anche se riconducibili ad Attacchi Cyber e indennizzabile secondo quanto disciplinato nella Sezione 2 “Protezione Salute”.",
+   "prov": [
+    {
+     "page": 43,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "La garanzia opera nei limiti del Massimale e delle condizioni previsti in Polizza.",
+   "prov": [
+    {
+     "page": 43,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "1. La garanzia vale esclusivamente se l’Assicurato:",
+   "prov": [
+    {
+     "page": 43,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "a)\t subisce un Danno extracontrattuale a causa di Fatto illecito di terzi; la garanzia vale anche per il recupero dei danni materiali;",
+   "prov": [
+    {
+     "page": 43,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "b)\t deve sostenere vertenze di natura contrattuale o extracontrattuale nei confronti di medici o altri professionisti in ambito sanitario o di strutture sanitarie pubbliche o private, ai quali l’Assicurato si sia rivolto per le cure in seguito ad Infortunio o Malattia indennizzabile secondo quanto disciplinato dalla Sezione 2 “Protezione Salute”.",
+   "prov": [
+    {
+     "page": 43,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "2.\t In relazione a tali Eventi, sono comprese le spese:",
+   "prov": [
+    {
+     "page": 43,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "a)\t per l’intervento di un legale per grado di giudizio incaricato alla gestione del caso assicurativo;",
+   "prov": [
+    {
+     "page": 43,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "b)\t per l’intervento di un perito d’ufficio (C.T.U.);",
+   "prov": [
+    {
+     "page": 43,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Dove vale la copertura?",
+   "prov": [
+    {
+     "page": 45,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "heading",
+   "text": "4.4 Validità territoriale",
+   "prov": [
+    {
+     "page": 45,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "clause",
+    "number": "4.4"
+   }
+  },
+  {
+   "type": "text",
+   "text": "In riferimento alla garanzia Consulenza legale telefonica la consulenza è valida solo in relazione a leggi e normative italiane.",
+   "prov": [
+    {
+     "page": 45,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "In riferimento alla garanzia Spese Legali le garanzie riguardano i Sinistri che insorgono e devono essere processualmente trattati ed eseguiti in Unione Europea, Gran Bretagna, Svizzera, Principato di Monaco, Liechtenstein.",
+   "prov": [
+    {
+     "page": 45,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Che cosa non è assicurato?",
+   "prov": [
+    {
+     "page": 45,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "heading",
+   "text": "4.5 Esclusioni",
+   "prov": [
+    {
+     "page": 45,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "clause",
+    "number": "4.5"
+   }
+  },
+  {
+   "type": "text",
+   "text": "In riferimento alla garanzia Spese Legali la copertura non vale per:",
+   "prov": [
+    {
+     "page": 45,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "a)\t danni subiti per disastro ecologico, atomico, radioattivo;",
+   "prov": [
+    {
+     "page": 45,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "b)\t fatti conseguenti a Eventi bellici, atti di terrorismo, tumulti popolari, scioperi e serrate;",
+   "prov": [
+    {
+     "page": 45,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "c)\t materia fiscale e tributaria e materia amministrativa;",
+   "prov": [
+    {
+     "page": 45,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "d)\t controversie e procedimenti relativi a veicoli, mezzi nautici e mezzi aerei in genere;",
+   "prov": [
+    {
+     "page": 45,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "e)\t per fatti dolosi dell’Assicurato;",
+   "prov": [
+    {
+     "page": 45,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "f)\t procedimenti penali;",
+   "prov": [
+    {
+     "page": 45,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "g)\t controversie di Diritto civile di natura contrattuale, salvo quanto previsto dalla garanzia Spese legali articolo 4.1 Oggetto dell’Assicurazione – Spese Legali, punto 1. lett. b);",
+   "prov": [
+    {
+     "page": 45,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "h)\t controversie di lavoro;",
+   "prov": [
+    {
+     "page": 45,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "i) controversie e/o procedimenti derivanti da Infortunio o Malattia non indennizzabili secondo quanto disciplinato dalla Sezione 2 “Protezione Salute”;",
+   "prov": [
+    {
+     "page": 45,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "j) controversie nei confronti di Enti e/o Assicurazioni previdenziali e assistenziali.",
+   "prov": [
+    {
+     "page": 45,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "4.6 Spese non sostenute o rimborsate",
+   "prov": [
+    {
+     "page": 45,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "clause",
+    "number": "4.6"
+   }
+  },
+  {
+   "type": "text",
+   "text": "In riferimento alla consulenza legale telefonica la Compagnia non assume a proprio carico alcun tipo di spesa per l’assistenza legale stragiudiziale o giudiziale dell’Assicurato.",
+   "prov": [
+    {
+     "page": 45,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "In riferimento alla garanzia Spese Legali la Compagnia non si farà carico delle seguenti spese:",
+   "prov": [
+    {
+     "page": 45,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "a)\t spese, anche preventivate, non concordate con DAS, secondo le regole previste ai successivi punti 4.8 Diritto alle prestazioni e 4.9 Fasi di gestione del Sinistro e scelta del legale;",
+   "prov": [
+    {
+     "page": 45,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "b)\t spese per la gestione di una controversia prima dell’azione in giudizio, per incarichi conferiti dall’Assicurato a professionisti diversi da quelli autorizzati da DAS;",
+   "prov": [
+    {
+     "page": 45,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "c)\t spese del legale per attività che non siano state effettivamente svolte e dettagliate in parcella;",
+   "prov": [
+    {
+     "page": 45,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "d)\t spese di viaggio e di soggiorno dovute all’avvocato che, per l’esecuzione dell’incarico ricevuto, debba trasferirsi fuori dal proprio domicilio professionale;",
+   "prov": [
+    {
+     "page": 45,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "e\t )onorari per l’intervento di ulteriori legali nell’ambito dello stesso grado di giudizio. Se l’Assicurato sceglie un legale non residente presso il circondario del tribunale competente a decidere la controversia, la Compagnia sostiene o rimborsa gli onorari di un legale domiciliatario fino a un massimo di 3.000,00 euro per Sinistro e per anno, escludendo ogni duplicazione di onorari;",
+   "prov": [
+    {
+     "page": 45,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "f)\t spese dovute da altri soggetti debitori e poste a carico dell’Assicurato secondo il principio di solidarietà (art. 1292 codice civile);",
+   "prov": [
+    {
+     "page": 45,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "g)\t spese rimborsate dalla controparte. Se tali spese sono state anticipate dalla Compagnia, l’Assicurato dovrà restituirle entro 60 giorni dal momento in cui ha ricevuto il rimborso;",
+   "prov": [
+    {
+     "page": 45,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "h)\t spese ulteriori rispetto a quelle del legale incaricato per la gestione della controversia, se tale controversia si conclude con una Transazione non concordata con DAS;",
+   "prov": [
+    {
+     "page": 45,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "i) pagamento di multe, ammende e sanzioni in genere;",
+   "prov": [
+    {
+     "page": 45,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "j) oneri fiscali, ad eccezione dell’IVA indetraibile per l’Assicurato esposta nelle fatture dei professionisti incaricati e del contributo unificato di iscrizione a ruolo.",
+   "prov": [
+    {
+     "page": 45,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "k)\t costi relativi all’esecuzione forzata del titolo esecutivo oltre il secondo tentativo. In ogni caso vengono escluse le Spese diverse da quelle legali, Peritali e processuali (come ad esempio gli oneri per il reperimento di documentazione per l’istanza di vendita, le spese del notaio incaricato alla vendita o le spese per le attività di pignoramento);",
+   "prov": [
+    {
+     "page": 45,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "l) oneri fiscali, ad eccezione dell’IVA indetraibile per l’Assicurato esposta nelle fatture dei professionisti incaricati e del contributo unificato di iscrizione a ruolo.",
+   "prov": [
+    {
+     "page": 45,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Garanzia Alta Diagnostica",
+   "prov": [
+    {
+     "page": 51,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "table",
+   "text": "",
+   "prov": [
+    {
+     "page": 51,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "rows": [
+    [
+     "",
+     "",
+     "",
+     "presso Istituti di cura e professionisti medici convenzionati con MYAssistance con pagamento in forma diretta",
+     "presso Istituti di cura e professionisti medici NON convenzionati con MYAssistance o convenzionati ma con pagamento in forma indiretta"
+    ],
+    [
+     "Prestazione sanitaria",
+     "Massimale, limiti di Indennizzo per Assicurato e per Periodo assicurativo",
+     "",
+     "SCOPERTO e MINIMO",
+     "SCOPERTO e MINIMO"
+    ],
+    [
+     "",
+     "FORMA BASE",
+     "FORMA PLUS",
+     "FORMA BASE e FORMA PLUS",
+     "FORMA BASE e FORMA PLUS"
+    ],
+    [
+     "Alta Diagnostica",
+     "Massimale indicato in Polizza  ad eccezione dei seguenti accertamenti diagnostici che prevedono i seguenti sottolimiti  di Massimale: 1.Risonanza magnetica nucleare (RMN) 250 euro 2.Ecocolordoppler 150 euro 3.Diagnostica radiologica con utilizzo di mezzo di contrasto endovenoso 100 euro 4.TAC senza mezzo di contrasto 250 euro 5.TAC con mezzo di contrasto 300 euro",
+     "Massimale: indicato in Polizza",
+     "nessuno",
+     "30% con minimo di 50 euro per  Sinistro per accertamenti relativi ad una stessa patologia (*)"
+    ]
+   ]
+  },
+  {
+   "type": "footnote",
+   "text": "(*) \tLo Scoperto non si applica per i ticket del Servizio Sanitario Nazionale.",
+   "prov": [
+    {
+     "page": 51,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Garanzia Visite specialistiche",
+   "prov": [
+    {
+     "page": 51,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "table",
+   "text": "",
+   "prov": [
+    {
+     "page": 51,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "rows": [
+    [
+     "Prestazione sanitaria",
+     "Massimale, limiti di Indennizzo per Assicurato e per Periodo assicurativo",
+     "presso Istituti di cura e professionisti medici convenzionati con MYAssistance con pagamento in forma diretta",
+     "presso Istituti di cura e professionisti medici NON convenzionati con MYAssistance o convenzionati ma con pagamento in forma indiretta"
+    ],
+    [
+     "Visite specialistiche",
+     "Massimale:  indicato in Polizza.",
+     "SCOPERTO e MINIMO",
+     "SCOPERTO e MINIMO"
+    ],
+    [
+     "",
+     "",
+     "nessuno",
+     "30% con minimo di 50 euro per Sinistro per accertamenti relativi ad una stessa patologia (*)"
+    ]
+   ]
+  },
+  {
+   "type": "footnote",
+   "text": "(*) \tLo Scoperto non si applica per i ticket del Servizio Sanitario Nazionale.",
+   "prov": [
+    {
+     "page": 51,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Cure dentarie",
+   "prov": [
+    {
+     "page": 51,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "table",
+   "text": "",
+   "prov": [
+    {
+     "page": 51,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "rows": [
+    [
+     "Prestazione sanitaria",
+     "Massimale, limiti di Indennizzo per Assicurato e per Periodo assicurativo",
+     "presso Istituti di cura e professionisti medici convenzionati con MYAssistance con pagamento in forma diretta",
+     "presso Istituti di cura e professionisti medici NON convenzionati con MYAssistance o convenzionati ma con pagamento in forma indiretta"
+    ],
+    [
+     "1 seduta di ablazione del tartaro e 1 seduta di applicazione topica del fluoro",
+     "Massimale:  indicato in Polizza. Prestazione prevista 1 sola volta per Periodo assicurativo per seduta. Attivabile solo con pagamento in forma diretta nei centri odontoiatrici convenzionati con MyAssistance",
+     "SCOPERTO e MINIMO",
+     "SCOPERTO e MINIMO"
+    ],
+    [
+     "",
+     "",
+     "nessuno",
+     "nessuno"
+    ],
+    [
+     "Visite specialistiche odontoiatriche, accertamenti diagnostici e applicazione di protesi dentarie (compreso il costo di quest'ultime) qualora conseguenti a neoplasie maligne o Infortunio",
+     "Massimale: indicato in Polizza con il limite temporale di 180 giorni dalla data dell'Infortunio",
+     "nessuno",
+     "30% con minimo di 50 euro per Sinistro per accertamenti a relativi ad una stessa patologia (*)"
+    ]
+   ]
+  },
+  {
+   "type": "footnote",
+   "text": "(*) \tLo Scoperto non si applica per i ticket del Servizio Sanitario Nazionale.",
+   "prov": [
+    {
+     "page": 51,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ ]
+}

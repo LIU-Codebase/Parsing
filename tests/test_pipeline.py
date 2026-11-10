@@ -13,6 +13,8 @@ from fake_slm import FakeSLM  # noqa: E402
 from navisio_parsing import SLMConfig, evaluate, run  # noqa: E402
 from navisio_parsing.config import load_config  # noqa: E402
 from navisio_parsing.models import Block, Prov  # noqa: E402
+from navisio_parsing.parsers import page_texts  # noqa: E402
+from navisio_parsing.quality import _next_clause, agreement, quality  # noqa: E402
 from navisio_parsing.rules import RuleNormalizer  # noqa: E402
 from navisio_parsing.slm import SLMNormalizer  # noqa: E402
 
@@ -264,6 +266,421 @@ def test_slm_term_must_lead_the_text():
     slm._apply_term(bad, "Edificio")
     assert (ok.type, ok.term, ok.text) == ("definition", "Fabbricato", "l'intera costruzione.")
     assert (bad.type, bad.term) == ("text", None) and slm.stats["term_rejected"] == 1
+
+
+# ---- quality scorecard (no gold) and agreement between systems ----
+def _qd(pdf, mode="rules"):
+    d = run(pdf, "pymupdf", mode, slm_client=None if mode == "rules" else FakeSLM()).to_dict()
+    return d, quality(d, page_texts(pdf), load_config()["quality"])
+
+
+def _qb(i, typ, text, page=1, flags=(), **kw):
+    return {"id": f"q{i}", "type": typ, "text": text, "prov": [{"page": page, "bbox": [0, 0, 10, 10]}],
+            "flags": list(flags), **kw}
+
+
+def test_quality_clean_samples():
+    d, q = _qd(PDF)
+    assert q["warnings"] == [] and q["metrics"]["verbatim_rate"] == 1.0, q
+    d, q = _qd(GPDF)            # two-column definitions: term and text are checked apart
+    assert q["metrics"]["verbatim_rate"] == 1.0 and q["metrics"]["schema_valid"] == 1.0, q["metrics"]
+    assert q["metrics"]["text_kept"] >= 0.99
+
+
+def test_quality_verbatim_catches_invented_text_and_bad_schema():
+    d, _ = _qd(PDF)
+    bad = deepcopy(d)
+    next(b for b in bad["blocks"] if b["type"] == "text")["text"] += " Clausola mai scritta nel documento originale."
+    q = quality(bad, page_texts(PDF), load_config()["quality"])
+    assert q["metrics"]["verbatim_rate"] < 1.0 and "verbatim_rate" in q["warnings"], q["metrics"]
+    bad["blocks"][0]["type"] = "paragraph"
+    assert quality(bad, None, {})["metrics"]["schema_valid"] == 0.0
+
+
+def test_quality_clause_sequence():
+    ok = [((1, 22), (2, 1)), ((5, 9, 2), (6, 1)), ((1, 2), (1, 2, 1)), ((1, 2), (1, 3)), ((6, 10, 2), (6, 11))]
+    bad = [((6, 5, 18), (6, 5, 20)), ((9, 6), (9, 61)), ((1, 2), (1, 2)), ((1, 2), (3, 1))]
+    assert all(_next_clause(a, b) for a, b in ok) and not any(_next_clause(a, b) for a, b in bad)
+    hint = lambda n: {"marker": "clause", "number": n}
+    blocks = [_qb(i, "heading", f"{n} Titolo", heading_hint=hint(n)) for i, n in enumerate(["3.1", "3.2", "3.4", "3.5"])]
+    q = quality({"blocks": blocks}, None, {})
+    assert q["details"]["clause_sequence_ok"]["n_out_of_sequence"] == 1
+    assert q["details"]["clause_sequence_ok"]["out_of_sequence"][0]["found"] == "3.4"
+
+
+def test_quality_margin_residue_definitions_and_tables():
+    foot = [_qb(i, "text", f"{i} di 52 modello X - ed. 03.2023", flags=["margin_candidate"]) for i in range(4)]
+    legit = [_qb(10 + i, "text", "Firma del contraente", flags=["margin_candidate"]) for i in range(4)]
+    defs = [_qb(20, "definition", "parte del danno a carico", term="Scoperto"),
+            _qb(21, "definition", "altra definizione completa", term="Scoperto"),
+            _qb(22, "definition", "100.000,00 Euro", term="Somma assicurata")]
+    tab = _qb(30, "table", "", rows=[["a", ""], ["", ""]])
+    q = quality({"blocks": foot + legit + defs + [tab]}, None, {})
+    assert q["details"]["margin_residue_share"]["n_repeated"] == 4           # only the one that repeats with digits
+    assert q["details"]["definitions_suspect_share"]["n_suspect"] == 3       # 2 repeated terms + numeric text
+    assert q["metrics"]["table_empty_cell_share"] == 0.75
+
+
+def test_agreement_between_systems():
+    d, _ = _qd(GPDF)
+    h, _ = _qd(GPDF, "hybrid")
+    same = agreement(d, h, load_config()["quality"])
+    assert all(v == 1.0 for v in same["metrics"].values()), same["metrics"]
+    other = deepcopy(d)
+    victim = next(b for b in other["blocks"] if b["type"] == "definition")
+    victim["type"] = "text"
+    victim["text"] = victim.pop("term") + " " + victim["text"]
+    ag = agreement(d, other, load_config()["quality"])
+    assert ag["metrics"]["type_agreement"] < 1.0 and ag["metrics"]["definition_agreement"] < 1.0
+    assert ag["n_disagreements"] == 1 and ag["disagreements"][0]["type_a"] == "definition"
+    assert agreement(d, d)["metrics"]["order_agreement"] == 1.0
+
+
+def test_quality_cli_and_bench_columns():
+    import tempfile
+    from navisio_parsing.cli import main
+    with tempfile.TemporaryDirectory() as tmp:
+        out = Path(tmp) / "g.json"
+        out.write_text(json.dumps(run(GPDF, "pymupdf", "rules").to_dict()), encoding="utf-8")
+        main(["quality", str(out), "--pdf", str(GPDF), "--compare", str(out), "-o", str(Path(tmp) / "q.json")])
+        res = json.loads((Path(tmp) / "q.json").read_text(encoding="utf-8"))
+        assert res["agreement"]["metrics"]["type_agreement"] == 1.0 and "details" in res["quality"]
+        main(["bench", str(ROOT / "samples"), "--out", str(Path(tmp) / "b")])
+        header = (Path(tmp) / "b" / "results.csv").read_text(encoding="utf-8").splitlines()[0]
+        assert "verbatim_rate" in header and "quality_warnings" in header
+
+
+def test_bench_runs_every_slm_mode_once_per_model():
+    import csv
+    import tempfile
+    from navisio_parsing import cli
+    real, seen = cli.run, []
+
+    def fake_run(src, parser, mode, carrier, pdf, cfg, **kw):      # no server: the fake SLM answers
+        seen.append((mode, cfg.model))
+        return real(src, parser, mode, carrier, pdf, cfg, slm_client=FakeSLM() if mode != "rules" else None, **kw)
+
+    cli.run = fake_run
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            cli.main(["bench", str(ROOT / "samples"), "--modes", "rules", "hybrid",
+                      "--slm-models", "model-a", "org/model:b", "--out", tmp])
+            rows = list(csv.DictReader(open(Path(tmp) / "results.csv", encoding="utf-8")))
+            ag = list(csv.DictReader(open(Path(tmp) / "agreement.csv", encoding="utf-8")))
+            assert (Path(tmp) / "sample_glossary__pymupdf__hybrid__org_model_b__constrained.json").exists()
+    finally:
+        cli.run = real
+    assert {m for mode, m in seen if mode == "hybrid"} == {"model-a", "org/model:b"}
+    assert sorted({(r["mode"], r["model"]) for r in rows}) == [("hybrid", "model-a"), ("hybrid", "org/model:b"), ("rules", "-")]
+    assert len(ag) == 2 * 3                                            # 3 systems per PDF -> 3 pairs, 2 PDFs
+
+
+def test_slm_output_budget_and_truncation():
+    fake = FakeSLM(break_first_plain=False, reword_one=False)
+    run(GPDF, "pymupdf", "hybrid", slm_cfg=SLMConfig(max_tokens_base=100, max_tokens_per_block=50), slm_client=fake)
+    assert fake.max_tokens and all(m > 100 and (m - 100) % 50 == 0 for m in fake.max_tokens), fake.max_tokens
+    free = FakeSLM(break_first_plain=False, reword_one=False)
+    run(GPDF, "pymupdf", "hybrid", slm_cfg=SLMConfig(max_tokens_per_block=0), slm_client=free)
+    assert free.max_tokens and all(m is None for m in free.max_tokens)       # 0 = no limit
+    cut = FakeSLM(break_first_plain=False, reword_one=False)
+    cut.finish_reason = "length"
+    doc = run(GPDF, "pymupdf", "hybrid", slm_client=cut)
+    assert doc.report["slm"]["truncated"] == cut.calls > 0, doc.report["slm"]
+
+
+class DropAll(FakeSLM):
+    """An SLM that answers drop=true for every block it sees."""
+    def create(self, **kw):
+        r = super().create(**kw)
+        data = json.loads(r.choices[0].message.content)
+        for o in data["blocks"]:
+            o["drop"] = True
+        r.choices[0].message.content = json.dumps(data)
+        return r
+
+
+def test_hybrid_slm_can_only_drop_margin_candidates():
+    pages = {1: (595.0, 842.0)}
+    title = _blk(1, 1, [50, 300, 300, 314], "Che cosa è assicurato?", bold=True)
+    foot = _blk(2, 1, [50, 800, 300, 812], "3 di 52 modello X - ed. 03.2023")
+    foot.flags.append("margin_candidate")
+    slm = SLMNormalizer(SLMConfig(), client=DropAll())
+    out = slm.run([title, foot], pages, only_ids={"x1", "x2"}, droppable={"x2"})
+    assert [b.id for b in out] == ["x1"] and slm.stats["drop_ignored"] == 1 and slm.stats["blocks_dropped"] == 1
+    out = SLMNormalizer(SLMConfig(), client=DropAll()).run([deepcopy(title)], pages)      # no restriction: slm mode
+    assert out == []
+    doc = run(GPDF, "pymupdf", "hybrid", slm_client=DropAll())                           # nothing here is a margin candidate
+    assert gscore(doc)["block_f1"] == 1.0 and doc.report["slm"]["blocks_dropped"] == 0, doc.report["slm"]
+
+
+def test_second_rules_pass_applies_the_slm_drops_to_the_same_text_in_the_margins():
+    pages = {1: (595.0, 842.0), 2: (595.0, 842.0)}
+    gone = _blk(1, 1, [50, 800, 300, 812], "3 di 52 modello X - ed. 03.2023")
+    same = _blk(2, 2, [50, 801, 300, 813], "4 di 52 modello X - ed. 03.2023")             # footer the SLM never saw
+    body = _blk(3, 2, [50, 400, 300, 414], "4 di 52 modello X - ed. 03.2023")             # same text, mid-page
+    other = _blk(4, 2, [50, 820, 300, 832], "Firma del contraente")
+    rules = RuleNormalizer(load_config())
+    out = rules.propagate_drops([same, body, other], [gone], pages)
+    assert [b.id for b in out] == ["x3", "x4"] and rules.report["slm_drops_propagated"] == 1
+
+
+def test_italian_prompt_is_a_faithful_translation():
+    from navisio_parsing.slm import PROMPTS, SLM_TYPES
+    en, it = PROMPTS["en"], PROMPTS["it"]
+    fields = lambda t: re.findall(r"^- (\w+):", t, re.M)
+    assert fields(en[0]) == fields(it[0]) and fields(en[1]) == fields(it[1])        # same JSON keys, same order
+    for tmpl in (en[0], it[0]):
+        assert tmpl.format(types="a, b", text_rule="").count('{"blocks"') == 1
+    seen = []
+    class Spy(FakeSLM):
+        def create(self, **kw):
+            seen.append(kw["messages"][0]["content"])
+            return super().create(**kw)
+    doc = run(GPDF, "pymupdf", "slm", slm_cfg=SLMConfig(prompt_lang="it"), slm_client=Spy())
+    assert seen and all("Normalizzi blocchi" in m and ", ".join(SLM_TYPES) in m for m in seen)
+    assert gscore(doc)["definition_f1"] == 1.0 and doc.report["slm"]["text_rejected"] == 0
+
+
+def test_zurich_carrier_removes_the_numbered_footer_and_the_page_check_does_not_count_it_as_lost():
+    cfg = load_config("zurich")
+    pages = {p: (595.0, 842.0) for p in range(1, 4)}
+    foot = lambda i, p, n: _blk(i, p, [50, 800, 400, 824], f"{n} di 52 modello P.0397.DPA - ed. 03.2023\nUltimo Aggiornamento: marzo 2023")
+    body = _blk(9, 2, [50, 400, 400, 414], "3 di 52 modello P.0397.DPA - ed. 03.2023 citato nel testo")
+    rules = RuleNormalizer(cfg)
+    out = rules.remove_margins([foot(1, 1, 1), foot(2, 2, 2), body], pages)           # only 2 of 3 pages: not "repeated"
+    assert [b.id for b in out] == ["x9"] and rules.report["margin_removed_pattern"] == 2
+    assert "ultimo aggiornamento: marzo #" in rules.removed_margin_keys                 # its second line too
+
+
+def _nuextract_server(calls, empty_as_null=False):
+    """A fake Ollama /api/chat that answers like NuExtract: the FakeSLM decisions under NuExtract's field names."""
+    from navisio_parsing.nuextract import YES_NO  # noqa: F401
+    fake = FakeSLM(break_first_plain=False, reword_one=False)
+
+    def post(url, payload):
+        calls.append((url, payload))
+        roles = [m["role"] for m in payload["messages"]]
+        assert roles == ["template", "instructions", "user"] and payload["think"] is False
+        system = "- text:" if "clean_text" in payload["messages"][0]["content"] else ""
+        r = fake.create(messages=[{"role": "system", "content": system}, {"role": "user", "content": payload["messages"][2]["content"]}])
+        out = []
+        for o in json.loads(r.choices[0].message.content)["blocks"]:
+            n = {"id": o["id"], "type": o["type"], "is_running_header_footer_or_page_number": "yes" if o["drop"] else "no",
+                 "heading_kind": o["heading_marker"], "heading_number": o["heading_number"],
+                 "continues_previous_block": "yes" if o["continues_previous"] else "no",
+                 "glossary_term": "" if o["term"] == "none" else o["term"]}
+            if "text" in o:
+                n["clean_text"] = o["text"]
+            if empty_as_null:                              # unconstrained NuExtract leaves unknown fields null
+                n = {k: (None if v in ("", "none", "no") else v) for k, v in n.items()}
+            out.append(n)
+        return {"message": {"content": json.dumps({"blocks": out})}, "prompt_eval_count": 10, "eval_count": 20}
+    return post
+
+
+def test_nuextract_adapter_speaks_ollama_native_roles_and_returns_our_shape():
+    from navisio_parsing.nuextract import NuExtractClient
+    calls = []
+    client = NuExtractClient("http://localhost:11434/v1", post=_nuextract_server(calls))
+    doc = run(GPDF, "pymupdf", "hybrid", slm_cfg=SLMConfig(model="numind/nuextract3:Q4_K_M", max_tokens_per_block=50),
+              slm_client=client)
+    s = gscore(doc)
+    assert s["definition_f1"] == 1.0 and s["term_accuracy"] == 1.0 and s["heading_f1"] == 1.0, s
+    url, payload = calls[0]
+    assert url == "http://localhost:11434/api/chat" and payload["model"] == "numind/nuextract3:Q4_K_M"
+    assert payload["options"]["num_predict"] > 0 and payload["format"]["properties"]["blocks"]["minItems"] >= 1
+    tpl = json.loads(payload["messages"][0]["content"])["blocks"][0]
+    assert tpl["is_running_header_footer_or_page_number"] == ["yes", "no"] and "definition" in tpl["type"]
+    assert doc.report["slm"]["invalid_json"] == 0 and doc.report["slm"]["tokens_out"] > 0
+
+
+def test_nuextract_adapter_plain_mode_and_empty_fields():
+    from navisio_parsing.nuextract import NuExtractClient
+    calls = []
+    client = NuExtractClient(post=_nuextract_server(calls, empty_as_null=True))
+    doc = run(GPDF, "pymupdf", "slm", slm_cfg=SLMConfig(model="nuextract3", constrained=False), slm_client=client)
+    assert all("format" not in p for _, p in calls)                    # plain: no grammar
+    assert all("clean_text" in json.loads(p["messages"][0]["content"])["blocks"][0] for _, p in calls)   # slm mode rewrites text
+    assert doc.report["slm"]["invalid_json"] == 0 and doc.report["slm"]["schema_invalid"] == 0, doc.report["slm"]
+    # the model name selects the adapter by itself
+    from navisio_parsing.slm import SLMNormalizer
+    assert type(SLMNormalizer(SLMConfig(model="numind/nuextract3:Q4_K_M")).client).__name__ == "NuExtractClient"
+
+
+def test_gold_template_from_the_disagreement_between_systems():
+    import tempfile
+    from navisio_parsing.cli import main
+    from navisio_parsing.quality import label, votes
+    base = run(GPDF, "pymupdf", "rules").to_dict()
+    other = deepcopy(base)
+    other["mode"] = "hybrid"
+    other["report"]["slm"] = {"model": "m1"}
+    victim = next(b for b in other["blocks"] if b["prov"][0]["page"] == 2 and b["type"] == "definition")
+    victim["type"] = "text"
+    gone = next(b for b in other["blocks"] if b["prov"][0]["page"] == 3 and b["type"] == "text")
+    other["blocks"].remove(gone)
+    v = votes(base, [other])
+    assert label(other) == "hybrid:m1" and sum(x["disagree"] for x in v) == 2
+    assert {t for x in v if x["disagree"] for t in x["types"].values()} == {"text", "(gone)"}
+    with tempfile.TemporaryDirectory() as tmp:
+        f, g = Path(tmp) / "other.json", Path(tmp) / "gold.json"
+        f.write_text(json.dumps(other), encoding="utf-8")
+        main(["gold", str(GPDF), "-o", str(g), "--compare", str(f), "--top-pages", "1"])
+        out = json.loads(g.read_text(encoding="utf-8"))
+        assert all(2 in {x["page"] for x in b["prov"]} for b in out["blocks"])            # only the page in dispute (tie: the first)
+        cand = [b for b in out["blocks"] if "candidates" in b]
+        assert len(cand) >= 1 and cand[0]["candidates"]["rules"] != cand[0]["candidates"]["hybrid:m1"]
+        main(["gold", str(GPDF), "-o", str(g), "--compare", str(f), "--pages", "1"])    # explicit pages win
+        assert all(1 in {x["page"] for x in b["prov"]} for b in json.loads(g.read_text(encoding="utf-8"))["blocks"])
+        assert evaluate(base, json.loads(g.read_text(encoding="utf-8")))["block_recall"] == 1.0   # extra keys are ignored by eval
+
+
+def test_glossary_end_patterns_close_the_zone_on_a_block_that_is_no_heading():
+    blocks = [_blk(1, 1, [50, 100, 127, 114], "Definizioni", bold=True),
+              _blk(2, 1, [50, 130, 400, 144], "Franchigia: parte del danno a carico dell'Assicurato."),
+              _blk(3, 1, [50, 160, 400, 174], "MODULO DI PROPOSTA"),
+              _blk(4, 1, [50, 190, 400, 204], "Nome: Mario Rossi")]
+    cfg = load_config()
+    cfg["definitions"]["end_patterns"] = ["^MODULO DI PROPOSTA"]
+    out = RuleNormalizer(cfg).definitions(deepcopy(blocks), {1: (595.0, 842.0)})
+    assert [b.type for b in out] == ["text", "definition", "text", "text"]                 # "Nome: ..." is outside the zone
+    out, _ = _glossary(deepcopy(blocks))                                                    # no end pattern: it runs on
+    assert [b.type for b in out] == ["text", "definition", "text", "definition"]
+
+
+def test_plain_text_page_is_cut_at_section_and_article_lines_only():
+    text = "Art. 1 - Oggetto\nIl contratto vale 1.500 euro.\nArt. 2 - Durata\n1.2 non è un articolo\nSEZIONE II"
+    page = Block("x1", "text", text, [Prov(1, [50, 100, 500, 600])], style={"plain_text": True, "n_lines": 5})
+    other = Block("x2", "text", "Premessa\nArt. 2 - Durata", [Prov(1, [0, 0, 1, 1])], style={})     # no flag: untouched
+    rules = RuleNormalizer(load_config())
+    out = rules.split_inline_headings([page, other])
+    assert [b.text for b in out] == ["Art. 1 - Oggetto", "Il contratto vale 1.500 euro.", "Art. 2 - Durata",
+                                     "1.2 non è un articolo", "SEZIONE II", "Premessa\nArt. 2 - Durata"]
+    assert rules.report["split_plain_page"] == 1
+
+
+def test_pymupdf_plain_text_fallback_keeps_the_text_the_fonts_extraction_lost():
+    class Page:
+        def get_text(self, mode="text"):
+            if mode == "blocks":                    # fragments of a line come back glued
+                return [(50, 100, 500, 140, "Allianz Periodical4Lifeè un prodotto\n", 0, 0), (0, 0, 1, 1, "", 1, 1)]
+            return " \nAllianz Periodical4Life\nè un prodotto\n"
+    from navisio_parsing.parsers import _plain_blocks
+    assert _plain_blocks(Page()) == [([50, 100, 500, 140], "Allianz Periodical4Life\nè un prodotto")]
+
+
+def test_glossary_term_on_its_own_line_inside_the_block():
+    """Italiana with PyMuPDF: "ADEGUATEZZA\\ndefinition"; a short first line that is no term stays text."""
+    blocks = [_blk(1, 1, [43, 57, 158, 80], "GLOSSARIO"),
+              _blk(2, 1, [43, 127, 555, 170], "ADEGUATEZZA \nCaratteristica individuata dalla normativa in base\nalla quale"),
+              _blk(3, 1, [43, 189, 537, 210], "ANNO ASSICURATIVO \nPeriodo che intercorre tra due ricorrenze anniversarie."),
+              _blk(4, 1, [43, 222, 392, 240], "APPENDICE \nDocumento che forma parte integrante del contratto."),
+              _blk(5, 1, [43, 255, 555, 290], "Il contratto vale\nper tutta la durata indicata in polizza e si rinnova.")]
+    out, rep = _glossary(blocks)
+    assert [(b.type, b.term) for b in out] == [("text", None), ("definition", "ADEGUATEZZA"),
+                                               ("definition", "ANNO ASSICURATIVO"), ("definition", "APPENDICE"),
+                                               ("text", None)]
+    assert out[1].text == "Caratteristica individuata dalla normativa in base alla quale"
+    assert rep["definitions_term_line"] == 3
+
+
+def test_glossary_term_block_above_its_definition_and_alphabetical_check():
+    """Docling: term heading, definition text below. The same shape out of alphabetical order is rejected."""
+    def page(terms):
+        bl = [Block("h", "heading", "Glossario", [Prov(1, [43, 60, 150, 75])])]
+        for k, t in enumerate(terms):
+            y = 100 + 50 * k
+            bl += [Block(f"t{k}", "heading", t, [Prov(1, [43, y, 150, y + 12])]),
+                   Block(f"d{k}", "text", f"Definizione numero {k} del termine.", [Prov(1, [43, y + 15, 500, y + 40])])]
+        return bl
+    out, rep = _glossary(page(["Appendice", "Beneficiario", "Carenza"]))
+    assert [b.term for b in out if b.type == "definition"] == ["Appendice", "Beneficiario", "Carenza"]
+    assert len(out) == 4 and rep["definitions_paired_stacked"] == 3
+    out, rep = _glossary(page(["Dove vale la copertura", "Area Clienti", "Altre informazioni"]))
+    assert all(b.type != "definition" for b in out) and rep["definitions_rejected_stacked"] == 3
+
+
+def test_glossary_read_as_a_two_column_table_gives_one_definition_per_row():
+    """Generali: the parser reads term | definition as a table; a list inside the cell becomes list items,
+    and a table of fund names in the same zone is left alone."""
+    gloss = Block("g", "table", "", [Prov(1, [20, 100, 576, 400])], rows=[
+        ["Documenti", "Documenti, registri, schede, dischi, nastri, memorie esterne."],
+        ["Esplosione", "Sviluppo di gas o vapori ad alta temperatura e pressione."],
+        ["Franchigia", "Importo prestabilito che viene detratto dall'ammontare: - dell'Indennizzo; - del danno."],
+        ["", "Continua la definizione precedente."]])
+    funds = Block("f", "table", "", [Prov(1, [20, 450, 576, 500])], rows=[["Forza Bilanciata", "1,50%"],
+                                                                            ["Forza Dinamica", "1,80%"]])
+    head = _blk(1, 1, [20, 60, 200, 80], "Definizioni")
+    out, rep = _glossary([head, gloss, funds])
+    assert [(b.type, b.term) for b in out] == [("text", None), ("definition", "Documenti"), ("definition", "Esplosione"),
+                                               ("definition", "Franchigia"), ("list_item", None), ("list_item", None),
+                                               ("table", None)]
+    assert out[3].text == "Importo prestabilito che viene detratto dall'ammontare:"
+    assert out[5].text == "- del danno. Continua la definizione precedente."
+    assert rep["definitions_from_table"] == 3
+
+
+def test_text_layer_lines_are_cut_at_glued_terms_and_aligned_to_the_layout_blocks():
+    """Allianz pp. 50-84: Docling (OCR) gives the blocks, the invisible text layer gives the text."""
+    from navisio_parsing.parsers import _align, _cut_terms
+    shorts = ["Capitale Assicurato", "Beneficiario", "Appendice"]
+    assert _cut_terms("AppendiceDocumento", shorts) == [("Appendice", None), ("Documento", "Appendice")]
+    assert _cut_terms("le Prestazioni Assicurative.Capitale Assicurato È l’importo", shorts) == [
+        ("le Prestazioni Assicurative.", None), ("Capitale Assicurato", None), ("È l’importo", "Capitale Assicurato")]
+    assert _cut_terms("Appendice del contratto", shorts) == [("Appendice del contratto", None)]   # goes on in lower case
+    blocks = [Block("h1", "heading", "Appendice", [Prov(1, [64, 117, 112, 127])]),
+              Block("t1", "text", "Do n so o t n s modificare alcuni aspetti", [Prov(1, [63, 135, 540, 158])]),  # OCR garbage
+              Block("h2", "heading", "Beneficiario", [Prov(1, [63, 368, 118, 379])]),
+              Block("t2", "text", "Ogni persona fisica o altro soggetto", [Prov(1, [63, 388, 539, 411])])]
+    lines = [("Appendice", [[64, 118, 64, 130]], None), ("Documento", [], "Appendice"),
+             ("che forma parte integrante", [[117, 137, 134, 150]], None), ("per", [[64, 390, 64, 402]], None),
+             ("modificare alcuni aspetti", [], None), ("Beneficiario", [], None),
+             ("Ogni persona", [], "Beneficiario"), ("fisica o altro soggetto", [], None)]
+    # "per" is found at the wrong place (y 390, inside t2): order and words keep it in t1
+    assert _align(lines, blocks) == [0, 1, 1, 1, 1, 2, 3, 3]
+
+
+def test_pattern_entry_below_a_term_heading_is_that_terms_definition():
+    blocks = [Block("g", "heading", "Glossario", [Prov(1, [63, 60, 150, 72])]),
+              Block("a", "heading", "Scheda di polizza", [Prov(1, [64, 140, 150, 152])]),
+              Block("b", "text", "Documento che fornisce la prova del Contratto.", [Prov(1, [64, 162, 326, 172])]),
+              Block("c", "heading", "Set informativo", [Prov(1, [64, 187, 139, 198])]),
+              Block("d", "text", "Documentazione precontrattuale composto da: il KID e il DIP.", [Prov(1, [63, 208, 540, 231])]),
+              Block("e", "heading", "SICAV", [Prov(1, [63, 246, 97, 258])]),
+              Block("f", "text", "Società di Investimento a Capitale Variabile.", [Prov(1, [63, 267, 540, 316])])]
+    out, _ = _glossary(blocks)
+    assert [(b.term, b.text[:20]) for b in out if b.type == "definition"] == [
+        ("Scheda di polizza", "Documento che fornis"), ("Set informativo", "Documentazione preco"),
+        ("SICAV", "Società di Investime")]
+
+
+def test_carrier_check_accepts_the_template_and_every_carrier_and_catches_typos():
+    import tempfile
+    from navisio_parsing.carrier_check import check_carrier
+    for f in (ROOT / "config" / "carriers").glob("*.yaml"):
+        assert check_carrier(f)[0] == [], f
+    bad = ("meta: {name: X, products: [P], documents: [p.pdf], text_layer: true, onboarded: 2026-11-10}\n"
+           "margin_pattern: ['x']\n"                                 # typo: margin_patterns
+           "margins: {repeat_min_ratio: low}\n"                       # string instead of number
+           "boilerplate_patterns: ['(unclosed']\n"
+           "definitions: {entry_patterns: ['^(\\w+):'], end_markers: [chapter]}\n")
+    with tempfile.TemporaryDirectory() as tmp:
+        p = Path(tmp) / "x.yaml"
+        p.write_text(bad, encoding="utf-8")
+        errors, _ = check_carrier(p)
+    assert any("unknown key 'margin_pattern'" in e for e in errors)
+    assert any("margins.repeat_min_ratio" in e for e in errors)
+    assert any("boilerplate_patterns[0]" in e for e in errors)
+    assert any("(?P<term>" in e for e in errors)
+    assert any("end_markers: 'chapter'" in e for e in errors)
+    assert len(errors) == 5
+
+
+def test_carrier_meta_block_is_not_counted_as_rule_lines():
+    from navisio_parsing.config import _rule_lines
+    text = "# comment\nmeta:\n  name: X\n  notes: y\n\nmargins:\n  repeat_min_ratio: 0.1\ndocling: {ocr: false}\n"
+    assert _rule_lines(text) == 3
+    assert "meta" not in load_config("zurich") and load_config("zurich")["_meta"]["products"]
 
 
 if __name__ == "__main__":

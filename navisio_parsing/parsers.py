@@ -9,6 +9,8 @@ function that returns a Document with raw blocks.
 """
 from __future__ import annotations
 
+import re
+from collections import Counter
 from pathlib import Path
 
 from .models import Block, Document, Prov
@@ -63,6 +65,42 @@ def _table_rows(page, table) -> list[list[str]]:
     return rows
 
 
+def _span_chars(blocks) -> int:
+    """Non-space characters in the text spans of PyMuPDF `dict` blocks."""
+    return sum(len("".join(s["text"].split())) for b in blocks if b.get("type") == 0
+               for line in b["lines"] for s in line["spans"])
+
+
+def _plain_blocks(page) -> list[tuple[list[float], str]]:
+    """(bbox, text) of the page's text blocks from PyMuPDF's plain extraction. The `blocks` mode glues the
+    fragments of a line ("Lifeè"), the `text` mode keeps them apart: the block boxes come from the first and
+    their text from the second, which carries the same characters in the same order."""
+    full = page.get_text()
+    boxes = [b for b in page.get_text("blocks") if b[6] == 0]
+    if "".join(full.split()) != "".join("".join(b[4].split()) for b in boxes):
+        boxes, full = [b for b in boxes if b[4].strip()], None      # orders differ: keep the block's own text
+    out, pos = [], 0
+    for b in boxes:
+        if full is None:
+            text = "\n".join(ln.strip() for ln in b[4].splitlines() if ln.strip())
+        else:
+            need, start = len("".join(b[4].split())), pos
+            while need and pos < len(full):
+                need -= not full[pos].isspace()
+                pos += 1
+            text = "\n".join(ln.strip() for ln in full[start:pos].splitlines() if ln.strip())
+        if text:
+            out.append(([b[0], b[1], b[2], b[3]], text))
+    return out
+
+
+def _body_size(blocks) -> float:
+    """Most common font size of the page's spans (0 if there are none)."""
+    sizes = [round(s["size"], 1) for b in blocks if b.get("type") == 0
+             for line in b["lines"] for s in line["spans"] if s["text"].strip()]
+    return Counter(sizes).most_common(1)[0][0] if sizes else 0.0
+
+
 def _is_bold(span) -> bool:
     return bool(span["flags"] & 16 or "bold" in span["font"].lower())
 
@@ -82,7 +120,10 @@ def _bold_prefix(lines) -> str:
     return ""
 
 
-def parse_pymupdf(pdf_path: str | Path, find_tables: bool = True) -> Document:
+def parse_pymupdf(pdf_path: str | Path, find_tables: bool = True, min_text_share: float = 0.0) -> Document:
+    """min_text_share: on a page where the `dict` extraction keeps less than this share of the plain-text
+    characters (PyMuPDF can return a page as scattered fragments), the plain extraction is used instead:
+    full text, but no font size or bold, so such blocks are never headings by style. 0 turns it off."""
     import pymupdf
 
     pdf_path = Path(pdf_path)
@@ -107,7 +148,21 @@ def parse_pymupdf(pdf_path: str | Path, find_tables: bool = True) -> Document:
             except Exception:  # table finder is best effort
                 pass
 
-        for b in page.get_text("dict")["blocks"]:
+        dict_blocks = page.get_text("dict")["blocks"]
+        if min_text_share:
+            plain = len("".join(page.get_text().split()))
+            if plain and _span_chars(dict_blocks) / plain < min_text_share:
+                size = _body_size(dict_blocks)
+                for box, text in _plain_blocks(page):
+                    if any(_overlap(box, tb) > 0.5 for tb in table_boxes):
+                        continue
+                    n += 1
+                    blocks.append(Block(f"r{n}", "text", text, [Prov(pno, box)],
+                                        style={"size": size, "bold": False, "n_lines": text.count("\n") + 1,
+                                               "bold_prefix": "", "plain_text": True}))
+                continue
+
+        for b in dict_blocks:
             if b.get("type") != 0:          # 1 = image block
                 continue
             box = list(b["bbox"])
@@ -149,19 +204,24 @@ def page_texts(pdf_path: str | Path) -> dict[int, str]:
 
 # Docling
 
-def _load_docling(source: str | Path):
+def _load_docling(source: str | Path, ocr: bool = True):
     source = Path(source)
     if source.suffix.lower() == ".json":
         from docling_core.types.doc import DoclingDocument
         return DoclingDocument.load_from_json(source)
-    from docling.document_converter import DocumentConverter
-    return DocumentConverter().convert(str(source)).document
+    from docling.datamodel.base_models import InputFormat
+    from docling.datamodel.pipeline_options import PdfPipelineOptions
+    from docling.document_converter import DocumentConverter, PdfFormatOption
+    opts = PdfPipelineOptions(do_ocr=ocr)
+    conv = DocumentConverter(format_options={InputFormat.PDF: PdfFormatOption(pipeline_options=opts)})
+    return conv.convert(str(source)).document
 
 
-def parse_docling(source: str | Path, doc_id: str | None = None) -> Document:
+def parse_docling(source: str | Path, doc_id: str | None = None, ocr: bool = True) -> Document:
+    """ocr: run Docling's OCR on a PDF source (off for PDFs with a text layer: faster, fewer models)."""
     from docling_core.types.doc import ContentLayer
 
-    ddoc = _load_docling(source)
+    ddoc = _load_docling(source, ocr)
     pages = {int(no): (p.size.width, p.size.height) for no, p in ddoc.pages.items()}
     blocks, n = [], 0
     layers = {ContentLayer.BODY, ContentLayer.FURNITURE}
@@ -191,6 +251,146 @@ def parse_docling(source: str | Path, doc_id: str | None = None) -> Document:
         blocks.append(Block(f"r{n}", btype, text.strip(), provs, rows=rows, style=style))
     name = doc_id or Path(source).stem
     return Document(doc_id=name, parser="docling", pages=pages, blocks=blocks)
+
+
+# Structure from one parser, text from the PDF's text layer
+
+_LAYER_KINDS = ("text", "heading", "list_item", "caption", "footnote", "page_header", "page_footer")
+
+
+def _layer_lines(page) -> list[tuple[str, list]]:
+    """Lines of the plain text layer in reading order, each with the rects where search_for finds it.
+    On pages whose text is drawn as images over an invisible layer, the font-aware extraction misses most of the
+    text but the plain extraction and the search still see it. A plain line can run over several visual lines
+    ("AppendiceDocumento": the term and the first word of its definition): its rects are the hits that follow
+    each other within 30 points. Lines that are not found get no rect."""
+    out, last = [], -1e9
+    for line in (ln.strip() for ln in page.get_text().splitlines()):
+        if not line:
+            continue
+        hits = page.search_for(line)
+        i = next((k for k, r in enumerate(hits) if r.y0 >= last - 2), None)
+        if i is None:
+            out.append((line, []))
+            continue
+        rects = [hits[i]]
+        for r in hits[i + 1:]:
+            if not rects[-1].y0 < r.y0 <= rects[-1].y0 + 30:
+                break
+            rects.append(r)
+        last = rects[-1].y0
+        out.append((line, [[r.x0, r.y0, r.x1, r.y1] for r in rects]))
+    return out
+
+
+def _prefix_cut(line: str, guide: str) -> int | None:
+    """Index in `line` right after the characters that spell `guide` (letters and digits only, any case)."""
+    g = re.sub(r"\W", "", guide).lower()
+    if not g:
+        return None
+    k = 0
+    for i, ch in enumerate(line):
+        if ch.isalnum():
+            if k >= len(g) or ch.lower() != g[k]:
+                return None
+            k += 1
+            if k == len(g):
+                return i + 1
+    return None
+
+
+def _words(text: str) -> set[str]:
+    return set(re.findall(r"\w+", text.lower()))
+
+
+def _align(lines: list[tuple[str, list, str | None]], blocks: list[Block]) -> list[int]:
+    """Monotone assignment of the layer lines (in order) to the blocks (in reading order) that maximises
+    word overlap with each block's own (OCR) text, plus 0.3 when the line's position from search_for falls
+    inside the block. Positions alone are unreliable (a short line like "per" is found in many places), OCR text
+    alone is sometimes garbage: together, and in order, they place every line. A line cut off a term (third
+    element: that term) never goes back to the term's block."""
+    def score(line, rects, banned, b):
+        if banned is not None and b.text.strip() == banned:
+            return -5.0
+        w = _words(line)
+        s = len(w & _words(b.text)) / len(w) if w else 0.0
+        if rects:
+            y = (rects[0][1] + rects[0][3]) / 2
+            s += 0.3 * (b.bbox[1] - 2 <= y <= b.bbox[3] + 2)
+        return s
+    n, m = len(lines), len(blocks)
+    best = [[0.0] * m for _ in range(n)]
+    back = [[0] * m for _ in range(n)]
+    for i, (line, rects, banned) in enumerate(lines):
+        run, arg = float("-inf"), 0
+        for j in range(m):
+            if i:
+                if best[i - 1][j] >= run:          # ties go to the later block
+                    run, arg = best[i - 1][j], j
+            best[i][j] = score(line, rects, banned, blocks[j]) + (run if i else 0.0)
+            back[i][j] = arg
+    j = max(range(m), key=lambda k: best[n - 1][k])
+    out = [0] * n
+    for i in range(n - 1, -1, -1):
+        out[i] = j
+        j = back[i][j]
+    return out
+
+
+def _cut_terms(line: str, shorts: list[str]) -> list[tuple[str, str | None]]:
+    """Cut a layer line around the whole text of a short block (a term) when it sits at the start of the line or
+    right after a sentence end, and what follows starts with a capital: "AppendiceDocumento",
+    "...Assicurative.Capitale Assicurato È l'importo". Returns (piece, term it was cut off, if any)."""
+    for s in shorts:
+        for m in re.finditer(r"(?:^|(?<=[.;:]))\s*", line):
+            start = m.end()
+            cut = _prefix_cut(line[start:], s)
+            if cut and line[start + cut:].strip()[:1].isupper():
+                head, rest = line[:start].strip(), line[start + cut:].strip()
+                tail = _cut_terms(rest, shorts)
+                return ([(head, None)] if head else []) + [(line[start:start + cut], None),
+                                                          (tail[0][0], tail[0][1] or s)] + tail[1:]
+    return [(line, None)]
+
+
+def text_from_layer(doc: Document, pdf_path: str | Path, min_text_share: float) -> tuple[Document, int]:
+    """Keep the blocks, types and order of a layout parser (Docling, with OCR on such pages) and take their text
+    from the PDF's text layer, on the pages where the font-aware extraction keeps less than min_text_share of the
+    plain text. A layer line that starts with the whole text of a short block and goes on with a capital
+    ("AppendiceDocumento": term glued to the first word of its definition) is cut there first; then the lines are
+    aligned to the blocks (_align). A block that gets no line is dropped: its OCR text has nothing behind it in
+    the PDF. Returns the document and the number of blocks whose text now comes from the layer."""
+    import pymupdf
+    n_fused = 0
+    with pymupdf.open(pdf_path) as pdf:
+        for pno in sorted(doc.pages):
+            page = pdf[pno - 1]
+            plain = len("".join(page.get_text().split()))
+            if not plain or _span_chars(page.get_text("dict")["blocks"]) / plain >= min_text_share:
+                continue
+            pb = [b for b in doc.blocks if b.page == pno and b.type in _LAYER_KINDS]
+            if not pb:
+                continue
+            shorts = sorted({b.text.strip() for b in pb if 3 <= len(b.text.strip()) <= 60}, key=len, reverse=True)
+            lines = []
+            for line, rects in _layer_lines(page):
+                pieces = _cut_terms(line, shorts)
+                # the first piece keeps the line's position; the others have none (the alignment uses words)
+                lines += [(p, rects[:1] if k == 0 else [], banned) for k, (p, banned) in enumerate(pieces)]
+            got = {b.id: [] for b in pb}
+            for (line, _, _), j in zip(lines, _align(lines, pb)):
+                got[pb[j].id].append(line)
+            keep = []
+            for b in doc.blocks:
+                if b.page != pno or b.id not in got:
+                    keep.append(b)
+                elif got[b.id]:
+                    b.text = " ".join(got[b.id])          # layer lines break anywhere: they are no visual lines
+                    b.flags.append("text_from_layer")
+                    keep.append(b)
+                    n_fused += 1
+            doc.blocks = keep
+    return doc, n_fused
 
 
 PARSERS = {"pymupdf": parse_pymupdf, "docling": parse_docling}

@@ -1,0 +1,21 @@
+# Allianz Periodical4Life (set informativo).
+meta:
+  name: Allianz Global Life dac
+  products: [Allianz Periodical4Life]
+  documents: ["Allianz Periodical4Life.pdf"]
+  text_layer: true
+  onboarded: 2026-11-10
+  notes: "PyMuPDF's font extraction loses most text on pp. 50-84 (plain-text fallback); glossary with the term on its own line"
+
+margins:
+  repeat_min_ratio: 0.2          # the running header sits on 26% of the pages
+margin_patterns:
+  - 'DIP aggiuntivo IBIP .*Pagina\s+\d+\s+di\s+\d+\s*$'
+  - '^\d{1,2}\s+\w+\s+\d{4}\s+\d+\s*$'     # "7 maggio 2025 10": date and page number of the KID
+definitions:
+  end_patterns:
+    - '^Allianz Global Life dac(?!\s*[–.])'   # first line of the proposal form after the glossary (not the page header, not the definition of "Società")
+
+docling:
+  ocr: true                     # pp. 50-84: text drawn as images over an invisible layer; OCR gives Docling the layout,
+                                # the text then comes from the layer (docling.text_from_layer)

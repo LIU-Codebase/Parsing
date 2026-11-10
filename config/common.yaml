@@ -13,6 +13,15 @@ margin_patterns:         # removed in the margin bands even if not repeated
   - '^\s*-?\s*\d{1,3}\s*-?\s*$'
 boilerplate_patterns: [] # removed anywhere (e.g. a carrier's final GDPR page)
 
+pymupdf:
+  min_text_share: 0.9    # a page where the font-aware extraction keeps less of the text than this
+                         # is read with the plain extraction instead (full text, no font size/bold)
+
+docling:
+  ocr: true              # OCR when Docling reads a PDF (a carrier whose PDFs have a text layer can turn it off)
+  text_from_layer: true  # on pages where PyMuPDF's font extraction fails (text drawn as images over an invisible
+                         # layer, see pymupdf.min_text_share) keep Docling's blocks but take their text from the layer
+
 reading_order:
   apply_to: [pymupdf, docling]  # parsers whose order we rebuild
   full_width_ratio: 0.6         # block wider than this share of page = full width
@@ -34,12 +43,24 @@ definitions:             # glossary ("Definizioni") entries -> blocks of type "d
     - '^(?:ART\.|Art\.|ARTICOLO|Articolo)\s*\d+\s*[-–.:]?\s*(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\b'
   section_max_chars: 80  # the opening heading is a short block
   end_markers: [section, article]  # heading_patterns markers that close the glossary (a carrier can add: clause)
+  end_patterns: []       # blocks (first line) that also close it, for glossaries followed by something that is no heading
   entry_patterns:        # "Term: definition" / "Term – definition" at block start; group "term" = the term
     - '^(?P<term>[A-ZÀ-ÖØ-Þ][^:\n]*?)\s*:\s+(?=\S)'
     - '^(?P<term>[A-ZÀ-ÖØ-Þ][^\n]*?)\s+[–—-]\s+(?=\S)'
     - '^(?P<term>[A-ZÀ-ÖØ-Þ][^\n:]*?)\s+(?=(?:indica|indicano|significa|significano)\b)'  # no separator: the verb stays in the text
   term_max_chars: 60     # longer terms are never accepted
   pair_min_vertical_overlap: 0.5  # two-column glossaries: share of the shorter block's height
+  layouts: [table, term_line, stacked, columns]  # glossary shapes tried after entry_patterns ("Term: definition"):
+                         # table     = term | definition read as a 2-column table (one definition per row)
+                         # term_line = "TERM\ndefinition" in one block
+                         # stacked   = term block with its definition block right below
+                         # columns   = term block left, definition block right (also across a page break)
+  term_line_max_ratio: 0.6   # term_line: the first line is at most this share of the longest line below (or in capitals)
+  stacked_max_gap: 15    # stacked: max x misalignment and vertical gap (points) between term and definition
+  table_min_term_rows: 0.6   # table: share of rows whose first cell is a term (and that are in alphabetical order)
+  alphabetical_min_run: 3    # table/term_line/stacked entries are kept only inside a run of at least this many
+                             # terms in alphabetical order (glossaries are sorted; look-alike headings are not)
+  term_stoplist: ['(?i)^(?:esempi[oi]?|note?|attenzione|avvertenz[ae])\b']  # standalone lines that are never terms
 
 dehyphenate_space: true  # also join "indenniz- zo" (parsers that already joined lines)
 
@@ -60,6 +81,18 @@ recover_missing_text:
 
 page_check:
   min_coverage: 0.95     # pages under this share of raw text are flagged
+
+quality:                 # scorecard without gold (quality.py): a metric crossing its limit is "warn"
+  min_text_kept: 0.99              # share of the PDF's words still in the output
+  min_verbatim: 0.995              # blocks whose text is found in the PDF's raw text
+  min_clause_sequence: 0.99        # clause numbers (4.1, 4.2 ...) that follow each other plausibly
+  max_uncertain_headings: 0.25     # headings found only by font/bold
+  max_suspect_definitions: 0.05    # definitions with a repeated term or no words
+  max_margin_residue: 0.01         # kept margin blocks that repeat once digits are ignored
+  margin_residue_min_repeat: 3     # ...at least this many times
+  max_empty_cells: 0.30            # empty cells in tables
+  agreement_min_score: 90          # fuzzy score (0-100) to call two blocks the same in agreement()
+  details_limit: 20                # entries per list in the details
 
 hybrid:
   confidence_threshold: 0.8    # blocks below this go to the SLM in hybrid mode

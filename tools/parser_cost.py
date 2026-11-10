@@ -1,0 +1,71 @@
+"""Resource cost of the parsing step alone: seconds per page, peak RAM, peak GPU memory.
+
+    .venv/bin/python tools/parser_cost.py pymupdf doc1.pdf doc2.pdf ...
+    .venv/bin/python tools/parser_cost.py docling doc1.pdf ...            (CUDA_VISIBLE_DEVICES= for CPU only)
+
+Each PDF runs in a fresh process (cold start included, as in a batch job) while nvidia-smi is polled for that
+process's GPU memory. Prints one JSON line per PDF.
+"""
+import json
+import resource
+import subprocess
+import sys
+import threading
+import time
+
+WORKER = r"""
+import sys, time
+parser, pdf = sys.argv[1], sys.argv[2]
+t0 = time.time()
+if parser == "pymupdf":
+    from navisio_parsing.parsers import parse_pymupdf
+    doc = parse_pymupdf(pdf, min_text_share=0.9)
+    pages = len(doc.pages)
+elif parser == "docling":
+    from navisio_parsing.parsers import _load_docling
+    d = _load_docling(pdf, ocr=False)
+    pages = len(d.pages)
+t1 = time.time()
+print(f"{pages} {t1 - t0:.2f}")
+"""
+
+
+def gpu_peak(pid, stop, out):
+    peak = 0
+    while not stop.is_set():
+        try:
+            q = subprocess.run(["nvidia-smi", "--query-compute-apps=pid,used_memory", "--format=csv,noheader,nounits"],
+                               capture_output=True, text=True, timeout=5).stdout
+            for line in q.splitlines():
+                p, mem = [x.strip() for x in line.split(",")]
+                if int(p) == pid:
+                    peak = max(peak, int(mem))
+        except Exception:
+            pass
+        time.sleep(0.2)
+    out.append(peak)
+
+
+def main():
+    parser, pdfs = sys.argv[1], sys.argv[2:]
+    for pdf in pdfs:
+        t0 = time.time()
+        proc = subprocess.Popen([sys.executable, "-c", WORKER, parser, pdf], stdout=subprocess.PIPE,
+                                stderr=subprocess.DEVNULL, text=True)
+        stop, peak = threading.Event(), []
+        th = threading.Thread(target=gpu_peak, args=(proc.pid, stop, peak))
+        th.start()
+        out, _ = proc.communicate()
+        wall = time.time() - t0
+        stop.set()
+        th.join()
+        pages, parse_s = out.strip().splitlines()[-1].split()   # libraries may print to stdout first
+        rss = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss // 1024   # MB, max over children so far
+        print(json.dumps({"parser": parser, "pdf": pdf.split("/")[-1], "pages": int(pages),
+                          "wall_s": round(wall, 1), "parse_s": float(parse_s),
+                          "s_per_page": round(wall / int(pages), 3), "peak_ram_mb_max_so_far": rss,
+                          "peak_gpu_mb": peak[0]}), flush=True)
+
+
+if __name__ == "__main__":
+    main()

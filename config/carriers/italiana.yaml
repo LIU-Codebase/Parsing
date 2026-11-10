@@ -1,0 +1,16 @@
+# Italiana Assicurazioni (set informativo): the footer carries the fund name.
+meta:
+  name: Italiana Assicurazioni S.p.A.
+  products: [Risparmio & Investimento +]
+  documents: ["Italiana Risparmio&Investimento+.pdf"]
+  text_layer: true
+  onboarded: 2026-11-10
+  notes: "one KID per investment line; glossary with uppercase term on its own line"
+
+margins:
+  repeat_min_ratio: 0.1          # "DOCUMENTO CONTENENTE LE INFORMAZIONI CHIAVE" sits on 15% of the pages
+margin_patterns:
+  - '(?s)Tariffa\s+ITAPACRINV\b.*Pagina\s+\d+\s+di\s+\d+\s*$'
+
+docling:
+  ocr: false                    # the PDFs have a text layer

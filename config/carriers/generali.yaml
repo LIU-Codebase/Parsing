@@ -1,0 +1,16 @@
+# Generali (set informativo): the footer carries the section name, so it changes along the document.
+meta:
+  name: Generali Italia S.p.A.
+  products: [Immagina Adesso - Modulo CASA]
+  documents: ["Generali-Immagina_Adesso-SET_INFORMATIVO-29a54c.pdf"]
+  text_layer: true
+  onboarded: 2026-11-10
+  notes: "footer carries the section name; glossary in two columns (term left, definition right)"
+
+margins:
+  repeat_min_ratio: 0.05         # running headers ("CASA - IN GUARDIA") sit on 7-30 pages of 140
+margin_patterns:
+  - 'Edizione\s+\d{2}\.\d{2}\.\d{4}\s+Pagina\s+\d+\s+di\s+\d+\s*$'
+
+docling:
+  ocr: false                    # the PDFs have a text layer

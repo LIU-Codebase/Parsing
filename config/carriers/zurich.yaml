@@ -1,4 +1,20 @@
 # Zurich Impresa: a "Definizioni" list also appears inside a numbered clause (2.9.3),
 # so a numbered clause heading closes a glossary too.
+meta:
+  name: Zurich Insurance plc / Zurich Insurance Europe AG
+  products: [Zurich Impresa, Zurich Salute]
+  documents: ["ZURICH-Zurich_Impresa-SET_INFORMATIVO-8435ac.pdf", "ZURICH-Zurich_Salute-SET_INFORMATIVO-ad05f1.pdf", "zurich_prova.pdf"]
+  text_layer: true
+  onboarded: 2026-11-06
+  notes: "glossary 'Term: definition' / 'Term - definition'; a Definizioni list inside clause 2.9.3"
+
 definitions:
   end_markers: [clause]
+
+# The footer "22 di 52 modello P.0397.DPA - ed. 03.2023 ..." is on 28% of the pages only,
+# under the 30% needed to count as repeated, so it is matched by pattern.
+margin_patterns:
+  - '^\d+\s+di\s+\d+\s+modello\s+P\.\d+\.\w+\s*-\s*ed\.'
+
+docling:
+  ocr: false                    # the PDFs have a text layer

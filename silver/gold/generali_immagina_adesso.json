@@ -1,0 +1,4645 @@
+{
+ "doc_id": "generali_immagina_adesso",
+ "annotator": "claude-opus-5-5 (silver standard, from page images and text layer)",
+ "note": "Headers, footers and page numbers excluded. bbox not annotated (evaluation uses pages only).",
+ "blocks": [
+  {
+   "type": "heading",
+   "text": "Assicurazione per la copertura dei rischi dell’abitazione",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "heading",
+   "text": "DIP - Documento Informativo Precontrattuale per i prodotti  assicurativi danni",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "Compagnia: Generali Italia S.p.A.",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "Prodotto: Immagina Adesso - Modulo CASA",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "Generali Italia S.p.A., iscritta in Italia all’Albo delle Imprese IVASS al n. 1.00021, autorizzata con decreto del Ministero dell’Industria, del Commercio e dell’Artigianato n. 289 del 2/12/1927.",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "Le informazioni precontrattuali e contrattuali complete relative al prodotto sono fornite in altri documenti.",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Che tipo di assicurazione è?",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "Il Modulo CASA è una soluzione assicurativa dedicata alla copertura dei rischi dell’abitazione per i danni da Incendio e altri eventi all’Abitazione (di proprietà o in affitto) e agli altri beni nella stessa contenuti; le conseguenze economiche che derivano alla famiglia da danni causati a terzi in relazione alla proprietà dell’Abitazione; i danni avvenuti nei locali dell’Abitazione in conseguenza di Furto o Rapina di effetti domestici (le coperture per Rapina e Scippo possono essere estese anche al di fuori dei locali) con possibilità di assicurare anche quadri, tappeti, raccolte o collezioni di valore, gioielli e preziosi. La copertura è a Primo Rischio Assoluto (l’Indennizzo è corrisposto fino a concorrenza della somma assicurata) ed è possibile garantire il contenuto dell’abitazione anche se portato in un’altra abitazione per un soggiorno temporaneo. L’offerta comprende anche la possibilità di attivare una copertura Assistenza per le necessità e le emergenze legate all’Abitazione e alla vita privata.",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "SEZIONE PREVENZIONE E ASSISTENZA",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "Tre pacchetti alternativi di Prestazioni e servizi per le necessità e le emergenze relative a casa e vita privata, composti come segue:",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "ASSISTENZA CASA START: Invio di un idraulico per interventi di emergenza; Invio di un elettricista per interventi di emergenza; Invio di un fabbro per interventi di emergenza; Interventi di emergenza per danni d’acqua: risanamento e asciugatura dell’abitazione; Invio di un vetraio per interventi di emergenza; Trasferimento di mobili; Trasloco; Invio di un sorvegliante; Spese d’albergo; Impresa di pulizie.",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "ASSISTENZA CASA PLUS, in più rispetto all’Assistenza Casa Start: Invio di un tecnico riparatore elettrodomestici nelle 24h; Invio di un/una Colf; Invio di un termoidraulico; Invio di un tapparellista.",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "ASSISTENZA CASA IN TOUCH, in più rispetto all’Assistenza Casa Plus: In Touch gestione segnalazioni e Supporto psicologico.",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "SEZIONE IN SOLIDITÀ - DANNI AI BENI",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "La copertura può essere prestata per l’Abitazione e il suo contenuto quando il Fabbricato assicurato, o che contiene le cose assicurate, è in buone condizioni di statica e manutenzione, non in Rovina e non dichiarato inagibile o inabitabile.",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "Nella Garanzia base sono assicurati",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "i Danni materiali e diretti causati dai seguenti eventi: Incendio, esplosione, scoppio, implosione; azione meccanica del fulmine; crollo di ponti, cavalcavia, viadotti; onda sonica, caduta di aeromobili, manufatti astronautici e veicoli spaziali; urto di veicoli stradali o natanti; fumo, gas o vapori; caduta ascensori e montacarichi; rottura accidentale di lampadari.",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "Sono incluse in copertura:",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "Spese supplementari (per esempio spese per demolizione e sgombero, oneri di riprogettazione);",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "Spese per modifiche costruttive al fabbricato;",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "Trasloco.",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "Sono disponibili diverse Garanzie accessorie per ampliare e personalizzare la copertura. Di seguito le  principali:",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "• STABILE START: Ricorso terzi e Rischio locativo.",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "• EVENTI STRAORDINARI: Eventi sociopolitici e Guasti causati dai ladri e furto di fissi e infissi.",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "• EVENTI NATURALI: Eventi atmosferici; Grandine su fragili; Eventi atmosferici su impianti a energia rinnovabile; Estensione alle tende frangisole dotate di anemometro; Sovraccarico di neve; Terremoto; Alluvione, Inondazione; Allagamento e Bombe d’acqua.",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "• IMPIANTI: Fenomeni elettrici; Acqua condotta; Traboccamento d'acqua da otturazione e rigurgito delle fognature; Spese di ricerca e riparazione acqua condotta; Spese di ricerca e riparazione fuoriuscita del gas; Fuoriuscita d'acqua da apparecchi domestici; Rimborso maggiori spese in fattura per perdite d'acqua; Spese di ricerca e riparazione tubature interrate; Fuoriuscita e rimpiazzo di combustibile.",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "Sono inoltre disponibili ulteriori Garanzie accessorie per ampliare e personalizzare la copertura, indicate nel DIP aggiuntivo.",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "SEZIONE IN SOLIDITÀ VERSO GLI ALTRI - DANNI A TERZI",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "list_item",
+   "text": "Responsabilità civile della proprietà dell’immobile per morte, lesioni personali e danni a cose involontariamente causati a terzi in conseguenza di un fatto accidentale, che si verifica in relazione alla proprietà dell’abitazione assicurata.",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "Sono compresi nella copertura anche i danni: causati da antenne televisive e spazi adiacenti o pertinenti al fabbricato; da spargimento d’acqua da rottura accidentale degli impianti idrici, igienico-sanitari, di riscaldamento o di condizionamento a servizio dell’immobile o del fabbricato di cui è eventualmente parte; da Inquinamento accidentale; di cui l’Assicurato deve rispondere in quanto committente di lavori di ordinaria e straordinaria manutenzione che interessano il fabbricato o l’Abitazione assicurata.",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "Sono inoltre disponibili ulteriori Garanzie accessorie per ampliare e personalizzare la copertura, indicate nel DIP aggiuntivo.",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "Le esclusioni sono contenute nelle Condizioni di assicurazione e sono contradistinte dal carattere grassetto.",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "SEZIONE PREVENZIONE E ASSISTENZA",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "list_item",
+   "text": "Le Prestazioni di Assistenza non sono dovute per gli eventi accaduti in occasione di: terremoti, eruzioni vulcaniche, alluvioni, maremoti, altre calamità naturali, atti di guerra o di terrorismo, invasione, occupazione militare, insurrezione, tumulti popolari, scioperi, sommosse, esplosioni, emanazione di calore o radiazioni da trasmutazioni del nucleo dell’atomo o dall’accelerazione artificiale di particelle atomiche; per dolo dell’Assicurato o intervento di Autorità.",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "SEZIONE IN SOLIDITÀ - DANNI AI BENI",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "list_item",
+   "text": "Sono esclusi i danni: conseguenza di Terremoti, eruzioni vulcaniche, Inondazioni; conseguenza di atti di guerra, invasione, occupazione militare, insurrezione; conseguenza di tumulti popolari, scioperi, sommosse, atti di terrorismo o sabotaggio organizzato; conseguenza di esplosione nucleare o contaminazioni da radioattività o radiazione ionizzante determinata da materiale nucleare; di smarrimento o di sottrazione delle cose assicurate avvenuto in occasione degli eventi per i quali è prestata la copertura assicurativa; conseguenza di mancata o anormale produzione o distribuzione di freddo o a fuoriuscita di fluido frigorigeno; alla macchina o all’impianto nel quale si è verificato uno Scoppio o un’Implosione, se l’evento è determinato da usura, corrosione o difetti di materiale; determinati da dolo del Contraente o dell’Assicurato; causati da Esplosione o Scoppio di ordigni esplosivi nell’ambito di eventi sociopolitici; elettrici ad apparecchi e impianti elettrici o elettronici, anche se causati da fulmine o da altro evento per il quale è prestata la copertura assicurativa.",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "Le esclusioni di garanzia operano salvo i casi in cui gli eventi dannosi descritti sono ricompresi dalle Garanzie accessorie espressamente indicate nella specifica sezione di Polizza.",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "SEZIONE IN SOLIDITÀ VERSO GLI ALTRI - DANNI A TERZI",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "list_item",
+   "text": "Non sono considerati terzi: i componenti della famiglia anagrafica dell’Assicurato che risultano dal certificato di Stato di Famiglia; le persone che sono nei seguenti rapporti con l’Assicurato, anche se non risultano nello stesso Certificato di Stato di Famiglia: il coniuge, le persone con cui è in corso un’unione civile o una convivenza di fatto, i genitori e figli; il legale rappresentante, il socio a responsabilità illimitata, l’amministratore e le persone che sono con loro nei rapporti di cui ai due punti precedenti, se l’Assicurato non è una persona fisica; le persone che, in rapporto di dipendenza o collaborazione con uno degli Assicurati, subiscono il danno in occasione di lavoro o servizio, salvo quanto previsto per gli addetti ai servizi domestici dalla Garanzia Responsabilità civile della vita privata del Modulo ARMONIA, se attivata.",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "Sono esclusi i danni: che derivano dalla detenzione o dall’impiego di sostanze radioattive o di apparecchi per l’accelerazione di particelle atomiche; conseguenti a inquinamento graduale dell’acqua, dell’aria o del suolo; a cose che ognuno degli Assicurati detiene a qualsiasi titolo; che derivano dalla violazione intenzionale di leggi e regolamenti relativi alla proprietà, detenzione e uso di armi per difesa, tiro a segno, tiro a volo e simili; di qualunque natura che derivano dall’amianto o prodotti contenenti amianto; di qualunque natura che derivano da onde elettromagnetiche o campi elettromagnetici; che derivano dalla proprietà di immobili diversi da quelli indicati in Polizza e dei relativi impianti fissi; da furto; che derivano a cose altrui da Incendio, Esplosione e Scoppio di cose di uno degli Assicurati o che lo stesso detiene; da infiltrazione di acqua piovana che non derivano da danno indennizzabile in base alla copertura assicurativa.",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "SEZIONI IN SOLIDITÀ – DANNI AI BENI e IN SOLIDITÀ VERSO GLI ALTRI – DANNI A TERZI",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "list_item",
+   "text": "Sono inoltre esclusi: perdite, responsabilità, danni materiali o non materiali di qualunque natura, danni da interruzione di esercizio, perdita di utilizzo, riduzione della funzionalità, riparazione, sostituzione, ripristino, riproduzione, perdita o furto di qualsiasi Dato informatico od ogni altro ammontare relativo al valore del Dato Informatico stesso direttamente o indirettamente causati, derivanti da, connessi o attribuibili anche in parte ai seguenti eventi: Atto Cyber e Incidente Cyber, inclusa ogni azione adottata per controllarli, prevenirli, terminarli o porvi comunque rimedio.",
+   "prov": [
+    {
+     "page": 3,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "Denaro: per la formula Basic 10% della Somma assicurata col massimo di 1.000,00 euro; per la formula Comfort 10% della Somma assicurata col massimo di 1.500,00 euro; per la formula Top 10% della Somma assicurata col massimo di 2.000,00 euro; per la formula VIP 5% della Somma assicurata col massimo di 4.000,00 euro.",
+   "prov": [
+    {
+     "page": 8,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "Pellicce, tappeti, arazzi, quadri, sculture, argenteria: se non chiusi in Armadi forti e Casseforti, per la formula Basic 10.000,00 euro per oggetto; per la formula Comfort 13.500,00 euro per oggetto; per la formula Top 15.000,00 euro per oggetto; per la formula VIP 25.000,00 euro per oggetto.",
+   "prov": [
+    {
+     "page": 8,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "Mobilio, arredamento, vestiario, articoli sportivi, provviste, attrezzi, cicli e ciclomotori nelle Dipendenze: 10% della Somma assicurata con il massimo di 1.500,00 euro per oggetto per le formule Basic, Comfort e Top e con il massimo di 2.500,00 euro per oggetto per la formula VIP.",
+   "prov": [
+    {
+     "page": 8,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "Contenuto quando in temporaneo deposito presso terzi per lavorazione o riparazione: 1.000,00 euro per le formule Basic, Comfort e Top; 2.000,00 euro per la formula VIP.",
+   "prov": [
+    {
+     "page": 8,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "Rapina e Scippo fuori dall’Abitazione delle formule Basic, Comfort e Top: Somma assicurata indicata in Polizza. Per il denaro Scoperto 10% e massimo Indennizzo 3.000,00 euro.",
+   "prov": [
+    {
+     "page": 8,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "Rapina e Scippo fuori dall’Abitazione e Furto con destrezza della formula VIP: Somma assicurata indicata in Polizza. Per il denaro Scoperto 10% e massimo Indennizzo 3.500,00 euro.",
+   "prov": [
+    {
+     "page": 8,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "A chi è rivolto questo prodotto?",
+   "prov": [
+    {
+     "page": 8,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "Immagina Adesso - Modulo CASA è rivolto alle persone fisiche e ai loro nuclei familiari per la protezione degli immobili con caratteristiche costruttive previste per le abitazioni civili. Il Contraente può anche essere un’impresa o un ente.",
+   "prov": [
+    {
+     "page": 8,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "Il Modulo CASA si rivolge ai soggetti che hanno espresso:",
+   "prov": [
+    {
+     "page": 8,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "• il bisogno di copertura relativo a Protezione dei beni e all’Assistenza e soccorso (Garanzie In solidità - Danni ai beni, Garanzie In guardia - Furto, Garanzie Prevenzione e Assistenza, Garanzia Pronto Avvocato);",
+   "prov": [
+    {
+     "page": 8,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "• il bisogno di copertura relativo a Protezione del patrimonio e all’Assistenza e soccorso (Garanzie In solidità verso gli altri – Danni a terzi e Garanzie Prevenzione e Assistenza, Garanzia Pronto Avvocato);",
+   "prov": [
+    {
+     "page": 8,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "• esclusivamente il bisogno di copertura relativo a Protezione dei beni (Garanzie In solidità - Danni ai beni) in caso di beni storici o in caso di polizze vincolate a garanzia di mutuo immobiliare con premio unico anticipato il cui onere è stato sostenuto dal cliente;",
+   "prov": [
+    {
+     "page": 8,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "• il bisogno di copertura relativo a Protezione dei beni e Protezione del patrimonio (Garanzie In solidità - Danni ai beni e Garanzie In solidità verso gli altri - Danni a terzi) in caso di beni storici o in caso di polizze vincolate a garanzia di mutuo immobiliare con premio unico anticipato il cui onere è stato sostenuto dal cliente.",
+   "prov": [
+    {
+     "page": 8,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Quali costi devo sostenere?",
+   "prov": [
+    {
+     "page": 8,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "Il Modulo prevede costi medi di intermediazione del 22,30% del Premio imponibile pagato dal Contraente.",
+   "prov": [
+    {
+     "page": 8,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "COME POSSO PRESENTARE I RECLAMI E RISOLVERE LE CONTROVERSIE?",
+   "prov": [
+    {
+     "page": 8,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "heading",
+   "text": "All'Impresa assicuratrice",
+   "prov": [
+    {
+     "page": 8,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "I reclami possono essere presentati con le seguenti modalità:",
+   "prov": [
+    {
+     "page": 8,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "• Con lettera inviata a Generali Italia S.p.A. – Customer Advocacy e Tutela Cliente - Via Leonida Bissolati, 23 - Roma - CAP 00187;",
+   "prov": [
+    {
+     "page": 8,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "• Tramite il sito internet della Compagnia www.generali.it, nella sezione Reclami;",
+   "prov": [
+    {
+     "page": 8,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "• Tramite mail all’indirizzo: reclami.it@generali.com.",
+   "prov": [
+    {
+     "page": 8,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "La funzione aziendale incaricata della gestione dei reclami è Customer Advocacy e Tutela Cliente. Il riscontro deve essere fornito entro 45 giorni. Il termine può essere sospeso per massimo 15 giorni per eventuali integrazioni istruttorie in caso di reclamo riferito al comportamento di Agenti, loro dipendenti e collaboratori.",
+   "prov": [
+    {
+     "page": 8,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "All'IVASS",
+   "prov": [
+    {
+     "page": 8,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "In caso di esito insoddisfacente o risposta tardiva è possibile rivolgersi all'IVASS, Via del Quirinale, 21 - 00187 Roma, fax 06.42133206, PEC: ivass@pec.ivass.it. Il modello per presentare un reclamo all’IVASS è disponibile sul sito www.ivass.it, alla sezione “Per i consumatori – Reclami”.",
+   "prov": [
+    {
+     "page": 8,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "PRIMA DI RICORRERE ALL’AUTORITÀ GIUDIZIARIA è possibile avvalersi di sistemi alternativi di risoluzione delle controversie quali:",
+   "prov": [
+    {
+     "page": 8,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Mediazione",
+   "prov": [
+    {
+     "page": 8,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "È obbligatorio ricorrere alla Mediazione prevista dalla legge come condizione di procedibilità per le controversie sui contratti di assicurazione. L’istanza deve essere inoltrata all’indirizzo PEC generali_mediazione@pec.generaligroup.com o presso la sede legale di Generali. È possibile interpellare un Organismo di Mediazione tra quelli presenti nell’elenco del Ministero della Giustizia, consultabile sul sito http:\\\\www.giustizia.it (Legge 9/8/2013 n. 98).",
+   "prov": [
+    {
+     "page": 8,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Negoziazione assistita",
+   "prov": [
+    {
+     "page": 8,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "È possibile ricorrere alla negoziazione assistita tramite richiesta del proprio avvocato a Generali Italia.",
+   "prov": [
+    {
+     "page": 8,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Altri sistemi alternativi di risoluzione delle controversie",
+   "prov": [
+    {
+     "page": 8,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "È possibile attivare:",
+   "prov": [
+    {
+     "page": 8,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "- perizia contrattuale per le controversie che riguardano la determinazione e stima dei danni nell’ambito delle Garanzie In solidità - Danni ai beni e In guardia - Furto. Le parti nominano un perito ciascuna e l’accordo è vincolante. L’istanza di attivazione deve essere inviata all’indirizzo PEC: generaliitalia@pec.generaligroup.com o tramite Raccomandata presso la sede legale di Generali Italia.",
+   "prov": [
+    {
+     "page": 8,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "- procedura FIN-NET per la risoluzione delle liti transfrontaliere. È possibile presentare reclamo all’IVASS o attivare la rete FIN-NET rivolgendosi al soggetto che la gestisce nel Paese in cui ha sede l’Impresa di assicurazione (rintracciabile sul sito della Commissione europea: Rete per la risoluzione delle controversie finanziarie: FIN-NET - Commissione europea o https://finance.ec.europa.eu/consumer-finance-and-payments/retail-financial-services/financial-dispute-resolution-netw ork-fin-net_it).",
+   "prov": [
+    {
+     "page": 8,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "REGIME FISCALE",
+   "prov": [
+    {
+     "page": 8,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "heading",
+   "text": "Trattamento fiscale applicabile al contratto",
+   "prov": [
+    {
+     "page": 8,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "L’imposta dovuta sui Premio imponibile è: 10% per le Garanzie Assistenza; 22,25% (21,25% di imposta sulle assicurazioni + 1% di addizionale antiracket - antiusura) per le altre Garanzie soggette all’imposta. Per le Garanzie Eventi Catastrofali sulle unità immobiliari a uso abitativo l’imposta sulle assicurazioni non è dovuta e sul Premio pagato il Contraente può beneficiare della detrazione fiscale dall’imposta sui redditi prevista dalla normativa vigente",
+   "prov": [
+    {
+     "page": 8,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "PER QUESTO CONTRATTO L’IMPRESA DISPONE DI UN’AREA INTERNET RISERVATA AL CONTRAENTE (c.d. HOME INSURANCE), PERTANTO DOPO LA SOTTOSCRIZIONE POTRAI CONSULTARE TALE AREA E UTILIZZARLA PER GESTIRE TELEMATICAMENTE IL CONTRATTO MEDESIMO CON LE SEGUENTI FUNZIONALITÀ: VERIFICARE I CONTRATTI ATTIVI E LE GARANZIE ACQUISTATE; VISUALIZZARE LA DOCUMENTAZIONE CONTRATTUALE; PAGARE I PREMI DI POLIZZA SUCCESSIVI AL PREMIO DI PERFEZIONAMENTO; CONSULTARE E AGGIORNARE I DATI PERSONALI E I CONSENSI PRIVACY; SEGNALARE UN SINISTRO.",
+   "prov": [
+    {
+     "page": 8,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "definition",
+   "text": "Locali realizzati nel fabbricato stesso o posti in corpi separati, purché negli spazi adiacenti o pertinenti all’abitazione (come box, cantine, soffitte, centrale termica, piscine, campi da tennis e simili), che hanno caratteristiche costruttive non inferiori a quelle del fabbricato di cui l’abitazione fa parte o a queste equiparabili.",
+   "prov": [
+    {
+     "page": 27,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "term": "Dipendenze o Pertinenze"
+  },
+  {
+   "type": "definition",
+   "text": "Assenza continuativa dall’abitazione dell’Assicurato e dei conviventi. La presenza nelle sole ore diurne o la visita dei locali per ispezioni, controlli, pulizie e riparazioni non interrompe la disabitazione.",
+   "prov": [
+    {
+     "page": 27,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "term": "Disabitazione (o mancata abitazione)"
+  },
+  {
+   "type": "definition",
+   "text": "Documenti, registri, schede, dischi, nastri, memorie esterne per strumenti elettronici.",
+   "prov": [
+    {
+     "page": 27,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "term": "Documenti"
+  },
+  {
+   "type": "definition",
+   "text": "Sviluppo di gas o vapori ad alta temperatura e pressione, dovuto a reazione chimica che si autopropaga con elevata velocità.",
+   "prov": [
+    {
+     "page": 27,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "term": "Esplosione"
+  },
+  {
+   "type": "definition",
+   "text": "Fissi: grondaie, pluviali e ciò che è stabilmente ancorato alle strutture murarie, rispetto alle quali ha funzione secondaria di finimento o di protezione (come strutture portanti ancorate di tende e verande).",
+   "prov": [
+    {
+     "page": 27,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "term": "Fissi e Infissi"
+  },
+  {
+   "type": "text",
+   "text": "Infissi:",
+   "prov": [
+    {
+     "page": 27,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "- strutture rigide e fisse, ancorate al muro tramite viti e tasselli o attraverso un controtelaio in muratura; fungono da supporto ai Serramenti, consentendone l’apertura e la chiusura;",
+   "prov": [
+    {
+     "page": 27,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "- Serramenti.",
+   "prov": [
+    {
+     "page": 27,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "definition",
+   "text": "Importo prestabilito espresso in cifra fissa che rimane a carico dell’Assicurato e viene detratto dall’ammontare:",
+   "prov": [
+    {
+     "page": 27,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "term": "Franchigia"
+  },
+  {
+   "type": "list_item",
+   "text": "- dell’Indennizzo dovuto da Generali Italia se la forma di assicurazione è Primo Rischio Assoluto e per le Garanzie di responsabilità civile;",
+   "prov": [
+    {
+     "page": 27,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "- del danno se la forma di assicurazione è Valore intero.",
+   "prov": [
+    {
+     "page": 27,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Come si applica la Franchigia?",
+   "prov": [
+    {
+     "page": 27,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "heading",
+   "text": "GARANZIA PRESTATA NELLA FORMA PRIMO RISCHIO ASSOLUTO",
+   "prov": [
+    {
+     "page": 27,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "heading",
+   "text": "Esempio",
+   "prov": [
+    {
+     "page": 27,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "Franchigia prevista: 200,00 euro per Sinistro",
+   "prov": [
+    {
+     "page": 27,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "- Somma assicurata a PRA: 5.000,00 euro",
+   "prov": [
+    {
+     "page": 27,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "- Danno accertato: 10.000,00 euro",
+   "prov": [
+    {
+     "page": 27,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "- Indennizzo liquidabile: 5.000,00 euro",
+   "prov": [
+    {
+     "page": 27,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "Indennizzo liquidato: 4.800,00 euro, pari a 5.000,00 euro - 200,00 euro (Indennizzo liquidabile - Franchigia pattuita in Polizza)",
+   "prov": [
+    {
+     "page": 27,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Esempio",
+   "prov": [
+    {
+     "page": 27,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "Garanzia Responsabilità civile della proprietà dell’immobile – Danni da spargimento d'acqua per occlusione delle tubazioni e rigurgito fognature",
+   "prov": [
+    {
+     "page": 27,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "Franchigia prevista: 100,00 euro per Sinistro",
+   "prov": [
+    {
+     "page": 27,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "Massimale per Sinistro € 500.000,00 euro",
+   "prov": [
+    {
+     "page": 27,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "- Danno a terzi da spargimento d’acqua a seguito di traboccamento degli impianti idrici per occlusione delle relative tubazioni accertato: 5.000,00 euro",
+   "prov": [
+    {
+     "page": 27,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "- Indennizzo liquidabile: 5.000,00 euro",
+   "prov": [
+    {
+     "page": 27,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "- Indennizzo dovuto da Generali Italia: 4.900,00 euro, pari a 5.000,00 euro - 100,00 euro (Indennizzo liquidabile - Franchigia pattuita in Polizza)",
+   "prov": [
+    {
+     "page": 27,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "o Importo liquidato al terzo da Generali Italia per il risarcimento dovuto dall’Assicurato: 5.000,00 euro",
+   "prov": [
+    {
+     "page": 27,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "o Importo dovuto dal Contraente/Assicurato a Generali Italia per recupero Franchigia: 100,00 euro",
+   "prov": [
+    {
+     "page": 27,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "GARANZIA PRESTATA NELLA FORMA VALORE INTERO",
+   "prov": [
+    {
+     "page": 27,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "heading",
+   "text": "Esempio",
+   "prov": [
+    {
+     "page": 27,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "Garanzia Acqua condotta - forma dell’assicurazione Valore intero",
+   "prov": [
+    {
+     "page": 27,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "Franchigia pattuita in Polizza 500,00 euro",
+   "prov": [
+    {
+     "page": 27,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "- Valore a nuovo del Fabbricato: 300.000,00 euro",
+   "prov": [
+    {
+     "page": 27,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "- Somma assicurata: 300.000,00 euro",
+   "prov": [
+    {
+     "page": 27,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "- Danno da acqua al Fabbricato assicurato accertato: 30.000,00 euro",
+   "prov": [
+    {
+     "page": 27,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "- Danno accertato al netto della Franchigia: 29.500,00 euro (30.000,00 – 500,00)",
+   "prov": [
+    {
+     "page": 27,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "Indennizzo liquidato: euro 29.500,00",
+   "prov": [
+    {
+     "page": 27,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "definition",
+   "text": "Impossessarsi di cose mobili altrui, sottraendole a chi le detiene, per trarne profitto per sé o per altri",
+   "prov": [
+    {
+     "page": 27,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "term": "Furto"
+  },
+  {
+   "type": "definition",
+   "text": "I locali che costituiscono l’intero fabbricato o una sua porzione (esclusa l’area e comprese le rispettive quote di fabbricato costituenti proprietà comune) adibiti a civile abitazione, uffici o studi professionali se comunicano con l’abitazione stessa, compresi:",
+   "prov": [
+    {
+     "page": 27,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "term": "Immobile/Fabbricato"
+  },
+  {
+   "type": "list_item",
+   "text": "- Fissi, Infissi;",
+   "prov": [
+    {
+     "page": 27,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "definition",
+   "text": "Forma di assicurazione che copre la totalità delle cose assicurate e in base alla quale la somma assicurata deve corrispondere al loro intero valore. Se la somma assicurata è inferiore al valore complessivo delle cose assicurate (Assicurazione parziale), in caso di Sinistro si applica la regola proporzionale prevista dal Codice civile2 .",
+   "prov": [
+    {
+     "page": 30,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "term": "Valore intero"
+  },
+  {
+   "type": "heading",
+   "text": "Come funziona la regola proporzionale?",
+   "prov": [
+    {
+     "page": 30,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "In caso di Assicurazione parziale, per determinare il danno liquidabile, si applica la seguente formula:",
+   "prov": [
+    {
+     "page": 30,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "Danno liquidabile = Danno accertato * (Somma assicurata/Valore delle cose assicurate al momento del Sinistro)",
+   "prov": [
+    {
+     "page": 30,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "ESEMPIO:",
+   "prov": [
+    {
+     "page": 30,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "- Valore delle cose assicurate al momento del Sinistro: 30.000,00 euro",
+   "prov": [
+    {
+     "page": 30,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "- Somma assicurata: 20.000,00 euro (inferiore al valore delle cose assicurate)",
+   "prov": [
+    {
+     "page": 30,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "DANNO ACCERTATO: 3.000,00 euro",
+   "prov": [
+    {
+     "page": 30,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "- Danno liquidabile: 2.000,00 euro (3.000,00 * 20.000,00/30.000,00)",
+   "prov": [
+    {
+     "page": 30,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "definition",
+   "text": "Abitazione in fabbricato monofamiliare distante (escluse le Pertinenze) oltre 30 metri in linea d’aria da altre abitazioni civili regolarmente abitate (sempre  escluse le Pertinenze).",
+   "prov": [
+    {
+     "page": 30,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "term": "Villa isolata"
+  },
+  {
+   "type": "definition",
+   "text": "Abitazione con ingresso esterno e indipendente in fabbricato plurifamiliare, o abitazione monofamiliare distante (escluse le Pertinenze) meno di 30 metri in linea d’aria da altre abitazioni civili regolarmente abitate (sempre escluse le Pertinenze).",
+   "prov": [
+    {
+     "page": 30,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "term": "Villa non isolata"
+  },
+  {
+   "type": "heading",
+   "text": "DEFINIZIONI SPECIFICHE Prevenzione e Assistenza CASA",
+   "prov": [
+    {
+     "page": 30,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "definition",
+   "text": "Condizioni generali di abbonamento ai servizi “Casa in Touch” di Generali Jeniot S.p.A..",
+   "prov": [
+    {
+     "page": 30,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "term": "Condizioni generali di abbonamento"
+  },
+  {
+   "type": "definition",
+   "text": "Kit costituito dai seguenti dispositivi elettronici omologati secondo la normativa vigente in materia:",
+   "prov": [
+    {
+     "page": 30,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "term": "Kit Casa in Touch"
+  },
+  {
+   "type": "list_item",
+   "text": "• unità centrale, pulsante di chiamata,",
+   "prov": [
+    {
+     "page": 30,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "• modulo vivavoce integrato, SIM integrata,",
+   "prov": [
+    {
+     "page": 30,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "• sensore distacco corrente,",
+   "prov": [
+    {
+     "page": 30,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "• sensore per la rilevazione dello spike elettrico,",
+   "prov": [
+    {
+     "page": 30,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "• batteria back-up,",
+   "prov": [
+    {
+     "page": 30,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "• sensore apertura porta/finestra,",
+   "prov": [
+    {
+     "page": 30,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "• sensore di allagamento,",
+   "prov": [
+    {
+     "page": 30,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "• telecamera,",
+   "prov": [
+    {
+     "page": 30,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "• sensore di fumo che raccoglie informazioni dai sensori e invia gli eventi di allarme alla Struttura Organizzativa e verso l’App Immagina Casa.",
+   "prov": [
+    {
+     "page": 30,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "definition",
+   "text": "Assistenza fornita tramite la Struttura Organizzativa che agisce per conto di Generali Italia.",
+   "prov": [
+    {
+     "page": 30,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "term": "Prestazione"
+  },
+  {
+   "type": "definition",
+   "text": "Fatto o avvenimento che si verifica durante la validità dell’Assicurazione che comporta la richiesta di Prestazione o servizi e che rientra in copertura.",
+   "prov": [
+    {
+     "page": 30,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "term": "Sinistro"
+  },
+  {
+   "type": "definition",
+   "text": "Generali Jeniot S.p.A. o altra società dalla stessa incaricata che, tramite piattaforma tecnologica, in funzione 7/24:",
+   "prov": [
+    {
+     "page": 30,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "term": "Struttura di Supporto"
+  },
+  {
+   "type": "list_item",
+   "text": "• riceve segnalazioni di allarme generate dal Kit Casa in Touch;",
+   "prov": [
+    {
+     "page": 30,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "• invia segnalazioni al Contraente/Assicurato;",
+   "prov": [
+    {
+     "page": 30,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "• invia i dati per la gestione dell’allarme alla Struttura Organizzativa, che provvede a fornire i servizi necessari.",
+   "prov": [
+    {
+     "page": 30,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Che cosa NON è assicurato",
+   "prov": [
+    {
+     "page": 44,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "Sono esclusi:",
+   "prov": [
+    {
+     "page": 44,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "- i costi relativi al materiale necessario alla riparazione, che restano a carico dell’Assicurato;",
+   "prov": [
+    {
+     "page": 44,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "- gli elettrodomestici coperti da garanzia del produttore o del venditore, che per le riparazioni seguono le procedure definite dalle garanzie in essere.",
+   "prov": [
+    {
+     "page": 44,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Ci sono limiti di copertura",
+   "prov": [
+    {
+     "page": 44,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "I costi di uscita e di manodopera sono a carico della Struttura Organizzativa fino a un massimo di 200,00 euro per Sinistro.",
+   "prov": [
+    {
+     "page": 44,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Art. 1.13 Invio di un/una Colf",
+   "prov": [
+    {
+     "page": 44,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "article",
+    "number": "1.13"
+   }
+  },
+  {
+   "type": "heading",
+   "text": "Che cosa è assicurato",
+   "prov": [
+    {
+     "page": 44,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "In caso di incendio, Furto o tentato Furto, regolarmente denunciato alle autorità di pubblica sicurezza per cui i locali assicurati necessitano di un intervento di pulizia e riordino per ripristinare le normali condizioni abitative, la Struttura Organizzativa invia un/una colf convenzionato/a.",
+   "prov": [
+    {
+     "page": 44,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Ci sono limiti di copertura",
+   "prov": [
+    {
+     "page": 44,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "Il costo è a carico della Struttura Organizzativa per un massimo di 12 ore di intervento da utilizzare in massimo 3 giorni.",
+   "prov": [
+    {
+     "page": 44,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Art. 1.14 Invio di un termoidraulico",
+   "prov": [
+    {
+     "page": 44,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "article",
+    "number": "1.14"
+   }
+  },
+  {
+   "type": "heading",
+   "text": "Che cosa è assicurato",
+   "prov": [
+    {
+     "page": 44,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "In caso di blocco della caldaia, dello scaldabagno o del boiler, la Struttura Organizzativa invia un termoidraulico nelle 24 ore successive alla segnalazione (esclusi sabato, domenica o festivi) per ripristinare il funzionamento della caldaia, dello scaldabagno a gas o del boiler per problematiche a monte o a valle dello stesso.",
+   "prov": [
+    {
+     "page": 44,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "La Prestazione opera dal lunedì al venerdì, esclusi i giorni festivi infrasettimanali.",
+   "prov": [
+    {
+     "page": 44,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Ci sono limiti di copertura",
+   "prov": [
+    {
+     "page": 44,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "I costi di uscita e di manodopera necessari per la riparazione sono a carico della Struttura Organizzativa fino a un massimo di 500,00 euro per Sinistro.",
+   "prov": [
+    {
+     "page": 44,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "I costi del materiale necessario alla riparazione sono a carico dell’Assicurato.",
+   "prov": [
+    {
+     "page": 44,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Art. 1.15 Invio di un tapparellista",
+   "prov": [
+    {
+     "page": 44,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "article",
+    "number": "1.15"
+   }
+  },
+  {
+   "type": "heading",
+   "text": "Che cosa è assicurato",
+   "prov": [
+    {
+     "page": 44,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "In caso di rottura o guasto del sistema di avvolgimento delle cinghie, la Struttura Organizzativa invia un tapparellista nelle 24 ore successive alla richiesta (esclusi sabato, domenica o festivi). La Prestazione opera dal lunedì al venerdì, esclusi i giorni festivi infrasettimanali.",
+   "prov": [
+    {
+     "page": 44,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Ci sono limiti di copertura",
+   "prov": [
+    {
+     "page": 44,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "I costi di uscita e di manodopera necessari per la riparazione sono a carico della Struttura Organizzativa fino a un massimo di 500,00 euro per Sinistro.",
+   "prov": [
+    {
+     "page": 44,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "I costi del materiale necessario alla riparazione sono a carico dell’Assicurato.",
+   "prov": [
+    {
+     "page": 44,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Che cosa NON è assicurato?",
+   "prov": [
+    {
+     "page": 44,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "heading",
+   "text": "Art. 2.1 Esclusioni",
+   "prov": [
+    {
+     "page": 44,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "article",
+    "number": "2.1"
+   }
+  },
+  {
+   "type": "text",
+   "text": "Le Prestazioni non sono previste per gli eventi accaduti:",
+   "prov": [
+    {
+     "page": 44,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "a) in occasione di terremoti, eruzioni vulcaniche, alluvioni, maremoti e in occasione di tutti quei fenomeni atmosferici con caratteristiche di calamità naturali;",
+   "prov": [
+    {
+     "page": 44,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "b) in occasione di atti di guerra, atti di terrorismo, invasione, occupazione militare, insurrezione, tumulto popolare, scioperi, sommosse;",
+   "prov": [
+    {
+     "page": 44,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "c) in occasione di esplosioni o di emanazione di calore o di radiazioni provenienti da trasmutazioni del nucleo dell’atomo, o in occasione di radiazioni provocate dall’accelerazione artificiale di particelle atomiche;",
+   "prov": [
+    {
+     "page": 44,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "d) per dolo dell’Assicurato;",
+   "prov": [
+    {
+     "page": 44,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Che cosa è assicurato",
+   "prov": [
+    {
+     "page": 64,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "A integrazione della Garanzia Alluvione, Inondazione e nell’ambito delle relative somme assicurate, Generali Italia indennizza anche i Danni materiali e diretti alle cose assicurate causati da Allagamento e Bombe d’acqua.",
+   "prov": [
+    {
+     "page": 64,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Che cosa NON è assicurato",
+   "prov": [
+    {
+     "page": 64,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "Sono esclusi i danni causati da:",
+   "prov": [
+    {
+     "page": 64,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "a. mareggiate, marea, maremoto, penetrazione di acqua marina;",
+   "prov": [
+    {
+     "page": 64,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "b. lesioni provocate al tetto, alle pareti o ai Serramenti dal vento o dalla grandine;",
+   "prov": [
+    {
+     "page": 64,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "c. fuoriuscita d’acqua da impianti automatici di estinzione;",
+   "prov": [
+    {
+     "page": 64,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "d. gelo, disgelo, umidità anche di risalita, stillicidio, trasudamento, infiltrazioni, anche se conseguenti a evento coperto dalla presente Garanzia.",
+   "prov": [
+    {
+     "page": 64,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "Sono inoltre esclusi i danni:",
+   "prov": [
+    {
+     "page": 64,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "e. di franamento, cedimento o smottamento del terreno;",
+   "prov": [
+    {
+     "page": 64,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "f. coperti dalla Garanzia Alluvione, Inondazione.",
+   "prov": [
+    {
+     "page": 64,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Ci sono limiti di copertura",
+   "prov": [
+    {
+     "page": 64,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "Per ogni Sinistro, l’Indennizzo è pagato:",
+   "prov": [
+    {
+     "page": 64,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "• con applicazione dello Scoperto e del minimo di Scoperto",
+   "prov": [
+    {
+     "page": 64,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "• col limite massimo di Indennizzo per annualità assicurativa",
+   "prov": [
+    {
+     "page": 64,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "indicati nella specifica sezione di Polizza per ciascuna Partita assicurata.",
+   "prov": [
+    {
+     "page": 64,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "Per i danni ai locali interrati e seminterrati e, se assicurate, alle cose in essi contenute, il massimo di Indennizzo per annualità assicurativa è pari al 25% delle somme indicate in Polizza con il limite di 25.000,00 euro per ciascuna Partita.",
+   "prov": [
+    {
+     "page": 64,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "IMPIANTI (SEZIONE ACCESSORIA)",
+   "prov": [
+    {
+     "page": 64,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "Per attivare la sezione accessoria Impianti è necessario attivare almeno la Garanzia Fenomeni elettrici o la Garanzia Acqua condotta.",
+   "prov": [
+    {
+     "page": 64,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "IMPIANTO ELETTRICO",
+   "prov": [
+    {
+     "page": 64,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "heading",
+   "text": "Art. 2.19 Fenomeni elettrici",
+   "prov": [
+    {
+     "page": 64,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "article",
+    "number": "2.19"
+   }
+  },
+  {
+   "type": "heading",
+   "text": "Che cosa è assicurato",
+   "prov": [
+    {
+     "page": 64,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "Generali Italia indennizza i Danni materiali e diretti causati alle cose assicurate da scariche, correnti o altri fenomeni elettrici, qualunque sia la causa che li ha provocati, compresa l’azione del fulmine e dell’elettricità atmosferica.",
+   "prov": [
+    {
+     "page": 64,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "In caso di danno indennizzabile, se l’Assicurato ricorre alla Riparazione diretta effettuata dal provider/tecnico incaricato (Indennizzo in forma specifica), la Franchigia, limitatamente alla sola parte di danno riparato:",
+   "prov": [
+    {
+     "page": 64,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "- non è applicata se non supera 300,00 euro;",
+   "prov": [
+    {
+     "page": 64,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "- resta a carico dell’Assicurato per la parte eccedente 300,00 euro",
+   "prov": [
+    {
+     "page": 64,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Come opera la copertura",
+   "prov": [
+    {
+     "page": 64,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "La Garanzia è prestata nella forma Primo Rischio Assoluto.",
+   "prov": [
+    {
+     "page": 64,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Che cosa NON è assicurato",
+   "prov": [
+    {
+     "page": 64,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "Sono esclusi i danni causati da:",
+   "prov": [
+    {
+     "page": 64,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "- usura o manomissione degli apparecchi mobili elettrici, audio e audiovisivi;",
+   "prov": [
+    {
+     "page": 64,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "- corrosione elettrolitica (corrente galvanica).",
+   "prov": [
+    {
+     "page": 64,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Ci sono limiti di copertura",
+   "prov": [
+    {
+     "page": 64,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "L’Indennizzo è pagato:",
+   "prov": [
+    {
+     "page": 64,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "- con applicazione, per ogni Sinistro, della Franchigia indicata nella specifica sezione di Polizza (se prevista);",
+   "prov": [
+    {
+     "page": 64,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "- fino al massimo per annualità assicurativa indicato nella specifica sezione di Polizza e comunque fino a un massimo di:",
+   "prov": [
+    {
+     "page": 64,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "• 3.000,00 euro per i danni ai computer e agli strumenti multimediali elettronici portatili sotto carica;",
+   "prov": [
+    {
+     "page": 64,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "Sono esclusi:",
+   "prov": [
+    {
+     "page": 66,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "- i danni che derivano da rigurgito o traboccamento della rete fognaria pubblica;",
+   "prov": [
+    {
+     "page": 66,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "- i danni che derivano da rigurgito e traboccamento della rete fognaria privata se provocati dal rigurgito o dal traboccamento della rete fognaria pubblica;",
+   "prov": [
+    {
+     "page": 66,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "- le spese di demolizione e ripristino di parti del fabbricato e di impianti, sostenute per ricercare ed eliminare l’otturazione che ha dato origine allo spargimento di acqua.",
+   "prov": [
+    {
+     "page": 66,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Ci sono limiti di copertura",
+   "prov": [
+    {
+     "page": 66,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "Per ogni Sinistro, l’Indennizzo è pagato con applicazione della Franchigia indicata nella specifica sezione di Polizza.",
+   "prov": [
+    {
+     "page": 66,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Art. 2.22 Spese di ricerca e riparazione acqua condotta",
+   "prov": [
+    {
+     "page": 66,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "article",
+    "number": "2.22"
+   }
+  },
+  {
+   "type": "heading",
+   "text": "Che cosa è assicurato",
+   "prov": [
+    {
+     "page": 66,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "In caso di Danni materiali e diretti all’immobile assicurato, indennizzabili in base alle Garanzie Acqua condotta o Traboccamento d’acqua da otturazione e rigurgito delle fognature, Generali Italia, rimborsa:",
+   "prov": [
+    {
+     "page": 66,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "a. le spese sostenute per riparare o sostituire le tubature (e relativi raccordi) la cui rottura o otturazione ha dato origine alla fuoriuscita d’acqua condotta",
+   "prov": [
+    {
+     "page": 66,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "Per le tubature e le condutture di raccolta e deflusso dell’acqua piovana la Garanzia opera solo se sono interne o murate al fabbricato.",
+   "prov": [
+    {
+     "page": 66,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "Sono inoltre rimborsate anche in assenza di Danni materiali e diretti alle cose assicurate:",
+   "prov": [
+    {
+     "page": 66,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "b. le spese sostenute per riparare o sostituire le tubature (e relativi raccordi) degli impianti idrici, igienico-sanitari, di riscaldamento o di condizionamento al servizio dell’immobile assicurato, la cui rottura o otturazione ha dato origine alla fuoriuscita di acqua condotta",
+   "prov": [
+    {
+     "page": 66,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "c. le spese strettamente connesse e necessarie alla ricerca del danno che ha provocato la fuoriuscita d’acqua condotta",
+   "prov": [
+    {
+     "page": 66,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "d. le spese sostenute per la demolizione e il ripristino di parti dell’immobile conseguenti all’attività di ricerca e riparazione del guasto",
+   "prov": [
+    {
+     "page": 66,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "In caso di danno indennizzabile, se l’Assicurato ricorre alla Riparazione diretta effettuata dal provider/tecnico incaricato (Indennizzo in forma specifica), la Franchigia, limitatamente alla sola parte di danno riparato:",
+   "prov": [
+    {
+     "page": 66,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "• non è applicata se non supera 200,00 euro;",
+   "prov": [
+    {
+     "page": 66,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "• resta a carico dell’Assicurato per la parte eccedente 200,00 euro.",
+   "prov": [
+    {
+     "page": 66,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Che cosa NON è assicurato",
+   "prov": [
+    {
+     "page": 66,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "Sono escluse le spese che derivano da:",
+   "prov": [
+    {
+     "page": 66,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "- otturazione o rigurgito delle fognature infiltrazione di acqua piovana;",
+   "prov": [
+    {
+     "page": 66,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "- gelo, nel caso di Abitazione secondaria dell’Assicurato;",
+   "prov": [
+    {
+     "page": 66,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "- gelo a tubazioni o condutture interrate o installate all'esterno del fabbricato;",
+   "prov": [
+    {
+     "page": 66,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "- rottura delle tubazioni interrate che non provoca Danni materiali e diretti all'immobile assicurato.",
+   "prov": [
+    {
+     "page": 66,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Ci sono limiti di copertura",
+   "prov": [
+    {
+     "page": 66,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "L’Indennizzo è pagato:",
+   "prov": [
+    {
+     "page": 66,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "- per quanto previsto alle lettere a, c, d, in presenza di Danni materiali e diretti all’immobile assicurato:",
+   "prov": [
+    {
+     "page": 66,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "o con applicazione, per ogni Sinistro, della Franchigia (se prevista),",
+   "prov": [
+    {
+     "page": 66,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "o fino al limite di Indennizzo per annualità assicurativa,",
+   "prov": [
+    {
+     "page": 66,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "indicati nella specifica sezione di Polizza.",
+   "prov": [
+    {
+     "page": 66,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "- per quanto previsto alle lettere b,c,d, in assenza di Danni materiali e diretti all'immobile assicurato:",
+   "prov": [
+    {
+     "page": 66,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "o con applicazione di una Franchigia di 500,00 euro per Sinistro,",
+   "prov": [
+    {
+     "page": 66,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "o fino al massimo di 2.000,00 euro per annualità assicurativa.",
+   "prov": [
+    {
+     "page": 66,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Art. 2.23 Spese di ricerca e riparazione tubature interrate",
+   "prov": [
+    {
+     "page": 66,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "article",
+    "number": "2.23"
+   }
+  },
+  {
+   "type": "heading",
+   "text": "Che cosa è assicurato",
+   "prov": [
+    {
+     "page": 66,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "A integrazione di quanto previsto alla Garanzia Spese ricerca e riparazione acqua condotta, in caso di rottura o otturazione di tubature interrate, Generali Italia, rimborsa:",
+   "prov": [
+    {
+     "page": 66,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "a. le spese sostenute per riparare o sostituire le tubature interrate (e relativi raccordi) la cui rottura od otturazione ha dato origine alla fuoriuscita d’acqua condotta;",
+   "prov": [
+    {
+     "page": 66,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "Sono esclusi:",
+   "prov": [
+    {
+     "page": 74,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "• i danni indiretti quali i profitti sperati, i danni del mancato godimento o uso o di altri eventuali pregiudizi;",
+   "prov": [
+    {
+     "page": 74,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "• i danni a tutti gli accessori mobili o immobili connessi all’impianto (per esempio, inverter, batterie, centralina, apparecchiature di controllo e rilevazione) se posti all’aperto o nei vani di uso comune.",
+   "prov": [
+    {
+     "page": 74,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Ci sono limiti di copertura",
+   "prov": [
+    {
+     "page": 74,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "Per ogni Sinistro, l’Indennizzo è pagato:",
+   "prov": [
+    {
+     "page": 74,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "- con applicazione di uno Scoperto del 10% con il minimo di 500,00 euro;",
+   "prov": [
+    {
+     "page": 74,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "- fino alla relativa somma assicurata indicata nella specifica sezione di Polizza.",
+   "prov": [
+    {
+     "page": 74,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "CASA DI LUSSO",
+   "prov": [
+    {
+     "page": 74,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "heading",
+   "text": "Art. 3.5 Autovetture e moto storiche",
+   "prov": [
+    {
+     "page": 74,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "article",
+    "number": "3.5"
+   }
+  },
+  {
+   "type": "heading",
+   "text": "Che cosa è assicurato",
+   "prov": [
+    {
+     "page": 74,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "Generali Italia indennizza i Danni materiali e diretti subiti dalle autovetture, moto storiche o d’epoca di proprietà del Contraente/Assicurato causati da:",
+   "prov": [
+    {
+     "page": 74,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "- Incendio;",
+   "prov": [
+    {
+     "page": 74,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "- esplosione del carburante destinato al funzionamento del motore e scoppio del serbatoio o dell’impianto di alimentazione.",
+   "prov": [
+    {
+     "page": 74,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "La Garanzia opera solo durante il periodo di ricovero o custodia (rischio statico) all’interno dei locali dell’abitazione assicurata e relative Dipendenze o Pertinenze.",
+   "prov": [
+    {
+     "page": 74,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Come opera la copertura",
+   "prov": [
+    {
+     "page": 74,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "La Garanzia è prestata nella forma Valore intero.",
+   "prov": [
+    {
+     "page": 74,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Che cosa NON è assicurato",
+   "prov": [
+    {
+     "page": 74,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "Sono esclusi i danni:",
+   "prov": [
+    {
+     "page": 74,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "a. ai veicoli che non presentano i requisiti di storicità e di autenticità riferiti al telaio, alla carrozzeria e alle parti meccaniche più importanti;",
+   "prov": [
+    {
+     "page": 74,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "b. ai veicoli già assicurati per la copertura incendio con apposita Polizza R.C. auto;",
+   "prov": [
+    {
+     "page": 74,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "c. alle autovetture e ai motocicli durante la circolazione o quando si trovano al di fuori dei locali del Contraente;",
+   "prov": [
+    {
+     "page": 74,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "d. causati da bruciature non seguite da Incendio;",
+   "prov": [
+    {
+     "page": 74,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "e. agli impianti elettrici dovuti a fenomeno elettrico comunque manifestatos;i",
+   "prov": [
+    {
+     "page": 74,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "f. ad apparecchiature audio-fono-visive, non saldamente fissate all'interno del veicolo; accessori e pezzi di ricambio non incorporati nel veicolo, salvo la ruota di scorta e la borsa attrezzi di normale dotazione; dischi, nastri, bagagli, merci e ogni altro indumento od oggetto che si trova a bordo del veicolo.",
+   "prov": [
+    {
+     "page": 74,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Ci sono limiti di copertura",
+   "prov": [
+    {
+     "page": 74,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "L’Indennizzo è pagato fino alla relativa somma assicurata indicata nella specifica sezione di Polizza per annualità assicurativa.",
+   "prov": [
+    {
+     "page": 74,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Art. 3.6 Crollo e/o collasso strutturale dell'immobile",
+   "prov": [
+    {
+     "page": 74,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "article",
+    "number": "3.6"
+   }
+  },
+  {
+   "type": "heading",
+   "text": "Che cosa è assicurato",
+   "prov": [
+    {
+     "page": 74,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "Generali Italia indennizza i Danni materiali e diretti causati alle cose assicurate da crollo e/o Rovina totale o parziale, a causa di cedimento delle fondazioni o collasso delle strutture del fabbricato stesso.",
+   "prov": [
+    {
+     "page": 74,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Che cosa NON è assicurato",
+   "prov": [
+    {
+     "page": 74,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "Sono esclusi i danni causati da o conseguenti a:",
+   "prov": [
+    {
+     "page": 74,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "- errori di progettazione o di calcolo, errore nei disegni costruttivi, difetto di costruzione, vizio/difetto di materiale o sovraccarico delle strutture portanti;",
+   "prov": [
+    {
+     "page": 74,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "- danni causati da lavori non eseguiti a regola d’arte o da modifiche dei fabbricati assicurati intervenute dopo il collaudo definitivo o successivi collaudi;",
+   "prov": [
+    {
+     "page": 74,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "- interventi di manutenzione ordinaria e straordinaria;",
+   "prov": [
+    {
+     "page": 74,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "- mancata o insufficiente manutenzione;",
+   "prov": [
+    {
+     "page": 74,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "- Terremoto, maremoto, Inondazioni, Alluvioni, valanghe, slavine, eruzioni vulcaniche, bradisismo, cedimento o franamento del terreno;",
+   "prov": [
+    {
+     "page": 74,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "- trombe d’aria, uragani, bufere, tempeste, e altri eventi atmosferici;",
+   "prov": [
+    {
+     "page": 74,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ ]
+}

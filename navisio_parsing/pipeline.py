@@ -19,8 +19,8 @@ from pathlib import Path
 from .checks import page_coverage
 from .config import load_config
 from .models import Document
-from .parsers import PARSERS, page_texts, parse_pymupdf
-from .rules import RuleNormalizer, _key
+from .parsers import PARSERS, page_texts, parse_pymupdf, text_from_layer
+from .rules import RuleNormalizer
 from .slm import SLMConfig, SLMNormalizer, merge_flagged
 
 MODES = ("rules", "slm", "hybrid")
@@ -40,12 +40,19 @@ def run(source: str | Path, parser: str = "pymupdf", mode: str = "rules",
     timings = {}
 
     t = time.perf_counter()
-    doc = PARSERS[parser](source)
+    extract = {"min_text_share": cfg.get("pymupdf", {}).get("min_text_share", 0.0)}
+    opts = extract if parser == "pymupdf" else {"ocr": cfg.get("docling", {}).get("ocr", True)}
+    doc = PARSERS[parser](source, **opts)
+    n_layer = 0
+    if parser != "pymupdf" and pdf and cfg.get("docling", {}).get("text_from_layer", True):
+        doc, n_layer = text_from_layer(doc, pdf, extract["min_text_share"])
     timings["parse_s"] = time.perf_counter() - t
     n_raw = len(doc.blocks)
 
-    raw_doc = parse_pymupdf(pdf, find_tables=False) if (pdf and parser != "pymupdf") else None
+    raw_doc = parse_pymupdf(pdf, find_tables=False, **extract) if (pdf and parser != "pymupdf") else None
     rules = RuleNormalizer(cfg)
+    if n_layer:
+        rules.report["text_from_layer"] = n_layer
     slm = None
     if mode in ("slm", "hybrid"):
         slm = SLMNormalizer(slm_cfg or SLMConfig(), client=slm_client)
@@ -57,15 +64,18 @@ def run(source: str | Path, parser: str = "pymupdf", mode: str = "rules",
         blocks = rules.pre_slm(doc, raw_doc)
         thr = cfg["hybrid"]["confidence_threshold"]
         uncertain = {b.id for b in blocks if b.confidence < thr}
-        blocks = slm.run(blocks, doc.pages, only_ids=uncertain, rewrite_text=False)
-        rules.removed_margin_keys |= {_key(b.text) for b in slm.dropped}
+        # the SLM may only remove what the rules flagged as an uncertain header/footer; its drops are then
+        # applied to the same text elsewhere (second rules pass) before the merges
+        margin_ids = {b.id for b in blocks if "margin_candidate" in b.flags}
+        blocks = slm.run(blocks, doc.pages, only_ids=uncertain, rewrite_text=False, droppable=margin_ids)
+        blocks = rules.propagate_drops(blocks, slm.dropped, doc.pages)
         blocks = rules.post_slm(blocks)
     else:  # slm only: parser-level fixes, then the SLM does the normalisation
         blocks = rules.recover_missing_text(doc.blocks, raw_doc, doc.pages)
         blocks = rules.definitions(blocks, doc.pages, margins_removed=False)
         blocks = rules.reading_order(blocks, doc.pages, doc.parser)
         blocks = slm.run(blocks, doc.pages, rewrite_text=True)
-        rules.removed_margin_keys |= {_key(b.text) for b in slm.dropped}
+        blocks = rules.propagate_drops(blocks, slm.dropped, doc.pages)
         blocks = merge_flagged(blocks)
         blocks = rules.values(rules.merge_tables(blocks))
     timings["normalise_s"] = time.perf_counter() - t
@@ -82,7 +92,7 @@ def run(source: str | Path, parser: str = "pymupdf", mode: str = "rules",
     }
     if slm:
         base = dict.fromkeys(["calls", "retries", "invalid_json", "schema_invalid", "failed_windows",
-                              "missing_ids", "text_rejected", "term_rejected", "blocks_sent", "blocks_dropped",
+                              "missing_ids", "text_rejected", "term_rejected", "truncated", "drop_ignored", "blocks_sent", "blocks_dropped",
                               "tokens_in", "tokens_out", "latency_s"], 0)
         base.update(slm.stats)
         report["slm"] = {"model": slm.cfg.model, "constrained": slm.cfg.constrained,

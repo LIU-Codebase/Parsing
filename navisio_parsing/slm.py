@@ -47,6 +47,28 @@ Return only JSON: {{"blocks": [ ... ]}}"""
 TEXT_RULE = """- text: the block text with line-break hyphenation and extra whitespace fixed.
   NEVER change, add, remove or reorder words, numbers or punctuation."""
 
+# The same instructions in Italian (a faithful translation: only the language changes). The JSON keys stay in English.
+SYSTEM_PROMPT_IT = """Normalizzi blocchi di testo estratti da PDF assicurativi italiani.
+Ricevi i blocchi in ordine di lettura. I blocchi con "edit": false servono solo come contesto.
+Per OGNI blocco con "edit": true restituisci esattamente un oggetto con:
+- id: l'id del blocco
+- type: uno tra {types}
+- drop: true solo per intestazioni correnti, piè di pagina, numeri di pagina e boilerplate
+  ripetuto su molte pagine; altrimenti false
+- heading_marker: "section" (Sezione, Capitolo, Parte), "article" (Art., Articolo),
+  "clause" (comma numerato come 4.1), "other" (qualsiasi altro titolo) oppure "none"
+- heading_number: il numero esattamente come scritto (es. "4", "II", "4.1") oppure "none"
+- continues_previous: true se il blocco continua la frase del blocco precedente
+  per un salto di pagina o di colonna
+- term: per una voce di glossario (type "definition") il termine definito, copiato esattamente dal testo del blocco o dal suo campo "term"; altrimenti "none"
+{text_rule}
+Rispondi solo con JSON: {{"blocks": [ ... ]}}"""
+
+TEXT_RULE_IT = """- text: il testo del blocco con la sillabazione a fine riga e gli spazi corretti.
+  NON cambiare, aggiungere, togliere o riordinare MAI parole, numeri o punteggiatura."""
+
+PROMPTS = {"en": (SYSTEM_PROMPT, TEXT_RULE), "it": (SYSTEM_PROMPT_IT, TEXT_RULE_IT)}
+
 
 @dataclass
 class SLMConfig:
@@ -59,6 +81,11 @@ class SLMConfig:
     temperature: float = 0.0
     max_chars_per_call: int = 6000               # window size: long documents are split
     max_blocks_per_call: int = 40
+    api: str = "auto"                            # "openai" (any OpenAI-compatible server), "nuextract" (Ollama, native
+                                                 # roles) or "auto": nuextract when the model name says so
+    prompt_lang: str = "en"                      # language of the instructions: "en" or "it" (the texts are Italian)
+    max_tokens_base: int = 150                   # output budget of a call: base + per block (+ text if rewriting);
+    max_tokens_per_block: int = 90               # it stops a model that loops; 0 = no limit
     context_chars: int = 300                     # text shown for context-only blocks
     fidelity_min_ratio: float = 98.0             # below this the SLM text is rejected
     price_in_per_1k: float = 0.0                 # optional, to estimate cost
@@ -80,7 +107,8 @@ def build_schema(ids: list[str], rewrite_text: bool) -> dict:
     item = {"type": "object", "properties": props,
             "required": list(props), "additionalProperties": False}
     return {"type": "object",
-            "properties": {"blocks": {"type": "array", "items": item}},
+            "properties": {"blocks": {"type": "array", "items": item,
+                                      "minItems": len(ids), "maxItems": len(ids)}},   # one object per block: no endless arrays
             "required": ["blocks"], "additionalProperties": False}
 
 
@@ -94,8 +122,13 @@ class SLMNormalizer:
     def __init__(self, cfg: SLMConfig, client=None):
         self.cfg = cfg
         if client is None:
-            from openai import OpenAI
-            client = OpenAI(base_url=cfg.base_url, api_key=cfg.api_key)
+            api = cfg.api if cfg.api != "auto" else ("nuextract" if "nuextract" in cfg.model.lower() else "openai")
+            if api == "nuextract":
+                from .nuextract import NuExtractClient
+                client = NuExtractClient(cfg.base_url)
+            else:
+                from openai import OpenAI
+                client = OpenAI(base_url=cfg.base_url, api_key=cfg.api_key)
         self.client = client
         self.stats: Counter = Counter()
         self.dropped: list[Block] = []
@@ -117,8 +150,10 @@ class SLMNormalizer:
         if win:
             yield win
 
-    def _call(self, messages, schema):
+    def _call(self, messages, schema, max_tokens: int | None = None):
         kwargs = dict(model=self.cfg.model, messages=messages, temperature=self.cfg.temperature)
+        if max_tokens:
+            kwargs["max_tokens"] = max_tokens
         if self.cfg.constrained:
             if self.cfg.constrained_style == "guided_json":
                 kwargs["extra_body"] = {"guided_json": schema}
@@ -129,18 +164,30 @@ class SLMNormalizer:
         resp = self.client.chat.completions.create(**kwargs)
         self.stats["latency_s"] += time.perf_counter() - t
         self.stats["calls"] += 1
+        if getattr(resp.choices[0], "finish_reason", None) == "length":   # cut by the budget: the JSON is broken
+            self.stats["truncated"] += 1
         usage = getattr(resp, "usage", None)
         if usage:
             self.stats["tokens_in"] += usage.prompt_tokens or 0
             self.stats["tokens_out"] += usage.completion_tokens or 0
         return resp.choices[0].message.content or ""
 
+    def _budget(self, items, rewrite_text: bool) -> int | None:
+        """Output tokens a window may need: one object per block, plus its text when the SLM rewrites it."""
+        if not self.cfg.max_tokens_per_block:
+            return None
+        edit = [i for i in items if i["edit"]]
+        text = sum(len(i["text"]) for i in edit) // 2 if rewrite_text else 0     # ~2 characters per token, with margin
+        return self.cfg.max_tokens_base + self.cfg.max_tokens_per_block * len(edit) + text
+
     def _ask(self, items, schema, rewrite_text):
-        system = SYSTEM_PROMPT.format(types=", ".join(SLM_TYPES), text_rule=TEXT_RULE if rewrite_text else "")
+        template, text_rule = PROMPTS[self.cfg.prompt_lang]
+        system = template.format(types=", ".join(SLM_TYPES), text_rule=text_rule if rewrite_text else "")
         messages = [{"role": "system", "content": system},
                     {"role": "user", "content": json.dumps({"blocks": items}, ensure_ascii=False)}]
+        max_tokens = self._budget(items, rewrite_text)
         for attempt in range(self.cfg.max_retries + 1):
-            raw = self._call(messages, schema)
+            raw = self._call(messages, schema, max_tokens)
             try:
                 m = re.search(r"\{.*\}", raw, re.S)
                 data = json.loads(m.group(0) if m else raw)
@@ -161,7 +208,9 @@ class SLMNormalizer:
 
     # ------------------------------------------------------------------ #
     def run(self, blocks: list[Block], pages, only_ids: set[str] | None = None,
-            rewrite_text: bool = False) -> list[Block]:
+            rewrite_text: bool = False, droppable: set[str] | None = None) -> list[Block]:
+        """droppable: ids the SLM may remove (None = any block it sees). For the others its "drop" is
+        ignored and counted in `drop_ignored`: a model must not be able to delete body text or titles."""
         targets = {b.id for b in blocks if b.text and b.type not in ("table", "figure")}
         if only_ids is not None:
             targets &= only_ids
@@ -198,8 +247,10 @@ class SLMNormalizer:
                 got.add(b.id)
                 b.source = "slm"
                 if o["drop"]:
-                    drop.add(b.id)
-                    continue
+                    if droppable is None or b.id in droppable:
+                        drop.add(b.id)
+                        continue
+                    self.stats["drop_ignored"] += 1
                 b.type = o["type"]
                 if o["heading_marker"] != "none":
                     b.type = "heading"

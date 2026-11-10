@@ -6,3 +6,4 @@ openai>=1.40        # client for any OpenAI-compatible SLM server (vLLM, llama.c
 # optional
 docling>=2.0        # to parse PDFs with Docling (or just docling-core to read Docling JSON)
 reportlab>=4.0      # only to rebuild the synthetic sample in tests/
+openpyxl>=3.1      # only for silver/make_review_sheet.py (human review sheet)
