@@ -49,3 +49,24 @@
 - **key_value**: Granite separa male etichetta e contenuto (0,08–0,15).
 - example e formula sono solo 5 casi nel gold (Generali): il valore 1,0 dice che il caso è risolto, non che la
   regola è generale.
+
+## Coppie di parser: perché non le abbiamo costruite (11/11/2026)
+
+Misura offline sugli output salvati, con Docling come primario:
+
+| Combinazione | Tipi | Titoli F1 |
+|---|---|---|
+| Docling da solo | 0,926 | 0,824 |
+| + Granite, titolo se lo dice almeno uno | 0,925 | 0,823 |
+| + Granite, titolo solo se concordano | 0,922 | 0,781 |
+| + Granite, oracolo (sceglie sempre il tipo giusto tra i due) | 0,948 | 0,868 |
+| + PyMuPDF, titolo se lo dice almeno uno | 0,921 | 0,809 |
+| + PyMuPDF, oracolo | 0,934 | 0,846 |
+
+Ripiego per pagina sulla segmentazione (Blocchi F1 medio per pagina): Docling 0,872; scegliendo con un oracolo la
+pagina migliore tra Docling e Granite 0,889, tra Docling e PyMuPDF 0,892.
+
+Il voto semplice non migliora nulla e il tetto teorico è di circa +0,02 sui tipi e sui blocchi e +0,04 sui titoli,
+irraggiungibile senza sapere quale parser ha ragione; con Granite costa 19 volte il tempo di Docling. L'unica
+combinazione che dà un guadagno vero è già nella pipeline: struttura da un parser e testo dallo strato del PDF
+(`text_from_layer`), che ha portato le definizioni di Allianz da 0 a 0,98 e il verbatim di Granite da 0,89 a 1,00.

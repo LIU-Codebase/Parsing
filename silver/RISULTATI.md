@@ -26,7 +26,7 @@ Hybrid = Llama 3.1 8B su Ollama per i blocchi con confidenza < 0.8. Media sempli
 
 Tre forme di glossario in più (tabella termine | definizione, termine sulla prima riga, termine sopra la
 definizione), accettate solo se i termini sono in ordine alfabetico (vedi README, "Definitions").
-Output in `out/gloss/`.
+Gli output aggiornati di ogni sistema sono in `out/bench/` (`tools/benchmark.py`).
 
 | Sistema | Block F1 | Tipo | Titoli F1 | Definizioni F1 | Testo simile |
 |---|---|---|---|---|---|

@@ -49,7 +49,7 @@ caso (seme 42) e una pagina di glossario.
 # dalle specifiche silver/specs/<doc>/p<N>.json al file silver/gold/<doc>.json
 .venv/bin/python silver/silver_tools.py build zurich_salute
 # confronto di tutti i sistemi con il silver standard
-PYTHONPATH=. .venv/bin/python silver/eval_silver.py
+PYTHONPATH=. .venv/bin/python tools/benchmark.py
 ```
 
 ## Revisione umana consigliata

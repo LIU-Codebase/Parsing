@@ -76,6 +76,8 @@ Tre strategie di fusione, da provare per ogni coppia ordinata (primario, seconda
 | **B. Voto** | blocchi su cui i due concordano (tipo e confini) a confidenza alta; i disaccordi vanno all'SLM o alla revisione umana | triage: oggi l'hybrid manda all'SLM blocchi scelti solo dalle regole |
 | **C. Ripiego per pagina** | il primario ovunque, il secondario sulle pagine dove il primario fallisce i controlli (testo conservato, verbatim) | Docling perde il 2,6% del testo su Allianz (KID), PyMuPDF perde l'80% sulle pp. 50–84 |
 
+**Esito (11/11/2026)**: le strategie B e C non valgono lo sforzo con i parser attuali: il voto non migliora nulla e anche un oracolo guadagna circa 0,02 (tabella in `benchmarks/NOTE.md`). Resta in uso solo la strategia A. Da rivalutare se un nuovo parser risultasse complementare a Docling.
+
 Valutazione: per ogni coppia e strategia, le metriche sul silver standard (blocchi, tipi, titoli, definizioni,
 ordine) e il costo (somma dei tempi; memoria GPU sommata se girano insieme, con il limite di 16 GB della
 RTX 5070 Ti). La prima prova sensata, già possibile con i parser che abbiamo, è **Docling primario + PyMuPDF**

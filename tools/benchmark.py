@@ -33,7 +33,7 @@ CARRIER = {"allianz_periodical4life": "allianz", "generali_immagina_adesso": "ge
 # (label, slug, parser, folder of saved conversions or None for the PDF, cost file, config overrides)
 SYSTEMS = [
     ("PyMuPDF + regole", "pymupdf", "pymupdf", None, "pymupdf", None),
-    ("Docling + regole", "docling", "docling", "out/products/docling_json", "docling", None),
+    ("Docling + regole", "docling", "docling", "out/docling/json", "docling", None),
     ("Granite-Docling, testo del modello + regole", "granite_raw", "granite", "out/granite/json", "granite",
      {"granite": {"text_from_layer": "off"}}),
     ("Granite-Docling, testo dal PDF + regole", "granite", "granite", "out/granite/json", "granite", None),
