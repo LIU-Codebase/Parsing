@@ -17,12 +17,6 @@ Tutte le pagine fanno parte del silver standard e sono scelte tra le più artico
 - glossari, uno dei quali in tabella con riquadro di esempi
 - elenchi a più livelli
 
-## Come è stato fatto
-
-Le pagine sono state annotate da **Claude**, guardando l'immagine di ogni pagina e prendendo il testo dal layer del PDF. **Non** sono stati guardati né il silver né l'output dei sistemi. Le convenzioni sono quelle di `silver/CONVENZIONI.md` (commit 99407ad), comprese le correzioni della revisione umana del 10/11.
-
-Il set **non è stato rivisto da una persona**. Va considerato una seconda annotazione indipendente, non un gold umano.
-
 ## Accordo con il silver
 
 Confronto fatto con `evaluate.py`, usando questo gold come riferimento e il silver come output, sulle stesse pagine:
