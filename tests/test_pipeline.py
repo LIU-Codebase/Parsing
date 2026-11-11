@@ -684,6 +684,101 @@ def test_pattern_entry_below_a_term_heading_is_that_terms_definition():
         ("SICAV", "Società di Investime")]
 
 
+def _structure(blocks, pages=None, raw=None):
+    rules = RuleNormalizer(load_config())
+    out = rules.structure(blocks, pages or {1: (595.0, 842.0), 2: (595.0, 842.0)}, raw)
+    return out, rules.report
+
+
+def test_structure_toc_entries_after_the_index_title_and_from_a_document_index_table():
+    blocks = [_blk(1, 1, [30, 40, 120, 70], "Indice"),
+              _blk(2, 1, [30, 90, 500, 100], "Glossario 4 di 46"),
+              _blk(3, 1, [30, 110, 500, 120], "Sezione 1 - Norme comuni 8 di 46"),
+              Block("t", "table", "", [Prov(2, [30, 50, 500, 90])], rows=[["Art. 1 Oggetto", "5"], ["Art. 2 Durata", "6"]],
+                    style={"document_index": True})]
+    out, rep = _structure(blocks)
+    assert [(b.type, b.text) for b in out] == [("text", "Indice"), ("toc_entry", "Glossario 4 di 46"),
+                                               ("toc_entry", "Sezione 1 - Norme comuni 8 di 46"),
+                                               ("toc_entry", "Art. 1 Oggetto 5"), ("toc_entry", "Art. 2 Durata 6")]
+    assert rep["toc_entries"] == 4
+
+
+def test_structure_form_fields_on_a_page_dense_with_labels_only():
+    labels = ["COGNOME E NOME", "CODICE FISCALE", "PARTITA IVA", "DATA DI NASCITA", "COMUNE DI NASCITA",
+              "PROV.", "INDIRIZZO", "CAP", "Estero (specificare) ________"]
+    form = [_blk(i, 1, [30, 50 + 20 * i, 200, 60 + 20 * i], t) for i, t in enumerate(labels)]
+    normal = [_blk(20 + i, 2, [30, 50 + 20 * i, 200, 60 + 20 * i], t) for i, t in enumerate(["PREMIO", "Il premio si paga in rate."])]
+    out, rep = _structure(form + normal)
+    assert [b.type for b in out] == ["form_field"] * 9 + ["text", "text"] and rep["form_pages"] == 1
+
+
+def test_structure_notice_formula_and_example_are_one_block_each():
+    """Generali "Valore intero": the explanation box is a notice with its text, then a formula, then the example
+    with its lines; all three are children of the definition."""
+    d = Block("d", "definition", "Forma di assicurazione che copre la totalità delle cose.", [Prov(1, [30, 80, 500, 100])],
+              term="Valore intero")
+    blocks = [_blk(1, 1, [30, 40, 500, 60], "Avvertenza: la modifica dei beneficiari deve essere comunicata."), d,
+              Block("n", "heading", "Come funziona la regola proporzionale?", [Prov(1, [30, 110, 300, 120])]),
+              _blk(2, 1, [30, 125, 500, 135], "In caso di Assicurazione parziale si applica la seguente formula:"),
+              _blk(3, 1, [30, 140, 500, 150], "Danno liquidabile = Danno accertato * (Somma assicurata/Valore)"),
+              _blk(4, 1, [30, 155, 120, 165], "ESEMPIO:"),
+              Block("l1", "list_item", "- Somma assicurata: 20.000,00 euro", [Prov(1, [30, 170, 500, 180])]),
+              _blk(5, 1, [30, 185, 500, 195], "DANNO ACCERTATO: 3.000,00 euro"),
+              Block("h", "heading", "Villa isolata", [Prov(1, [30, 210, 300, 220])])]
+    out, rep = _structure(blocks)
+    assert [b.type for b in out] == ["notice", "definition", "notice", "formula", "example", "heading"]
+    assert out[2].text == "Come funziona la regola proporzionale?\nIn caso di Assicurazione parziale si applica la seguente formula:"
+    assert out[4].text == "ESEMPIO:\n- Somma assicurata: 20.000,00 euro\nDANNO ACCERTATO: 3.000,00 euro"
+    assert [c.type for c in out[1].style["_children"]] == ["notice", "formula", "example"]
+
+
+def test_structure_key_value_grid_of_a_dip_box_but_not_a_two_column_page():
+    grid = [Block("k1", "heading", "Premio", [Prov(1, [40, 100, 150, 112])]),
+            _blk(1, 1, [190, 95, 560, 120], "Il premio si paga alla firma."),
+            Block("k2", "heading", "Rimborso", [Prov(1, [40, 200, 150, 212])]),
+            _blk(2, 1, [190, 195, 560, 215], "Il rimborso spetta in caso di recesso."),
+            Block("li", "list_item", "• entro 30 giorni", [Prov(1, [190, 218, 560, 228])])]
+    out, rep = _structure(grid)
+    assert [(b.type, b.key, b.text) for b in out] == [
+        ("key_value", "Premio", "Il premio si paga alla firma."),
+        ("key_value", "Rimborso", "Il rimborso spetta in caso di recesso."), ("list_item", None, "• entro 30 giorni")]
+    assert [c.id for c in out[1].style["_children"]] == ["li"] and rep["key_values"] == 2
+    two_col = [Block("h1", "heading", "SEZIONE A", [Prov(1, [40, 100, 150, 112])]),
+               _blk(3, 1, [40, 115, 280, 200], "Un paragrafo lungo nella colonna sinistra che continua per molte righe."),
+               Block("h2", "heading", "SEZIONE B", [Prov(1, [40, 210, 150, 222])]),
+               _blk(4, 1, [300, 100, 560, 220], "La colonna destra con il suo testo.")]
+    out, rep = _structure(two_col)
+    assert all(b.type != "key_value" for b in out) and not rep["key_values"]
+
+
+def test_structure_aliases_children_emphasis_and_section_path():
+    d1 = Block("d1", "definition", "il periodo iniziale:", [Prov(1, [30, 100, 500, 110])], term="Carenza - Termini di Carenza")
+    li = Block("li", "list_item", "- per le malattie;", [Prov(1, [30, 112, 500, 120])])
+    d2 = Block("d2", "definition", "la persona assicurata.", [Prov(1, [30, 130, 500, 140])], term="Assicurato (c.d. Insured)")
+    d3 = Block("d3", "definition", "contratto.", [Prov(1, [30, 150, 500, 160])], term="Commissioni (o di performance)")
+    sec = Block("s", "heading", "Sezione 4 Tutela", [Prov(1, [30, 200, 300, 210])], heading_hint={"marker": "section", "number": "4"})
+    cl = Block("c", "heading", "4.1 Oggetto", [Prov(1, [30, 220, 300, 230])], heading_hint={"marker": "clause", "number": "4.1"})
+    body = Block("b", "text", "Sono esclusi i danni causati da dolo dell'Assicurato o del Contraente.",
+                 [Prov(1, [30, 240, 500, 260])], style={"bold": True})
+    out, _ = _structure([d1, li, d2, d3, sec, cl, body])
+    assert out[0].aliases == ["Termini di Carenza"] and out[1].aliases == ["Insured"] and out[2].aliases == []
+    assert out[0].text == "il periodo iniziale:\n- per le malattie;"      # the list of an entry is part of it
+    assert all("_children" not in b.style for b in out)
+    assert "legal_emphasis" in body.flags
+    assert (sec.section_path, cl.section_path, body.section_path) == (None, "Sezione 4 Tutela", "Sezione 4 Tutela > 4.1 Oggetto")
+
+
+def test_evaluation_sees_structure_types_as_the_old_ones_when_the_gold_has_none():
+    from navisio_parsing.evaluate import legacy_view
+    doc = {"blocks": [{"type": "key_value", "key": "Premio", "text": "Si paga alla firma.", "prov": []},
+                      {"type": "toc_entry", "text": "Art. 1 5", "prov": []},
+                      {"type": "example", "text": "Esempio", "prov": []},
+                      {"type": "notice", "text": "Avvertenza: leggere.", "prov": []}]}
+    assert [(b["type"], b["text"]) for b in legacy_view(doc)["blocks"]] == [
+        ("heading", "Premio"), ("text", "Si paga alla firma."), ("list_item", "Art. 1 5"), ("heading", "Esempio"),
+        ("text", "Avvertenza: leggere.")]
+
+
 def test_carrier_check_accepts_the_template_and_every_carrier_and_catches_typos():
     import tempfile
     from navisio_parsing.carrier_check import check_carrier

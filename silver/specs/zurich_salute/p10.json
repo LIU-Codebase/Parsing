@@ -1,26 +1,106 @@
 [
-{"t":"heading","l":"52"},
-{"t":"definition","l":"2","term":"Accesso non autorizzato"},
-{"t":"definition","l":"3-4","term":"Arbitrato"},
-{"t":"definition","l":"5","term":"Assicurato/a"},
-{"t":"definition","l":"6","term":"Assicurazione"},
-{"t":"definition","l":"7-8","term":"Assistenza infermieristica"},
-{"t":"definition","l":"9","term":"Attacco Cyber"},
-{"t":"definition","l":"10-13","term":"Attacco DoS"},
-{"t":"definition","l":"14-17","term":"Carenza - Termini di Carenza"},
-{"t":"definition","l":"18-19","term":"Centro medico"},
-{"t":"definition","l":"20-22","term":"Chirurgia bariatrica"},
-{"t":"definition","l":"23-25","term":"Cloud"},
-{"t":"definition","l":"26","term":"Compagnia"},
-{"t":"definition","l":"27-29","term":"Contenuti digitali"},
-{"t":"definition","l":"30","term":"Contraente"},
-{"t":"definition","l":"31-32","term":"Convalescenza"},
-{"t":"definition","l":"33-38","term":"Cyberterrorismo"},
-{"t":"list_item","l":"39-40"},
-{"t":"list_item","l":"41"},
-{"t":"list_item","l":"42"},
-{"t":"definition","l":"43-44","term":"Cure mediche"},
-{"t":"definition","l":"45-48","term":"Danno extracontrattuale"},
-{"t":"definition","l":"49","term":"Dati elettronici"},
-{"t":"definition","l":"50-51","term":"Dati personali"}
+{
+"t": "heading",
+"l": "52"
+},
+{
+"t": "definition",
+"l": "2",
+"term": "Accesso non autorizzato"
+},
+{
+"t": "definition",
+"l": "3-4",
+"term": "Arbitrato"
+},
+{
+"t": "definition",
+"l": "5",
+"term": "Assicurato/a"
+},
+{
+"t": "definition",
+"l": "6",
+"term": "Assicurazione"
+},
+{
+"t": "definition",
+"l": "7-8",
+"term": "Assistenza infermieristica"
+},
+{
+"t": "definition",
+"l": "9",
+"term": "Attacco Cyber"
+},
+{
+"t": "definition",
+"l": "10-13",
+"term": "Attacco DoS"
+},
+{
+"t": "definition",
+"l": "14-17",
+"term": "Carenza - Termini di Carenza"
+},
+{
+"t": "definition",
+"l": "18-19",
+"term": "Centro medico"
+},
+{
+"t": "definition",
+"l": "20-22",
+"term": "Chirurgia bariatrica"
+},
+{
+"t": "definition",
+"l": "23-25",
+"term": "Cloud"
+},
+{
+"t": "definition",
+"l": "26",
+"term": "Compagnia"
+},
+{
+"t": "definition",
+"l": "27-29",
+"term": "Contenuti digitali"
+},
+{
+"t": "definition",
+"l": "30",
+"term": "Contraente"
+},
+{
+"t": "definition",
+"l": "31-32",
+"term": "Convalescenza"
+},
+{
+"t": "definition",
+"l": "33-42",
+"term": "Cyberterrorismo"
+},
+{
+"t": "definition",
+"l": "43-44",
+"term": "Cure mediche"
+},
+{
+"t": "definition",
+"l": "45-48",
+"term": "Danno extracontrattuale"
+},
+{
+"t": "definition",
+"l": "49",
+"term": "Dati elettronici"
+},
+{
+"t": "definition",
+"l": "50-51",
+"term": "Dati personali"
+}
 ]

@@ -1,32 +1,97 @@
 [
-{"t":"definition","l":"2-3","cont":true},
-{"t":"text","l":"4-6"},
-{"t":"text","l":"7-9"},
-{"t":"text","l":"10-11"},
-{"t":"definition","l":"12-14","term":"Day Hospital"},
-{"t":"definition","l":"15-16","term":"Day Surgery"},
-{"t":"definition","l":"17","term":"Diagnosi"},
-{"t":"list_item","l":"18"},
-{"t":"list_item","l":"19"},
-{"t":"definition","l":"20-21","term":"Difetto Fisico"},
-{"t":"definition","l":"22-24","term":"Diritto civile"},
-{"t":"definition","l":"25","term":"Evento"},
-{"t":"definition","l":"26-27","term":"Evento relativo alla violazione dei Dati personali"},
-{"t":"list_item","l":"28-29"},
-{"t":"list_item","l":"30-31"},
-{"t":"definition","l":"32-33","term":"Evento relativo alla sicurezza"},
-{"t":"list_item","l":"34-35"},
-{"t":"list_item","l":"36-37"},
-{"t":"definition","l":"38-40","term":"Fase stragiudiziale"},
-{"t":"definition","l":"41-43","term":"Fatto illecito"},
-{"t":"definition","l":"44-45","term":"Franchigia"},
-{"t":"definition","l":"46-47","term":"Frattura ossea"},
-{"t":"list_item","l":"48"},
-{"t":"list_item","l":"49"},
-{"t":"definition","l":"50","term":"Indennizzo"},
-{"t":"definition","l":"51","term":"Infortunio"},
-{"t":"definition","l":"52-53","term":"Intermediario assicurativo"},
-{"t":"definition","l":"54-55","term":"Intervento chirurgico"},
-{"t":"definition","l":"56-57","term":"Intervento chirurgico ambulatoriale"},
-{"t":"definition","l":"58","term":"Istituto di cura"}
+{
+"t": "definition",
+"l": "2-11",
+"cont": true
+},
+{
+"t": "definition",
+"l": "12-14",
+"term": "Day Hospital"
+},
+{
+"t": "definition",
+"l": "15-16",
+"term": "Day Surgery"
+},
+{
+"t": "definition",
+"l": "17-19",
+"term": "Diagnosi"
+},
+{
+"t": "definition",
+"l": "20-21",
+"term": "Difetto Fisico"
+},
+{
+"t": "definition",
+"l": "22-24",
+"term": "Diritto civile"
+},
+{
+"t": "definition",
+"l": "25",
+"term": "Evento"
+},
+{
+"t": "definition",
+"l": "26-31",
+"term": "Evento relativo alla violazione dei Dati personali"
+},
+{
+"t": "definition",
+"l": "32-37",
+"term": "Evento relativo alla sicurezza"
+},
+{
+"t": "definition",
+"l": "38-40",
+"term": "Fase stragiudiziale"
+},
+{
+"t": "definition",
+"l": "41-43",
+"term": "Fatto illecito"
+},
+{
+"t": "definition",
+"l": "44-45",
+"term": "Franchigia"
+},
+{
+"t": "definition",
+"l": "46-49",
+"term": "Frattura ossea"
+},
+{
+"t": "definition",
+"l": "50",
+"term": "Indennizzo"
+},
+{
+"t": "definition",
+"l": "51",
+"term": "Infortunio"
+},
+{
+"t": "definition",
+"l": "52-53",
+"term": "Intermediario assicurativo"
+},
+{
+"t": "definition",
+"l": "54-55",
+"term": "Intervento chirurgico"
+},
+{
+"t": "definition",
+"l": "56-57",
+"term": "Intervento chirurgico ambulatoriale"
+},
+{
+"t": "definition",
+"l": "58",
+"term": "Istituto di cura"
+}
 ]

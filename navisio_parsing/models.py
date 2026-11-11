@@ -13,7 +13,10 @@ SCHEMA_VERSION = "1.0"
 BLOCK_TYPES = [
     "heading", "text", "list_item", "table", "caption", "footnote",
     "figure", "page_header", "page_footer", "definition",
+    "key_value", "example", "notice", "toc_entry", "form_field", "formula",
 ]
+# Types added by the structure step (rules.structure) after the SLM, which never sees them.
+STRUCTURE_TYPES = ["key_value", "example", "notice", "toc_entry", "form_field", "formula"]
 # Heading markers: hints for the segmentation step, which rebuilds the hierarchy.
 HEADING_MARKERS = ["section", "article", "clause", "other"]
 
@@ -34,6 +37,10 @@ class Block:
     rows: list[list[str]] | None = None          # tables only
     heading_hint: dict[str, Any] | None = None   # {"marker": ..., "number": ...}
     term: str | None = None                      # definitions only: the defined term (text = its definition)
+    key: str | None = None                       # key_value only: the label (text = the value)
+    aliases: list[str] = field(default_factory=list)   # definitions: other names of the term, substrings of it
+    children: list[str] = field(default_factory=list)  # definition / key_value / example: ids of the blocks that belong to it
+    section_path: str | None = None              # titles of the headings above the block, " > " separated
     values: list[dict[str, Any]] = field(default_factory=list)  # amounts, %, dates
     flags: list[str] = field(default_factory=list)              # what changed it
     style: dict[str, Any] = field(default_factory=dict)         # font size, bold, level
@@ -55,8 +62,12 @@ class Block:
                 d.pop(k, None)
         if d["rows"] is None:
             d.pop("rows")
-        if d["term"] is None:
-            d.pop("term")
+        for k in ("term", "key", "section_path"):
+            if d[k] is None:
+                d.pop(k)
+        for k in ("aliases", "children"):
+            if not d[k]:
+                d.pop(k)
         return d
 
 

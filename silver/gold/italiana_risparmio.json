@@ -1,6 +1,6 @@
 {
  "doc_id": "italiana_risparmio",
- "annotator": "claude-opus-5-5 (silver standard, from page images and text layer)",
+ "annotator": "claude-opus-5-5 (silver standard, from page images and text layer); corrected after human review of 5 pages (10/11/2026)",
  "note": "Headers, footers and page numbers excluded. bbox not annotated (evaluation uses pages only).",
  "blocks": [
   {
@@ -162,26 +162,7 @@
    }
   },
   {
-   "type": "heading",
-   "text": "IVASS o CONSOB",
-   "prov": [
-    {
-     "page": 3,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ],
-   "heading_hint": {
-    "marker": "other",
-    "number": null
-   }
-  },
-  {
-   "type": "text",
+   "type": "key_value",
    "text": "Nel caso in cui il reclamo presentato all’impesa assicuratrice abbia esito insoddisfacente o risposta tardiva, è possibile rivolgersi all’IVASS, Via del Quirinale, 21 - 00187 Roma, fax 06.42133206, PEC: ivass@pec.ivass.it secondo le modalità indicate su www.ivass.it o alla Consob, via Giovanni Battista Martini n. 3 – 00198 Roma, secondo le modalità indicate su www.consob.it.",
    "prov": [
     {
@@ -193,7 +174,8 @@
       0
      ]
     }
-   ]
+   ],
+   "key": "IVASS o CONSOB"
   },
   {
    "type": "text",
@@ -211,26 +193,7 @@
    ]
   },
   {
-   "type": "heading",
-   "text": "Mediazione (obbligatoria)",
-   "prov": [
-    {
-     "page": 3,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ],
-   "heading_hint": {
-    "marker": "other",
-    "number": null
-   }
-  },
-  {
-   "type": "text",
+   "type": "key_value",
    "text": "Interpellando un Organismo di Mediazione tra quelli presenti nell’elenco del Ministero della Giustizia, consultabile sul sito www.giustizia.it. (Legge 9/8/2013, n. 98)",
    "prov": [
     {
@@ -242,29 +205,11 @@
       0
      ]
     }
-   ]
-  },
-  {
-   "type": "heading",
-   "text": "Negoziazione assistita",
-   "prov": [
-    {
-     "page": 3,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
    ],
-   "heading_hint": {
-    "marker": "other",
-    "number": null
-   }
+   "key": "Mediazione (obbligatoria)"
   },
   {
-   "type": "text",
+   "type": "key_value",
    "text": "Tramite richiesta del proprio avvocato all’Impresa.",
    "prov": [
     {
@@ -276,29 +221,11 @@
       0
      ]
     }
-   ]
-  },
-  {
-   "type": "heading",
-   "text": "Altri sistemi alternativi di risoluzione delle controversie",
-   "prov": [
-    {
-     "page": 3,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
    ],
-   "heading_hint": {
-    "marker": "other",
-    "number": null
-   }
+   "key": "Negoziazione assistita"
   },
   {
-   "type": "text",
+   "type": "key_value",
    "text": "Commissione di Garanzia dell’Assicurato con sede in Via dell’Arcivescovado 1, 10121 Torino.  La Commissione esamina gratuitamente i ricorsi e la decisione non è vincolante per l’Assicurato.  Il ricorso deve essere proposto per iscritto inviando una e-mail all'indirizzo commissione.garanziaassicurato@italiana.it oppure una lettera alla sede della Commissione.  Per un completo esame dei casi in cui è possibile ricorrere alla Commissione si consiglia di consultare il Regolamento reperibile sul sito www.italiana.it. In caso di controversia con un’impresa d’assicurazione con sede in uno Stato membro dell’Unione Europea diverso dall’Italia, l’interessato può presentare reclamo all’IVASS con la richiesta di attivazione della procedura FIN-NET o presentarlo direttamente al sistema estero competente, attivando tale procedura accessibile dal sito internet www.ivass.it.",
    "prov": [
     {
@@ -310,7 +237,8 @@
       0
      ]
     }
-   ]
+   ],
+   "key": "Altri sistemi alternativi di risoluzione delle controversie"
   },
   {
    "type": "heading",
@@ -332,26 +260,7 @@
    }
   },
   {
-   "type": "heading",
-   "text": "Trattamento fiscale applicabile al contratto",
-   "prov": [
-    {
-     "page": 3,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ],
-   "heading_hint": {
-    "marker": "other",
-    "number": null
-   }
-  },
-  {
-   "type": "heading",
+   "type": "key_value",
    "text": "Trattamento fiscale dei premi",
    "prov": [
     {
@@ -364,10 +273,7 @@
      ]
     }
    ],
-   "heading_hint": {
-    "marker": "other",
-    "number": null
-   }
+   "key": "Trattamento fiscale applicabile al contratto"
   },
   {
    "type": "text",
@@ -524,7 +430,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "notice",
    "text": "PER QUESTO CONTRATTO L’IMPRESA DISPONE DI UN’AREA INTERNET RISERVATA AL CONTRAENTE (c.d. HOME INSURANCE), PERTANTO DOPO LA SOTTOSCRIZIONE POTRAI CONSULTARE TALE AREA E UTILIZZARLA PER GESTIRE TELEMATICAMENTE IL CONTRATTO MEDESIMO.",
    "prov": [
     {
@@ -1238,7 +1144,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "notice",
    "text": "State per acquistare un prodotto che non è semplice e può essere di difficile comprensione.",
    "prov": [
     {
@@ -1621,7 +1527,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "notice",
    "text": "L'indicatore sintetico di rischio presuppone che il prodotto sia mantenuto per 18 anni. Il rischio effettivo può variare in misura significativa in caso di disinvestimento in una fase iniziale e la somma rimborsata potrebbe essere minore. Potrebbe essere necessario sostenere notevoli costi supplementari per disinvestire anticipatamente.",
    "prov": [
     {
@@ -1958,7 +1864,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "notice",
    "text": "L'indicatore sintetico di rischio presuppone che il prodotto sia mantenuto per 20 anni. Il rischio effettivo può variare in misura significativa in caso di disinvestimento in una fase iniziale e la somma rimborsata potrebbe essere minore. Potrebbe essere necessario sostenere notevoli costi supplementari per disinvestire anticipatamente.",
    "prov": [
     {
@@ -2946,22 +2852,7 @@
   },
   {
    "type": "text",
-   "text": "Per i premi relativi alla copertura delle garanzie complementari si rimanda al precedente art. 3.",
-   "prov": [
-    {
-     "page": 66,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "text": "Per la copertura complementare “Temporanea Caso Morte” i tassi riportati nell’Allegato 2 alle presenti Condizioni di assicurazione comprendono un costo annuale pari al 12% del premio.",
+   "text": "Per i premi relativi alla copertura delle garanzie complementari si rimanda al precedente art. 3. Per la copertura complementare “Temporanea Caso Morte” i tassi riportati nell’Allegato 2 alle presenti Condizioni di assicurazione comprendono un costo annuale pari al 12% del premio.",
    "prov": [
     {
      "page": 66,
@@ -3058,27 +2949,8 @@
    ]
   },
   {
-   "type": "heading",
+   "type": "list_item",
    "text": "a) Commissione di gestione",
-   "prov": [
-    {
-     "page": 66,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ],
-   "heading_hint": {
-    "marker": "other",
-    "number": null
-   }
-  },
-  {
-   "type": "text",
-   "text": "La commissione di gestione è calcolata e trattenuta con rateo di competenza, ogni giorno di valorizzazione della quota (venerdì), sulla base del valore della linea d’investimento in quel momento.",
    "prov": [
     {
      "page": 66,
@@ -3093,7 +2965,7 @@
   },
   {
    "type": "text",
-   "text": "Le commissioni di gestione su base annuale, al lordo dei costi di cui al seguente paragrafo, sono fissate nella seguente misura:",
+   "text": "La commissione di gestione è calcolata e trattenuta con rateo di competenza, ogni giorno di valorizzazione della quota (venerdì), sulla base del valore della linea d’investimento in quel momento. Le commissioni di gestione su base annuale, al lordo dei costi di cui al seguente paragrafo, sono fissate nella seguente misura:",
    "prov": [
     {
      "page": 66,

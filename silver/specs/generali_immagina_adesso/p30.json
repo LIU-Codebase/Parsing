@@ -1,1 +1,61 @@
-[{"t": "definition", "l": "9-13", "term": "Valore intero"}, {"t": "heading", "l": "14"}, {"t": "text", "l": "15"}, {"t": "text", "l": "16-17"}, {"t": "text", "l": "18"}, {"t": "list_item", "l": "19-20"}, {"t": "list_item", "l": "21-22"}, {"t": "text", "l": "23"}, {"t": "list_item", "l": "24-25"}, {"t": "definition", "l": "26-28", "term": "Villa isolata"}, {"t": "definition", "l": "29-32", "term": "Villa non isolata"}, {"t": "heading", "l": "33"}, {"t": "definition", "l": "34-36", "term": "Condizioni generali di abbonamento"}, {"t": "definition", "l": "37-39", "term": "Kit Casa in Touch"}, {"t": "list_item", "l": "40-41"}, {"t": "list_item", "l": "42-43"}, {"t": "list_item", "l": "44-45"}, {"t": "list_item", "l": "46-47"}, {"t": "list_item", "l": "48-49"}, {"t": "list_item", "l": "50-51"}, {"t": "list_item", "l": "52-53"}, {"t": "list_item", "l": "54-55"}, {"t": "list_item", "l": "56-58"}, {"t": "definition", "l": "59-60", "term": "Prestazione"}, {"t": "definition", "l": "61-63", "term": "Sinistro"}, {"t": "definition", "l": "64-66", "term": "Struttura di Supporto"}, {"t": "list_item", "l": "67-68"}, {"t": "list_item", "l": "69-70"}, {"t": "list_item", "l": "71-73"}]
+[
+{
+"t": "definition",
+"l": "9-13",
+"term": "Valore intero"
+},
+{
+"t": "notice",
+"l": "14-15",
+"child": true
+},
+{
+"t": "formula",
+"l": "16-17",
+"child": true
+},
+{
+"t": "example",
+"l": "18-25",
+"child": true
+},
+{
+"t": "definition",
+"l": "26-28",
+"term": "Villa isolata"
+},
+{
+"t": "definition",
+"l": "29-32",
+"term": "Villa non isolata"
+},
+{
+"t": "heading",
+"l": "33"
+},
+{
+"t": "definition",
+"l": "34-36",
+"term": "Condizioni generali di abbonamento"
+},
+{
+"t": "definition",
+"l": "37-58",
+"term": "Kit Casa in Touch"
+},
+{
+"t": "definition",
+"l": "59-60",
+"term": "Prestazione"
+},
+{
+"t": "definition",
+"l": "61-63",
+"term": "Sinistro"
+},
+{
+"t": "definition",
+"l": "64-73",
+"term": "Struttura di Supporto"
+}
+]

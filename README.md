@@ -236,6 +236,42 @@ Not covered: glossaries on plain-text pages with the PyMuPDF parser, an opening 
 first entry, and lists or worked examples inside an entry other than "definition: - item; - item"
 in a table cell (they stay in the definition text).
 
+## Structure labels (rules.structure)
+
+The last step, in every mode and after the SLM (which never sees these types), adds insurance labels on top of
+the generic types. Config group `structure` in `config/common.yaml`.
+
+| Label | What | How it is found |
+|---|---|---|
+| `toc_entry` | a line of a table of contents | blocks after an "Indice"/"Sommario" title on its page (and the next page if most of its blocks end with a page number); a table there, or one Docling labels `document_index`, gives one entry per row |
+| `form_field` | a field label of a form to fill in | pages with at least `form_min_fields` short capital labels or blank lines (`____`), at least `form_min_share` of their text blocks; bulleted questions stay list items, section bars stay headings |
+| `notice` | a warning or an explanation box | `notice_patterns`: "Avvertenza", "Attenzione", "Importante", the KID comprehension alert, "Come si applica / funziona ...?"; a one-line title ending in "?" takes the plain text below it (one box, one block) |
+| `example` | a worked example | `example_patterns`: "Esempio", "ESEMPIO"; a one-line title takes the text and list items below it (one box, one block) |
+| `formula` | a formula | `formula_patterns`: "Danno liquidabile = Danno accertato * (...)"; Docling's `formula` label too |
+| `key_value` | a DIP box: label on the left, content on the right | short labels (≤ `key_max_chars`, ≥ 3 letters) in a left column at most `key_max_width` of the page; each content block goes to the label within `key_max_gap` points whose right edge it starts after; `key` = label, `text` = first content block, the others are `children` placed right after it. Only on pages with two or more pairs where labels are at least `key_min_label_share` of the left column (so a two-column page is left alone) |
+
+Fields added to the blocks:
+
+- `aliases` (definitions): other names of the term, each a substring of it: "Carenza - Termini di Carenza",
+  "Appaltatore/Subappaltatore", "(c.d. NAV)", "(detta anche ...)", "(o mancata abitazione)"; aliases starting with
+  a preposition or made of one lower-case word are dropped.
+- `children` (definition, key_value): ids of the following blocks that belong to it. A definition's list items
+  and paragraphs are merged into its text (a paragraph only when the definition ends with ":" or the paragraph
+  starts in lower case); the notice, formula and example boxes that follow it, up to the next definition or
+  heading, are its children. A glossary read as a table is cut before such boxes inside a cell, and Docling's
+  loose copies of the cells' text over an accepted glossary table are dropped.
+- `section_path`: titles of the headings above the block, `" > "` separated. Level: section 1, article 2,
+  clause 2 + depth (4.1 is 3), any other heading 4.
+- flag `legal_emphasis`: body text (≥ `emphasis_min_chars`) set in bold, which the conditions use for forfeiture,
+  nullity and limits of cover. Bold comes from PyMuPDF's style, or for other parsers from the PyMuPDF blocks of
+  the same PDF that overlap the block.
+
+The silver standard has these labels (`silver/CONVENZIONI.md`); `evaluate` gives `<label>_precision / _recall /
+_f1`, `key_accuracy` and `children_precision / _recall` (parent -> child links on matched blocks). A gold file without any of them (written before) is compared through `legacy_view`
+(key_value -> heading + text, toc_entry -> list_item, form_field / notice -> text, example title -> heading).
+Results per parser in `benchmarks/BENCHMARK.md`. Counters: `toc_entries`, `form_fields`,
+`form_pages`, `notices`, `examples`, `key_values`, `definition_aliases`, `definition_children`, `legal_emphasis`.
+
 ## Pages that PyMuPDF reads as fragments
 
 On some PDFs PyMuPDF's font-aware extraction (`dict`) returns a page as scattered fragments and keeps a

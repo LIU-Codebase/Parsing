@@ -98,5 +98,29 @@ quality:                 # scorecard without gold (quality.py): a metric crossin
   agreement_min_score: 90          # fuzzy score (0-100) to call two blocks the same in agreement()
   details_limit: 20                # entries per list in the details
 
+structure:               # insurance labels added last, in every mode (rules.structure)
+  enabled: true
+  toc_patterns: ['^(?:INDICE|Indice|SOMMARIO|Sommario)\b']   # title that opens a table of contents
+  toc_inline_patterns: ['\bINDICE\b', '\bSOMMARIO\b']   # in capitals inside a short block (glued to a header)
+  toc_pageref: '(?:\d+\s*(?:di|/)\s*\d+|\.{3,}\s*\d+|\s\d{1,3})\s*$'  # "5 di 131", "..... 12": a toc line
+  form_min_fields: 8       # a form page has at least this many field labels...
+  form_min_share: 0.4      # ...and they are at least this share of its text blocks
+  form_max_chars: 45       # a field label: short, mostly capitals (or a blank line "____")
+  notice_patterns:
+    - '^(?:AVVERTENZ[AE]|Avvertenz[ae]|ATTENZIONE|Attenzione|IMPORTANTE|Importante)\b'
+    - '^State per acquistare un prodotto che non è semplice'      # KID comprehension alert
+    - '^Come (?:si applica|funziona)\b'                           # explanation box ("Come funziona la regola ...?")
+  example_patterns: ['^(?:ESEMPI[OI]?|Esempi[oi]?)\b']
+  formula_patterns: ['^[A-ZÀ-Ú][^=\n]{2,60}\s=\s\S.*[*/×÷]']    # "Danno liquidabile = Danno accertato * (...)"
+  formula_max_chars: 250
+  title_max_chars: 80      # a one-line notice / example title takes the blocks below it (one box, one block)
+  max_children: 15         # at most this many blocks merged into / linked to a definition, notice or example
+  key_max_chars: 60        # key_value: the label is short...
+  key_max_width: 0.35      # ...in a column at most this share of the page width, left half
+  key_max_gap: 25          # a content block goes to the label within this vertical distance (points)
+  key_min_label_share: 0.8 # labels are at least this share of the page's left-column blocks (else: two columns)
+  emphasis_min_chars: 40   # legal_emphasis: bold body text at least this long
+  path_title_chars: 80     # section_path: each title cut to this length
+
 hybrid:
   confidence_threshold: 0.8    # blocks below this go to the SLM in hybrid mode

@@ -128,7 +128,7 @@ In più, sulle pagine di Allianz lette senza informazioni di font il termine è 
 5. **Un `section_path`** per blocco (es. "Sezione 4 > 4.1 Oggetto dell'Assicurazione"), costruito dall'albero
    dei titoli: è il "breadcrumb" che Orbis aggiunge a mano ai chunk.
 
-I tipi nuovi sono facoltativi: chi legge lo schema vecchio può mapparli su `text`/`table`. Obiettivo misurabile:
+**Fatto (10/11/2026)**: tipi `key_value`, `example`, `notice`, `toc_entry`, `form_field`, campi `aliases`, `children`, `section_path` e flag `legal_emphasis` (passo `rules.structure`, README "Structure labels"). Sul silver standard, visto con i tipi di prima, Docling resta invariato e PyMuPDF e Granite migliorano su tipi e titoli; i conteggi per parser sono in `benchmarks/BENCHMARK.md`. Aggiunti anche al silver standard: con Docling toc_entry F1 0,98, form_field 0,67, key_value 0,59 (chiavi giuste 89%), notice 0,47, example 0,29 (`benchmarks/BENCHMARK.md`). I tipi nuovi sono facoltativi: chi legge lo schema vecchio può mapparli su `text`/`table`. Obiettivo misurabile:
 F1 delle definizioni da 0 a più di 0,8 su Allianz, Generali e Italiana nel silver standard.
 
 ## 5. Costo dei parser

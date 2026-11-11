@@ -84,10 +84,14 @@ def run(source: str | Path, parser: str = "pymupdf", mode: str = "rules",
         blocks = rules.propagate_drops(blocks, slm.dropped, doc.pages)
         blocks = merge_flagged(blocks)
         blocks = rules.values(rules.merge_tables(blocks))
+    blocks = rules.structure(blocks, doc.pages, raw_doc)     # insurance labels, links, emphasis, section paths
     timings["normalise_s"] = time.perf_counter() - t
 
     for i, b in enumerate(blocks, 1):
         b.id = f"b{i}"
+    kept = {id(b) for b in blocks}
+    for b in blocks:                                           # links become ids once the blocks are numbered
+        b.children = [c.id for c in b.style.pop("_children", []) if id(c) in kept]
 
     report = {
         "n_pages": len(doc.pages), "n_raw_blocks": n_raw, "n_blocks": len(blocks),

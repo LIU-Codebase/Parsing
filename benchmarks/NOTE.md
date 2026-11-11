@@ -37,3 +37,15 @@
   regole non riconoscono come glossario (definizioni 0,43 contro 0,79).
 - Conclusione: con le regole attuali Granite-Docling non sostituisce Docling. Può servire come secondo parser in
   una coppia (parte 3 di `docs/PIANO_ESTENSIONI.md`), per esempio come voto sui titoli.
+
+## Etichette strutturali: cosa risulta (10/11/2026, gold dopo la revisione umana)
+
+- **Docling** è il migliore su quasi tutto: toc_entry 0,93, form_field 0,67, key_value 0,59 (chiavi giuste 89%),
+  notice 0,60, example e formula 1,0, collegamenti definizione → riquadro trovati al 67%. Definizioni 0,966.
+- **toc_entry**: PyMuPDF 0,59 perché spezza ogni voce dell'indice di Allianz in due frammenti ("Art. 1" /
+  "-Qual è l'Oggetto…").
+- **form_field**: Granite con testo dal PDF 0,79; PyMuPDF 0,11 perché unisce in un solo blocco le etichette di una
+  riga del modulo ("COGNOME E NOME / RAGIONE SOCIALE CODICE …").
+- **key_value**: Granite separa male etichetta e contenuto (0,08–0,15).
+- example e formula sono solo 5 casi nel gold (Generali): il valore 1,0 dice che il caso è risolto, non che la
+  regola è generale.

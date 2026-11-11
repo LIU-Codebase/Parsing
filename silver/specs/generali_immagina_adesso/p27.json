@@ -1,1 +1,72 @@
-[{"t": "definition", "l": "9-12", "term": "Dipendenze o Pertinenze"}, {"t": "definition", "l": "13-17", "term": "Disabitazione (o mancata abitazione)"}, {"t": "definition", "l": "18-19", "term": "Documenti"}, {"t": "definition", "l": "20-22", "term": "Esplosione"}, {"t": "definition", "l": "23-26", "term": "Fissi e Infissi"}, {"t": "text", "l": "27"}, {"t": "list_item", "l": "28-31"}, {"t": "list_item", "l": "32-33"}, {"t": "definition", "l": "34-36", "term": "Franchigia"}, {"t": "list_item", "l": "37-39"}, {"t": "list_item", "l": "40-41"}, {"t": "heading", "l": "42"}, {"t": "heading", "l": "43"}, {"t": "heading", "l": "44"}, {"t": "text", "l": "45"}, {"t": "list_item", "l": "46-47"}, {"t": "list_item", "l": "48-49"}, {"t": "list_item", "l": "50-51"}, {"t": "text", "l": "52-53"}, {"t": "heading", "l": "54"}, {"t": "text", "l": "55-56"}, {"t": "text", "l": "57"}, {"t": "text", "l": "58"}, {"t": "list_item", "l": "59-61"}, {"t": "list_item", "l": "62-63"}, {"t": "list_item", "l": "64-66"}, {"t": "list_item", "l": "67-68"}, {"t": "list_item", "l": "69-70"}, {"t": "heading", "l": "71"}, {"t": "heading", "l": "72"}, {"t": "text", "l": "73"}, {"t": "text", "l": "74"}, {"t": "list_item", "l": "75-76"}, {"t": "list_item", "l": "77-78"}, {"t": "list_item", "l": "79-80"}, {"t": "list_item", "l": "81-82"}, {"t": "text", "l": "83"}, {"t": "definition", "l": "84-86", "term": "Furto"}, {"t": "definition", "l": "87-90", "term": "Immobile/Fabbricato"}, {"t": "list_item", "l": "91-92"}]
+[
+{
+"t": "definition",
+"l": "9-12",
+"term": "Dipendenze o Pertinenze"
+},
+{
+"t": "definition",
+"l": "13-17",
+"term": "Disabitazione (o mancata abitazione)"
+},
+{
+"t": "definition",
+"l": "18-19",
+"term": "Documenti"
+},
+{
+"t": "definition",
+"l": "20-22",
+"term": "Esplosione"
+},
+{
+"t": "definition",
+"l": "23-33",
+"term": "Fissi e Infissi"
+},
+{
+"t": "definition",
+"l": "34-41",
+"term": "Franchigia"
+},
+{
+"t": "notice",
+"l": "42",
+"child": true
+},
+{
+"t": "heading",
+"l": "43",
+"child": true
+},
+{
+"t": "example",
+"l": "44-53",
+"child": true
+},
+{
+"t": "example",
+"l": "54-70",
+"child": true
+},
+{
+"t": "heading",
+"l": "71",
+"child": true
+},
+{
+"t": "example",
+"l": "72-83",
+"child": true
+},
+{
+"t": "definition",
+"l": "84-86",
+"term": "Furto"
+},
+{
+"t": "definition",
+"l": "87-92",
+"term": "Immobile/Fabbricato"
+}
+]

@@ -443,17 +443,30 @@ class RuleNormalizer:
             return None
         x0, y0, x1, y1 = t.bbox
         h, out = (y1 - y0) / len(rows), []
+        entries = []                          # a row with an empty term continues the entry above it
         for i, (term, text) in enumerate(rows):
-            if not term and out:
-                out[-1].text += " " + text
-                continue
+            if not term and entries:
+                entries[-1][2] = (entries[-1][2] + " " + text).strip()
+                entries[-1][3] = i + 1
+            else:
+                entries.append([i, term, text, i + 1])
+        for i, term, text, end in entries:
             if not (term and text):
                 continue
-            # a cell holds the whole entry: "definition: - item; - item." -> definition + list items
+            h_entry = h * (end - i)
+            # a cell holds the whole entry: "definition: - item; - item." -> definition + list items, and a worked
+            # example after it ("... Come si applica la Franchigia? ...") starts a block of its own
             parts = re.split(r"(?<=[:;,.])\s+(?=[-•]\s+\S)", text) if re.search(r":\s+[-•]\s+\S", text) else [text]
-            k = h / len(parts)
+            # cut before an explanation box ("Come funziona ...?", after a sentence end), a formula ("...formula:
+            # Danno liquidabile = ...") and a worked example ("Esempio", "ESEMPIO", which starts a box wherever it is)
+            cut = re.compile(r"(?<=[.:;?!])\s+(?=Come (?:si applica|funziona)\b)"
+                             r"|(?<=:)\s+(?=[A-ZÀ-Ú][^=:]{2,60}\s=\s)"
+                             r"|\s+(?=(?:ESEMPI[OI]?|Esempi[oi]?)\b)")
+            parts = [q for part in parts for q in cut.split(part) if q.strip()]
+            k = h_entry / len(parts)
             for j, part in enumerate(parts):
-                nb = Block(f"{t.id}g{i}_{j}", "text" if j == 0 else "list_item", part,
+                kind = "text" if j == 0 or not part.lstrip().startswith(("-", "•")) else "list_item"
+                nb = Block(f"{t.id}g{i}_{j}", kind, part,
                            [Prov(t.page, [x0, y0 + i * h + j * k, x1, y0 + i * h + (j + 1) * k])])
                 if j == 0:
                     self._make_definition(nb, term, part, f"{term} {text}", 0.8, "definition_table")
@@ -575,6 +588,15 @@ class RuleNormalizer:
                     splits[t.id] = rows
                     self.report["definitions_from_table"] += len(idx)
                     self.report["definitions_found"] += len(idx)
+                    # Docling may also emit the cells' text as loose blocks over the table: drop those copies
+                    cells = _norm_for_match(" ".join(c for r in t.rows for c in r))
+                    x0, y0, x1, y1 = t.bbox
+                    for b in blocks:
+                        cx, cy = (b.bbox[0] + b.bbox[2]) / 2, (b.bbox[1] + b.bbox[3]) / 2
+                        if (b.page == t.page and b.type in ("text", "list_item", "heading") and b.text.strip()
+                                and x0 <= cx <= x1 and y0 <= cy <= y1 and _norm_for_match(b.text) in cells):
+                            consumed.add(b.id)
+                            self.report["table_text_copies_dropped"] += 1
             if "columns" in layouts:
                 self._pair_columns(zb, pages, dc, consumed)
         return [x for b in blocks for x in splits.get(b.id, [b]) if x.id not in consumed]
@@ -727,6 +749,278 @@ class RuleNormalizer:
                             for v in extract_values(c)]
             self.report["values_found"] += len(b.values)
         return blocks
+
+    # ---------------- 10. structure: toc, forms, notices, examples, key/value, glossary extras, emphasis, path ----
+    def structure(self, blocks: list[Block], pages, raw_doc: Document | None = None) -> list[Block]:
+        """Insurance-specific labels on top of the generic types; runs last, in every mode (the SLM never sees
+        these types). Links to other blocks are kept as objects in style["_children"] and become ids once the
+        pipeline numbers the blocks."""
+        sc = self.cfg.get("structure") or {}
+        if not sc.get("enabled"):
+            return blocks
+        blocks = self._toc(blocks, pages, sc)
+        self._forms(blocks, pages, sc)
+        blocks = self._notices_examples(blocks, sc)
+        blocks = self._key_values(blocks, pages, sc)
+        self._definition_extras(blocks, sc)
+        self._legal_emphasis(blocks, raw_doc, sc)
+        self._section_paths(blocks, sc)
+        return blocks
+
+    @staticmethod
+    def _first_line(b: Block) -> str:
+        return (b.text or "").strip().split("\n", 1)[0].strip()
+
+    def _toc(self, blocks, pages, sc) -> list[Block]:
+        """A page opened by "Indice"/"Sommario": the blocks after the title are toc entries; a table there (or one
+        Docling labels document_index) gives one entry per row. The next page goes on if most of its blocks end
+        with a page number."""
+        open_rx = [re.compile(p) for p in sc["toc_patterns"]]
+        inline_rx = [re.compile(p) for p in sc["toc_inline_patterns"]]
+        pageref = re.compile(sc["toc_pageref"])
+        toc_pages, start = {}, {}
+        for b in blocks:
+            t = b.text.strip()
+            # the title alone, or in capitals inside a short block (a header the parser glued to it)
+            if b.type in ("text", "heading") and ((len(t) <= 40 and any(rx.match(self._first_line(b)) for rx in open_rx))
+                                                  or (len(t) <= 200 and any(rx.search(t) for rx in inline_rx))):
+                if b.page not in start:
+                    start[b.page] = b.bbox[1]
+                    toc_pages[b.page] = b
+        for p in list(start):
+            nxt = [b for b in blocks if b.page == p + 1 and b.type in ("text", "list_item", "heading")]
+            if nxt and sum(bool(pageref.search(b.text)) for b in nxt) >= 0.6 * len(nxt):
+                start[p + 1] = -1.0
+        out = []
+        for b in blocks:
+            in_zone = b.page in start and b.bbox[1] > start[b.page] and b is not toc_pages.get(b.page)
+            if b.type == "table" and b.rows and (in_zone or b.style.get("document_index")):
+                x0, y0, x1, y1 = b.bbox
+                rows = [r for r in b.rows if any(c.strip() for c in r)]
+                h = (y1 - y0) / max(len(rows), 1)
+                for i, r in enumerate(rows):
+                    out.append(Block(f"{b.id}t{i}", "toc_entry", " ".join(c.strip() for c in r if c.strip()),
+                                     [Prov(b.page, [x0, y0 + i * h, x1, y0 + (i + 1) * h])], flags=["toc_from_table"],
+                                     source="rules", confidence=0.85))
+                self.report["toc_entries"] += len(rows)
+                continue
+            if in_zone and b.type in ("text", "list_item", "heading") and b.text.strip():
+                b.type, b.heading_hint, b.source, b.confidence = "toc_entry", None, "rules", 0.85
+                self.report["toc_entries"] += 1
+            out.append(b)
+        return out
+
+    def _forms(self, blocks, pages, sc):
+        """Pages of a form to fill in (proposal forms): many short capital labels and blank lines. On such pages
+        the field labels are form_field; headings (section bars) stay headings."""
+        blank = re.compile(r"_{3,}")
+        def fieldlike(b):
+            t = b.text.strip()
+            letters = [c for c in t if c.isalpha()]
+            caps = sum(c.isupper() for c in letters) / len(letters) if letters else 0
+            return bool(blank.search(t)) or (0 < len(t) <= sc["form_max_chars"] and len(letters) >= 2 and caps >= 0.7)
+        by_page = defaultdict(list)
+        for b in blocks:
+            if b.type in ("text", "list_item"):
+                by_page[b.page].append(b)
+        for p, pb in by_page.items():
+            fields = [b for b in pb if fieldlike(b) and b.type == "text"]   # bulleted questions stay list items
+            if len(fields) >= sc["form_min_fields"] and len(fields) >= sc["form_min_share"] * len(pb):
+                for b in fields:
+                    b.type, b.source, b.confidence = "form_field", "rules", 0.8
+                self.report["form_fields"] += len(fields)
+                self.report["form_pages"] += 1
+
+    def _absorb(self, b: Block, blocks: list[Block], i: int, sc, kinds, stop_rx) -> set:
+        """Append to b the blocks that follow it (of the given kinds) up to a stop; returns their ids."""
+        stop = ("definition", "example", "notice", "formula", "key_value", "toc_entry", "form_field", "table", "heading")
+        taken = set()
+        for c in blocks[i + 1:i + 1 + sc["max_children"]]:
+            if c.type == "figure":                   # an icon inside the box
+                continue
+            if (c.type in stop or c.type not in kinds or c.page > b.page + 1
+                    or any(rx.match(self._first_line(c)) for rx in stop_rx)):
+                break
+            b.text = b.text.rstrip() + "\n" + c.text.strip()
+            b.prov = b.prov + [pr for pr in c.prov if pr.page != b.page]
+            taken.add(c.id)
+        if taken:
+            b.flags.append("merged")
+        return taken
+
+    def _notices_examples(self, blocks, sc) -> list[Block]:
+        """Warnings and explanation boxes ("Avvertenza", the KID comprehension alert, "Come funziona ...?") become
+        notice, formulas ("Danno liquidabile = ...") formula, worked examples ("Esempio", "ESEMPIO:") example.
+        A one-line notice title ending in "?" takes the plain text that follows it (its explanation); a one-line
+        example title takes the text and list items that follow it: the box is one block, as in the silver standard."""
+        notice_rx = [re.compile(p) for p in sc["notice_patterns"]]
+        example_rx = [re.compile(p) for p in sc["example_patterns"]]
+        formula_rx = [re.compile(p) for p in sc["formula_patterns"]]
+        title = lambda b: "\n" not in b.text.strip() and len(b.text.strip()) <= sc["title_max_chars"]
+        taken = set()
+        for i, b in enumerate(blocks):
+            if b.id in taken or b.type not in ("text", "list_item", "heading") or not b.text.strip():
+                continue
+            first = self._first_line(b)
+            if any(rx.match(first) for rx in example_rx):
+                b.type, b.heading_hint, b.source, b.confidence = "example", None, "rules", 0.8
+                self.report["examples"] += 1
+                if title(b):
+                    taken |= self._absorb(b, blocks, i, sc, ("text", "list_item"), example_rx + notice_rx + formula_rx)
+            elif any(rx.match(first) for rx in notice_rx):
+                b.type, b.heading_hint, b.source, b.confidence = "notice", None, "rules", 0.8
+                self.report["notices"] += 1
+                if title(b) and b.text.rstrip().endswith("?"):
+                    taken |= self._absorb(b, blocks, i, sc, ("text",), example_rx + notice_rx + formula_rx)
+            elif b.type == "text" and len(b.text) <= sc["formula_max_chars"] and any(rx.search(b.text) for rx in formula_rx):
+                b.type, b.source, b.confidence = "formula", "rules", 0.8
+                self.report["formulas"] += 1
+        return [b for b in blocks if b.id not in taken]
+
+    def _key_values(self, blocks, pages, sc) -> list[Block]:
+        """DIP boxes: a short label in a narrow left column, its content on the right. Each right-hand block goes to
+        the label nearest to it vertically; the label becomes key_value (key = label, text = the first content
+        block) and the other content blocks are its children, placed right after it. Only on pages with at least
+        two such labels, so an ordinary page with a short title beside a paragraph is left alone."""
+        out_order = {}
+        consumed = set()
+        by_page = defaultdict(list)
+        for b in blocks:
+            by_page[b.page].append(b)
+        for p, pb in by_page.items():
+            w = pages[p][0] or 1
+            def is_label(b):
+                t = clean_text(b.text)
+                return (b.type in ("text", "heading") and 0 < len(t) <= sc["key_max_chars"]
+                        and len(re.findall(r"[^\W\d_]", t)) >= 3          # not a scale cell ("1" ... "7")
+                        and b.text.strip().count("\n") < 4 and not t.endswith((".", ";", ",", ":"))
+                        and (b.bbox[2] - b.bbox[0]) <= sc["key_max_width"] * w and b.bbox[2] <= 0.5 * w)
+            labels = [b for b in pb if is_label(b)]
+            if len(labels) < 2:
+                continue
+            edge = min(l.bbox[2] for l in labels)
+            # in a label grid the left column holds labels only; a two-column page has paragraphs there too
+            left = [b for b in pb if b.bbox[0] < edge - 5 and b.bbox[2] <= 0.55 * w
+                    and b.type not in ("figure", "page_header", "page_footer") and b.text.strip()]
+            if len(labels) < sc["key_min_label_share"] * len(left):
+                continue
+            values = [b for b in pb if b not in labels and b.bbox[0] >= edge - 5
+                      and b.type in ("text", "list_item", "notice", "example")
+                      and (b.bbox[2] - b.bbox[0]) < 0.95 * w]
+            gap = lambda l, v: max(0.0, l.bbox[1] - v.bbox[3], v.bbox[1] - l.bbox[3])
+            assigned = defaultdict(list)
+            for v in values:
+                beside = [l for l in labels if l.bbox[2] <= v.bbox[0] + 5]     # the content starts right of its label
+                if not beside:
+                    continue
+                l = min(beside, key=lambda l: (gap(l, v), l.bbox[1]))
+                if gap(l, v) <= sc["key_max_gap"]:
+                    assigned[l.id].append(v)
+            pairs = [(l, sorted(assigned[l.id], key=lambda v: (v.bbox[1], v.bbox[0]))) for l in labels if assigned[l.id]]
+            if len(pairs) < 2:
+                continue
+            for l, vs in pairs:
+                first, rest = vs[0], vs[1:]
+                l.key, l.text = clean_text(l.text), first.text
+                l.type, l.heading_hint, l.source, l.confidence = "key_value", None, "rules", 0.75
+                l.prov = l.prov + [pr for pr in first.prov if pr.page != l.page] or l.prov
+                box = [min(l.bbox[0], first.bbox[0]), min(l.bbox[1], first.bbox[1]),
+                       max(l.bbox[2], first.bbox[2]), max(l.bbox[3], first.bbox[3])]
+                l.prov[0] = Prov(l.page, box)
+                l.style["_children"] = rest
+                consumed.add(first.id)
+                out_order[l.id] = rest
+                self.report["key_values"] += 1
+        if not out_order:
+            return blocks
+        moved = {c.id for kids in out_order.values() for c in kids}
+        out = []
+        for b in blocks:
+            if b.id in consumed or b.id in moved:
+                continue
+            out.append(b)
+            out.extend(out_order.get(b.id, []))
+        return out
+
+    def _definition_extras(self, blocks, sc):
+        """Aliases of a term ("Carenza - Termini di Carenza", "Appaltatore/Subappaltatore", "(c.d. NAV)"), each a
+        substring of it; children = the lists, notes and paragraphs right after a definition, up to the next
+        definition or heading on the same or next page."""
+        alias_rx = re.compile(r"\((?:o|c\.\s?d\.|cd|detta anche|detto anche|anche detta|anche detto|ovvero)\s+[“\"«]?(.+?)[”\"»]?\s*\)")
+        stop = ("definition", "heading", "key_value", "toc_entry", "form_field", "table", "figure")
+        boxes = ("notice", "example", "formula")
+        taken = set()
+        for i, b in enumerate(blocks):
+            if b.type != "definition" or not b.term or b.id in taken:
+                continue
+            t, aliases = b.term, []
+            parts = [x.strip() for x in re.split(r"\s+[-–]\s+", t)]
+            aliases += parts[1:] if len(parts) > 1 else []
+            if "/" in t and " " not in t.strip():
+                aliases += [x for x in t.split("/") if len(x) >= 3]
+            aliases += [m.group(1).strip() for m in alias_rx.finditer(t)]
+            weak = lambda a: (re.match(r"(?i)(?:di|del|della|dei|degli|delle|a|al|da|in|per|con)\b", a)
+                              or (" " not in a and a[:1].islower()))     # "di performance", "amministrativi"
+            b.aliases = [a for a in dict.fromkeys(aliases) if a and a != t and a in t and not weak(a)]
+            self.report["definition_aliases"] += len(b.aliases)
+            kids, boxed = [], False
+            for c in blocks[i + 1:i + 1 + sc["max_children"]]:
+                if c.type in stop or c.page > b.page + 1:
+                    break
+                if c.type in boxes:                  # explanation, formula, worked example of the entry
+                    kids.append(c)
+                    boxed = True
+                    continue
+                # a list or a paragraph of the entry is part of its text; a paragraph only when the entry
+                # announces it or it goes on in lower case (otherwise it may be an entry the rules missed)
+                if boxed or (c.type == "text" and not (b.text.rstrip().endswith(":") or c.text.strip()[:1].islower())):
+                    break
+                b.text = b.text.rstrip() + "\n" + c.text.strip()
+                b.prov = b.prov + [pr for pr in c.prov if pr.page != b.page]
+                taken.add(c.id)
+                self.report["definition_parts_merged"] += 1
+            if kids:
+                b.style["_children"] = kids
+                self.report["definition_children"] += len(kids)
+        blocks[:] = [b for b in blocks if b.id not in taken]
+
+    def _legal_emphasis(self, blocks, raw_doc, sc):
+        """Body text set in bold: the conditions mark that way the clauses on forfeiture, nullity and limits of
+        cover (flag legal_emphasis). Bold comes from the block's own style (PyMuPDF) or, for other parsers, from the
+        PyMuPDF blocks of the same PDF that overlap it."""
+        raw_bold = defaultdict(list)
+        for r in (raw_doc.blocks if raw_doc else []):
+            if r.style.get("bold") and len(r.text.strip()) >= sc["emphasis_min_chars"]:
+                raw_bold[r.page].append(r)
+        def overlap(a, b):
+            ix = min(a[2], b[2]) - max(a[0], b[0])
+            iy = min(a[3], b[3]) - max(a[1], b[1])
+            area = (b[2] - b[0]) * (b[3] - b[1])
+            return ix * iy / area if ix > 0 and iy > 0 and area > 0 else 0.0
+        for b in blocks:
+            if b.type not in ("text", "list_item", "definition", "key_value", "notice") or len(b.text.strip()) < sc["emphasis_min_chars"]:
+                continue
+            bold = b.style.get("bold") or any(overlap(b.bbox, r.bbox) >= 0.5 for r in raw_bold.get(b.page, []))
+            if bold:
+                b.flags.append("legal_emphasis")
+                self.report["legal_emphasis"] += 1
+
+    def _section_paths(self, blocks, sc):
+        """section_path of every block: the titles of the headings above it. Level: section 1, article 2, clause
+        2 + its depth (4.1 -> 3), any other heading 4 (a sub-title that the next numbered heading closes)."""
+        def level(h):
+            hint = h.heading_hint or {}
+            m, num = hint.get("marker"), str(hint.get("number") or "")
+            return {"section": 1, "article": 2}.get(m, 2 + num.count(".") if m == "clause" else 4)
+        stack, cut = [], sc["path_title_chars"]
+        for b in blocks:
+            if b.type == "heading":
+                lv = level(b)
+                stack = [(l, t) for l, t in stack if l < lv]
+                b.section_path = " > ".join(t for _, t in stack) or None
+                stack.append((lv, clean_text(b.text)[:cut]))
+            else:
+                b.section_path = " > ".join(t for _, t in stack) or None
 
     # ---------------- full chain ----------------
     def pre_slm(self, doc: Document, raw_doc: Document | None = None) -> list[Block]:

@@ -5,11 +5,12 @@ lines <doc> <page>   : print the page's text-layer lines, numbered, with font si
 build <doc>          : turn silver/specs/<doc>/*.json (one file per page) into silver/gold/<doc>.json.
 
 Spec format (one JSON list per page), each block:
-  {"t": "text|heading|list_item|definition|table|caption|footnote", "l": "3-5,9",
+  {"t": "text|heading|list_item|definition|table|caption|footnote|key_value|example|notice|toc_entry|form_field", "l": "3-5,9", "k": "1-2",
    "h": ["article", "1.2"], "term": "Assicurato", "rows": [["1", "2-3"], ["=literal cell", "4"]],
    "cont": true}
 "l" picks lines in reading order; "=..." anywhere gives literal PDF text instead of lines.
 "cont": true appends the block to the previous page's last block (paragraph across pages).
+"child": true links the block to the last definition (gold "children" = indices in the gold block list).
 """
 import json, re, sys
 from pathlib import Path
@@ -86,6 +87,8 @@ def cmd_build(doc):
             if s["t"] == "heading":
                 m, n = (s.get("h") or ["other", None])
                 b["heading_hint"] = {"marker": m, "number": n}
+            if s["t"] == "key_value":                  # "k": lines of the label; "l": lines of the first content block
+                b["key"] = _pick(s["k"], lines)
             if s["t"] == "definition":
                 term = s["term"]
                 if not text.startswith(term):
@@ -95,8 +98,12 @@ def cmd_build(doc):
             if s["t"] == "table":
                 b["rows"] = [[_pick(c, lines) if c else "" for c in row] for row in s["rows"]]
                 b["text"] = ""
+            if s.get("child"):                         # belongs to the last definition: its index goes in "children"
+                parent = next(i for i in range(len(blocks) - 1, -1, -1) if blocks[i]["type"] == "definition")
+                blocks[parent].setdefault("children", []).append(len(blocks))
             blocks.append(b)
-    out = {"doc_id": doc, "annotator": "claude-opus-5-5 (silver standard, from page images and text layer)",
+    out = {"doc_id": doc, "annotator": "claude-opus-5-5 (silver standard, from page images and text layer); "
+                                     "corrected after human review of 5 pages (10/11/2026)",
            "note": "Headers, footers and page numbers excluded. bbox not annotated (evaluation uses pages only).",
            "blocks": blocks}
     (ROOT / "gold").mkdir(parents=True, exist_ok=True)

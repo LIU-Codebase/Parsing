@@ -1,6 +1,6 @@
 {
  "doc_id": "zurich_impresa",
- "annotator": "claude-opus-5-5 (silver standard, from page images and text layer)",
+ "annotator": "claude-opus-5-5 (silver standard, from page images and text layer); corrected after human review of 5 pages (10/11/2026)",
  "note": "Headers, footers and page numbers excluded. bbox not annotated (evaluation uses pages only).",
  "blocks": [
   {
@@ -691,26 +691,7 @@
    }
   },
   {
-   "type": "heading",
-   "text": "Spese mediche da infortunio",
-   "prov": [
-    {
-     "page": 8,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ],
-   "heading_hint": {
-    "marker": "other",
-    "number": null
-   }
-  },
-  {
-   "type": "text",
+   "type": "key_value",
    "text": "La garanzia comprende il rimborso delle spese sanitarie, sostenute e documentate, per infortunio dell’assicurato e/o dei suoi familiari, dei suoi soci e/o dei prestatori di lavoro avvenuto in occasione di rapina:",
    "prov": [
     {
@@ -722,7 +703,8 @@
       0
      ]
     }
-   ]
+   ],
+   "key": "Spese mediche da infortunio"
   },
   {
    "type": "list_item",
@@ -770,26 +752,7 @@
    ]
   },
   {
-   "type": "heading",
-   "text": "Indennità aggiuntiva",
-   "prov": [
-    {
-     "page": 8,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ],
-   "heading_hint": {
-    "marker": "other",
-    "number": null
-   }
-  },
-  {
-   "type": "text",
+   "type": "key_value",
    "text": "La garanzia comprende il rimborso delle spese, complessivamente sostenute e documentate in seguito a un sinistro indennizzabile ai termini della sezione “Furto”, per:",
    "prov": [
     {
@@ -801,7 +764,8 @@
       0
      ]
     }
-   ]
+   ],
+   "key": "Indennità aggiuntiva"
   },
   {
    "type": "list_item",
@@ -849,26 +813,7 @@
    ]
   },
   {
-   "type": "heading",
-   "text": "Merci, Macchinari, attrezzature e arredamento presso terzi",
-   "prov": [
-    {
-     "page": 8,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ],
-   "heading_hint": {
-    "marker": "other",
-    "number": null
-   }
-  },
-  {
-   "type": "text",
+   "type": "key_value",
    "text": "La garanzia comprende il furto di merci, macchinari, attrezzature e arredamento trovantisi presso terzi e a cui siano state affidate in custodia, in lavorazione, per confezionamento, imballaggio o vendita, sino alla concorrenza del 10% della somma assicurata per il contenuto, senza applicazione dell’eventuale franchigia o scoperto.",
    "prov": [
     {
@@ -880,7 +825,8 @@
       0
      ]
     }
-   ]
+   ],
+   "key": "Merci, Macchinari, attrezzature e arredamento presso terzi"
   },
   {
    "type": "heading",
@@ -902,26 +848,7 @@
    }
   },
   {
-   "type": "heading",
-   "text": "Danni indiretti Margine di Contribuzione",
-   "prov": [
-    {
-     "page": 8,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ],
-   "heading_hint": {
-    "marker": "other",
-    "number": null
-   }
-  },
-  {
-   "type": "text",
+   "type": "key_value",
    "text": "La Compagnia indennizza all’assicurato, entro il limite della somma assicurata in polizza, la perdita di margine di contribuzione dovuta alla riduzione del fatturato ed all’aumento dei costi della produzione, direttamente derivanti da un sinistro che:",
    "prov": [
     {
@@ -933,7 +860,8 @@
       0
      ]
     }
-   ]
+   ],
+   "key": "Danni indiretti Margine di Contribuzione"
   },
   {
    "type": "list_item",
@@ -985,26 +913,7 @@
    }
   },
   {
-   "type": "heading",
-   "text": "Oggetto dell’Assicurazione",
-   "prov": [
-    {
-     "page": 8,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ],
-   "heading_hint": {
-    "marker": "other",
-    "number": null
-   }
-  },
-  {
-   "type": "text",
+   "type": "key_value",
    "text": "L’assicurazione vale per la Responsabilità Civile derivante all’assicurato nella sua qualità di proprietario dei fabbricati assicurati, delle relative parti comuni compresi:",
    "prov": [
     {
@@ -1016,7 +925,8 @@
       0
      ]
     }
-   ]
+   ],
+   "key": "Oggetto dell’Assicurazione"
   },
   {
    "type": "list_item",
@@ -1188,26 +1098,7 @@
    }
   },
   {
-   "type": "heading",
-   "text": "Fabbricati in condominio",
-   "prov": [
-    {
-     "page": 8,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ],
-   "heading_hint": {
-    "marker": "other",
-    "number": null
-   }
-  },
-  {
-   "type": "text",
+   "type": "key_value",
    "text": "Se l’assicurazione è stipulata da un condominio per l’intera proprietà, sono considerati terzi i condomini, i loro familiari e dipendenti, ed è compresa la responsabilità dei singoli condomini come tali verso gli altri condomini e verso la proprietà comune.",
    "prov": [
     {
@@ -1219,7 +1110,8 @@
       0
      ]
     }
-   ]
+   ],
+   "key": "Fabbricati in condominio"
   },
   {
    "type": "text",
@@ -1865,7 +1757,7 @@
   },
   {
    "type": "definition",
-   "text": "la persona fisica o giuridica cui l’Assicurato ha ceduto l’esecuzione dei lavori o di parte di essi.",
+   "text": "la persona fisica o giuridica cui l’Assicurato ha ceduto l’esecuzione dei lavori o di parte di essi. Ai fini della presente Assicurazione s’intendono equiparati all’Appaltatore/Subappaltatore: -\t il prestatore di un contratto d’opera come definito dall’art. 2222 del Codice civile; -\t il cottimista, inteso come lavoratore autonomo che compie prestazioni lavorative a tempo o a cottimo.",
    "prov": [
     {
      "page": 61,
@@ -1878,51 +1770,6 @@
     }
    ],
    "term": "Appaltatore/Subappaltatore"
-  },
-  {
-   "type": "text",
-   "text": "Ai fini della presente Assicurazione s’intendono equiparati all’Appaltatore/Subappaltatore:",
-   "prov": [
-    {
-     "page": 61,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "type": "list_item",
-   "text": "-\t il prestatore di un contratto d’opera come definito dall’art. 2222 del Codice civile;",
-   "prov": [
-    {
-     "page": 61,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "type": "list_item",
-   "text": "-\t il cottimista, inteso come lavoratore autonomo che compie prestazioni lavorative a tempo o a cottimo.",
-   "prov": [
-    {
-     "page": 61,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
   },
   {
    "type": "definition",
@@ -2101,8 +1948,8 @@
    "term": "Azienda"
   },
   {
-   "type": "text",
-   "text": "Caratteristiche di combustibilità del Fabbricato:",
+   "type": "definition",
+   "text": "•\t Resistente al fuoco Strutture portanti verticali, pareti esterne, separazioni interne, solai, strutture portanti del tetto e sua copertura in materiali Incombustibili, ovvero solo in calcestruzzo, cemento armato, muratura, escluso il metallo se non incapsulato REI 120 e i Fabbricati con copertura con volta a “botte”. Isolanti realizzati unicamente con materiali incombustibili (classe A1 e A2, a titolo esemplificativo: lana di roccia, fibroceramica, lana di vetro). E’ tollerata presenza di Lucernari (in materiale combustibile) per non oltre il 20% della superficie totale del tetto.",
    "prov": [
     {
      "page": 61,
@@ -2113,37 +1960,8 @@
       0
      ]
     }
-   ]
-  },
-  {
-   "type": "list_item",
-   "text": "•\t Resistente al fuoco",
-   "prov": [
-    {
-     "page": 61,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "text": "Strutture portanti verticali, pareti esterne, separazioni interne, solai, strutture portanti del tetto e sua copertura in materiali Incombustibili, ovvero solo in calcestruzzo, cemento armato, muratura, escluso il metallo se non incapsulato REI 120 e i Fabbricati con copertura con volta a “botte”. Isolanti realizzati unicamente con materiali incombustibili (classe A1 e A2, a titolo esemplificativo: lana di roccia, fibroceramica, lana di vetro). E’ tollerata presenza di Lucernari (in materiale combustibile) per non oltre il 20% della superficie totale del tetto.",
-   "prov": [
-    {
-     "page": 61,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
+   ],
+   "term": "Caratteristiche di combustibilità del Fabbricato"
   },
   {
    "type": "heading",

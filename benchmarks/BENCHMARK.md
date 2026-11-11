@@ -1,33 +1,53 @@
 # Benchmark dei parser
 
-Generato da `tools/benchmark.py` il 10/11/2026 (commit a5856a9 più modifiche locali). Tutti i sistemi usano le stesse regole e gli stessi file carrier; cambia solo il parser.
+Generato da `tools/benchmark.py` il 10/11/2026 (commit e73f06a più modifiche locali). Tutti i sistemi usano le stesse regole e gli stessi file carrier; cambia solo il parser.
 
 ## Accuratezza sul silver standard (media sui 5 PDF, 40 pagine)
 
 | Sistema | Blocchi F1 | Tipi | Titoli F1 | Definizioni F1 | Termini | Ordine | Testo | Celle tabelle |
 |---|---|---|---|---|---|---|---|---|
-| PyMuPDF + regole | 0,602 | 0,566 | 0,516 | 0,723 | 0,985 | 0,999 | 0,932 | 0,472 |
-| Docling + regole | 0,872 | 0,921 | 0,783 | 0,923 | 0,979 | 0,977 | 0,932 | 0,644 |
-| Granite-Docling, testo del modello + regole | 0,773 | 0,816 | 0,729 | 0,410 | 0,914 | 0,983 | 0,916 | – |
-| Granite-Docling, testo dal PDF + regole | 0,819 | 0,867 | 0,709 | 0,839 | 0,934 | 0,991 | 0,946 | – |
+| PyMuPDF + regole | 0,616 | 0,590 | 0,575 | 0,765 | 0,970 | 0,999 | 0,924 | 0,472 |
+| Docling + regole | 0,880 | 0,926 | 0,824 | 0,966 | 0,979 | 0,976 | 0,932 | 0,644 |
+| Granite-Docling, testo del modello + regole | 0,770 | 0,802 | 0,771 | 0,438 | 0,928 | 0,983 | 0,908 | – |
+| Granite-Docling, testo dal PDF + regole | 0,826 | 0,868 | 0,754 | 0,869 | 0,943 | 0,991 | 0,938 | – |
 
 ## Per PDF: blocchi F1 / titoli F1 / definizioni F1
 
 | Sistema | allianz_periodical4life | generali_immagina_adesso | italiana_risparmio | zurich_impresa | zurich_salute |
 |---|---|---|---|---|---|
-| PyMuPDF + regole | 0,482 / 0,279 / 0,000 | 0,403 / 0,417 / 0,938 | 0,510 / 0,528 / 0,933 | 0,841 / 0,593 / 0,875 | 0,772 / 0,762 / 0,868 |
-| Docling + regole | 0,804 / 0,521 / 0,976 | 0,801 / 0,752 / 0,788 | 0,888 / 0,877 / 0,966 | 0,947 / 0,885 / 0,938 | 0,922 / 0,879 / 0,947 |
-| Granite-Docling, testo del modello + regole | 0,516 / 0,333 / 0,688 | 0,784 / 0,819 / 0,429 | 0,803 / 0,758 / 0,933 | 0,909 / 0,889 / 0,000 | 0,852 / 0,849 / 0,000 |
-| Granite-Docling, testo dal PDF + regole | 0,833 / 0,282 / 0,950 | 0,734 / 0,762 / 0,429 | 0,772 / 0,762 / 0,933 | 0,920 / 0,889 / 0,938 | 0,837 / 0,849 / 0,947 |
+| PyMuPDF + regole | 0,485 / 0,392 / 0,000 | 0,429 / 0,447 / 1,000 | 0,511 / 0,609 / 0,933 | 0,859 / 0,667 / 0,970 | 0,797 / 0,762 / 0,921 |
+| Docling + regole | 0,801 / 0,727 / 0,976 | 0,892 / 0,820 / 1,000 | 0,858 / 0,839 / 0,966 | 0,947 / 0,857 / 0,970 | 0,905 / 0,879 / 0,921 |
+| Granite-Docling, testo del modello + regole | 0,516 / 0,492 / 0,688 | 0,843 / 0,870 / 0,571 | 0,798 / 0,814 / 0,933 | 0,898 / 0,833 / 0,000 | 0,793 / 0,849 / 0,000 |
+| Granite-Docling, testo dal PDF + regole | 0,844 / 0,458 / 0,950 | 0,788 / 0,807 / 0,571 | 0,766 / 0,821 / 0,933 | 0,916 / 0,833 / 0,970 | 0,816 / 0,849 / 0,921 |
 
 ## Qualità senza gold (PDF interi, media sui 5)
 
 | Sistema | Testo conservato | Verbatim | Margini residui | Definizioni sospette |
 |---|---|---|---|---|
-| PyMuPDF + regole | 0,999 | 1,000 | 0,002 | 0,007 |
-| Docling + regole | 0,992 | 0,984 | 0,001 | 0,194 |
-| Granite-Docling, testo del modello + regole | 0,978 | 0,886 | 0,008 | 0,042 |
-| Granite-Docling, testo dal PDF + regole | 0,997 | 0,996 | 0,001 | 0,199 |
+| PyMuPDF + regole | 0,999 | 0,998 | 0,002 | 0,004 |
+| Docling + regole | 0,992 | 0,981 | 0,001 | 0,190 |
+| Granite-Docling, testo del modello + regole | 0,975 | 0,884 | 0,008 | 0,032 |
+| Granite-Docling, testo dal PDF + regole | 0,993 | 0,995 | 0,001 | 0,197 |
+
+## Etichette strutturali sul silver standard (media sui PDF che le contengono)
+
+Nel gold (dopo la revisione umana di 5 pagine): key_value 21 (4 PDF), toc_entry 26 e form_field 129 (Allianz), notice 9, example 4, formula 1, collegamenti definizione → riquadro 9 (Generali). Le voci di elenco e i paragrafi di una voce di glossario fanno parte della definizione.
+
+| Sistema | key_value F1 | Chiavi | toc_entry F1 | form_field F1 | notice F1 | example F1 | formula F1 | Figli (richiamo) |
+|---|---|---|---|---|---|---|---|---|
+| PyMuPDF + regole | 0,333 | 0,750 | 0,585 | 0,106 | 0,356 | 1,000 | 1,000 | 0,667 |
+| Docling + regole | 0,589 | 0,889 | 0,929 | 0,673 | 0,600 | 1,000 | 1,000 | 0,667 |
+| Granite-Docling, testo del modello + regole | 0,150 | 1,000 | 0,912 | 0,462 | 0,467 | 0,000 | 1,000 | 0,222 |
+| Granite-Docling, testo dal PDF + regole | 0,083 | 1,000 | 0,912 | 0,794 | 0,567 | 0,000 | 1,000 | 0,222 |
+
+## Etichette strutturali (somma sui 5 PDF interi)
+
+| Sistema | key_value | example | notice | toc_entry | form_field | formula | legal_emphasis | alias | figli | con section_path |
+|---|---|---|---|---|---|---|---|---|---|---|
+| PyMuPDF + regole | 29 | 26 | 18 | 151 | 41 | 2 | 321 | 9 | 20 | 0,909 |
+| Docling + regole | 110 | 29 | 23 | 484 | 79 | 2 | 228 | 9 | 208 | 0,955 |
+| Granite-Docling, testo del modello + regole | 332 | 37 | 29 | 141 | 343 | 2 | 400 | 5 | 341 | 0,954 |
+| Granite-Docling, testo dal PDF + regole | 415 | 27 | 22 | 123 | 128 | 2 | 378 | 7 | 385 | 0,949 |
 
 ## Costo del parsing (5 PDF, 560 pagine, RTX 5070 Ti 16 GB)
 
@@ -79,3 +99,15 @@ Le regole aggiungono circa 0,01 s per pagina. Il costo è misurato con `tools/pa
   regole non riconoscono come glossario (definizioni 0,43 contro 0,79).
 - Conclusione: con le regole attuali Granite-Docling non sostituisce Docling. Può servire come secondo parser in
   una coppia (parte 3 di `docs/PIANO_ESTENSIONI.md`), per esempio come voto sui titoli.
+
+## Etichette strutturali: cosa risulta (10/11/2026, gold dopo la revisione umana)
+
+- **Docling** è il migliore su quasi tutto: toc_entry 0,93, form_field 0,67, key_value 0,59 (chiavi giuste 89%),
+  notice 0,60, example e formula 1,0, collegamenti definizione → riquadro trovati al 67%. Definizioni 0,966.
+- **toc_entry**: PyMuPDF 0,59 perché spezza ogni voce dell'indice di Allianz in due frammenti ("Art. 1" /
+  "-Qual è l'Oggetto…").
+- **form_field**: Granite con testo dal PDF 0,79; PyMuPDF 0,11 perché unisce in un solo blocco le etichette di una
+  riga del modulo ("COGNOME E NOME / RAGIONE SOCIALE CODICE …").
+- **key_value**: Granite separa male etichetta e contenuto (0,08–0,15).
+- example e formula sono solo 5 casi nel gold (Generali): il valore 1,0 dice che il caso è risolto, non che la
+  regola è generale.

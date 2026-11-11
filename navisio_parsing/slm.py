@@ -23,10 +23,10 @@ from dataclasses import dataclass
 import jsonschema
 from rapidfuzz import fuzz
 
-from .models import Block, BLOCK_TYPES, HEADING_MARKERS
+from .models import Block, BLOCK_TYPES, HEADING_MARKERS, STRUCTURE_TYPES
 from .rules import clean_text, split_leading_term
 
-SLM_TYPES = [t for t in BLOCK_TYPES if t not in ("page_header", "page_footer", "table", "figure")]
+SLM_TYPES = [t for t in BLOCK_TYPES if t not in ("page_header", "page_footer", "table", "figure", *STRUCTURE_TYPES)]
 
 SYSTEM_PROMPT = """You normalise text blocks extracted from Italian insurance PDFs.
 You receive blocks in reading order. Blocks with "edit": false are context only.

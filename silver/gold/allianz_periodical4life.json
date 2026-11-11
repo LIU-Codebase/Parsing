@@ -1,6 +1,6 @@
 {
  "doc_id": "allianz_periodical4life",
- "annotator": "claude-opus-5-5 (silver standard, from page images and text layer)",
+ "annotator": "claude-opus-5-5 (silver standard, from page images and text layer); corrected after human review of 5 pages (10/11/2026)",
  "note": "Headers, footers and page numbers excluded. bbox not annotated (evaluation uses pages only).",
  "blocks": [
   {
@@ -235,26 +235,7 @@
    }
   },
   {
-   "type": "heading",
-   "text": "Rischi esclusi",
-   "prov": [
-    {
-     "page": 15,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ],
-   "heading_hint": {
-    "marker": "other",
-    "number": null
-   }
-  },
-  {
-   "type": "text",
+   "type": "key_value",
    "text": "Non può essere assicurato chi al momento della conclusione del Contratto non sia residente o domiciliato in Italia e chi alla data di decorrenza del Contratto abbia un’età superiore ai 95 anni.",
    "prov": [
     {
@@ -266,7 +247,8 @@
       0
      ]
     }
-   ]
+   ],
+   "key": "Rischi esclusi"
   },
   {
    "type": "heading",
@@ -502,8 +484,8 @@
    }
   },
   {
-   "type": "heading",
-   "text": "Premio",
+   "type": "key_value",
+   "text": "Al momento della sottoscrizione della Proposta, si paga all’Impresa l’importo del Premio unico iniziale mediante bonifico bancario sul conto corrente intestato all’Impresa o addebito diretto su conto corrente intestato al Contraente (Sepa Direct Debit), come indicato nel modulo di Proposta. Il Premio unico iniziale minimo è di 50.000 Euro e se superiore espresso in multipli di 50.000 Euro.",
    "prov": [
     {
      "page": 15,
@@ -515,40 +497,7 @@
      ]
     }
    ],
-   "heading_hint": {
-    "marker": "other",
-    "number": null
-   }
-  },
-  {
-   "type": "text",
-   "text": "Al momento della sottoscrizione della Proposta, si paga all’Impresa l’importo del Premio unico iniziale mediante bonifico bancario sul conto corrente intestato all’Impresa o addebito diretto su conto corrente intestato al Contraente (Sepa Direct Debit), come indicato nel modulo di Proposta.",
-   "prov": [
-    {
-     "page": 15,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "text": "Il Premio unico iniziale minimo è di 50.000 Euro e se superiore espresso in multipli di 50.000 Euro.",
-   "prov": [
-    {
-     "page": 15,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
+   "key": "Premio"
   },
   {
    "type": "heading",
@@ -706,26 +655,7 @@
    }
   },
   {
-   "type": "heading",
-   "text": "IVASS o CONSOB",
-   "prov": [
-    {
-     "page": 15,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ],
-   "heading_hint": {
-    "marker": "other",
-    "number": null
-   }
-  },
-  {
-   "type": "text",
+   "type": "key_value",
    "text": "Nel caso in cui il reclamo presentato all’Impresa assicuratrice abbia esito insoddisfacente o risposta tardiva, è possibile rivolgersi all’IVASS, Via del Quirinale, 21 - 00187 Roma, fax 06.42.133.206, PEC: ivass@pec.ivass.it, secondo le modalità indicate su www.ivass.it o alla Consob, via Giovanni Battista Martini n. 3 – 00198 Roma, secondo le modalità indicate su www.consob.it o alla competente autorità irlandese: Financial and Pensions Ombudsman (FSPO), Lincoln House, Lincoln Place, Dublin 2, D02 VH29, tel: +353 1 567 7000, email: info@fspo.ie compilando il modulo online sotto www.fspo.ie/complaint-form.aspx.",
    "prov": [
     {
@@ -737,26 +667,12 @@
       0
      ]
     }
-   ]
-  },
-  {
-   "type": "text",
-   "text": "PRIMA DI RICORRERE ALL’AUTORITÀ GIUDIZIARIA è possibile avvalersi di sistemi alternativi di risoluzione delle controversie, quali:",
-   "prov": [
-    {
-     "page": 15,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
+   ],
+   "key": "IVASS o CONSOB"
   },
   {
    "type": "heading",
-   "text": "Arbitro Assicurativo (OBBLIGATORIO)",
+   "text": "PRIMA DI RICORRERE ALL’AUTORITÀ GIUDIZIARIA è possibile avvalersi di sistemi alternativi di risoluzione delle controversie, quali:",
    "prov": [
     {
      "page": 15,
@@ -774,7 +690,7 @@
    }
   },
   {
-   "type": "text",
+   "type": "key_value",
    "text": "Presentando ricorso all’Arbitro Assicurativo tramite il portale disponibile sul sito internet",
    "prov": [
     {
@@ -786,7 +702,8 @@
       0
      ]
     }
-   ]
+   ],
+   "key": "Arbitro Assicurativo (OBBLIGATORIO)"
   },
   {
    "type": "list_item",
@@ -1124,7 +1041,7 @@
    }
   },
   {
-   "type": "list_item",
+   "type": "heading",
    "text": "GLOSSARIO",
    "prov": [
     {
@@ -1136,10 +1053,14 @@
       0
      ]
     }
-   ]
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
   },
   {
-   "type": "list_item",
+   "type": "heading",
    "text": "SEZIONE I –OGGETTO DEL CONTRATTO E I TUOI DIRITTI",
    "prov": [
     {
@@ -1151,10 +1072,14 @@
       0
      ]
     }
-   ]
+   ],
+   "heading_hint": {
+    "marker": "section",
+    "number": "I"
+   }
   },
   {
-   "type": "list_item",
+   "type": "toc_entry",
    "text": "Art. 1 -Qual è l’Oggetto del tuo Contratto?",
    "prov": [
     {
@@ -1169,7 +1094,7 @@
    ]
   },
   {
-   "type": "list_item",
+   "type": "toc_entry",
    "text": "Art. 2 -Chi può concludere il Contratto e a quali condizioni e/o limiti?",
    "prov": [
     {
@@ -1184,7 +1109,7 @@
    ]
   },
   {
-   "type": "list_item",
+   "type": "toc_entry",
    "text": "Art. 3 -Chi può essere assicurato con questo Contratto?",
    "prov": [
     {
@@ -1199,7 +1124,7 @@
    ]
   },
   {
-   "type": "list_item",
+   "type": "toc_entry",
    "text": "Art. 4 - Come posso stipulare il Contratto?",
    "prov": [
     {
@@ -1214,7 +1139,7 @@
    ]
   },
   {
-   "type": "list_item",
+   "type": "toc_entry",
    "text": "Art. 5 -Cosa succede se la Società non accetta la Proposta?",
    "prov": [
     {
@@ -1229,7 +1154,7 @@
    ]
   },
   {
-   "type": "list_item",
+   "type": "toc_entry",
    "text": "Art. 6 -Quando si considera concluso il Contratto?",
    "prov": [
     {
@@ -1244,7 +1169,7 @@
    ]
   },
   {
-   "type": "list_item",
+   "type": "toc_entry",
    "text": "Art. 7 -Quando iniziano a decorrere degli effetti del Contratto?",
    "prov": [
     {
@@ -1259,7 +1184,7 @@
    ]
   },
   {
-   "type": "list_item",
+   "type": "toc_entry",
    "text": "Art. 8 -Qual è la durata del tuo Contratto?",
    "prov": [
     {
@@ -1274,7 +1199,7 @@
    ]
   },
   {
-   "type": "list_item",
+   "type": "toc_entry",
    "text": "Art. 9 -Posso revocare la Proposta? In che modo?",
    "prov": [
     {
@@ -1289,7 +1214,7 @@
    ]
   },
   {
-   "type": "list_item",
+   "type": "toc_entry",
    "text": "Art. 10 -Posso recedere dal contratto? In che modo?",
    "prov": [
     {
@@ -1304,7 +1229,7 @@
    ]
   },
   {
-   "type": "list_item",
+   "type": "heading",
    "text": "SEZIONE II – INVESTIMENTO DEL PREMIO",
    "prov": [
     {
@@ -1316,10 +1241,14 @@
       0
      ]
     }
-   ]
+   ],
+   "heading_hint": {
+    "marker": "section",
+    "number": "II"
+   }
   },
   {
-   "type": "list_item",
+   "type": "toc_entry",
    "text": "Art. 11 -Devo pagare un premio minimo? In che modo?",
    "prov": [
     {
@@ -1334,7 +1263,7 @@
    ]
   },
   {
-   "type": "list_item",
+   "type": "toc_entry",
    "text": "Art. 12 -Posso versare premi aggiuntivi?",
    "prov": [
     {
@@ -1349,7 +1278,7 @@
    ]
   },
   {
-   "type": "list_item",
+   "type": "toc_entry",
    "text": "Art. 13 -Come viene investito il Premio?",
    "prov": [
     {
@@ -1364,7 +1293,7 @@
    ]
   },
   {
-   "type": "list_item",
+   "type": "toc_entry",
    "text": "Art. 14 - Quante azioni posseggo? A quanto ammonta il loro valore?",
    "prov": [
     {
@@ -1379,7 +1308,7 @@
    ]
   },
   {
-   "type": "list_item",
+   "type": "toc_entry",
    "text": "Art. 15 - La valorizzazione delle azioni del Comparto può essere sospesa?",
    "prov": [
     {
@@ -1394,7 +1323,7 @@
    ]
   },
   {
-   "type": "list_item",
+   "type": "heading",
    "text": "SEZIONE III – DIRITTI ESERCITABILI DAL CONTRAENTE",
    "prov": [
     {
@@ -1406,10 +1335,14 @@
       0
      ]
     }
-   ]
+   ],
+   "heading_hint": {
+    "marker": "section",
+    "number": "III"
+   }
   },
   {
-   "type": "list_item",
+   "type": "toc_entry",
    "text": "Art. 16 - Posso chiedere il Riscatto? A quali condizioni?",
    "prov": [
     {
@@ -1424,7 +1357,7 @@
    ]
   },
   {
-   "type": "list_item",
+   "type": "toc_entry",
    "text": "Art. 17 -Cosa ottengo in caso di Riscatto totale?",
    "prov": [
     {
@@ -1439,7 +1372,7 @@
    ]
   },
   {
-   "type": "list_item",
+   "type": "toc_entry",
    "text": "Art. 18 -  Posso richiedere il Riscatto parziale?",
    "prov": [
     {
@@ -1454,7 +1387,7 @@
    ]
   },
   {
-   "type": "list_item",
+   "type": "toc_entry",
    "text": "Art. 19 -Sono previsti costi in caso di riscatto?",
    "prov": [
     {
@@ -1469,7 +1402,7 @@
    ]
   },
   {
-   "type": "list_item",
+   "type": "toc_entry",
    "text": "Art. 20 -Come posso strutturare il Piano di Prestazioni Periodiche Ricorrenti?",
    "prov": [
     {
@@ -1484,7 +1417,7 @@
    ]
   },
   {
-   "type": "list_item",
+   "type": "toc_entry",
    "text": "Art. 21 -Quando termina il Piano?",
    "prov": [
     {
@@ -1499,7 +1432,7 @@
    ]
   },
   {
-   "type": "list_item",
+   "type": "toc_entry",
    "text": "Art. 22 -Posso richiedere il trasferimento tra Comparti sottostanti il contratto (Switch a richiesta)? In che modo?",
    "prov": [
     {
@@ -1514,7 +1447,7 @@
    ]
   },
   {
-   "type": "list_item",
+   "type": "toc_entry",
    "text": "Art. 23 -Come avviene il trasferimento tra Comparti disponibili?",
    "prov": [
     {
@@ -1529,7 +1462,7 @@
    ]
   },
   {
-   "type": "list_item",
+   "type": "heading",
    "text": "SEZIONE I V - PRESTAZIONI",
    "prov": [
     {
@@ -1541,10 +1474,14 @@
       0
      ]
     }
-   ]
+   ],
+   "heading_hint": {
+    "marker": "section",
+    "number": "IV"
+   }
   },
   {
-   "type": "list_item",
+   "type": "toc_entry",
    "text": "Art. 2 4 -A quanto ammonta la Prestazione periodica ricorrente?",
    "prov": [
     {
@@ -1559,7 +1496,7 @@
    ]
   },
   {
-   "type": "list_item",
+   "type": "toc_entry",
    "text": "Art. 2 5 -Quali sono le prestazioni in caso di decesso dell’Assicurato?",
    "prov": [
     {
@@ -1574,7 +1511,7 @@
    ]
   },
   {
-   "type": "list_item",
+   "type": "toc_entry",
    "text": "Art. 26 -Sono previste garanzie?",
    "prov": [
     {
@@ -2027,7 +1964,7 @@
    }
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "COGNOME E NOME / RAGIONE SOCIALE",
    "prov": [
     {
@@ -2042,7 +1979,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "CODICE FISCALE (sempre richiesto)",
    "prov": [
     {
@@ -2057,7 +1994,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "PARTITA IVA",
    "prov": [
     {
@@ -2072,7 +2009,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "DATA DI NASCITA",
    "prov": [
     {
@@ -2087,7 +2024,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "SESSO1",
    "prov": [
     {
@@ -2102,7 +2039,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "COMUNE DI NASCITA",
    "prov": [
     {
@@ -2117,7 +2054,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "PROV.",
    "prov": [
     {
@@ -2132,7 +2069,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "STATO DI NASCITA",
    "prov": [
     {
@@ -2147,7 +2084,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "INDIRIZZO DI RESIDENZA / DELLA SEDE LEGALE2",
    "prov": [
     {
@@ -2162,7 +2099,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "N.",
    "prov": [
     {
@@ -2177,7 +2114,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "CAP",
    "prov": [
     {
@@ -2192,7 +2129,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "COMUNE DI RESIDENZA / SEDE LEGALE",
    "prov": [
     {
@@ -2207,7 +2144,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "PROV.",
    "prov": [
     {
@@ -2222,7 +2159,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "STATO DI RESIDENZA / SEDE LEGALE",
    "prov": [
     {
@@ -2237,7 +2174,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "TIPO DOCUMENTO3",
    "prov": [
     {
@@ -2252,7 +2189,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "N. DOCUMENTO",
    "prov": [
     {
@@ -2267,7 +2204,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "RILASCIATO DA",
    "prov": [
     {
@@ -2282,7 +2219,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "IN DATA",
    "prov": [
     {
@@ -2316,7 +2253,7 @@
    }
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "COGNOME E NOME",
    "prov": [
     {
@@ -2331,7 +2268,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "CODICE FISCALE",
    "prov": [
     {
@@ -2346,7 +2283,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "DATA DI NASCITA",
    "prov": [
     {
@@ -2361,7 +2298,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "SESSO1",
    "prov": [
     {
@@ -2376,7 +2313,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "COMUNE DI NASCITA",
    "prov": [
     {
@@ -2391,7 +2328,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "PROV.",
    "prov": [
     {
@@ -2406,7 +2343,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "STATO DI NASCITA",
    "prov": [
     {
@@ -2421,7 +2358,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "INDIRIZZO DI RESIDENZA",
    "prov": [
     {
@@ -2436,7 +2373,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "N.",
    "prov": [
     {
@@ -2451,7 +2388,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "CAP",
    "prov": [
     {
@@ -2466,7 +2403,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "COMUNE DI RESIDENZA",
    "prov": [
     {
@@ -2481,7 +2418,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "PROV.",
    "prov": [
     {
@@ -2496,7 +2433,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "STATO",
    "prov": [
     {
@@ -2568,7 +2505,7 @@
    }
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "COGNOME E NOME",
    "prov": [
     {
@@ -2583,7 +2520,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "CODICE FISCALE",
    "prov": [
     {
@@ -2598,7 +2535,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "COGNOME E NOME",
    "prov": [
     {
@@ -2613,7 +2550,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "CODICE FISCALE",
    "prov": [
     {
@@ -2628,7 +2565,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "TIPO DOCUMENTO3",
    "prov": [
     {
@@ -2643,7 +2580,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "N. DOCUMENTO",
    "prov": [
     {
@@ -2658,7 +2595,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "TIPO DOCUMENTO3",
    "prov": [
     {
@@ -2673,7 +2610,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "N. DOCUMENTO",
    "prov": [
     {
@@ -2688,7 +2625,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "RILASCIATO DA",
    "prov": [
     {
@@ -2703,7 +2640,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "IN DATA",
    "prov": [
     {
@@ -2718,7 +2655,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "RILASCIATO DA",
    "prov": [
     {
@@ -2733,7 +2670,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "IN DATA",
    "prov": [
     {
@@ -2767,7 +2704,7 @@
    }
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "INDIRIZZO DI CORRISPONDENZA",
    "prov": [
     {
@@ -2782,7 +2719,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "N.",
    "prov": [
     {
@@ -2797,7 +2734,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "CAP",
    "prov": [
     {
@@ -2812,7 +2749,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "COMUNE DI CORRISPONDENZA",
    "prov": [
     {
@@ -2827,7 +2764,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "PROV.",
    "prov": [
     {
@@ -2842,7 +2779,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "STATO:",
    "prov": [
     {
@@ -2857,7 +2794,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "Italia",
    "prov": [
     {
@@ -2872,7 +2809,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "Estero (specificare) ____________________________",
    "prov": [
     {
@@ -2906,7 +2843,7 @@
    }
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "NUMERO DI TELEFONO",
    "prov": [
     {
@@ -2921,7 +2858,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "INDIRIZZO E-MAIL",
    "prov": [
     {
@@ -2970,7 +2907,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "1° Beneficiario _______%",
    "prov": [
     {
@@ -2985,7 +2922,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "Il Contraente (solo se diverso dall’Assicurato)",
    "prov": [
     {
@@ -3000,7 +2937,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "2° Beneficiario5  ______%",
    "prov": [
     {
@@ -3015,7 +2952,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "COGNOME E NOME / RAGIONE SOCIALE",
    "prov": [
     {
@@ -3030,7 +2967,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "CODICE FISCALE",
    "prov": [
     {
@@ -3045,7 +2982,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "DATA DI NASCITA",
    "prov": [
     {
@@ -3060,7 +2997,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "SESSO1",
    "prov": [
     {
@@ -3075,7 +3012,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "COMUNE DI NASCITA",
    "prov": [
     {
@@ -3090,7 +3027,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "PARTITA IVA",
    "prov": [
     {
@@ -3105,7 +3042,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "INDIRIZZO E-MAIL",
    "prov": [
     {
@@ -3120,7 +3057,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "INDIRIZZO DI RESIDENZA / SEDE LEGALE",
    "prov": [
     {
@@ -3135,7 +3072,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "N.",
    "prov": [
     {
@@ -3150,7 +3087,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "CAP",
    "prov": [
     {
@@ -3165,7 +3102,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "COMUNE DI RESIDENZA / SEDE LEGALE",
    "prov": [
     {
@@ -3180,7 +3117,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "PROV.",
    "prov": [
     {
@@ -3195,7 +3132,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "NAZIONE",
    "prov": [
     {
@@ -3210,7 +3147,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "Codice tipologia societaria _______ (Legenda – tabella D)",
    "prov": [
     {
@@ -3225,7 +3162,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "Descrizione attività societaria _________________________________________________________",
    "prov": [
     {
@@ -3240,7 +3177,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "Se tipologia societaria “Non profit/struttura analoga” (cod. 10), indicare “Classe dei beneficiari” __________________________________________________________",
    "prov": [
     {
@@ -3255,7 +3192,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "È una persona politicamente esposta6 (PEP)",
    "prov": [
     {
@@ -3270,7 +3207,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "\u0007NON è una persona politicamente esposta (per Beneficiario persona giuridica, indicare che è una persona politicamente esposta se almeno un titolare effettivo7 è PEP)",
    "prov": [
     {
@@ -3300,7 +3237,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "Se Legame “Altro” (cod. 17), dettagliare la relazione: _____________________________________________",
    "prov": [
     {
@@ -3330,7 +3267,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "donazione",
    "prov": [
     {
@@ -3345,7 +3282,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "assenza di eredi legittimi",
    "prov": [
     {
@@ -3360,7 +3297,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "adempimento di obbligazione a mezzo dazione in pagamento",
    "prov": [
     {
@@ -3375,7 +3312,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "altro (specificare) _____________________________________________________________________",
    "prov": [
     {
@@ -3525,7 +3462,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "3° Beneficiario5 ______%",
    "prov": [
     {
@@ -3540,7 +3477,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "COGNOME E NOME / RAGIONE SOCIALE",
    "prov": [
     {
@@ -3555,7 +3492,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "CODICE FISCALE",
    "prov": [
     {
@@ -3570,7 +3507,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "DATA DI NASCITA",
    "prov": [
     {
@@ -3585,7 +3522,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "SESSO1",
    "prov": [
     {
@@ -3600,7 +3537,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "COMUNE DI NASCITA",
    "prov": [
     {
@@ -3615,7 +3552,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "PARTITA IVA",
    "prov": [
     {
@@ -3630,7 +3567,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "INDIRIZZO E-MAIL",
    "prov": [
     {
@@ -3645,7 +3582,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "INDIRIZZO DI RESIDENZA / SEDE LEGALE",
    "prov": [
     {
@@ -3660,7 +3597,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "N.",
    "prov": [
     {
@@ -3675,7 +3612,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "CAP",
    "prov": [
     {
@@ -3690,7 +3627,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "COMUNE DI RESIDENZA / SEDE LEGALE",
    "prov": [
     {
@@ -3705,7 +3642,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "PROV.",
    "prov": [
     {
@@ -3720,7 +3657,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "NAZIONE",
    "prov": [
     {
@@ -3735,7 +3672,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "Codice tipologia societaria _______ (Legenda – tabella D)",
    "prov": [
     {
@@ -3750,7 +3687,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "Descrizione attività societaria _________________________________________________________",
    "prov": [
     {
@@ -3765,7 +3702,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "Se tipologia societaria “Non profit/struttura analoga” (cod. 10), indicare “Classe dei beneficiari” __________________________________________________________",
    "prov": [
     {
@@ -3780,7 +3717,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "È una persona politicamente esposta6 (PEP)",
    "prov": [
     {
@@ -3795,7 +3732,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "\u0007NON è una persona politicamente esposta (per Beneficiario persona giuridica, indicare che è una persona politicamente esposta se almeno un titolare effettivo7 è PEP)",
    "prov": [
     {
@@ -3825,7 +3762,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "Se Legame “Altro” (cod. 17), dettagliare la relazione: _____________________________________________",
    "prov": [
     {
@@ -3855,7 +3792,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "donazione",
    "prov": [
     {
@@ -3870,7 +3807,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "assenza di eredi legittimi",
    "prov": [
     {
@@ -3885,7 +3822,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "adempimento di obbligazione a mezzo dazione in pagamento",
    "prov": [
     {
@@ -3900,7 +3837,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "altro (specificare) _____________________________________________________________________",
    "prov": [
     {
@@ -3990,7 +3927,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "4° Beneficiario5 ______%",
    "prov": [
     {
@@ -4005,7 +3942,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "COGNOME E NOME / RAGIONE SOCIALE",
    "prov": [
     {
@@ -4020,7 +3957,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "CODICE FISCALE",
    "prov": [
     {
@@ -4035,7 +3972,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "DATA DI NASCITA",
    "prov": [
     {
@@ -4050,7 +3987,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "SESSO1",
    "prov": [
     {
@@ -4065,7 +4002,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "COMUNE DI NASCITA",
    "prov": [
     {
@@ -4080,7 +4017,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "PARTITA IVA",
    "prov": [
     {
@@ -4095,7 +4032,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "INDIRIZZO E-MAIL",
    "prov": [
     {
@@ -4110,7 +4047,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "INDIRIZZO DI RESIDENZA / SEDE LEGALE",
    "prov": [
     {
@@ -4125,7 +4062,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "N.",
    "prov": [
     {
@@ -4140,7 +4077,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "CAP",
    "prov": [
     {
@@ -4155,7 +4092,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "COMUNE DI RESIDENZA / SEDE LEGALE",
    "prov": [
     {
@@ -4170,7 +4107,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "PROV.",
    "prov": [
     {
@@ -4185,7 +4122,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "NAZIONE",
    "prov": [
     {
@@ -4200,7 +4137,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "Codice tipologia societaria _______ (Legenda – tabella D)",
    "prov": [
     {
@@ -4215,7 +4152,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "Descrizione attività societaria _________________________________________________________",
    "prov": [
     {
@@ -4230,7 +4167,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "Se tipologia societaria “Non profit/struttura analoga” (cod. 10), indicare “Classe dei beneficiari” __________________________________________________________",
    "prov": [
     {
@@ -4245,7 +4182,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "È una persona politicamente esposta6 (PEP)",
    "prov": [
     {
@@ -4260,7 +4197,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "\u0007NON è una persona politicamente esposta (per Beneficiario persona giuridica, indicare che è una persona politicamente esposta se almeno un titolare effettivo7 è PEP)",
    "prov": [
     {
@@ -4290,7 +4227,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "Se Legame “Altro” (cod. 17), dettagliare la relazione: _____________________________________________",
    "prov": [
     {
@@ -4320,7 +4257,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "donazione",
    "prov": [
     {
@@ -4335,7 +4272,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "assenza di eredi legittimi",
    "prov": [
     {
@@ -4350,7 +4287,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "adempimento di obbligazione a mezzo dazione in pagamento",
    "prov": [
     {
@@ -4365,7 +4302,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "altro (specificare) _____________________________________________________________________",
    "prov": [
     {
@@ -4455,7 +4392,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "notice",
    "text": "Avvertenza: in caso di mancata compilazione dei campi di cui sopra (designazione nominativa dei beneficiari), la Società potrà incontrare, al decesso dell’assicurato, maggiori difficoltà nell’identificazione e nella ricerca dei beneficiari.",
    "prov": [
     {
@@ -4485,7 +4422,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "Beneficiario generico _______%\t ______",
    "prov": [
     {
@@ -4500,7 +4437,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "form_field",
    "text": "LETTERA",
    "prov": [
     {
@@ -4530,7 +4467,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "notice",
    "text": "Avvertenza: la modifica o revoca dei beneficiari deve essere comunicata alla Società.",
    "prov": [
     {

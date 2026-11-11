@@ -1,6 +1,6 @@
 {
  "doc_id": "zurich_salute",
- "annotator": "claude-opus-5-5 (silver standard, from page images and text layer)",
+ "annotator": "claude-opus-5-5 (silver standard, from page images and text layer); corrected after human review of 5 pages (10/11/2026)",
  "note": "Headers, footers and page numbers excluded. bbox not annotated (evaluation uses pages only).",
  "blocks": [
   {
@@ -1570,7 +1570,7 @@
   },
   {
    "type": "definition",
-   "text": "L’utilizzo di strumenti di information technology per mettere in atto attacchi o minacce verso i Sistemi informativi dell’Assicurato e che abbiano quale diretta conseguenza: i) un Evento relativo alla sicurezza, o ii) un Evento relativo alla violazione dei Dati personali, o iii) l’alterazione o distruzione di Contenuti digitali riguardanti un Evento relativo alla sicurezza. Tali attacchi o minacce dovranno essere perpetrati da parte di qualsiasi soggetto o gruppo, la cui attività venga svolta sia in modo autonomo che per conto o in connessione con qualsiasi individuo, organizzazione, governo, allo scopo di perseguire finalità di natura finanziaria, sociale, ideologica, religiosa o politica e con l’intenzione di:",
+   "text": "L’utilizzo di strumenti di information technology per mettere in atto attacchi o minacce verso i Sistemi informativi dell’Assicurato e che abbiano quale diretta conseguenza: i) un Evento relativo alla sicurezza, o ii) un Evento relativo alla violazione dei Dati personali, o iii) l’alterazione o distruzione di Contenuti digitali riguardanti un Evento relativo alla sicurezza. Tali attacchi o minacce dovranno essere perpetrati da parte di qualsiasi soggetto o gruppo, la cui attività venga svolta sia in modo autonomo che per conto o in connessione con qualsiasi individuo, organizzazione, governo, allo scopo di perseguire finalità di natura finanziaria, sociale, ideologica, religiosa o politica e con l’intenzione di: 1. causare danni; 2.\t minacciare qualsiasi persona o società; 3.\t distruggere o danneggiare infrastrutture critiche o dati.",
    "prov": [
     {
      "page": 10,
@@ -1583,51 +1583,6 @@
     }
    ],
    "term": "Cyberterrorismo"
-  },
-  {
-   "type": "list_item",
-   "text": "1. causare danni;",
-   "prov": [
-    {
-     "page": 10,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "type": "list_item",
-   "text": "2.\t minacciare qualsiasi persona o società;",
-   "prov": [
-    {
-     "page": 10,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "type": "list_item",
-   "text": "3.\t distruggere o danneggiare infrastrutture critiche o dati.",
-   "prov": [
-    {
-     "page": 10,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
   },
   {
    "type": "definition",
@@ -1679,7 +1634,7 @@
   },
   {
    "type": "definition",
-   "text": "Qualsiasi informazione riguardante una persona fisica identificata o identificabile (interessato); si considera identificabile la persona fisica che può essere identificata, direttamente o indirettamente, con particolare riferimento a un identificativo come il nome, un numero di identificazione, dati relativi all’ubicazione, un identificativo online o a uno o più elementi caratteristici della sua identità fisica, fisiologica, genetica, psichica, economica, culturale o sociale.",
+   "text": "Qualsiasi informazione riguardante una persona fisica identificata o identificabile (interessato); si considera identificabile la persona fisica che può essere identificata, direttamente o indirettamente, con particolare riferimento a un identificativo come il nome, un numero di identificazione, dati relativi all’ubicazione, un identificativo online o a uno o più elementi caratteristici della sua identità fisica, fisiologica, genetica, psichica, economica, culturale o sociale. Per ‘dati genetici’ si intendono i Dati personali relativi alle caratteristiche genetiche ereditarie o acquisite di una persona fisica che forniscono informazioni univoche sulla fisiologia o sulla salute di detta persona fisica, e che risultano in particolare dall’analisi di un campione biologico della persona fisica in questione; Per ‘dati biometrici’ si intendono i Dati personali ottenuti da un trattamento tecnico specifico relativi alle caratteristiche fisiche, fisiologiche o comportamentali di una persona fisica che ne consentono o confermano l’identificazione univoca, quali l’immagine facciale o i dati dattiloscopici; Per ‘dati relativi alla salute’ si intendono i Dati personali attinenti alla salute fisica o mentale di una persona fisica, compresa la prestazione di servizi di assistenza sanitaria, che rivelano informazioni relative al suo stato di salute.",
    "prov": [
     {
      "page": 10,
@@ -1701,51 +1656,6 @@
     }
    ],
    "term": "Dati personali"
-  },
-  {
-   "type": "text",
-   "text": "Per ‘dati genetici’ si intendono i Dati personali relativi alle caratteristiche genetiche ereditarie o acquisite di una persona fisica che forniscono informazioni univoche sulla fisiologia o sulla salute di detta persona fisica, e che risultano in particolare dall’analisi di un campione biologico della persona fisica in questione;",
-   "prov": [
-    {
-     "page": 11,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "text": "Per ‘dati biometrici’ si intendono i Dati personali ottenuti da un trattamento tecnico specifico relativi alle caratteristiche fisiche, fisiologiche o comportamentali di una persona fisica che ne consentono o confermano l’identificazione univoca, quali l’immagine facciale o i dati dattiloscopici;",
-   "prov": [
-    {
-     "page": 11,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "text": "Per ‘dati relativi alla salute’ si intendono i Dati personali attinenti alla salute fisica o mentale di una persona fisica, compresa la prestazione di servizi di assistenza sanitaria, che rivelano informazioni relative al suo stato di salute.",
-   "prov": [
-    {
-     "page": 11,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
   },
   {
    "type": "definition",
@@ -1781,7 +1691,7 @@
   },
   {
    "type": "definition",
-   "text": "determinazione da parte del medico, in base alla valutazione dei sintomi, della natura o della sede di:",
+   "text": "determinazione da parte del medico, in base alla valutazione dei sintomi, della natura o della sede di: •\t una Malattia; •\t una lesione a seguito di Infortunio.",
    "prov": [
     {
      "page": 11,
@@ -1794,36 +1704,6 @@
     }
    ],
    "term": "Diagnosi"
-  },
-  {
-   "type": "list_item",
-   "text": "•\t una Malattia;",
-   "prov": [
-    {
-     "page": 11,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "type": "list_item",
-   "text": "•\t una lesione a seguito di Infortunio.",
-   "prov": [
-    {
-     "page": 11,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
   },
   {
    "type": "definition",
@@ -1875,7 +1755,7 @@
   },
   {
    "type": "definition",
-   "text": "Evento che comporta accidentalmente o in modo illecito la distruzione, la perdita, la modifica, la divulgazione non autorizzata, o l’accesso effettivo o presunto, di:",
+   "text": "Evento che comporta accidentalmente o in modo illecito la distruzione, la perdita, la modifica, la divulgazione non autorizzata, o l’accesso effettivo o presunto, di: a)\t Dati personali trasmessi, conservati o comunque trattati soggetti alla cura, custodia o controllo dell’Assicurato, o alla cura, custodia o controllo di un fornitore di servizi dell’Assicurato; b)\t informazioni aziendali soggette alla cura, custodia o controllo dell’Assicurato o alla cura, custodia o controllo di un fornitore di servizi espressamente identificate come riservate e protette da un accordo di riservatezza o contratto analogo.",
    "prov": [
     {
      "page": 11,
@@ -1890,38 +1770,8 @@
    "term": "Evento relativo alla violazione dei Dati personali"
   },
   {
-   "type": "list_item",
-   "text": "a)\t Dati personali trasmessi, conservati o comunque trattati soggetti alla cura, custodia o controllo dell’Assicurato, o alla cura, custodia o controllo di un fornitore di servizi dell’Assicurato;",
-   "prov": [
-    {
-     "page": 11,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "type": "list_item",
-   "text": "b)\t informazioni aziendali soggette alla cura, custodia o controllo dell’Assicurato o alla cura, custodia o controllo di un fornitore di servizi espressamente identificate come riservate e protette da un accordo di riservatezza o contratto analogo.",
-   "prov": [
-    {
-     "page": 11,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
    "type": "definition",
-   "text": "Accesso non autorizzato, introduzione di un Malware, o Attacco DoS al Sistema informativo dell’Assicurato che determina:",
+   "text": "Accesso non autorizzato, introduzione di un Malware, o Attacco DoS al Sistema informativo dell’Assicurato che determina: a)\t un’interruzione, sospensione, incidente, deterioramento o ritardo, effettivo e misurabile, del funzionamento del Sistema informativo dell’Assicurato; b)\t un’alterazione, corruzione o distruzione di informazioni aziendali soggette alla cura, custodia o controllo di un Assicurato espressamente identificate come riservate e protette da un accordo di riservatezza o contratto analogo.",
    "prov": [
     {
      "page": 11,
@@ -1934,36 +1784,6 @@
     }
    ],
    "term": "Evento relativo alla sicurezza"
-  },
-  {
-   "type": "list_item",
-   "text": "a)\t un’interruzione, sospensione, incidente, deterioramento o ritardo, effettivo e misurabile, del funzionamento del Sistema informativo dell’Assicurato;",
-   "prov": [
-    {
-     "page": 11,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "type": "list_item",
-   "text": "b)\t un’alterazione, corruzione o distruzione di informazioni aziendali soggette alla cura, custodia o controllo di un Assicurato espressamente identificate come riservate e protette da un accordo di riservatezza o contratto analogo.",
-   "prov": [
-    {
-     "page": 11,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
   },
   {
    "type": "definition",
@@ -2015,7 +1835,7 @@
   },
   {
    "type": "definition",
-   "text": "La rottura di un osso, in genere conseguente ad una causa lesiva che abbia agito più o meno intensamente sul punto della frattura (frattura diretta) o a distanza (frattura indiretta). Sono parificate alle Fratture ossee:",
+   "text": "La rottura di un osso, in genere conseguente ad una causa lesiva che abbia agito più o meno intensamente sul punto della frattura (frattura diretta) o a distanza (frattura indiretta). Sono parificate alle Fratture ossee: -\t le Fratture ossee incomplete (incrinature o infrazioni); -\t le rotture dei legamenti crociati del ginocchio.",
    "prov": [
     {
      "page": 11,
@@ -2028,36 +1848,6 @@
     }
    ],
    "term": "Frattura ossea"
-  },
-  {
-   "type": "list_item",
-   "text": "-\t le Fratture ossee incomplete (incrinature o infrazioni);",
-   "prov": [
-    {
-     "page": 11,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "type": "list_item",
-   "text": "-\t le rotture dei legamenti crociati del ginocchio.",
-   "prov": [
-    {
-     "page": 11,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
   },
   {
    "type": "definition",

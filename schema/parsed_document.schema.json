@@ -73,7 +73,13 @@
               "figure",
               "page_header",
               "page_footer",
-              "definition"
+              "definition",
+              "key_value",
+              "example",
+              "notice",
+              "toc_entry",
+              "form_field",
+              "formula"
             ]
           },
           "text": {
@@ -184,6 +190,28 @@
             "items": {
               "type": "string"
             }
+          },
+          "key": {
+            "type": "string",
+            "description": "key_value only: the label (left cell of a DIP box); text = the value"
+          },
+          "aliases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "definitions: other names of the term, each a substring of it"
+          },
+          "children": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "definition / key_value / example: ids of the following blocks that belong to it (lists, notes, examples)"
+          },
+          "section_path": {
+            "type": "string",
+            "description": "titles of the headings above the block, ' > ' separated"
           }
         }
       }

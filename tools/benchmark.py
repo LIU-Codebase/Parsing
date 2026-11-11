@@ -41,6 +41,9 @@ SYSTEMS = [
 ACC = [("block_f1", "Blocchi F1"), ("type_accuracy", "Tipi"), ("heading_f1", "Titoli F1"),
        ("definition_f1", "Definizioni F1"), ("term_accuracy", "Termini"), ("order_kendall_tau", "Ordine"),
        ("text_similarity", "Testo"), ("table_cell_accuracy", "Celle tabelle")]
+STRUCT = [("key_value_f1", "key_value F1"), ("key_accuracy", "Chiavi"), ("toc_entry_f1", "toc_entry F1"),
+          ("form_field_f1", "form_field F1"), ("notice_f1", "notice F1"), ("example_f1", "example F1"),
+          ("formula_f1", "formula F1"), ("children_recall", "Figli (richiamo)")]
 QUAL = [("text_kept", "Testo conservato"), ("verbatim_rate", "Verbatim"), ("margin_residue_share", "Margini residui"),
         ("definitions_suspect_share", "Definizioni sospette")]
 
@@ -88,7 +91,8 @@ def main():
             pred = json.loads(out.read_text(encoding="utf-8"))
             ev = evaluate(pred, json.loads((ROOT / "silver" / "gold" / f"{doc}.json").read_text(encoding="utf-8")))
             q = quality(pred, page_texts(pdf), load_config(carrier).get("quality", {}))["metrics"]
-            rows.append({"system": label, "doc": doc, **{k: ev.get(k) for k, _ in ACC}, **{k: q.get(k) for k, _ in QUAL}})
+            rows.append({"system": label, "doc": doc, **{k: ev.get(k) for k, _ in ACC}, **{k: q.get(k) for k, _ in QUAL},
+                         **{k: ev.get(k) for k, _ in STRUCT}})
             print(f"{slug:8} {doc:26} blocks {fmt(ev['block_f1'])} defs {fmt(ev['definition_f1'])}")
 
     bdir = ROOT / "benchmarks"
@@ -120,6 +124,25 @@ def main():
           "| Sistema | " + " | ".join(h for _, h in QUAL) + " |", "|---" * (len(QUAL) + 1) + "|"]
     for s in labels:
         L.append(f"| {s} | " + " | ".join(fmt(mean([r[k] for r in by(s)])) for k, _ in QUAL) + " |")
+    L += ["", "## Etichette strutturali sul silver standard (media sui PDF che le contengono)", "",
+          "Nel gold (dopo la revisione umana di 5 pagine): key_value 21 (4 PDF), toc_entry 26 e form_field 129 "
+          "(Allianz), notice 9, example 4, formula 1, collegamenti definizione → riquadro 9 (Generali). Le voci di "
+          "elenco e i paragrafi di una voce di glossario fanno parte della definizione.", "",
+          "| Sistema | " + " | ".join(h for _, h in STRUCT) + " |", "|---" * (len(STRUCT) + 1) + "|"]
+    for s in labels:
+        L.append(f"| {s} | " + " | ".join(fmt(mean([r[k] for r in by(s)])) for k, _ in STRUCT) + " |")
+    new = ["key_value", "example", "notice", "toc_entry", "form_field", "formula"]
+    L += ["", "## Etichette strutturali (somma sui 5 PDF interi)", "",
+          "| Sistema | " + " | ".join(new) + " | legal_emphasis | alias | figli | con section_path |",
+          "|---" * (len(new) + 5) + "|"]
+    for label, slug, *_ in SYSTEMS:
+        if label not in labels:
+            continue
+        bl = [b for d in CARRIER for b in json.loads((ROOT / "out" / "bench" / slug / f"{d}.json").read_text(encoding="utf-8"))["blocks"]]
+        cnt = {t: sum(b["type"] == t for b in bl) for t in new}
+        L.append(f"| {label} | " + " | ".join(str(cnt[t]) for t in new)
+                 + f" | {sum('legal_emphasis' in b['flags'] for b in bl)} | {sum(len(b.get('aliases', [])) for b in bl)}"
+                 + f" | {sum(len(b.get('children', [])) for b in bl)} | {fmt(sum(bool(b.get('section_path')) for b in bl) / len(bl))} |")
     L += ["", "## Costo del parsing (5 PDF, 560 pagine, RTX 5070 Ti 16 GB)", "",
           "| Sistema | Secondi per pagina | Memoria GPU (picco) | RAM (picco) |", "|---|---|---|---|"]
     for label, _, _, _, cost_name, _ in SYSTEMS:

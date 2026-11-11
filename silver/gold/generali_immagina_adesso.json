@@ -1,6 +1,6 @@
 {
  "doc_id": "generali_immagina_adesso",
- "annotator": "claude-opus-5-5 (silver standard, from page images and text layer)",
+ "annotator": "claude-opus-5-5 (silver standard, from page images and text layer); corrected after human review of 5 pages (10/11/2026)",
  "note": "Headers, footers and page numbers excluded. bbox not annotated (evaluation uses pages only).",
  "blocks": [
   {
@@ -926,26 +926,7 @@
    }
   },
   {
-   "type": "heading",
-   "text": "All'Impresa assicuratrice",
-   "prov": [
-    {
-     "page": 8,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ],
-   "heading_hint": {
-    "marker": "other",
-    "number": null
-   }
-  },
-  {
-   "type": "text",
+   "type": "key_value",
    "text": "I reclami possono essere presentati con le seguenti modalità:",
    "prov": [
     {
@@ -957,7 +938,8 @@
       0
      ]
     }
-   ]
+   ],
+   "key": "All'Impresa assicuratrice"
   },
   {
    "type": "list_item",
@@ -1020,26 +1002,7 @@
    ]
   },
   {
-   "type": "heading",
-   "text": "All'IVASS",
-   "prov": [
-    {
-     "page": 8,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ],
-   "heading_hint": {
-    "marker": "other",
-    "number": null
-   }
-  },
-  {
-   "type": "text",
+   "type": "key_value",
    "text": "In caso di esito insoddisfacente o risposta tardiva è possibile rivolgersi all'IVASS, Via del Quirinale, 21 - 00187 Roma, fax 06.42133206, PEC: ivass@pec.ivass.it. Il modello per presentare un reclamo all’IVASS è disponibile sul sito www.ivass.it, alla sezione “Per i consumatori – Reclami”.",
    "prov": [
     {
@@ -1051,7 +1014,8 @@
       0
      ]
     }
-   ]
+   ],
+   "key": "All'IVASS"
   },
   {
    "type": "text",
@@ -1069,26 +1033,7 @@
    ]
   },
   {
-   "type": "heading",
-   "text": "Mediazione",
-   "prov": [
-    {
-     "page": 8,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ],
-   "heading_hint": {
-    "marker": "other",
-    "number": null
-   }
-  },
-  {
-   "type": "text",
+   "type": "key_value",
    "text": "È obbligatorio ricorrere alla Mediazione prevista dalla legge come condizione di procedibilità per le controversie sui contratti di assicurazione. L’istanza deve essere inoltrata all’indirizzo PEC generali_mediazione@pec.generaligroup.com o presso la sede legale di Generali. È possibile interpellare un Organismo di Mediazione tra quelli presenti nell’elenco del Ministero della Giustizia, consultabile sul sito http:\\\\www.giustizia.it (Legge 9/8/2013 n. 98).",
    "prov": [
     {
@@ -1100,29 +1045,11 @@
       0
      ]
     }
-   ]
-  },
-  {
-   "type": "heading",
-   "text": "Negoziazione assistita",
-   "prov": [
-    {
-     "page": 8,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
    ],
-   "heading_hint": {
-    "marker": "other",
-    "number": null
-   }
+   "key": "Mediazione"
   },
   {
-   "type": "text",
+   "type": "key_value",
    "text": "È possibile ricorrere alla negoziazione assistita tramite richiesta del proprio avvocato a Generali Italia.",
    "prov": [
     {
@@ -1134,29 +1061,11 @@
       0
      ]
     }
-   ]
-  },
-  {
-   "type": "heading",
-   "text": "Altri sistemi alternativi di risoluzione delle controversie",
-   "prov": [
-    {
-     "page": 8,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
    ],
-   "heading_hint": {
-    "marker": "other",
-    "number": null
-   }
+   "key": "Negoziazione assistita"
   },
   {
-   "type": "text",
+   "type": "key_value",
    "text": "È possibile attivare:",
    "prov": [
     {
@@ -1168,7 +1077,8 @@
       0
      ]
     }
-   ]
+   ],
+   "key": "Altri sistemi alternativi di risoluzione delle controversie"
   },
   {
    "type": "list_item",
@@ -1220,26 +1130,7 @@
    }
   },
   {
-   "type": "heading",
-   "text": "Trattamento fiscale applicabile al contratto",
-   "prov": [
-    {
-     "page": 8,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ],
-   "heading_hint": {
-    "marker": "other",
-    "number": null
-   }
-  },
-  {
-   "type": "text",
+   "type": "key_value",
    "text": "L’imposta dovuta sui Premio imponibile è: 10% per le Garanzie Assistenza; 22,25% (21,25% di imposta sulle assicurazioni + 1% di addizionale antiracket - antiusura) per le altre Garanzie soggette all’imposta. Per le Garanzie Eventi Catastrofali sulle unità immobiliari a uso abitativo l’imposta sulle assicurazioni non è dovuta e sul Premio pagato il Contraente può beneficiare della detrazione fiscale dall’imposta sui redditi prevista dalla normativa vigente",
    "prov": [
     {
@@ -1251,10 +1142,11 @@
       0
      ]
     }
-   ]
+   ],
+   "key": "Trattamento fiscale applicabile al contratto"
   },
   {
-   "type": "text",
+   "type": "notice",
    "text": "PER QUESTO CONTRATTO L’IMPRESA DISPONE DI UN’AREA INTERNET RISERVATA AL CONTRAENTE (c.d. HOME INSURANCE), PERTANTO DOPO LA SOTTOSCRIZIONE POTRAI CONSULTARE TALE AREA E UTILIZZARLA PER GESTIRE TELEMATICAMENTE IL CONTRATTO MEDESIMO CON LE SEGUENTI FUNZIONALITÀ: VERIFICARE I CONTRATTI ATTIVI E LE GARANZIE ACQUISTATE; VISUALIZZARE LA DOCUMENTAZIONE CONTRATTUALE; PAGARE I PREMI DI POLIZZA SUCCESSIVI AL PREMIO DI PERFEZIONAMENTO; CONSULTARE E AGGIORNARE I DATI PERSONALI E I CONSENSI PRIVACY; SEGNALARE UN SINISTRO.",
    "prov": [
     {
@@ -1334,7 +1226,7 @@
   },
   {
    "type": "definition",
-   "text": "Fissi: grondaie, pluviali e ciò che è stabilmente ancorato alle strutture murarie, rispetto alle quali ha funzione secondaria di finimento o di protezione (come strutture portanti ancorate di tende e verande).",
+   "text": "Fissi: grondaie, pluviali e ciò che è stabilmente ancorato alle strutture murarie, rispetto alle quali ha funzione secondaria di finimento o di protezione (come strutture portanti ancorate di tende e verande). Infissi: - strutture rigide e fisse, ancorate al muro tramite viti e tasselli o attraverso un controtelaio in muratura; fungono da supporto ai Serramenti, consentendone l’apertura e la chiusura; - Serramenti.",
    "prov": [
     {
      "page": 27,
@@ -1349,53 +1241,8 @@
    "term": "Fissi e Infissi"
   },
   {
-   "type": "text",
-   "text": "Infissi:",
-   "prov": [
-    {
-     "page": 27,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "type": "list_item",
-   "text": "- strutture rigide e fisse, ancorate al muro tramite viti e tasselli o attraverso un controtelaio in muratura; fungono da supporto ai Serramenti, consentendone l’apertura e la chiusura;",
-   "prov": [
-    {
-     "page": 27,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "type": "list_item",
-   "text": "- Serramenti.",
-   "prov": [
-    {
-     "page": 27,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
    "type": "definition",
-   "text": "Importo prestabilito espresso in cifra fissa che rimane a carico dell’Assicurato e viene detratto dall’ammontare:",
+   "text": "Importo prestabilito espresso in cifra fissa che rimane a carico dell’Assicurato e viene detratto dall’ammontare: - dell’Indennizzo dovuto da Generali Italia se la forma di assicurazione è Primo Rischio Assoluto e per le Garanzie di responsabilità civile; - del danno se la forma di assicurazione è Valore intero.",
    "prov": [
     {
      "page": 27,
@@ -1407,40 +1254,18 @@
      ]
     }
    ],
-   "term": "Franchigia"
-  },
-  {
-   "type": "list_item",
-   "text": "- dell’Indennizzo dovuto da Generali Italia se la forma di assicurazione è Primo Rischio Assoluto e per le Garanzie di responsabilità civile;",
-   "prov": [
-    {
-     "page": 27,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
+   "term": "Franchigia",
+   "children": [
+    79,
+    80,
+    81,
+    82,
+    83,
+    84
    ]
   },
   {
-   "type": "list_item",
-   "text": "- del danno se la forma di assicurazione è Valore intero.",
-   "prov": [
-    {
-     "page": 27,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "type": "heading",
+   "type": "notice",
    "text": "Come si applica la Franchigia?",
    "prov": [
     {
@@ -1452,11 +1277,7 @@
       0
      ]
     }
-   ],
-   "heading_hint": {
-    "marker": "other",
-    "number": null
-   }
+   ]
   },
   {
    "type": "heading",
@@ -1478,27 +1299,8 @@
    }
   },
   {
-   "type": "heading",
-   "text": "Esempio",
-   "prov": [
-    {
-     "page": 27,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ],
-   "heading_hint": {
-    "marker": "other",
-    "number": null
-   }
-  },
-  {
-   "type": "text",
-   "text": "Franchigia prevista: 200,00 euro per Sinistro",
+   "type": "example",
+   "text": "Esempio Franchigia prevista: 200,00 euro per Sinistro - Somma assicurata a PRA: 5.000,00 euro - Danno accertato: 10.000,00 euro - Indennizzo liquidabile: 5.000,00 euro Indennizzo liquidato: 4.800,00 euro, pari a 5.000,00 euro - 200,00 euro (Indennizzo liquidabile - Franchigia pattuita in Polizza)",
    "prov": [
     {
      "page": 27,
@@ -1512,192 +1314,8 @@
    ]
   },
   {
-   "type": "list_item",
-   "text": "- Somma assicurata a PRA: 5.000,00 euro",
-   "prov": [
-    {
-     "page": 27,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "type": "list_item",
-   "text": "- Danno accertato: 10.000,00 euro",
-   "prov": [
-    {
-     "page": 27,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "type": "list_item",
-   "text": "- Indennizzo liquidabile: 5.000,00 euro",
-   "prov": [
-    {
-     "page": 27,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "text": "Indennizzo liquidato: 4.800,00 euro, pari a 5.000,00 euro - 200,00 euro (Indennizzo liquidabile - Franchigia pattuita in Polizza)",
-   "prov": [
-    {
-     "page": 27,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "type": "heading",
-   "text": "Esempio",
-   "prov": [
-    {
-     "page": 27,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ],
-   "heading_hint": {
-    "marker": "other",
-    "number": null
-   }
-  },
-  {
-   "type": "text",
-   "text": "Garanzia Responsabilità civile della proprietà dell’immobile – Danni da spargimento d'acqua per occlusione delle tubazioni e rigurgito fognature",
-   "prov": [
-    {
-     "page": 27,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "text": "Franchigia prevista: 100,00 euro per Sinistro",
-   "prov": [
-    {
-     "page": 27,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "text": "Massimale per Sinistro € 500.000,00 euro",
-   "prov": [
-    {
-     "page": 27,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "type": "list_item",
-   "text": "- Danno a terzi da spargimento d’acqua a seguito di traboccamento degli impianti idrici per occlusione delle relative tubazioni accertato: 5.000,00 euro",
-   "prov": [
-    {
-     "page": 27,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "type": "list_item",
-   "text": "- Indennizzo liquidabile: 5.000,00 euro",
-   "prov": [
-    {
-     "page": 27,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "type": "list_item",
-   "text": "- Indennizzo dovuto da Generali Italia: 4.900,00 euro, pari a 5.000,00 euro - 100,00 euro (Indennizzo liquidabile - Franchigia pattuita in Polizza)",
-   "prov": [
-    {
-     "page": 27,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "type": "list_item",
-   "text": "o Importo liquidato al terzo da Generali Italia per il risarcimento dovuto dall’Assicurato: 5.000,00 euro",
-   "prov": [
-    {
-     "page": 27,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "type": "list_item",
-   "text": "o Importo dovuto dal Contraente/Assicurato a Generali Italia per recupero Franchigia: 100,00 euro",
+   "type": "example",
+   "text": "Esempio Garanzia Responsabilità civile della proprietà dell’immobile – Danni da spargimento d'acqua per occlusione delle tubazioni e rigurgito fognature Franchigia prevista: 100,00 euro per Sinistro Massimale per Sinistro € 500.000,00 euro - Danno a terzi da spargimento d’acqua a seguito di traboccamento degli impianti idrici per occlusione delle relative tubazioni accertato: 5.000,00 euro - Indennizzo liquidabile: 5.000,00 euro - Indennizzo dovuto da Generali Italia: 4.900,00 euro, pari a 5.000,00 euro - 100,00 euro (Indennizzo liquidabile - Franchigia pattuita in Polizza) o Importo liquidato al terzo da Generali Italia per il risarcimento dovuto dall’Assicurato: 5.000,00 euro o Importo dovuto dal Contraente/Assicurato a Generali Italia per recupero Franchigia: 100,00 euro",
    "prov": [
     {
      "page": 27,
@@ -1730,117 +1348,8 @@
    }
   },
   {
-   "type": "heading",
-   "text": "Esempio",
-   "prov": [
-    {
-     "page": 27,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ],
-   "heading_hint": {
-    "marker": "other",
-    "number": null
-   }
-  },
-  {
-   "type": "text",
-   "text": "Garanzia Acqua condotta - forma dell’assicurazione Valore intero",
-   "prov": [
-    {
-     "page": 27,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "text": "Franchigia pattuita in Polizza 500,00 euro",
-   "prov": [
-    {
-     "page": 27,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "type": "list_item",
-   "text": "- Valore a nuovo del Fabbricato: 300.000,00 euro",
-   "prov": [
-    {
-     "page": 27,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "type": "list_item",
-   "text": "- Somma assicurata: 300.000,00 euro",
-   "prov": [
-    {
-     "page": 27,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "type": "list_item",
-   "text": "- Danno da acqua al Fabbricato assicurato accertato: 30.000,00 euro",
-   "prov": [
-    {
-     "page": 27,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "type": "list_item",
-   "text": "- Danno accertato al netto della Franchigia: 29.500,00 euro (30.000,00 – 500,00)",
-   "prov": [
-    {
-     "page": 27,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "text": "Indennizzo liquidato: euro 29.500,00",
+   "type": "example",
+   "text": "Esempio Garanzia Acqua condotta - forma dell’assicurazione Valore intero Franchigia pattuita in Polizza 500,00 euro - Valore a nuovo del Fabbricato: 300.000,00 euro - Somma assicurata: 300.000,00 euro - Danno da acqua al Fabbricato assicurato accertato: 30.000,00 euro - Danno accertato al netto della Franchigia: 29.500,00 euro (30.000,00 – 500,00) Indennizzo liquidato: euro 29.500,00",
    "prov": [
     {
      "page": 27,
@@ -1871,7 +1380,7 @@
   },
   {
    "type": "definition",
-   "text": "I locali che costituiscono l’intero fabbricato o una sua porzione (esclusa l’area e comprese le rispettive quote di fabbricato costituenti proprietà comune) adibiti a civile abitazione, uffici o studi professionali se comunicano con l’abitazione stessa, compresi:",
+   "text": "I locali che costituiscono l’intero fabbricato o una sua porzione (esclusa l’area e comprese le rispettive quote di fabbricato costituenti proprietà comune) adibiti a civile abitazione, uffici o studi professionali se comunicano con l’abitazione stessa, compresi: - Fissi, Infissi;",
    "prov": [
     {
      "page": 27,
@@ -1884,21 +1393,6 @@
     }
    ],
    "term": "Immobile/Fabbricato"
-  },
-  {
-   "type": "list_item",
-   "text": "- Fissi, Infissi;",
-   "prov": [
-    {
-     "page": 27,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
   },
   {
    "type": "definition",
@@ -1914,30 +1408,16 @@
      ]
     }
    ],
-   "term": "Valore intero"
+   "term": "Valore intero",
+   "children": [
+    88,
+    89,
+    90
+   ]
   },
   {
-   "type": "heading",
-   "text": "Come funziona la regola proporzionale?",
-   "prov": [
-    {
-     "page": 30,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ],
-   "heading_hint": {
-    "marker": "other",
-    "number": null
-   }
-  },
-  {
-   "type": "text",
-   "text": "In caso di Assicurazione parziale, per determinare il danno liquidabile, si applica la seguente formula:",
+   "type": "notice",
+   "text": "Come funziona la regola proporzionale? In caso di Assicurazione parziale, per determinare il danno liquidabile, si applica la seguente formula:",
    "prov": [
     {
      "page": 30,
@@ -1951,7 +1431,7 @@
    ]
   },
   {
-   "type": "text",
+   "type": "formula",
    "text": "Danno liquidabile = Danno accertato * (Somma assicurata/Valore delle cose assicurate al momento del Sinistro)",
    "prov": [
     {
@@ -1966,68 +1446,8 @@
    ]
   },
   {
-   "type": "text",
-   "text": "ESEMPIO:",
-   "prov": [
-    {
-     "page": 30,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "type": "list_item",
-   "text": "- Valore delle cose assicurate al momento del Sinistro: 30.000,00 euro",
-   "prov": [
-    {
-     "page": 30,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "type": "list_item",
-   "text": "- Somma assicurata: 20.000,00 euro (inferiore al valore delle cose assicurate)",
-   "prov": [
-    {
-     "page": 30,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "text": "DANNO ACCERTATO: 3.000,00 euro",
-   "prov": [
-    {
-     "page": 30,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "type": "list_item",
-   "text": "- Danno liquidabile: 2.000,00 euro (3.000,00 * 20.000,00/30.000,00)",
+   "type": "example",
+   "text": "ESEMPIO: - Valore delle cose assicurate al momento del Sinistro: 30.000,00 euro - Somma assicurata: 20.000,00 euro (inferiore al valore delle cose assicurate) DANNO ACCERTATO: 3.000,00 euro - Danno liquidabile: 2.000,00 euro (3.000,00 * 20.000,00/30.000,00)",
    "prov": [
     {
      "page": 30,
@@ -2109,7 +1529,7 @@
   },
   {
    "type": "definition",
-   "text": "Kit costituito dai seguenti dispositivi elettronici omologati secondo la normativa vigente in materia:",
+   "text": "Kit costituito dai seguenti dispositivi elettronici omologati secondo la normativa vigente in materia: • unità centrale, pulsante di chiamata, • modulo vivavoce integrato, SIM integrata, • sensore distacco corrente, • sensore per la rilevazione dello spike elettrico, • batteria back-up, • sensore apertura porta/finestra, • sensore di allagamento, • telecamera, • sensore di fumo che raccoglie informazioni dai sensori e invia gli eventi di allarme alla Struttura Organizzativa e verso l’App Immagina Casa.",
    "prov": [
     {
      "page": 30,
@@ -2122,141 +1542,6 @@
     }
    ],
    "term": "Kit Casa in Touch"
-  },
-  {
-   "type": "list_item",
-   "text": "• unità centrale, pulsante di chiamata,",
-   "prov": [
-    {
-     "page": 30,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "type": "list_item",
-   "text": "• modulo vivavoce integrato, SIM integrata,",
-   "prov": [
-    {
-     "page": 30,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "type": "list_item",
-   "text": "• sensore distacco corrente,",
-   "prov": [
-    {
-     "page": 30,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "type": "list_item",
-   "text": "• sensore per la rilevazione dello spike elettrico,",
-   "prov": [
-    {
-     "page": 30,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "type": "list_item",
-   "text": "• batteria back-up,",
-   "prov": [
-    {
-     "page": 30,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "type": "list_item",
-   "text": "• sensore apertura porta/finestra,",
-   "prov": [
-    {
-     "page": 30,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "type": "list_item",
-   "text": "• sensore di allagamento,",
-   "prov": [
-    {
-     "page": 30,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "type": "list_item",
-   "text": "• telecamera,",
-   "prov": [
-    {
-     "page": 30,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "type": "list_item",
-   "text": "• sensore di fumo che raccoglie informazioni dai sensori e invia gli eventi di allarme alla Struttura Organizzativa e verso l’App Immagina Casa.",
-   "prov": [
-    {
-     "page": 30,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
   },
   {
    "type": "definition",
@@ -2292,7 +1577,7 @@
   },
   {
    "type": "definition",
-   "text": "Generali Jeniot S.p.A. o altra società dalla stessa incaricata che, tramite piattaforma tecnologica, in funzione 7/24:",
+   "text": "Generali Jeniot S.p.A. o altra società dalla stessa incaricata che, tramite piattaforma tecnologica, in funzione 7/24: • riceve segnalazioni di allarme generate dal Kit Casa in Touch; • invia segnalazioni al Contraente/Assicurato; • invia i dati per la gestione dell’allarme alla Struttura Organizzativa, che provvede a fornire i servizi necessari.",
    "prov": [
     {
      "page": 30,
@@ -2305,51 +1590,6 @@
     }
    ],
    "term": "Struttura di Supporto"
-  },
-  {
-   "type": "list_item",
-   "text": "• riceve segnalazioni di allarme generate dal Kit Casa in Touch;",
-   "prov": [
-    {
-     "page": 30,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "type": "list_item",
-   "text": "• invia segnalazioni al Contraente/Assicurato;",
-   "prov": [
-    {
-     "page": 30,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "type": "list_item",
-   "text": "• invia i dati per la gestione dell’allarme alla Struttura Organizzativa, che provvede a fornire i servizi necessari.",
-   "prov": [
-    {
-     "page": 30,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
   },
   {
    "type": "heading",
@@ -2625,22 +1865,7 @@
   },
   {
    "type": "text",
-   "text": "I costi di uscita e di manodopera necessari per la riparazione sono a carico della Struttura Organizzativa fino a un massimo di 500,00 euro per Sinistro.",
-   "prov": [
-    {
-     "page": 44,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "text": "I costi del materiale necessario alla riparazione sono a carico dell’Assicurato.",
+   "text": "I costi di uscita e di manodopera necessari per la riparazione sono a carico della Struttura Organizzativa fino a un massimo di 500,00 euro per Sinistro. I costi del materiale necessario alla riparazione sono a carico dell’Assicurato.",
    "prov": [
     {
      "page": 44,
@@ -2727,22 +1952,7 @@
   },
   {
    "type": "text",
-   "text": "I costi di uscita e di manodopera necessari per la riparazione sono a carico della Struttura Organizzativa fino a un massimo di 500,00 euro per Sinistro.",
-   "prov": [
-    {
-     "page": 44,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "text": "I costi del materiale necessario alla riparazione sono a carico dell’Assicurato.",
+   "text": "I costi di uscita e di manodopera necessari per la riparazione sono a carico della Struttura Organizzativa fino a un massimo di 500,00 euro per Sinistro. I costi del materiale necessario alla riparazione sono a carico dell’Assicurato.",
    "prov": [
     {
      "page": 44,

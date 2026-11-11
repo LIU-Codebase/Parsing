@@ -21,7 +21,7 @@ _DOCLING_LABELS = {
     "list_item": "list_item",
     "table": "table", "document_index": "table",
     "caption": "caption", "footnote": "footnote",
-    "picture": "figure", "chart": "figure", "formula": "text",
+    "picture": "figure", "chart": "figure", "formula": "formula",
     "page_header": "page_header", "page_footer": "page_footer",
 }
 
@@ -259,6 +259,8 @@ def parse_docling(source: str | Path, doc_id: str | None = None, ocr: bool = Tru
             style["level"] = item.level
         if getattr(item, "formatting", None) is not None and item.formatting.bold:
             style["bold"] = True
+        if str(label.value) == "document_index":          # a table of contents: its rows become toc entries
+            style["document_index"] = True
         blocks.append(Block(f"r{n}", btype, text.strip(), provs, rows=rows, style=style))
     return Document(doc_id=doc_id or Path(source).stem, parser=name, pages=pages, blocks=blocks)
 

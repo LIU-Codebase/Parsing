@@ -12,6 +12,9 @@ hard pages per document. Metrics:
 - definition P / R / F1 : is it a definition (glossary entry)? (None if neither side has any)
 - term_accuracy       : on matched definitions, same term after whitespace/case normalisation
 - table_shape / table_cell_accuracy
+- <label>_precision / _recall / _f1 for key_value, example, notice, toc_entry, form_field, formula; key_accuracy;
+  children_precision / _recall: parent -> child links (definition -> notice / formula / example) on matched blocks
+  (only when the gold has these labels; otherwise the output is compared through legacy_view)
 """
 from __future__ import annotations
 
@@ -55,7 +58,29 @@ def _kendall(seq: list[int]) -> float | None:
     return (conc - disc) / (conc + disc) if conc + disc else None
 
 
+_STRUCTURE = {"key_value", "example", "notice", "toc_entry", "form_field", "formula"}
+
+
+def legacy_view(doc: dict) -> dict:
+    """The output as a gold file without the structure types sees it: key_value -> heading (key) + text (value),
+    toc_entry -> list_item, form_field / notice / formula -> text, example -> heading when a one-line title, else text."""
+    blocks = []
+    for b in doc["blocks"]:
+        t = b["type"]
+        if t == "key_value":
+            blocks += [{**b, "type": "heading", "text": b.get("key", ""), "heading_hint": {"marker": "other", "number": None}},
+                       {**b, "type": "text"}]
+            continue
+        if t in _STRUCTURE:
+            title = t == "example" and "\n" not in b["text"].strip() and len(b["text"]) <= 80
+            t = {"toc_entry": "list_item"}.get(t, "heading" if title else "text")
+        blocks.append({**b, "type": t})
+    return {**doc, "blocks": blocks}
+
+
 def evaluate(pred: dict, gold: dict, match_threshold: float = 80.0) -> dict:
+    if not any(b["type"] in _STRUCTURE for b in gold["blocks"]):   # gold written before the structure types
+        pred = legacy_view(pred)
     gold_pages = {p for b in gold["blocks"] for p in _pages(b)}
     G = [b for b in gold["blocks"]]
     P = [b for b in pred["blocks"] if _pages(b) & gold_pages]
@@ -132,8 +157,32 @@ def evaluate(pred: dict, gold: dict, match_threshold: float = 80.0) -> dict:
                 if i < len(pr) and j < len(pr[i]) and _norm(pr[i][j]) == _norm(cell):
                     cells_ok += 1
 
+    # structure labels (only when the gold has them): is it a key_value / toc_entry / ...? and the key of key_value
+    structure = {}
+    if any(b["type"] in _STRUCTURE for b in G):
+        for t in sorted(_STRUCTURE):
+            gt = {i for i, b in enumerate(G) if b["type"] == t}
+            pt = {i for i, b in enumerate(P) if b["type"] == t}
+            hit = [g for g in gt if g in g2p and g2p[g] in pt]
+            prf = _prf(len(hit), len(pt), len(gt)) if gt or pt else (None, None, None)
+            structure.update({f"{t}_precision": prf[0], f"{t}_recall": prf[1], f"{t}_f1": prf[2]})
+            if t == "key_value":
+                ok = sum(_norm(G[g].get("key")) == _norm(P[g2p[g]].get("key")) for g in hit)
+                structure["key_accuracy"] = ok / len(hit) if hit else None
+        # parent -> child links (gold: indices in its block list; output: block ids), on matched blocks
+        pid = {b.get("id"): i for i, b in enumerate(P)}
+        gl = {(g, c) for g, b in enumerate(G) for c in b.get("children", [])}
+        pl = {(i, pid[c]) for i, b in enumerate(P) for c in b.get("children", []) if c in pid}
+        p2g = {p: g for g, p in g2p.items()}
+        gl_m = {(g, c) for g, c in gl if g in g2p and c in g2p}
+        pl_m = {(a, c) for a, c in pl if a in p2g and c in p2g}
+        hit = sum((g2p[g], g2p[c]) in pl for g, c in gl_m)
+        if gl:
+            structure["children_recall"] = hit / len(gl)
+            structure["children_precision"] = (sum((p2g[a], p2g[c]) in gl for a, c in pl_m) / len(pl_m)) if pl_m else None
+
     r = lambda x: round(x, 4) if isinstance(x, float) else x
-    return {k: r(v) for k, v in {
+    return {k: r(v) for k, v in {**structure,
         "gold_pages": sorted(gold_pages), "gold_blocks": len(G), "pred_blocks": len(P), "matched": tp,
         "text_similarity": sum(sims) / len(sims) if sims else None,
         "block_precision": bp, "block_recall": br, "block_f1": bf,

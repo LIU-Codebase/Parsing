@@ -1,9 +1,11 @@
 """Build the human review sheet for the silver standard: 2 pages per PDF, one row per gold block.
 
-    .venv/bin/python silver/make_review_sheet.py
+    .venv/bin/python silver/make_review_sheet.py                                  # the 10 pages below
+    .venv/bin/python silver/make_review_sheet.py zurich_salute:45 italiana_risparmio:5 -o scheda_2.xlsx
 
-Writes silver/revisione/scheda_revisione.xlsx and the page images in silver/revisione/pagine/.
+Writes silver/revisione/<name> (default scheda_revisione.xlsx) and the page images in silver/revisione/pagine/.
 """
+import sys
 import json
 from pathlib import Path
 
@@ -44,6 +46,15 @@ def block_text(b):
 
 
 def main():
+    args = sys.argv[1:]
+    name = args[args.index("-o") + 1] if "-o" in args else "scheda_revisione.xlsx"
+    picked = [a for i, a in enumerate(args) if ":" in a and (i == 0 or args[i - 1] != "-o")]
+    pages = PAGES
+    if picked:
+        pages = {}
+        for a in picked:
+            d, pg = a.split(":")
+            pages.setdefault(d, []).append(int(pg))
     (OUT / "pagine").mkdir(parents=True, exist_ok=True)
     wb = Workbook()
 
@@ -54,7 +65,7 @@ def main():
         ("Scheda di revisione del silver standard", BOLD),
         ("Ogni riga del foglio Revisione è un blocco del gold annotato da Claude. Apri l'immagine della pagina "
          "(colonna Immagine, o il PDF originale) e controlla il blocco.", FONT),
-        ("Compila solo le celle gialle; il foglio Riepilogo si aggiorna da solo.", BOLD),
+        ("Compila solo le celle gialle del foglio Revisione (non questo foglio): il foglio Riepilogo si aggiorna da solo.", BOLD),
         ("Tipo giusto?  Sì / No. Se No, scegli il tipo corretto nella colonna accanto.", FONT),
         ("Confini giusti?  Sì; 'Da unire al precedente' se il blocco è la continuazione del blocco sopra; "
          "'Da dividere' se contiene due paragrafi, voci o titoli; 'Non è contenuto' se è intestazione, piè di pagina "
@@ -89,15 +100,15 @@ def main():
         rv.add_data_validation(dv)
 
     row = 2
-    for doc, pages in PAGES.items():
+    for doc, doc_pages in pages.items():
         gold = json.loads((ROOT / "gold" / f"{doc}.json").read_text(encoding="utf-8"))
         pdf = pymupdf.open(D + PDF[doc])
-        for page in pages:
+        for page in doc_pages:
             png = OUT / "pagine" / f"{doc}_p{page}.png"
             pdf[page - 1].get_pixmap(dpi=130).save(png)
             blocks = [b for b in gold["blocks"] if b["prov"][0]["page"] == page]
             for n, b in enumerate(blocks, 1):
-                values = [doc, page, n, "apri", b["type"], b.get("term", ""), block_text(b)]
+                values = [doc, page, n, "apri", b["type"], b.get("term") or b.get("key", ""), block_text(b)]
                 for col, v in enumerate(values, 1):
                     c = rv.cell(row=row, column=col, value=v)
                     c.font, c.alignment, c.border = FONT, WRAP, THIN
@@ -136,7 +147,7 @@ def main():
     R = f"Revisione!$A$2:$A${last}"
     rng = lambda col: f"Revisione!${col}$2:${col}${last}"
     share = lambda col, r: (f'=IF(C{r}=0,"",COUNTIFS({R},$A{r},{rng(col)},"Sì")/C{r})')
-    docs = list(PAGES)
+    docs = list(pages)
     for i, doc in enumerate(docs, 2):
         sm.cell(row=i, column=1, value=doc)
         sm.cell(row=i, column=2, value=f"=COUNTIF({R},A{i})")
@@ -164,9 +175,9 @@ def main():
                   "La quota sul totale è l'affidabilità del silver standard.").font = FONT
 
     wb.move_sheet("Riepilogo", offset=-2)
-    path = OUT / "scheda_revisione.xlsx"
+    path = OUT / name
     wb.save(path)
-    print(f"{path}: {last - 1} blocks on {sum(len(p) for p in PAGES.values())} pages")
+    print(f"{path}: {last - 1} blocks on {sum(len(p) for p in pages.values())} pages")
 
 
 if __name__ == "__main__":
