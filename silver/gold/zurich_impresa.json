@@ -1,6 +1,6 @@
 {
  "doc_id": "zurich_impresa",
- "annotator": "claude-opus-5-5 (silver standard, from page images and text layer); corrected after human review of 5 pages (10/11/2026)",
+ "annotator": "claude-opus-5-5 (silver standard, from page images and text layer); corrected after human review of 10 pages (10-11/11/2026)",
  "note": "Headers, footers and page numbers excluded. bbox not annotated (evaluation uses pages only).",
  "blocks": [
   {
@@ -1984,37 +1984,7 @@
   },
   {
    "type": "text",
-   "text": "Si ha diminuzione del Rischio quando nel corso del contratto la probabilità che si verifichi un Sinistro diminuisce.",
-   "prov": [
-    {
-     "page": 72,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "text": "Anche in questo caso è necessaria la comunicazione tramite raccomandata con ricevuta di ritorno alla Compagnia o posta elettronica certificata (PEC), che procederà alla riduzione del Premio a decorrere dal giorno successivo all’avvenuta notifica e rimborserà la corrispondente quota di Premio imponibile pagata e non goduta.",
-   "prov": [
-    {
-     "page": 72,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "text": "La Compagnia rinuncia al diritto di recedere dal contratto previsto dall’art. 1897 del Codice civile.",
+   "text": "Si ha diminuzione del Rischio quando nel corso del contratto la probabilità che si verifichi un Sinistro diminuisce. Anche in questo caso è necessaria la comunicazione tramite raccomandata con ricevuta di ritorno alla Compagnia o posta elettronica certificata (PEC), che procederà alla riduzione del Premio a decorrere dal giorno successivo all’avvenuta notifica e rimborserà la corrispondente quota di Premio imponibile pagata e non goduta. La Compagnia rinuncia al diritto di recedere dal contratto previsto dall’art. 1897 del Codice civile.",
    "prov": [
     {
      "page": 72,
@@ -2116,67 +2086,7 @@
   },
   {
    "type": "text",
-   "text": "Il Contraente deve avvisare per iscritto l’Intermediario assicurativo dell’esistenza di altre assicurazioni che coprono lo stesso Rischio, così come previsto dall’art. 1910 del Codice civile – “Assicurazione presso diversi assicuratori”.",
-   "prov": [
-    {
-     "page": 72,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "text": "In caso di Sinistro, la denuncia deve essere inviata a tutte le Compagnie indicando a ciascuna di esse il nome delle altre.",
-   "prov": [
-    {
-     "page": 72,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "text": "Se il Contraente è una persona fisica e l’Assicurato è un soggetto diverso dal Contraente, l’obbligo è esteso anche all’Assicurato.",
-   "prov": [
-    {
-     "page": 72,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "text": "Se volontariamente le comunicazioni di cui sopra non vengono effettuate, la Compagnia può rifiutare l’Indennizzo.",
-   "prov": [
-    {
-     "page": 72,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "text": "Il Contraente e/o l’Assicurato sono tenuti a richiedere a ciascuno degli assicuratori l’Indennizzo dovuto secondo il rispettivo contratto autonomamente considerato. Qualora la somma di tali Indennizzi, escluso dal conteggio l’Indennizzo dovuto dall’assicuratore insolvente, superi l’ammontare del danno, la Compagnia è tenuta a pagare soltanto la sua quota proporzionale in ragione dell’Indennizzo calcolato secondo il proprio contratto, escluso comunque ogni obbligo solidale con gli altri assicuratori.",
+   "text": "Il Contraente deve avvisare per iscritto l’Intermediario assicurativo dell’esistenza di altre assicurazioni che coprono lo stesso Rischio, così come previsto dall’art. 1910 del Codice civile – “Assicurazione presso diversi assicuratori”. In caso di Sinistro, la denuncia deve essere inviata a tutte le Compagnie indicando a ciascuna di esse il nome delle altre. Se il Contraente è una persona fisica e l’Assicurato è un soggetto diverso dal Contraente, l’obbligo è esteso anche all’Assicurato. Se volontariamente le comunicazioni di cui sopra non vengono effettuate, la Compagnia può rifiutare l’Indennizzo. Il Contraente e/o l’Assicurato sono tenuti a richiedere a ciascuno degli assicuratori l’Indennizzo dovuto secondo il rispettivo contratto autonomamente considerato. Qualora la somma di tali Indennizzi, escluso dal conteggio l’Indennizzo dovuto dall’assicuratore insolvente, superi l’ammontare del danno, la Compagnia è tenuta a pagare soltanto la sua quota proporzionale in ragione dell’Indennizzo calcolato secondo il proprio contratto, escluso comunque ogni obbligo solidale con gli altri assicuratori.",
    "prov": [
     {
      "page": 72,
@@ -2297,67 +2207,7 @@
   },
   {
    "type": "text",
-   "text": "Il Contraente deve pagare il Premio alle scadenze indicate in Polizza.",
-   "prov": [
-    {
-     "page": 72,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "text": "Il Premio deve essere pagato all’Intermediario che gestisce la Polizza al momento della firma del contratto.",
-   "prov": [
-    {
-     "page": 72,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "text": "Il Premio può essere pagato in un’unica soluzione oppure frazionato in più rate.",
-   "prov": [
-    {
-     "page": 72,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "text": "Il Premio o, in caso di frazionamento e di anno più frazione anticipata la prima rata di Premio, si paga alla sottoscrizione del contratto; le rate successive devono essere pagate alle scadenze previste, con rilascio di quietanze emesse dalla Compagnia o dall’Intermediario assicurativo che indicano la data del pagamento e riportano la firma della persona autorizzata a riscuotere il Premio.",
-   "prov": [
-    {
-     "page": 72,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "text": "Il Premio deve sempre essere pagato per intero in base alla durata del contratto come stabilito al punto 1.14, anche se è stato previsto il pagamento frazionato in più rate.",
+   "text": "Il Contraente deve pagare il Premio alle scadenze indicate in Polizza. Il Premio deve essere pagato all’Intermediario che gestisce la Polizza al momento della firma del contratto. Il Premio può essere pagato in un’unica soluzione oppure frazionato in più rate. Il Premio o, in caso di frazionamento e di anno più frazione anticipata la prima rata di Premio, si paga alla sottoscrizione del contratto; le rate successive devono essere pagate alle scadenze previste, con rilascio di quietanze emesse dalla Compagnia o dall’Intermediario assicurativo che indicano la data del pagamento e riportano la firma della persona autorizzata a riscuotere il Premio. Il Premio deve sempre essere pagato per intero in base alla durata del contratto come stabilito al punto 1.14, anche se è stato previsto il pagamento frazionato in più rate.",
    "prov": [
     {
      "page": 72,

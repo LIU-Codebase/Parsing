@@ -1,24 +1,24 @@
 # Benchmark dei parser
 
-Generato da `tools/benchmark.py` il 11/11/2026 (commit 99407ad più modifiche locali). Tutti i sistemi usano le stesse regole e gli stessi file carrier; cambia solo il parser.
+Generato da `tools/benchmark.py` il 11/11/2026 (commit 62a39cc più modifiche locali). Tutti i sistemi usano le stesse regole e gli stessi file carrier; cambia solo il parser.
 
 ## Accuratezza sul silver standard (media sui 5 PDF, 40 pagine)
 
 | Sistema | Blocchi F1 | Tipi | Titoli F1 | Definizioni F1 | Termini | Ordine | Testo | Celle tabelle |
 |---|---|---|---|---|---|---|---|---|
-| PyMuPDF + regole | 0,616 | 0,590 | 0,575 | 0,765 | 0,970 | 0,999 | 0,924 | 0,472 |
-| Docling + regole | 0,880 | 0,926 | 0,824 | 0,966 | 0,979 | 0,976 | 0,932 | 0,644 |
-| Granite-Docling, testo del modello + regole | 0,770 | 0,802 | 0,771 | 0,438 | 0,928 | 0,983 | 0,908 | – |
-| Granite-Docling, testo dal PDF + regole | 0,826 | 0,868 | 0,754 | 0,869 | 0,943 | 0,991 | 0,938 | – |
+| PyMuPDF + regole | 0,624 | 0,592 | 0,575 | 0,765 | 0,970 | 0,999 | 0,924 | 0,333 |
+| Docling + regole | 0,877 | 0,928 | 0,824 | 0,966 | 0,979 | 0,976 | 0,932 | 0,644 |
+| Granite-Docling, testo del modello + regole | 0,764 | 0,800 | 0,771 | 0,438 | 0,928 | 0,982 | 0,908 | – |
+| Granite-Docling, testo dal PDF + regole | 0,821 | 0,867 | 0,754 | 0,869 | 0,943 | 0,990 | 0,938 | – |
 
 ## Per PDF: blocchi F1 / titoli F1 / definizioni F1
 
 | Sistema | allianz_periodical4life | generali_immagina_adesso | italiana_risparmio | zurich_impresa | zurich_salute |
 |---|---|---|---|---|---|
-| PyMuPDF + regole | 0,485 / 0,392 / 0,000 | 0,429 / 0,447 / 1,000 | 0,511 / 0,609 / 0,933 | 0,859 / 0,667 / 0,970 | 0,797 / 0,762 / 0,921 |
-| Docling + regole | 0,801 / 0,727 / 0,976 | 0,892 / 0,820 / 1,000 | 0,858 / 0,839 / 0,966 | 0,947 / 0,857 / 0,970 | 0,905 / 0,879 / 0,921 |
-| Granite-Docling, testo del modello + regole | 0,516 / 0,492 / 0,688 | 0,843 / 0,870 / 0,571 | 0,798 / 0,814 / 0,933 | 0,898 / 0,833 / 0,000 | 0,793 / 0,849 / 0,000 |
-| Granite-Docling, testo dal PDF + regole | 0,844 / 0,458 / 0,950 | 0,788 / 0,807 / 0,571 | 0,766 / 0,821 / 0,933 | 0,916 / 0,833 / 0,970 | 0,816 / 0,849 / 0,921 |
+| PyMuPDF + regole | 0,485 / 0,392 / 0,000 | 0,429 / 0,447 / 1,000 | 0,507 / 0,609 / 0,933 | 0,889 / 0,667 / 0,970 | 0,811 / 0,762 / 0,921 |
+| Docling + regole | 0,801 / 0,727 / 0,976 | 0,892 / 0,820 / 1,000 | 0,842 / 0,839 / 0,966 | 0,961 / 0,857 / 0,970 | 0,889 / 0,879 / 0,921 |
+| Granite-Docling, testo del modello + regole | 0,516 / 0,492 / 0,688 | 0,843 / 0,870 / 0,571 | 0,781 / 0,814 / 0,933 | 0,904 / 0,833 / 0,000 | 0,777 / 0,849 / 0,000 |
+| Granite-Docling, testo dal PDF + regole | 0,844 / 0,458 / 0,950 | 0,788 / 0,807 / 0,571 | 0,749 / 0,821 / 0,933 | 0,922 / 0,833 / 0,970 | 0,800 / 0,849 / 0,921 |
 
 ## Qualità senza gold (PDF interi, media sui 5)
 
@@ -132,3 +132,11 @@ Il voto semplice non migliora nulla e il tetto teorico è di circa +0,02 sui tip
 irraggiungibile senza sapere quale parser ha ragione; con Granite costa 19 volte il tempo di Docling. L'unica
 combinazione che dà un guadagno vero è già nella pipeline: struttura da un parser e testo dallo strato del PDF
 (`text_from_layer`), che ha portato le definizioni di Allianz da 0 a 0,98 e il verbatim di Granite da 0,89 a 1,00.
+
+## Riferimenti ai termini del glossario (11/11/2026)
+
+Campi nuovi: `glossary` sulle definizioni (titolo del glossario: Zurich Impresa ne ha 4, Allianz 2, Generali 5) e
+`term_refs` su ogni blocco (termini definiti usati nel testo, con span e id della definizione; nelle tabelle con
+riga e colonna). Controllo senza gold con `tools/term_refs_check.py`, sui carrier che stampano i termini in corsivo:
+Zurich Impresa precisione 0,81 / richiamo 0,85, Zurich Salute 0,96 / 0,83, Italiana precisione 0,99 (il richiamo
+non è misurabile: tutto il testo è in corsivo). Allianz e Generali non usano il corsivo per i termini.

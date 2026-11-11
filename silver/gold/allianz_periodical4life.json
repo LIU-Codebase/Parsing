@@ -1,6 +1,6 @@
 {
  "doc_id": "allianz_periodical4life",
- "annotator": "claude-opus-5-5 (silver standard, from page images and text layer); corrected after human review of 5 pages (10/11/2026)",
+ "annotator": "claude-opus-5-5 (silver standard, from page images and text layer); corrected after human review of 10 pages (10-11/11/2026)",
  "note": "Headers, footers and page numbers excluded. bbox not annotated (evaluation uses pages only).",
  "blocks": [
   {

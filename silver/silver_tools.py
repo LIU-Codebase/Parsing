@@ -103,7 +103,7 @@ def cmd_build(doc):
                 blocks[parent].setdefault("children", []).append(len(blocks))
             blocks.append(b)
     out = {"doc_id": doc, "annotator": "claude-opus-5-5 (silver standard, from page images and text layer); "
-                                     "corrected after human review of 5 pages (10/11/2026)",
+                                     "corrected after human review of 10 pages (10-11/11/2026)",
            "note": "Headers, footers and page numbers excluded. bbox not annotated (evaluation uses pages only).",
            "blocks": blocks}
     (ROOT / "gold").mkdir(parents=True, exist_ok=True)

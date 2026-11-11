@@ -1,6 +1,6 @@
 {
  "doc_id": "italiana_risparmio",
- "annotator": "claude-opus-5-5 (silver standard, from page images and text layer); corrected after human review of 5 pages (10/11/2026)",
+ "annotator": "claude-opus-5-5 (silver standard, from page images and text layer); corrected after human review of 10 pages (10-11/11/2026)",
  "note": "Headers, footers and page numbers excluded. bbox not annotated (evaluation uses pages only).",
  "blocks": [
   {
@@ -461,22 +461,7 @@
   },
   {
    "type": "text",
-   "text": "Abbiamo classificato questo prodotto a livello da 2 a 3 su 7, in base alle opzioni di investimento prescelte.",
-   "prov": [
-    {
-     "page": 5,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "text": "Si evidenzia che i rischi, i rendimenti e le performance associati a questo prodotto dipendono dalle opzioni di investimento prescelte, quindi si raccomanda di leggere con particolare attenzione le informazioni e i parametri di rischio nei Documenti contenenti le informazioni specifiche.",
+   "text": "Abbiamo classificato questo prodotto a livello da 2 a 3 su 7, in base alle opzioni di investimento prescelte. Si evidenzia che i rischi, i rendimenti e le performance associati a questo prodotto dipendono dalle opzioni di investimento prescelte, quindi si raccomanda di leggere con particolare attenzione le informazioni e i parametri di rischio nei Documenti contenenti le informazioni specifiche.",
    "prov": [
     {
      "page": 5,
@@ -506,22 +491,7 @@
   },
   {
    "type": "text",
-   "text": "Questo prodotto non comprende alcuna protezione dalla performance futura del mercato; pertanto potreste perdere il vostro intero investimento o parte di esso.",
-   "prov": [
-    {
-     "page": 5,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "text": "Il rischio può essere significativamente diverso se il periodo di detenzione del prodotto risulti diverso da quello raccomandato.",
+   "text": "Questo prodotto non comprende alcuna protezione dalla performance futura del mercato; pertanto potreste perdere il vostro intero investimento o parte di esso. Il rischio può essere significativamente diverso se il periodo di detenzione del prodotto risulti diverso da quello raccomandato.",
    "prov": [
     {
      "page": 5,
@@ -623,22 +593,7 @@
   },
   {
    "type": "text",
-   "text": "Le tabelle mostrano gli importi prelevati dall’investimento per coprire diversi tipi di costi. Tali importi dipendono dall’entità dell’investimento, dalla durata della detenzione del prodotto e dall’andamento del prodotto. Gli importi sono qui riportati a fini illustrativi e si basano su un importo esemplificativo dell’investimento e su diversi possibili periodi di investimento.",
-   "prov": [
-    {
-     "page": 5,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "text": "Si è ipotizzato quanto segue:",
+   "text": "Le tabelle mostrano gli importi prelevati dall’investimento per coprire diversi tipi di costi. Tali importi dipendono dall’entità dell’investimento, dalla durata della detenzione del prodotto e dall’andamento del prodotto. Gli importi sono qui riportati a fini illustrativi e si basano su un importo esemplificativo dell’investimento e su diversi possibili periodi di investimento. Si è ipotizzato quanto segue:",
    "prov": [
     {
      "page": 5,
@@ -752,32 +707,43 @@
    "rows": [
     [
      "Costi una tantum di ingresso o di uscita",
-     "",
      "Incidenza annuale dei costi in caso di uscita dopo 14 anni"
     ],
     [
-     "Costi di ingresso",
-     "Impatto dei costi da sostenere al momento della sottoscrizione dell'investimento.",
+     "Costi di ingresso Impatto dei costi da sostenere al momento della sottoscrizione dell'investimento.",
      "Da 0,6% a 0,7%"
     ],
     [
-     "Costi di uscita",
-     "Impatto dei costi di uscita dall'investimento.",
+     "Costi di uscita Impatto dei costi di uscita dall'investimento.",
      "NA"
-    ],
+    ]
+   ]
+  },
+  {
+   "type": "table",
+   "text": "",
+   "prov": [
+    {
+     "page": 5,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "rows": [
     [
      "Costi correnti registrati ogni anno",
-     "",
      ""
     ],
     [
-     "Commissioni di gestione e altri costi amministrativi o di esercizio",
-     "Commissione di gestione annua applicata sul rendimento dei Fondi prescelti.",
+     "Commissioni di gestione e altri costi amministrativi o di esercizio Commissione di gestione annua applicata sul rendimento dei Fondi prescelti.",
      "Da 2,0% a 2,6%"
     ],
     [
-     "Costi di transazione",
-     "0% del valore dell’investimento all’anno. Si tratta di una stima dei costi sostenuti per l’acquisto e la vendita degli investimenti sottostanti per il prodotto. L’importo effettivo varierà a seconda di quanto viene acquistato e venduto.",
+     "Costi di transazione 0% del valore dell’investimento all’anno. Si tratta di una stima dei costi sostenuti per l’acquisto e la vendita degli investimenti sottostanti per il prodotto. L’importo effettivo varierà a seconda di quanto viene acquistato e venduto.",
      "0,0%"
     ]
    ]

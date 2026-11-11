@@ -1,6 +1,6 @@
 {
  "doc_id": "zurich_salute",
- "annotator": "claude-opus-5-5 (silver standard, from page images and text layer); corrected after human review of 5 pages (10/11/2026)",
+ "annotator": "claude-opus-5-5 (silver standard, from page images and text layer); corrected after human review of 10 pages (10-11/11/2026)",
  "note": "Headers, footers and page numbers excluded. bbox not annotated (evaluation uses pages only).",
  "blocks": [
   {
@@ -1010,22 +1010,7 @@
   },
   {
    "type": "text",
-   "text": "Il presente documento contiene informazioni aggiuntive e complementari rispetto a quelle contenute nel documento informativo precontrattuale per i prodotti assicurativi danni (DIP Danni), per aiutare il potenziale Contraente a capire più nel dettaglio le caratteristiche del prodotto, con particolare riguardo alle coperture assicurative, alle limitazioni, alle esclusioni, ai costi nonché alla situazione patrimoniale dell’impresa.",
-   "prov": [
-    {
-     "page": 4,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "text": "Il Contraente deve prendere visione delle condizioni di Assicurazione prima della sottoscrizione del contratto.",
+   "text": "Il presente documento contiene informazioni aggiuntive e complementari rispetto a quelle contenute nel documento informativo precontrattuale per i prodotti assicurativi danni (DIP Danni), per aiutare il potenziale Contraente a capire più nel dettaglio le caratteristiche del prodotto, con particolare riguardo alle coperture assicurative, alle limitazioni, alle esclusioni, ai costi nonché alla situazione patrimoniale dell’impresa. Il Contraente deve prendere visione delle condizioni di Assicurazione prima della sottoscrizione del contratto.",
    "prov": [
     {
      "page": 4,
@@ -1059,37 +1044,7 @@
   },
   {
    "type": "text",
-   "text": "Zurich Insurance Europe AG. Sede a Francoforte sul Meno, Platz der Einheit 2, 60327 Frankfurt, Germania Registro del Tribunale di Francoforte HRB 133359 - Sottoposta alla vigilanza di BaFin, Autorità Federale di Supervisione dei Servizi Finanziari - Operante in regime di stabilimento tramite la Rappresentanza Generale per l’Italia: Via Benigno Crespi, 23 - 20159 Milano - Tel. +39.0259661 Fax +39.0259662603. Iscritta all’Albo Imprese IVASS (Elenco I) il 3.1.08 al n. I.00066. C.F./P.IVA/R.I. Milano 05380900968. Sito: www.zurich.it - Indirizzo PEC: zurich.insurance.europe@pec.zurich.it.",
-   "prov": [
-    {
-     "page": 4,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "text": "Con riferimento al bilancio di esercizio 2024 della Zurich Insurance Europe AG, il patrimonio netto, definito applicando i principi contabili tedeschi, è pari a 546,5 milioni di euro, mentre il risultato economico di periodo è pari a 23,25 milioni di euro. Con riferimento alla situazione di solvibilità, l’indice di solvibilità (solvency ratio) di Zurich Insurance Europe AG è pari al 141%.",
-   "prov": [
-    {
-     "page": 4,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "text": "Per le informazioni sulla società è disponibile la relazione sulla solvibilità e sulla condizione finanziaria dell’impresa (SFCR) al seguente indirizzo: http: //www.zurich.it/avvisi-clienti/SFCRReport.htm.",
+   "text": "Zurich Insurance Europe AG. Sede a Francoforte sul Meno, Platz der Einheit 2, 60327 Frankfurt, Germania Registro del Tribunale di Francoforte HRB 133359 - Sottoposta alla vigilanza di BaFin, Autorità Federale di Supervisione dei Servizi Finanziari - Operante in regime di stabilimento tramite la Rappresentanza Generale per l’Italia: Via Benigno Crespi, 23 - 20159 Milano - Tel. +39.0259661 Fax +39.0259662603. Iscritta all’Albo Imprese IVASS (Elenco I) il 3.1.08 al n. I.00066. C.F./P.IVA/R.I. Milano 05380900968. Sito: www.zurich.it - Indirizzo PEC: zurich.insurance.europe@pec.zurich.it. Con riferimento al bilancio di esercizio 2024 della Zurich Insurance Europe AG, il patrimonio netto, definito applicando i principi contabili tedeschi, è pari a 546,5 milioni di euro, mentre il risultato economico di periodo è pari a 23,25 milioni di euro. Con riferimento alla situazione di solvibilità, l’indice di solvibilità (solvency ratio) di Zurich Insurance Europe AG è pari al 141%. Per le informazioni sulla società è disponibile la relazione sulla solvibilità e sulla condizione finanziaria dell’impresa (SFCR) al seguente indirizzo: http: //www.zurich.it/avvisi-clienti/SFCRReport.htm.",
    "prov": [
     {
      "page": 4,
@@ -1266,22 +1221,7 @@
   },
   {
    "type": "text",
-   "text": "SEZIONE GARANZIA ASSISTENZA - La garanzia prevede per tramite di Mapfre: (1) Forma Base: consulto medico telefonico e video, invio medico a domicilio, trasferimento sanitario, consegna farmaci; (2) Forma Plus: in aggiunta servizi aggiuntivi post-ricovero; (3) Forma Top: in aggiunta ulteriori servizi incluso video consulto specialistico e secondo parere medico.",
-   "prov": [
-    {
-     "page": 4,
-     "bbox": [
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   ]
-  },
-  {
-   "type": "text",
-   "text": "Inoltre, la copertura si estende a figli neonati e minori in affidamento preadottivo di età inferiore ad otto anni.",
+   "text": "SEZIONE GARANZIA ASSISTENZA - La garanzia prevede per tramite di Mapfre: (1) Forma Base: consulto medico telefonico e video, invio medico a domicilio, trasferimento sanitario, consegna farmaci; (2) Forma Plus: in aggiunta servizi aggiuntivi post-ricovero; (3) Forma Top: in aggiunta ulteriori servizi incluso video consulto specialistico e secondo parere medico. Inoltre, la copertura si estende a figli neonati e minori in affidamento preadottivo di età inferiore ad otto anni.",
    "prov": [
     {
      "page": 4,
