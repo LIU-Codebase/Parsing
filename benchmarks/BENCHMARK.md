@@ -1,6 +1,6 @@
 # Benchmark dei parser
 
-Generato da `tools/benchmark.py` il 11/11/2026 (commit abcbccc più modifiche locali). Tutti i sistemi usano le stesse regole e gli stessi file carrier; cambia solo il parser.
+Generato da `tools/benchmark.py` il 11/11/2026 (commit 99407ad più modifiche locali). Tutti i sistemi usano le stesse regole e gli stessi file carrier; cambia solo il parser.
 
 ## Accuratezza sul silver standard (media sui 5 PDF, 40 pagine)
 
@@ -44,10 +44,10 @@ Nel gold (dopo la revisione umana di 5 pagine): key_value 21 (4 PDF), toc_entry 
 
 | Sistema | key_value | example | notice | toc_entry | form_field | formula | legal_emphasis | alias | figli | con section_path |
 |---|---|---|---|---|---|---|---|---|---|---|
-| PyMuPDF + regole | 29 | 26 | 18 | 151 | 41 | 2 | 321 | 9 | 20 | 0,909 |
-| Docling + regole | 110 | 29 | 23 | 484 | 79 | 2 | 228 | 9 | 208 | 0,955 |
-| Granite-Docling, testo del modello + regole | 332 | 37 | 29 | 141 | 343 | 2 | 400 | 5 | 341 | 0,954 |
-| Granite-Docling, testo dal PDF + regole | 415 | 27 | 22 | 123 | 128 | 2 | 378 | 7 | 385 | 0,949 |
+| PyMuPDF + regole | 29 | 26 | 18 | 151 | 41 | 2 | 321 | 32 | 20 | 0,909 |
+| Docling + regole | 110 | 29 | 23 | 484 | 79 | 2 | 228 | 32 | 208 | 0,955 |
+| Granite-Docling, testo del modello + regole | 332 | 37 | 29 | 141 | 343 | 2 | 400 | 16 | 341 | 0,954 |
+| Granite-Docling, testo dal PDF + regole | 415 | 27 | 22 | 123 | 128 | 2 | 378 | 24 | 385 | 0,949 |
 
 ## Costo del parsing (5 PDF, 560 pagine, RTX 5070 Ti 16 GB)
 

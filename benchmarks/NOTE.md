@@ -70,3 +70,11 @@ Il voto semplice non migliora nulla e il tetto teorico è di circa +0,02 sui tip
 irraggiungibile senza sapere quale parser ha ragione; con Granite costa 19 volte il tempo di Docling. L'unica
 combinazione che dà un guadagno vero è già nella pipeline: struttura da un parser e testo dallo strato del PDF
 (`text_from_layer`), che ha portato le definizioni di Allianz da 0 a 0,98 e il verbatim di Granite da 0,89 a 1,00.
+
+## Riferimenti ai termini del glossario (11/11/2026)
+
+Campi nuovi: `glossary` sulle definizioni (titolo del glossario: Zurich Impresa ne ha 4, Allianz 2, Generali 5) e
+`term_refs` su ogni blocco (termini definiti usati nel testo, con span e id della definizione; nelle tabelle con
+riga e colonna). Controllo senza gold con `tools/term_refs_check.py`, sui carrier che stampano i termini in corsivo:
+Zurich Impresa precisione 0,81 / richiamo 0,85, Zurich Salute 0,96 / 0,83, Italiana precisione 0,99 (il richiamo
+non è misurabile: tutto il testo è in corsivo). Allianz e Generali non usano il corsivo per i termini.

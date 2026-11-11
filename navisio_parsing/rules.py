@@ -101,6 +101,7 @@ class RuleNormalizer:
         self.heading_rx = [(h["marker"], re.compile(h["regex"]), h.get("max_chars"))
                            for h in cfg.get("heading_patterns", [])]
         self.removed_margin_keys: set[str] = set()
+        self.zone_titles: dict[tuple, str] = {}       # glossary zone start -> title of its opening block
 
     # ---------------- helpers ----------------
     def note_removed(self, text: str):
@@ -294,10 +295,13 @@ class RuleNormalizer:
                     zones.append((start, self._pos(b)))
                     start = None
             first = b.text.strip().split("\n", 1)[0].strip()
-            if start is None and len(b.text.strip()) <= dc["section_max_chars"] \
+            if len(b.text.strip()) <= dc["section_max_chars"] \
                     and any(rx.match(first) for rx in open_rx) \
                     and not (skip_margins and self._in_margin(b, pages)):
+                if start is not None:          # another glossary title inside a zone starts a zone of its own
+                    zones.append((start, self._pos(b)))
                 start = self._pos(b)
+                self.zone_titles[start] = clean_text(b.text)
         if start is not None:
             zones.append((start, None))
         return zones
@@ -599,7 +603,11 @@ class RuleNormalizer:
                             self.report["table_text_copies_dropped"] += 1
             if "columns" in layouts:
                 self._pair_columns(zb, pages, dc, consumed)
-        return [x for b in blocks for x in splits.get(b.id, [b]) if x.id not in consumed]
+        out = [x for b in blocks for x in splits.get(b.id, [b]) if x.id not in consumed]
+        for x in out:                          # which glossary each entry belongs to (a document can have several)
+            if x.type == "definition" and x.glossary is None:
+                x.glossary = next((self.zone_titles.get(s) for s, e in zones if inside(x, s, e)), None)
+        return out
 
     # ---------------- 4. reading order (two columns) ----------------
     def reading_order(self, blocks: list[Block], pages, parser: str) -> list[Block]:
@@ -765,7 +773,89 @@ class RuleNormalizer:
         self._definition_extras(blocks, sc)
         self._legal_emphasis(blocks, raw_doc, sc)
         self._section_paths(blocks, sc)
+        self._term_refs(blocks, sc)
         return blocks
+
+    @staticmethod
+    def _term_pattern(term: str) -> str:
+        """Regex for a term and its plural / gender forms: the last vowel of each word may change
+        (Sinistro/Sinistri, Franchigia/Franchigie, Intervento chirurgico/Interventi chirurgici, Premio/Premi)."""
+        words = []
+        for k, w in enumerate(term.split()):
+            if len(w) >= 4 and w.isalpha() and w[-1].lower() in "aeio":
+                stem = w[:-1]
+                body = (re.escape(stem) + ("h?" if stem[-1].lower() in "cg" else "")
+                        + ("[aeio]?" if stem[-1].lower() == "i" else "[aeio]"))
+            else:
+                stem, body = w, re.escape(w)
+            # the initial of the term keeps its case; the rest does not ("Limite di indennizzo" / "Limite di Indennizzo")
+            if k == 0 and stem[:1].isalpha():
+                n = len(re.escape(stem[:1]))
+                words.append(body[:n] + (f"(?i:{body[n:]})" if body[n:] else ""))
+            else:
+                words.append(f"(?i:{body})")
+        return r"(?<!\w)" + r"\s+".join(words) + r"(?!\w)"
+
+    def _term_refs(self, blocks, sc):
+        """Defined terms used in the text of every block (and of other definitions: cross-references).
+        A term written with a capital in the glossary must appear with it; a glossary in capitals (ADEGUATEZZA)
+        matches any case. When several glossaries define the term, the one whose title names the block's section
+        ("Glossario valido per la sezione Assistenza") wins, else the first. Links are kept as objects in
+        style["_term_refs"] until the pipeline numbers the blocks."""
+        tc = sc.get("term_refs") or {}
+        if not tc.get("enabled"):
+            return
+        stop = {x.casefold() for x in tc.get("stoplist", [])}
+        entries = defaultdict(list)                    # surface (term or alias) -> definitions, in document order
+        for b in blocks:
+            if b.type == "definition" and b.term:
+                for name in [b.term] + list(b.aliases):
+                    name = clean_text(name)
+                    if len(name) >= tc["min_chars"] and name.casefold() not in stop:
+                        entries[name].append(b)
+        if not entries:
+            return
+        names = sorted(entries, key=len, reverse=True)              # longest first: "Intervento chirurgico ambulatoriale"
+        groups = {}
+        for upper in (False, True):
+            part = [n for n in names if n.isupper() == upper]
+            if part:
+                rx = "|".join(f"(?P<t{names.index(n)}>{self._term_pattern(n)})" for n in part)
+                groups[upper] = re.compile(rx, re.I if upper else 0)
+
+        def scope(d: Block) -> str | None:
+            m = re.search(r"(?i)\bsezione\s+(.+)$", d.glossary or "")
+            return m.group(1).strip().casefold() if m else None
+
+        def find(b: Block, text: str) -> list[tuple]:
+            hits = []
+            for rx in groups.values():
+                for m in rx.finditer(text):
+                    hits.append((m.start(), m.end(), names[int(m.lastgroup[1:])]))
+            refs, last = [], -1
+            path = (b.section_path or "").casefold()
+            for start, end, name in sorted(hits, key=lambda h: (h[0], -(h[1] - h[0]))):
+                cands = [d for d in entries[name] if d is not b]
+                if start < last or not cands:
+                    continue
+                d = next((d for d in cands if scope(d) and scope(d) in path), None) \
+                    or next((d for d in cands if not scope(d)), cands[0])
+                refs.append((d.term, d, start, end))
+                last = end
+            return refs
+
+        for b in blocks:
+            if b.type in ("heading", "toc_entry", "form_field", "figure"):
+                continue
+            if b.rows:                                 # tables: per cell, with its row and column (like values)
+                refs = [(*ref, i, j) for i, row in enumerate(b.rows) for j, cell in enumerate(row)
+                        for ref in find(b, cell)]
+            else:
+                refs = [(*ref, None, None) for ref in find(b, b.text or "")]
+            if refs:
+                b.style["_term_refs"] = refs
+                self.report["term_refs"] += len(refs)
+                self.report["blocks_with_term_refs"] += 1
 
     @staticmethod
     def _first_line(b: Block) -> str:
@@ -959,7 +1049,10 @@ class RuleNormalizer:
             if "/" in t and " " not in t.strip():
                 aliases += [x for x in t.split("/") if len(x) >= 3]
             aliases += [m.group(1).strip() for m in alias_rx.finditer(t)]
-            weak = lambda a: (re.match(r"(?i)(?:di|del|della|dei|degli|delle|a|al|da|in|per|con)\b", a)
+            m = re.search(r"\(([A-ZÀ-Ú][^()]{2,40})\)\s*$", t)         # "Danno Indennizzabile (Indennizzo)"
+            aliases += [m.group(1).strip()] if m else []
+            prep = r"(?:di|del|della|dei|degli|delle|a|al|da|in|per|con)"
+            weak = lambda a: (re.match(rf"(?i){prep}\b", a) or re.search(rf"(?i)\b{prep}$", a)   # "(Spese di)"
                               or (" " not in a and a[:1].islower()))     # "di performance", "amministrativi"
             b.aliases = [a for a in dict.fromkeys(aliases) if a and a != t and a in t and not weak(a)]
             self.report["definition_aliases"] += len(b.aliases)

@@ -92,6 +92,9 @@ def run(source: str | Path, parser: str = "pymupdf", mode: str = "rules",
     kept = {id(b) for b in blocks}
     for b in blocks:                                           # links become ids once the blocks are numbered
         b.children = [c.id for c in b.style.pop("_children", []) if id(c) in kept]
+        b.term_refs = [{"term": t, "definition": d.id, "start": s, "end": e,
+                        **({"row": i, "col": j} if i is not None else {})}
+                       for t, d, s, e, i, j in b.style.pop("_term_refs", []) if id(d) in kept]
 
     report = {
         "n_pages": len(doc.pages), "n_raw_blocks": n_raw, "n_blocks": len(blocks),

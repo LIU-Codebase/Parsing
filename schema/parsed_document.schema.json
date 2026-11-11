@@ -212,6 +212,40 @@
           "section_path": {
             "type": "string",
             "description": "titles of the headings above the block, ' > ' separated"
+          },
+          "glossary": {
+            "type": "string",
+            "description": "definitions: title of the glossary the entry belongs to (a document can have several, each valid for a section)"
+          },
+          "term_refs": {
+            "type": "array",
+            "description": "defined terms used in the block text (for a table: in the cell at row, col)",
+            "items": {
+              "type": "object",
+              "properties": {
+                "term": {
+                  "type": "string",
+                  "description": "the term as defined in the glossary"
+                },
+                "definition": {
+                  "type": "string",
+                  "description": "id of the definition block"
+                },
+                "start": {
+                  "type": "integer"
+                },
+                "end": {
+                  "type": "integer",
+                  "description": "character span in text"
+                },
+                "row": {
+                  "type": "integer"
+                },
+                "col": {
+                  "type": "integer"
+                }
+              }
+            }
           }
         }
       }

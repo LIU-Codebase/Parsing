@@ -121,6 +121,10 @@ structure:               # insurance labels added last, in every mode (rules.str
   key_min_label_share: 0.8 # labels are at least this share of the page's left-column blocks (else: two columns)
   emphasis_min_chars: 40   # legal_emphasis: bold body text at least this long
   path_title_chars: 80     # section_path: each title cut to this length
+  term_refs:               # defined terms used in the text of the blocks (links to their definition)
+    enabled: true
+    min_chars: 3           # shorter terms and aliases are not searched
+    stoplist: []           # terms never linked (a carrier can list terms that are also common words)
 
 hybrid:
   confidence_threshold: 0.8    # blocks below this go to the SLM in hybrid mode

@@ -41,6 +41,9 @@ class Block:
     aliases: list[str] = field(default_factory=list)   # definitions: other names of the term, substrings of it
     children: list[str] = field(default_factory=list)  # definition / key_value / example: ids of the blocks that belong to it
     section_path: str | None = None              # titles of the headings above the block, " > " separated
+    glossary: str | None = None                  # definitions: title of the glossary the entry belongs to
+    term_refs: list[dict[str, Any]] = field(default_factory=list)  # defined terms used in the text:
+                                                 # {"term", "definition" (block id), "start", "end"}
     values: list[dict[str, Any]] = field(default_factory=list)  # amounts, %, dates
     flags: list[str] = field(default_factory=list)              # what changed it
     style: dict[str, Any] = field(default_factory=dict)         # font size, bold, level
@@ -62,10 +65,10 @@ class Block:
                 d.pop(k, None)
         if d["rows"] is None:
             d.pop("rows")
-        for k in ("term", "key", "section_path"):
+        for k in ("term", "key", "section_path", "glossary"):
             if d[k] is None:
                 d.pop(k)
-        for k in ("aliases", "children"):
+        for k in ("aliases", "children", "term_refs"):
             if not d[k]:
                 d.pop(k)
         return d
