@@ -1,6 +1,6 @@
 """Quality scorecard without a gold file, and agreement between two outputs of the same PDF.
 
-Everything here works on the output JSON (plus the PDF's raw text layer when given): no SLM,
+Everything here works on the output JSON (plus the PDF's raw text layer when given): no model,
 no hand labels. It catches failures (lost or invented text, incoherent numbering, leftover
 headers/footers, broken tables, a glossary that leaks), not whether a type is "right":
 that needs the gold set (evaluate.py) or the agreement between two systems (agreement()).
@@ -179,12 +179,8 @@ def quality(doc: dict, raw_pages: dict[int, str] | None = None, qc: dict | None 
         blocks, qc.get("margin_residue_min_repeat", 3), limit)
     m["table_empty_cell_share"], det["table_empty_cell_share"] = _tables(blocks, limit)
 
-    # cost and SLM behaviour (informative: no limit)
-    slm = rep.get("slm") or {}
+    # cost (informative: no limit)
     m["sec_per_page"] = rep.get("seconds_per_page")
-    m["slm_blocks_sent_share"] = _share(slm.get("blocks_sent", 0), len(blocks)) if slm else None
-    for k in ("calls", "text_rejected", "term_rejected", "invalid_json", "missing_ids", "estimated_cost"):
-        m[f"slm_{k}"] = slm.get(k) if slm else None
 
     status = {}
     for name, (direction, key) in LIMITS.items():
@@ -245,9 +241,8 @@ def _align(A: list[dict], B: list[dict], min_score: float) -> list[tuple[int, in
 
 
 def label(doc: dict) -> str:
-    """Short name of a system: mode and, for an SLM run, its model."""
-    model = (doc.get("report", {}).get("slm") or {}).get("model")
-    return f"{doc.get('mode')}:{model}" if model else str(doc.get("mode"))
+    """Short name of a system: its parser."""
+    return str(doc.get("parser"))
 
 
 def votes(base: dict, others: list[dict], qc: dict | None = None, min_votes: int = 1) -> list[dict]:

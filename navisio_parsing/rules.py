@@ -230,32 +230,6 @@ class RuleNormalizer:
             out.append(b)
         return out
 
-    def propagate_drops(self, blocks: list[Block], dropped: list[Block], pages) -> list[Block]:
-        """Second rules pass, after the SLM: a header/footer the model removed is removed everywhere it
-        repeats with other digits ("3 di 52 modello X" -> "4 di 52 ..."). Only blocks in the margin bands
-        are touched, so body text that happens to read the same stays.
-        The page checker only forgives removed text that repeats on enough pages (what makes it a header or
-        footer): a title the model dropped once is still counted as lost text."""
-        keys = {_key(b.text) for b in dropped if b.text}
-        if not keys:
-            return blocks
-        out, removed = [], list(dropped)
-        for b in blocks:
-            if (b.type not in ("table", "figure", "definition") and b.text and _key(b.text) in keys
-                    and self._in_margin(b, pages)):
-                self.report["slm_drops_propagated"] += 1
-                removed.append(b)
-                continue
-            out.append(b)
-        pages_of = defaultdict(set)
-        for b in removed:
-            pages_of[_key(b.text)].add(b.page)
-        need = self.cfg["margins"]["repeat_min_pages"]
-        for b in removed:
-            if len(pages_of[_key(b.text)]) >= need:
-                self.note_removed(b.text)
-        return out
-
     # ---------------- 3. text the parser dropped (e.g. text boxes) ----------------
     def recover_missing_text(self, blocks, raw_doc: Document | None, pages) -> list[Block]:
         rc = self.cfg["recover_missing_text"]
@@ -383,9 +357,8 @@ class RuleNormalizer:
         self.report["definition_blocks_split"] += len(starts) - 1
         return pieces
 
-    def _make_definition(self, b: Block, term: str, text: str, source: str, conf: float, flag: str):
+    def _make_definition(self, b: Block, term: str, text: str, conf: float, flag: str):
         sh = self.cfg.get("dehyphenate_space", True)
-        b.style["definition_source"] = source        # full text, to undo the split if the SLM disagrees
         b.term, b.text = clean_text(term, sh).rstrip(_SEP), clean_text(text, sh)
         b.type, b.heading_hint, b.source, b.confidence = "definition", None, "rules", conf
         b.flags.append(flag)
@@ -402,7 +375,7 @@ class RuleNormalizer:
             boxes[pr.page] = list(pr.bbox) if o is None else [
                 min(o[0], pr.bbox[0]), min(o[1], pr.bbox[1]), max(o[2], pr.bbox[2]), max(o[3], pr.bbox[3])]
         term_b.prov = [Prov(p, bb) for p, bb in sorted(boxes.items())]
-        self._make_definition(term_b, term, text, f"{term} {text}", 0.7, f"definition_{how}")
+        self._make_definition(term_b, term, text, 0.7, f"definition_{how}")
         consumed.add(def_b.id)
         self.report[f"definitions_paired_{how}"] += 1
 
@@ -501,7 +474,7 @@ class RuleNormalizer:
                 nb = Block(f"{t.id}g{i}_{j}", kind, part,
                            [Prov(t.page, [x0, y0 + i * h + j * k, x1, y0 + i * h + (j + 1) * k])])
                 if j == 0:
-                    self._make_definition(nb, term, part, f"{term} {text}", 0.8, "definition_table")
+                    self._make_definition(nb, term, part, 0.8, "definition_table")
                     self.report["definitions_found"] -= 1    # counted when the table is accepted
                 out.append(nb)
         return out
@@ -592,7 +565,7 @@ class RuleNormalizer:
                 hit = self._entry(b, patterns, dc["term_max_chars"])
                 if hit:
                     term, text, how = hit
-                    self._make_definition(b, term, text, clean_text(b.text), 0.9, f"definition_{how}")
+                    self._make_definition(b, term, text, 0.9, f"definition_{how}")
             # the other shapes are candidates until the alphabetical order of the zone's terms confirms them
             tables = [(t, rows) for t in blocks if "table" in layouts and t.type == "table" and inside(t, start, end)
                       and (rows := self._glossary_table(t, dc))]
@@ -610,7 +583,7 @@ class RuleNormalizer:
                     self.report[f"definitions_rejected_{kind}"] += kind != "def"
                 elif kind == "line":
                     b, term, text = item
-                    self._make_definition(b, term, text, clean_text(b.text), 0.8, "definition_term_line")
+                    self._make_definition(b, term, text, 0.8, "definition_term_line")
                     self.report["definitions_term_line"] += 1
                 elif kind == "stacked":
                     self._pair(*item, consumed, how="stacked")
@@ -788,8 +761,7 @@ class RuleNormalizer:
 
     # ---------------- 10. structure: toc, forms, notices, examples, key/value, glossary extras, emphasis, path ----
     def structure(self, blocks: list[Block], pages, raw_doc: Document | None = None) -> list[Block]:
-        """Insurance-specific labels on top of the generic types; runs last, in every mode (the SLM never sees
-        these types). Links to other blocks are kept as objects in style["_children"] and become ids once the
+        """Insurance-specific labels on top of the generic types; runs last. Links to other blocks are kept as objects in style["_children"] and become ids once the
         pipeline numbers the blocks."""
         sc = self.cfg.get("structure") or {}
         if not sc.get("enabled"):
@@ -1144,17 +1116,15 @@ class RuleNormalizer:
                 b.section_path = " > ".join(t for _, t in stack) or None
 
     # ---------------- full chain ----------------
-    def pre_slm(self, doc: Document, raw_doc: Document | None = None) -> list[Block]:
-        """Steps that run before the (optional) SLM look at uncertain blocks."""
+    def normalise(self, doc: Document, raw_doc: Document | None = None) -> list[Block]:
+        """Every normalisation rule, in order (the structure step runs after, see pipeline.run)."""
         blocks = self.split_inline_headings(doc.blocks)
         blocks = self.remove_margins(blocks, doc.pages)
         blocks = self.recover_missing_text(blocks, raw_doc, doc.pages)
         blocks = self.definitions(blocks, doc.pages)
         blocks = self.reading_order(blocks, doc.pages, doc.parser)
         blocks = self.clean(blocks)
-        return self.headings(blocks)
-
-    def post_slm(self, blocks: list[Block]) -> list[Block]:
+        blocks = self.headings(blocks)
         blocks = self.merge_paragraphs(blocks)
         blocks = self.merge_tables(blocks)
         return self.values(blocks)

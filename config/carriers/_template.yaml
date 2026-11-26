@@ -4,7 +4,7 @@
 # Check it with:  python -m navisio_parsing check-carrier <carrier> [--pdf sample.pdf]
 #
 # Onboarding order (stop at the first step whose quality scorecard has no warning):
-#   1. meta + parsers  2. margins  3. headings  4. definitions  5. quality / hybrid (rarely needed)
+#   1. meta + parsers  2. margins  3. headings  4. definitions  5. quality (rarely needed)
 
 meta:                                  # required; ignored by the pipeline, read by check-carrier
   name: Example Assicurazioni S.p.A.   # legal name as printed in the PDFs
@@ -42,4 +42,3 @@ definitions:
 
 # 5. Rarely needed ------------------------------------------------------------------------------------
 # quality:  {max_suspect_definitions: 0.05}
-# hybrid:   {confidence_threshold: 0.8}

@@ -2,9 +2,14 @@
 
 Parsing and normalisation of insurance PDFs (Team LIU, Challenge@PoliTO × Nano i-Tech).
 
-PDF → **parser** (PyMuPDF or Docling) → **parser-level fixes** → **normalisation**
-(rules / SLM / hybrid) → one **parser-independent JSON** (`schema/parsed_document.schema.json`),
-ready for the segmentation step.
+PDF → **Docling** (layout: blocks, types, order) + **PyMuPDF** (the PDF's text layer: exact text, recovery,
+page check) → **rules** (common + carrier config) → **structure** (insurance labels, links) → one
+**parser-independent JSON** (`schema/parsed_document.schema.json`), ready for the segmentation step.
+
+This is the `rules` branch: the code is reduced to what the WP2 benchmark chose (Docling + rules). PyMuPDF
+alone stays as a parser for the synthetic tests and as a baseline. The small language models (hybrid and
+SLM-only modes, NuExtract adapter) and Granite-Docling were removed; their code and results are at the tag
+`wp2` (`git checkout wp2`).
 
 Grouping blocks into clauses and rebuilding the section → article → clause hierarchy
 is **not** done here: that is segmentation. Headings only get a `heading_hint`
@@ -25,15 +30,10 @@ possible, export Docling JSON on another machine (`doc.save_as_json(...)`) and p
 ## Use
 
 ```bash
-# one document
-python -m navisio_parsing parse doc.pdf -o out/doc.json                         # PyMuPDF + rules
-python -m navisio_parsing parse doc.json --parser docling --pdf doc.pdf -o out/doc.json   # Docling JSON
-python -m navisio_parsing parse doc.pdf --carrier alfa --mode hybrid -o out/doc.json
-
-# SLM modes: any OpenAI-compatible server (vLLM, llama.cpp server, Ollama /v1)
-python -m navisio_parsing parse doc.pdf --mode slm --slm-url http://localhost:8000/v1 \
-       --slm-model Qwen/Qwen2.5-3B-Instruct            # grammar-constrained (default)
-python -m navisio_parsing parse doc.pdf --mode slm --plain ...                   # plain SLM
+# one document (Docling is the default parser)
+python -m navisio_parsing parse doc.pdf --carrier zurich -o out/doc.json
+python -m navisio_parsing parse doc.json --pdf doc.pdf --carrier zurich -o out/doc.json   # saved Docling JSON
+python -m navisio_parsing parse doc.pdf --parser pymupdf -o out/doc.json                  # PyMuPDF baseline
 
 # gold set: write a template from the rules output, correct it by hand
 python -m navisio_parsing gold doc.pdf --pages 3,4,12 -o gold/doc.json
@@ -48,9 +48,9 @@ python -m navisio_parsing eval out/doc.json gold/doc.json
 # scorecard without gold, optionally compared with another system's output
 python -m navisio_parsing quality out/doc.json --pdf doc.pdf [--compare out/other.json]
 
-# benchmark: parsers x modes (x plain/constrained) on a folder, one CSV
+# benchmark: each parser (+ rules) on a folder, one CSV
 python -m navisio_parsing bench pdfs/ --gold gold/ --docling-json docling_json/ \
-       --parsers pymupdf docling --modes rules slm hybrid --both-slm --out bench_out
+       --parsers pymupdf docling --out bench_out
 
 # new carrier: copy config/carriers/_template.yaml to config/carriers/<name>.yaml, then validate it
 # (unknown keys, types, regexes, `meta` block) and print the scorecard of a sample PDF
@@ -66,27 +66,25 @@ Put the PDF anywhere (for example in the project folder) and run everything from
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate        # once; later only the "source" part
-pip install -r requirements.txt                           # `openai` is only the client for an SLM server;
-                                                          # rules mode never calls it
+pip install -r requirements.txt
 python -m navisio_parsing parse doc.pdf --carrier zurich -o out/doc.json --debug
 ```
 
 Without `--carrier` only `config/common.yaml` applies. `--debug` keeps `style`, `confidence`
-and `source` in each block. `report.mode` and the absence of `report.slm` tell you whether the
-SLM ran: `rules` never uses it, `hybrid` sends only blocks with confidence < 0.8, `slm` sends all.
+and `source` in each block.
 
 ### Inspect the JSON
 
 ```bash
-# overview: parser, mode, carrier, block types, counters of the rules, page check
+# overview: parser, carrier, block types, counters of the rules, page check
 python - <<'EOF'
 import json, collections
 d = json.load(open("out/doc.json"))
-print({k: d[k] for k in ("doc_id", "parser", "mode", "carrier")}, "pages:", len(d["pages"]))
+print({k: d[k] for k in ("doc_id", "parser", "carrier")}, "pages:", len(d["pages"]))
 print(collections.Counter(b["type"] for b in d["blocks"]))
 print(collections.Counter(b.get("source") for b in d["blocks"]), "(needs --debug)")
 r = d["report"]
-print(r["rules_fired"]); print(r.get("slm", "SLM not used"))
+print(r["rules_fired"])
 print("text_kept:", r["page_check"]["text_kept"], "pages below threshold:", r["page_check"]["pages_below_threshold"])
 EOF
 
@@ -110,34 +108,30 @@ python -c "import json,jsonschema;jsonschema.validate(json.load(open('out/doc.js
 
 Reading the results: a definition outside the glossary pages means the zone did not close
 (see `end_markers` and the carrier file); many headings with confidence 0.6 are bold text, not
-titles (use `hybrid`); `margin_candidate` blocks (confidence 0.5) are margin text that was kept
+titles (a heading pattern or `heading_style` in the carrier file); `margin_candidate` blocks (confidence 0.5) are margin text that was kept
 because it did not repeat, often a footer such as "3 di 52 modello ..." that needs a
 `margin_patterns` entry in the carrier file.
 
 ## What runs where
 
-| Step | rules | slm | hybrid |
-|---|---|---|---|
-| Reading order (two columns) | rules | rules | rules |
-| Recover text the parser dropped (text boxes) | rules | rules | rules |
-| Split "Art. 4 – Title" from its body | rules | – | rules |
-| Remove headers, footers, page numbers, boilerplate | rules | SLM | rules, SLM for uncertain blocks |
-| Whitespace and line-break hyphenation | rules | SLM (checked) | rules |
-| Block type and heading hint | rules | SLM | rules, SLM for uncertain blocks |
-| Paragraphs split across pages/columns | rules | SLM (`continues_previous`) | rules |
-| Glossary entries → `definition` blocks (term + text), also two-column and across pages | rules | rules (pairing), SLM confirms | rules (pairing), SLM for uncertain pairs |
-| Tables split across pages | rules | rules | rules |
-| Amounts, %, dates, days (`values`, with spans) | rules | rules | rules |
+`RuleNormalizer.normalise` runs the rules in this order, then `structure` adds the insurance labels:
 
-Layout is fixed at parser level in every mode (tutor's advice: SLMs are poor at fixing
-layout). The SLM never reorders blocks, and any text it rewrites is accepted only if it
-keeps every character of the source except whitespace and hyphens
-(`fidelity_min_ratio`); otherwise the source text is kept and the block is flagged
-`slm_text_rejected`. Text is never "normalised" in place: amounts and dates are added
-as `values` with their character span, so citations stay exact.
+| Step | What it does |
+|---|---|
+| Text from the PDF layer (`docling.text_from_layer`) | on pages where Docling's text is unreliable, its blocks keep their type and order and take the PDF's exact text |
+| Split inline headings | "Art. 4 – Title" cut from its body; a bracketed note before it split off (`pre_note`) |
+| Margins | headers, footers, page numbers, boilerplate removed |
+| Recover missing text | text the parser dropped (text boxes) added back from the PDF's text layer |
+| Definitions | glossary entries → `definition` blocks (term + text), also two-column and across pages |
+| Reading order | two-column pages rebuilt |
+| Clean | whitespace and line-break hyphenation |
+| Headings | block type and heading hint (`section` / `article` / `clause` / `other` + number) |
+| Merges | paragraphs and tables split across pages/columns |
+| Values | amounts, %, dates, days (`values`, with spans) |
+| Structure | toc entries, form fields, notices, examples, formulas, key/value, links, section paths |
 
-Long documents are sent to the SLM in windows (`--window-chars`), with context-only
-neighbours, so they fit a small model's context.
+Text is never "normalised" in place: amounts and dates are added as `values` with their character span, so
+citations stay exact.
 
 ## Notes before a heading (pre_note)
 
@@ -164,7 +158,7 @@ The "Definizioni" / "Glossario" section of a policy wording becomes one block pe
 `term` and `text` are exact substrings of the PDF text (only whitespace and line-break
 hyphenation are fixed); the separator (`:`, `–`, `-`) is dropped and nothing else.
 `term` exists only on `definition` blocks. The step (`RuleNormalizer.definitions`) runs
-before reading order, in every mode, and only inside a *glossary zone*: from a heading
+before reading order, and only inside a *glossary zone*: from a heading
 matching `section_patterns` to the next section or article heading (`heading_patterns`).
 
 - **Several entries in one block**: parsers often return a run of entries as one block. A line that
@@ -175,7 +169,7 @@ matching `section_patterns` to the next section or article heading (`heading_pat
   run (`style.bold_prefix`, set by the PyMuPDF adapter) is a short term followed by plain text.
   `Term indica/significa ...` has no separator: the term stops before the verb, and the verb
   stays in `text` (nothing is dropped). This also applies when the verb is part of the bold run.
-- **Two-column glossaries** (confidence 0.7, so hybrid sends them to the SLM): a short
+- **Two-column glossaries** (confidence 0.7): a short
   left-column block (no final period) and the right-column block it overlaps vertically by
   `pair_min_vertical_overlap` become one block. The two must be each other's only neighbour;
   anything ambiguous is left unpaired rather than paired with the wrong row.
@@ -210,10 +204,6 @@ On the silver standard (`silver/`, 40 pages) the definition F1 goes from 0 to 0.
 Docling only: its glossaries are on pages with an invisible text layer, read with Docling's layout and the
 layer's text (next section); with PyMuPDF alone it stays at 0.
 
-In the SLM modes `term` is part of the output schema. The SLM can confirm or veto a rule-made
-definition (a veto restores the original text, flag `slm_definition_rejected`) and can point at a
-term the rules missed, accepted only if it leads the block text verbatim (`term_rejected` otherwise).
-
 Config group `definitions` in `config/common.yaml` (lists are appended by carrier files):
 
 | Key | Meaning |
@@ -237,9 +227,9 @@ Report counters (`rules_fired`): `definitions_found`, `definitions_paired_column
 `definitions_paired_stacked`, `definitions_term_line`, `definitions_from_table`,
 `definitions_rejected_<shape>` (out of alphabetical order), `definitions_continued`, `definition_blocks_split`.
 
-In `rules` and `hybrid` the step runs after the margin cleanup, so text left in the top/bottom bands is
-treated as content (a glossary page often starts there). In `slm` mode headers and footers are still in
-the list, so the bands are skipped. The page checker counts the words of `term` as kept.
+The step runs after the margin cleanup, so text left in the top/bottom bands is treated as content (a
+glossary page often starts there); called with `margins_removed=False` it skips the bands instead. The page
+checker counts the words of `term` as kept.
 
 A block right below a standalone term heading (Docling) is that term's definition even when it reads
 "Something: ..." (Allianz "Set informativo" / "Documentazione precontrattuale composto da: ..."), so the pattern
@@ -251,7 +241,7 @@ in a table cell (they stay in the definition text).
 
 ## Structure labels (rules.structure)
 
-The last step, in every mode and after the SLM (which never sees these types), adds insurance labels on top of
+The last step adds insurance labels on top of
 the generic types. Config group `structure` in `config/common.yaml`.
 
 | Label | What | How it is found |
@@ -325,25 +315,9 @@ many times, save the Docling JSON and parse that, passing the PDF for the checks
 python -m navisio_parsing parse out/docling_json/doc.json --parser docling --pdf doc.pdf --carrier zurich -o out/doc.json
 ```
 
-## Granite-Docling
-
-`--parser granite` converts a PDF with Granite-Docling (IBM, 258M vision-language model, Apache 2.0) through
-Docling's VLM pipeline with the transformers backend: one pass per page image, about 0.5 GB downloaded on first
-use. The output is a DoclingDocument, so a saved conversion is parsed like Docling's
-(`parse out/granite/json/doc.json --parser granite --pdf doc.pdf`; `bench --granite-json folder`).
-
-The model regenerates the text from the image, so it is not always verbatim (normalised apostrophes, a wrong
-letter here and there), and it reads very large titles ("Glossario") as pictures. `granite.text_from_layer: all`
-(the default) keeps its blocks, types and order and takes the text from the PDF on every page: on pages with a
-normal text layer each line of PyMuPDF's font-aware extraction goes to the smallest block containing it (exact
-boxes, no alignment needed), lines inside a table are left to the table, a figure that gets lines becomes text,
-a block with no line is dropped, and lines outside every block become new text blocks. Set it to `off` to keep
-the model's text. Results and cost: `benchmarks/BENCHMARK.md`.
-
 ## Benchmark
 
-`tools/benchmark.py` reruns the rules for every system (PyMuPDF, Docling, Granite-Docling with and without the
-PDF's text) on the 5 PDFs and writes `benchmarks/BENCHMARK.md` and `benchmarks/results.csv`: accuracy on the
+`tools/benchmark.py` reruns the rules for every system (PyMuPDF and Docling) on the 5 PDFs and writes `benchmarks/BENCHMARK.md` and `benchmarks/results.csv`: accuracy on the
 silver standard, quality without gold on the whole PDFs, and the cost of the parsing step read from
 `benchmarks/cost/<parser>.jsonl` (written by `tools/parser_cost.py`). A new parser is one more entry in
 `SYSTEMS` and one cost file, so every parser is compared on the same table.
@@ -364,47 +338,12 @@ effort per carrier against the savings over an LLM approach.
 
 Write one function in `parsers.py` that returns a `Document` of raw blocks
 (type, text, rows, page, bbox) and add it to `PARSERS`, then add it to `SYSTEMS` in `tools/benchmark.py`.
-Done: PyMuPDF, Docling, Granite-Docling. Next candidates: MinerU, PP-StructureV3 / PaddleOCR-VL, Mistral OCR
-(see `docs/PIANO_ESTENSIONI.md`).
-
-## Choosing the SLM
-
-No published model is trained for this exact task (typing blocks of Italian insurance PDFs), and no
-benchmark covers it, so candidates are compared on the same documents with `bench`. The shortlist comes
-from structured-extraction and small-model JSON benchmarks (sources: section "Fonti" of
-`Guida al codice navisio_parsing.md`):
-
-| Model (Ollama tag) | Size | Why it is a candidate | Caveat |
-|---|---|---|---|
-| `numind/nuextract3:Q4_K_M` | 3.4 GB | built for JSON extraction from a template (Apache 2.0, 4B, multilingual) | Italian not stated; no standard chat template, so `nuextract.py` talks to Ollama's native endpoint (chosen by the model name, or `--slm-api nuextract`) |
-| `gemma3:4b` | 3.4 GB | 140+ languages; 100% JSON parse in an independent small-model test | tested on summaries, not on typing blocks |
-| `llama3.1:8b` | 4.9 GB | best schema compliance of the small models in that test | slower; Italian is not listed on its Ollama page |
-
-Run every SLM mode once per model and compare the scorecards and the agreement with `rules`:
-
-```bash
-OLLAMA_CONTEXT_LENGTH=16384 ollama serve &     # Ollama's default context truncates long windows
-python -m navisio_parsing bench pdfs/ --carrier zurich --modes rules hybrid slm --both-slm \
-       --slm-url http://localhost:11434/v1 --slm-models gemma3:4b llama3.1:8b --out bench_out
-```
-
-In `hybrid` the SLM may drop only blocks the rules flagged `margin_candidate` (its `drop` on any other block is
-ignored and counted in `slm_drop_ignored`), and a second rules pass then removes the same header/footer text
-(digits ignored) elsewhere in the margins (`slm_drops_propagated` in `rules_fired`).
-
-`--prompt-lang it` switches the instructions to a faithful Italian translation (same JSON keys); `bench
---prompt-langs en it` runs both. On Zurich it did not help once the rules removed the footers: the models then
-dropped more real titles, so English stays the default.
-
-Each SLM call gets an output budget (`--max-tokens-per-block`, default 90 tokens per block plus 150; 0 turns it
-off) and its schema asks for exactly one object per block; `--window-blocks` (default 40) sets how many blocks
-a call edits. Without these a small model on Ollama kept producing objects until the context ran out: with them
-Gemma 3 4B went from 13 broken answers out of 20 calls to none. `slm_truncated` in the report counts the calls
-cut by the budget.
+Done: PyMuPDF, Docling (Granite-Docling at the tag `wp2`). Next candidates: MinerU, PP-StructureV3 /
+PaddleOCR-VL, Mistral OCR.
 
 ## Quality without gold (quality.py)
 
-A scorecard computed from the output JSON (and the PDF's raw text), with no SLM and no hand
+A scorecard computed from the output JSON (and the PDF's raw text), with no model and no hand
 labels. It catches failures, not whether a type is right: that needs the gold set or the
 agreement between two systems. Limits live in the `quality` group of `config/common.yaml`;
 a metric past its limit is `warn`. There is no composite score on purpose: one number would hide
@@ -414,11 +353,11 @@ which part got worse.
 # scorecard of one output; --pdf enables the verbatim check, -o writes the lists of suspect blocks
 python -m navisio_parsing quality out/doc.json --pdf doc.pdf -o out/doc_quality.json
 
-# the same, plus agreement with another system on the same PDF (other parser, mode or carrier)
-python -m navisio_parsing quality out/rules.json --pdf doc.pdf --compare out/hybrid.json -o out/cmp.json
+# the same, plus agreement with another output of the same PDF (other parser or carrier)
+python -m navisio_parsing quality out/docling.json --pdf doc.pdf --compare out/pymupdf.json -o out/cmp.json
 
 # bench adds the scorecard columns to results.csv and writes agreement.csv (every pair of systems per PDF)
-python -m navisio_parsing bench pdfs/ --parsers pymupdf docling --modes rules hybrid --out bench_out
+python -m navisio_parsing bench pdfs/ --parsers pymupdf docling --out bench_out
 ```
 
 | Metric | Meaning | Limit |
@@ -432,14 +371,12 @@ python -m navisio_parsing bench pdfs/ --parsers pymupdf docling --modes rules hy
 | `margin_residue_share` | kept margin blocks that repeat once digits are ignored (`3 di 52 modello ...`) | ≤ 0.01 |
 | `table_empty_cell_share` | empty cells in tables | ≤ 0.30 |
 
-Information only: `sec_per_page`, and for SLM runs `slm_blocks_sent_share`, `slm_calls`,
-`slm_text_rejected`, `slm_term_rejected`, `slm_invalid_json`, `slm_missing_ids`, `slm_estimated_cost`.
+Information only: `sec_per_page`.
 
 `agreement` aligns the blocks of two outputs by text (exact, then fuzzy on a shared page) and gives
 `block_overlap_f1`, `type_agreement`, `heading_agreement`, `definition_agreement` and
-`order_agreement` (Kendall tau rescaled to 0..1), plus the blocks that differ. If `rules` and `hybrid`
-agree almost everywhere the SLM adds little; the blocks they disagree on are the best ones to label by
-hand for a small gold set.
+`order_agreement` (Kendall tau rescaled to 0..1), plus the blocks that differ. The blocks two systems
+disagree on are the best ones to label by hand for a small gold set.
 
 Example on the Zurich PDF: without `--carrier zurich` the scorecard gives `definitions_suspect_share`
 0.11 and the comparison with the run that uses the carrier lists the 21 blocks (pages 99-100) that
@@ -455,7 +392,7 @@ after whitespace/case normalisation, on matched definitions). The definition met
 when neither the gold nor the output has a definition.
 `page_check` in every report gives the share of the PDF's words kept per page
 (no gold needed), like Team Orbis's "text kept", and flags pages under 95%.
-For costs: `seconds_per_page`, SLM calls, retries, tokens and an estimated cost.
+For costs: `seconds_per_page`.
 
 ## Tests
 
@@ -463,8 +400,8 @@ For costs: `seconds_per_page`, SLM calls, retries, tokens and an estimated cost.
 python tests/make_sample.py          # synthetic 3-page CGA with typical layout problems
 python tests/make_glossary_sample.py  # 3-page glossary: entries, two columns across a page break, continuation
 python tests/make_docling_json.py    # Docling-like export with order errors and a dropped text box
-python tests/test_pipeline.py        # rules, Docling JSON, SLM plain/constrained (fake server), hybrid,
-                                     # glossary definitions in each mode, quality scorecard and agreement
+python tests/test_pipeline.py        # rules on PyMuPDF and Docling JSON, glossary definitions, structure,
+                                     # quality scorecard and agreement, CLI
 ```
 
 The sample was built for these rules, so its perfect scores prove the code works,

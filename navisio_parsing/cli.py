@@ -1,10 +1,10 @@
 """Command line interface.
 
-  python -m navisio_parsing parse  doc.pdf -o out.json [--parser docling] [--mode hybrid] [--carrier x]
+  python -m navisio_parsing parse  doc.pdf -o out.json [--parser pymupdf] [--carrier x]
   python -m navisio_parsing gold   doc.pdf --pages 3,4,12 -o gold/doc.json
   python -m navisio_parsing eval   out.json gold/doc.json
   python -m navisio_parsing quality out.json --pdf doc.pdf [--compare other.json]   (no gold needed)
-  python -m navisio_parsing bench  pdfs/ --gold gold/ --parsers pymupdf docling --modes rules slm hybrid
+  python -m navisio_parsing bench  pdfs/ --gold gold/ --parsers pymupdf docling
   python -m navisio_parsing check-carrier zurich [--pdf sample.pdf]   (new carrier file: structure + smoke test)
 """
 from __future__ import annotations
@@ -12,7 +12,6 @@ from __future__ import annotations
 import argparse
 import csv
 import json
-import re
 import sys
 from pathlib import Path
 
@@ -20,40 +19,17 @@ from .carrier_check import check_carrier
 from .config import CONFIG_DIR, load_config
 from .evaluate import evaluate, evaluate_files
 from .parsers import page_texts
-from .pipeline import MODES, run
+from .pipeline import run
 from .quality import LIMITS, agreement, format_scorecard, quality, votes
-from .slm import SLMConfig
 
-
-def _slm_cfg(a) -> SLMConfig:
-    return SLMConfig(base_url=a.slm_url, model=a.slm_model, api_key=a.slm_key,
-                     constrained=not a.plain, constrained_style=a.constrained_style,
-                     max_chars_per_call=a.window_chars, max_blocks_per_call=a.window_blocks,
-                     max_tokens_per_block=a.max_tokens_per_block, prompt_lang=a.prompt_lang,
-                     api=a.slm_api,
-                     price_in_per_1k=a.price_in, price_out_per_1k=a.price_out)
+PARSER_CHOICES = ["docling", "pymupdf"]
 
 
 def _add_common(p):
-    p.add_argument("--parser", default="pymupdf", choices=["pymupdf", "docling", "granite"])
-    p.add_argument("--mode", default="rules", choices=MODES)
+    p.add_argument("--parser", default="docling", choices=PARSER_CHOICES)
     p.add_argument("--carrier", default=None, help="name of config/carriers/<name>.yaml")
     p.add_argument("--pdf", default=None, help="original PDF when the source is a Docling JSON")
     p.add_argument("--config-dir", default=None)
-    p.add_argument("--slm-url", default="http://localhost:8000/v1")
-    p.add_argument("--slm-model", default="Qwen/Qwen2.5-3B-Instruct")
-    p.add_argument("--slm-key", default="EMPTY")
-    p.add_argument("--plain", action="store_true", help="plain SLM (no grammar constraint)")
-    p.add_argument("--constrained-style", default="response_format", choices=["response_format", "guided_json"])
-    p.add_argument("--window-chars", type=int, default=6000)
-    p.add_argument("--window-blocks", type=int, default=40, help="max blocks the SLM edits per call")
-    p.add_argument("--slm-api", default="auto", choices=["auto", "openai", "nuextract"],
-                   help="nuextract: NuExtract on Ollama's native endpoint (auto = by model name)")
-    p.add_argument("--prompt-lang", default="en", choices=["en", "it"], help="language of the SLM instructions")
-    p.add_argument("--max-tokens-per-block", type=int, default=90,
-                   help="output budget per block (0 = no limit): stops a model that loops")
-    p.add_argument("--price-in", type=float, default=0.0, help="cost per 1k input tokens")
-    p.add_argument("--price-out", type=float, default=0.0, help="cost per 1k output tokens")
     p.add_argument("--debug", action="store_true", help="keep style/confidence/source in output")
 
 
@@ -63,14 +39,14 @@ def _write(obj, path):
 
 
 def cmd_parse(a):
-    doc = run(a.source, a.parser, a.mode, a.carrier, a.pdf, _slm_cfg(a), config_dir=a.config_dir)
+    doc = run(a.source, a.parser, a.carrier, a.pdf, config_dir=a.config_dir)
     _write(doc.to_dict(a.debug), a.output)
     print(json.dumps(doc.report, ensure_ascii=False, indent=2))
 
 
 def cmd_gold(a):
     """Write a gold template from the rules output, limited to some pages, to correct by hand."""
-    doc = run(a.source, a.parser, "rules", a.carrier, a.pdf, config_dir=a.config_dir).to_dict()
+    doc = run(a.source, a.parser, a.carrier, a.pdf, config_dir=a.config_dir).to_dict()
     pages = {int(x) for x in a.pages.split(",")} if a.pages else None
     vote = [None] * len(doc["blocks"])
     if a.compare:        # outputs of other systems: label the pages where they disagree most, and show their votes
@@ -137,7 +113,7 @@ def cmd_check_carrier(a):
     if errors:
         sys.exit(1)
     for pdf in a.pdf or []:                # smoke test: rules only, scorecard without gold
-        doc = run(pdf, a.parser, "rules", a.carrier, config_dir=a.config_dir).to_dict()
+        doc = run(pdf, a.parser, a.carrier, config_dir=a.config_dir).to_dict()
         q = quality(doc, page_texts(pdf), load_config(a.carrier, cdir).get("quality", {}))
         print(f"\n{Path(pdf).name}")
         print(format_scorecard(q))
@@ -156,55 +132,32 @@ def cmd_bench(a):
         gold = json.loads(gold_path.read_text(encoding="utf-8")) if gold_path and gold_path.exists() else None
         for parser in a.parsers:
             src = pdf
-            saved = {"docling": a.docling_json, "granite": a.granite_json}.get(parser)
-            if saved and (Path(saved) / f"{pdf.stem}.json").exists():
-                src = Path(saved) / f"{pdf.stem}.json"
-            for mode in a.modes:
-                if mode == "rules":
-                    variants = [("-", False, "-")]
-                else:        # every SLM mode runs once per model, plain and/or constrained
-                    styles = ([("constrained", False), ("plain", True)] if a.both_slm
-                              else [("plain" if a.plain else "constrained", a.plain)])
-                    langs = a.prompt_langs or [a.prompt_lang]
-                    variants = [(lb, pl, m, lg) for m in (a.slm_models or [a.slm_model])
-                                for lg in langs for lb, pl in styles]
-                for label, plain, model, *lang in variants:
-                    cfg = _slm_cfg(a)
-                    cfg.constrained = not plain
-                    if model != "-":
-                        cfg.model = model
-                    if lang:
-                        cfg.prompt_lang = lang[0]
-                    show_lang = lang[0] if lang and a.prompt_langs else "-"
-                    tag = "__".join(x for x in (mode, re.sub(r"[^\w.-]+", "_", model), show_lang, label) if x != "-")
-                    try:
-                        doc = run(src, parser, mode, a.carrier, pdf, cfg, config_dir=a.config_dir)
-                    except Exception as e:  # keep the benchmark going
-                        print(f"[fail] {pdf.name} {parser} {tag}: {e}", file=sys.stderr)
-                        continue
-                    d = doc.to_dict()
-                    _write(d, out_dir / f"{pdf.stem}__{parser}__{tag}.json")
-                    rep = doc.report
-                    row = {"doc": pdf.stem, "parser": parser, "mode": mode, "model": model, "prompt": show_lang, "slm": label,
-                           "pages": rep["n_pages"], "blocks": rep["n_blocks"],
-                           "sec_per_page": rep["seconds_per_page"],
-                           "text_kept": rep.get("page_check", {}).get("text_kept"),
-                           "pages_low_coverage": len(rep.get("page_check", {}).get("pages_below_threshold", [])),
-                           "carrier_config_lines": rep["carrier_config_lines"]}
-                    s = rep.get("slm", {})
-                    row.update({f"slm_{k}": s.get(k) for k in
-                                ("calls", "retries", "invalid_json", "schema_invalid", "text_rejected",
-                                 "tokens_in", "tokens_out", "estimated_cost")})
-                    qc = load_config(a.carrier, a.config_dir).get("quality", {})
-                    q = quality(d, raw_pages, qc)
-                    row.update({k: v for k, v in q["metrics"].items() if k in LIMITS and k != "text_kept"})
-                    row["quality_warnings"] = len(q["warnings"])
-                    if gold:
-                        row.update(evaluate(d, gold))
-                        row.pop("gold_pages", None)
-                    rows.append(row)
-                    outputs.append((f"{parser}/{tag}", d, qc))
-                    print(f"[ok] {pdf.name} {parser} {tag}")
+            if parser == "docling" and a.docling_json and (Path(a.docling_json) / f"{pdf.stem}.json").exists():
+                src = Path(a.docling_json) / f"{pdf.stem}.json"
+            try:
+                doc = run(src, parser, a.carrier, pdf, config_dir=a.config_dir)
+            except Exception as e:  # keep the benchmark going
+                print(f"[fail] {pdf.name} {parser}: {e}", file=sys.stderr)
+                continue
+            d = doc.to_dict()
+            _write(d, out_dir / f"{pdf.stem}__{parser}.json")
+            rep = doc.report
+            row = {"doc": pdf.stem, "parser": parser,
+                   "pages": rep["n_pages"], "blocks": rep["n_blocks"],
+                   "sec_per_page": rep["seconds_per_page"],
+                   "text_kept": rep.get("page_check", {}).get("text_kept"),
+                   "pages_low_coverage": len(rep.get("page_check", {}).get("pages_below_threshold", [])),
+                   "carrier_config_lines": rep["carrier_config_lines"]}
+            qc = load_config(a.carrier, a.config_dir).get("quality", {})
+            q = quality(d, raw_pages, qc)
+            row.update({k: v for k, v in q["metrics"].items() if k in LIMITS and k != "text_kept"})
+            row["quality_warnings"] = len(q["warnings"])
+            if gold:
+                row.update(evaluate(d, gold))
+                row.pop("gold_pages", None)
+            rows.append(row)
+            outputs.append((parser, d, qc))
+            print(f"[ok] {pdf.name} {parser}")
         for i, (la, da, qc) in enumerate(outputs):          # every pair of systems on the same PDF
             for lb, db, _ in outputs[i + 1:]:
                 ag = agreement(da, db, qc)
@@ -259,7 +212,7 @@ def main(argv=None):
     p = sub.add_parser("quality", help="scorecard of an output without gold; optional agreement with another output")
     p.add_argument("output_json", help="JSON written by `parse`")
     p.add_argument("--pdf", default=None, help="original PDF: enables the verbatim check")
-    p.add_argument("--compare", default=None, help="another output of the same PDF (other parser/mode)")
+    p.add_argument("--compare", default=None, help="another output of the same PDF (other parser or config)")
     p.add_argument("-o", "--output", default=None, help="write the details (lists of suspect blocks) as JSON")
     p.add_argument("--config-dir", default=None)
     p.set_defaults(func=cmd_quality)
@@ -267,24 +220,18 @@ def main(argv=None):
     p = sub.add_parser("check-carrier", help="validate config/carriers/<name>.yaml; with --pdf also run the rules")
     p.add_argument("carrier")
     p.add_argument("--pdf", nargs="+", default=None, help="sample PDFs of the carrier: parse and print the scorecard")
-    p.add_argument("--parser", default="pymupdf", choices=["pymupdf", "docling", "granite"])
+    p.add_argument("--parser", default="docling", choices=PARSER_CHOICES)
     p.add_argument("--config-dir", default=None)
     p.set_defaults(func=cmd_check_carrier)
 
-    p = sub.add_parser("bench", help="run parsers x modes on a folder of PDFs")
+    p = sub.add_parser("bench", help="run the parsers (+ rules) on a folder of PDFs")
     p.add_argument("folder")
     p.add_argument("--gold", default=None, help="folder of gold files named <pdf stem>.json")
     p.add_argument("--docling-json", default=None, help="folder of Docling JSON named <pdf stem>.json")
-    p.add_argument("--granite-json", default=None, help="folder of Granite-Docling JSON named <pdf stem>.json")
-    p.add_argument("--parsers", nargs="+", default=["pymupdf"])
-    p.add_argument("--modes", nargs="+", default=["rules"])
-    p.add_argument("--both-slm", action="store_true", help="run SLM modes both plain and constrained")
-    p.add_argument("--slm-models", nargs="+", default=None,
-                   help="run every SLM mode once per model (default: only --slm-model)")
-    p.add_argument("--prompt-langs", nargs="+", default=None, choices=["en", "it"],
-                   help="run every SLM mode once per prompt language (default: only --prompt-lang)")
+    p.add_argument("--parsers", nargs="+", default=["pymupdf"], choices=PARSER_CHOICES)
     p.add_argument("--out", default="bench_out")
-    _add_common(p)
+    p.add_argument("--carrier", default=None, help="name of config/carriers/<name>.yaml")
+    p.add_argument("--config-dir", default=None)
     p.set_defaults(func=cmd_bench)
 
     a = ap.parse_args(argv)

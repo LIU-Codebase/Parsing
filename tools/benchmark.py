@@ -34,9 +34,6 @@ CARRIER = {"allianz_periodical4life": "allianz", "generali_immagina_adesso": "ge
 SYSTEMS = [
     ("PyMuPDF + regole", "pymupdf", "pymupdf", None, "pymupdf", None),
     ("Docling + regole", "docling", "docling", "out/docling/json", "docling", None),
-    ("Granite-Docling, testo del modello + regole", "granite_raw", "granite", "out/granite/json", "granite",
-     {"granite": {"text_from_layer": "off"}}),
-    ("Granite-Docling, testo dal PDF + regole", "granite", "granite", "out/granite/json", "granite", None),
 ]
 ACC = [("block_f1", "Blocchi F1"), ("type_accuracy", "Tipi"), ("heading_f1", "Titoli F1"),
        ("definition_f1", "Definizioni F1"), ("term_accuracy", "Termini"), ("order_kendall_tau", "Ordine"),
@@ -84,7 +81,7 @@ def main():
                     print(f"skip {slug}/{doc}: no {src}")
                     continue
                 out.parent.mkdir(parents=True, exist_ok=True)
-                out.write_text(json.dumps(run(src, parser, "rules", carrier, pdf=pdf, cfg_overrides=overrides).to_dict(),
+                out.write_text(json.dumps(run(src, parser, carrier, pdf=pdf, cfg_overrides=overrides).to_dict(),
                                            ensure_ascii=False))
             if not out.exists():
                 continue

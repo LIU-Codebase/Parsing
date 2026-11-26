@@ -12,18 +12,19 @@ Spec format (one JSON list per page), each block:
 "cont": true appends the block to the previous page's last block (paragraph across pages).
 "child": true links the block to the last definition (gold "children" = indices in the gold block list).
 """
-import json, re, sys
+import json, os, re, sys
 from pathlib import Path
 import pymupdf
 
-D = "/home/dario/Desktop/POLITO/Challenge/Products_polito/Products_polito/"
+# folder of the 5 PDFs: next to the repository unless NAVISIO_PDF_DIR says otherwise
+D = os.environ.get("NAVISIO_PDF_DIR", str(Path(__file__).resolve().parents[2] / "Products_polito" / "Products_polito")).rstrip("/") + "/"
 PDF = {"allianz_periodical4life": "Allianz Periodical4Life.pdf",
        "generali_immagina_adesso": "Generali-Immagina_Adesso-SET_INFORMATIVO-29a54c.pdf",
        "italiana_risparmio": "Italiana Risparmio&Investimento+.pdf",
        "zurich_impresa": "ZURICH-Zurich_Impresa-SET_INFORMATIVO-8435ac.pdf",
        "zurich_salute": "ZURICH-Zurich_Salute-SET_INFORMATIVO-ad05f1.pdf"}
 SCRATCH = Path(__file__).parent / "pages"
-ROOT = Path("/home/dario/Desktop/POLITO/Challenge/navisio_parsing/silver")
+ROOT = Path(__file__).resolve().parent
 
 
 def page_lines(doc, page):

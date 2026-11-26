@@ -23,11 +23,8 @@ docling:
                          # pages where PyMuPDF's font extraction fails (text drawn as images over an invisible layer,
                          # see pymupdf.min_text_share); all = every page; off
 
-granite:                 # Granite-Docling (VLM): text regenerated from the page image, not always verbatim
-  text_from_layer: all   # so its blocks keep their type and order and take the PDF's text on every page
-
 reading_order:
-  apply_to: [pymupdf, docling, granite]  # parsers whose order we rebuild
+  apply_to: [pymupdf, docling]  # parsers whose order we rebuild
   full_width_ratio: 0.6         # block wider than this share of page = full width
   min_blocks_per_column: 2      # to call a page two-column
 
@@ -127,6 +124,3 @@ structure:               # insurance labels added last, in every mode (rules.str
     enabled: true
     min_chars: 3           # shorter terms and aliases are not searched
     stoplist: []           # terms never linked (a carrier can list terms that are also common words)
-
-hybrid:
-  confidence_threshold: 0.8    # blocks below this go to the SLM in hybrid mode

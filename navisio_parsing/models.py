@@ -15,7 +15,7 @@ BLOCK_TYPES = [
     "figure", "page_header", "page_footer", "definition",
     "key_value", "example", "notice", "toc_entry", "form_field", "formula",
 ]
-# Types added by the structure step (rules.structure) after the SLM, which never sees them.
+# Types added by the structure step (rules.structure), the last one.
 STRUCTURE_TYPES = ["key_value", "example", "notice", "toc_entry", "form_field", "formula"]
 # Heading markers: hints for the segmentation step, which rebuilds the hierarchy.
 HEADING_MARKERS = ["section", "article", "clause", "other"]
@@ -48,7 +48,7 @@ class Block:
     flags: list[str] = field(default_factory=list)              # what changed it
     style: dict[str, Any] = field(default_factory=dict)         # font size, bold, level
     confidence: float = 1.0                                     # of type/hint decision
-    source: str = "parser"                                      # parser | rules | slm
+    source: str = "parser"                                      # parser | rules
 
     @property
     def page(self) -> int:

@@ -204,9 +204,8 @@ def page_texts(pdf_path: str | Path) -> dict[int, str]:
 
 # Docling
 
-def _load_docling(source: str | Path, ocr: bool = True, vlm: bool = False):
-    """vlm: Granite-Docling (258M vision-language model, one pass per page image) instead of Docling's
-    standard pipeline (layout model + text cells from the PDF). Both return a DoclingDocument."""
+def _load_docling(source: str | Path, ocr: bool = True):
+    """Docling's standard pipeline (layout model + text cells from the PDF); a saved JSON is loaded as is."""
     source = Path(source)
     if source.suffix.lower() == ".json":
         from docling_core.types.doc import DoclingDocument
@@ -214,25 +213,16 @@ def _load_docling(source: str | Path, ocr: bool = True, vlm: bool = False):
     from docling.datamodel.base_models import InputFormat
     from docling.datamodel.pipeline_options import PdfPipelineOptions
     from docling.document_converter import DocumentConverter, PdfFormatOption
-    if vlm:
-        from docling.datamodel import vlm_model_specs
-        from docling.datamodel.pipeline_options import VlmPipelineOptions
-        from docling.pipeline.vlm_pipeline import VlmPipeline
-        opts = VlmPipelineOptions(vlm_options=vlm_model_specs.GRANITEDOCLING_TRANSFORMERS)
-        fmt = PdfFormatOption(pipeline_cls=VlmPipeline, pipeline_options=opts)
-    else:
-        fmt = PdfFormatOption(pipeline_options=PdfPipelineOptions(do_ocr=ocr))
+    fmt = PdfFormatOption(pipeline_options=PdfPipelineOptions(do_ocr=ocr))
     conv = DocumentConverter(format_options={InputFormat.PDF: fmt})
     return conv.convert(str(source)).document
 
 
-def parse_docling(source: str | Path, doc_id: str | None = None, ocr: bool = True, vlm: bool = False,
-                  name: str = "docling") -> Document:
-    """ocr: run Docling's OCR on a PDF source (off for PDFs with a text layer: faster, fewer models).
-    vlm/name: Granite-Docling (see _load_docling); a saved JSON is read the same way whatever made it."""
+def parse_docling(source: str | Path, doc_id: str | None = None, ocr: bool = True) -> Document:
+    """ocr: run Docling's OCR on a PDF source (off for PDFs with a text layer: faster, fewer models)."""
     from docling_core.types.doc import ContentLayer
 
-    ddoc = _load_docling(source, ocr, vlm)
+    ddoc = _load_docling(source, ocr)
     pages = {int(no): (p.size.width, p.size.height) for no, p in ddoc.pages.items()}
     blocks, n = [], 0
     layers = {ContentLayer.BODY, ContentLayer.FURNITURE}
@@ -262,13 +252,7 @@ def parse_docling(source: str | Path, doc_id: str | None = None, ocr: bool = Tru
         if str(label.value) == "document_index":          # a table of contents: its rows become toc entries
             style["document_index"] = True
         blocks.append(Block(f"r{n}", btype, text.strip(), provs, rows=rows, style=style))
-    return Document(doc_id=doc_id or Path(source).stem, parser=name, pages=pages, blocks=blocks)
-
-
-def parse_granite(source: str | Path, doc_id: str | None = None, ocr: bool = True) -> Document:
-    """Granite-Docling: a PDF is converted page by page by the VLM (ocr is not used); a JSON saved from such a
-    conversion is read like any DoclingDocument."""
-    return parse_docling(source, doc_id, vlm=True, name="granite")
+    return Document(doc_id=doc_id or Path(source).stem, parser="docling", pages=pages, blocks=blocks)
 
 
 # Structure from one parser, text from the PDF's text layer
@@ -375,8 +359,7 @@ def text_from_layer(doc: Document, pdf_path: str | Path, min_text_share: float,
                     all_pages: bool = False) -> tuple[Document, int]:
     """Keep the blocks, types and order of a layout parser and take their text from the PDF's text layer: on the
     pages where the font-aware extraction keeps less than min_text_share of the plain text (Docling with OCR on
-    text drawn as images), or on every page with all_pages (a vision-language parser such as Granite-Docling,
-    whose text is regenerated from the image and not always verbatim).
+    text drawn as images), or on every page with all_pages (for a parser whose text is not always verbatim).
     A layer line that starts with the whole text of a short block and goes on with a capital ("AppendiceDocumento":
     term glued to the first word of its definition) is cut there first; then the lines are aligned to the blocks
     (_align). Lines inside a table are left to the table. A text block that gets no line is dropped (its text has
@@ -446,4 +429,4 @@ def text_from_layer(doc: Document, pdf_path: str | Path, min_text_share: float,
     return doc, n_fused
 
 
-PARSERS = {"pymupdf": parse_pymupdf, "docling": parse_docling, "granite": parse_granite}
+PARSERS = {"pymupdf": parse_pymupdf, "docling": parse_docling}
