@@ -6,7 +6,7 @@
  "metrics": {
   "schema_valid": 1.0,
   "text_kept": 0.9947,
-  "verbatim_rate": 0.9975,
+  "verbatim_rate": 0.9977,
   "clause_sequence_ok": 0.9762,
   "headings_uncertain_share": 0.0032,
   "definitions_suspect_share": 0.014,
@@ -110,16 +110,9 @@
       99
      ],
      "text": "Esempi di calcolo dell'Indennizzo\nCaso A: bene rimpiazzato/ricostruito con uno n"
-    },
-    {
-     "id": "b2854",
-     "pages": [
-      117
-     ],
-     "text": "ŻRvĔ-Rvē= ΔRvż"
     }
    ],
-   "n_not_found": 12
+   "n_not_found": 11
   },
   "clause_sequence_ok": {
    "n_clauses": 337,

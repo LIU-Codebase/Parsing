@@ -5,13 +5,13 @@
  "carrier": "allianz",
  "metrics": {
   "schema_valid": 1.0,
-  "text_kept": 0.9806,
-  "verbatim_rate": 0.9239,
+  "text_kept": 0.9811,
+  "verbatim_rate": 0.9262,
   "clause_sequence_ok": 0.2778,
   "headings_uncertain_share": 0.0056,
   "definitions_suspect_share": 0.855,
   "margin_residue_share": 0.0,
-  "table_empty_cell_share": 0.1281,
+  "table_empty_cell_share": 0.0768,
   "sec_per_page": 0.059
  },
  "status": {
@@ -186,86 +186,86 @@
      "text": "INVESTITORI AL DETTAGLIO CUI SI INTENDE COMMERCIALIZZARE IL PRODOTTO Il prodotto"
     }
    ],
-   "n_not_found": 146
+   "n_not_found": 141
   },
   "clause_sequence_ok": {
    "n_clauses": 19,
    "out_of_sequence": [
     {
      "page": 61,
-     "id": "b1104",
+     "id": "b1094",
      "after": "2.2",
      "found": "2.6"
     },
     {
      "page": 62,
-     "id": "b1126",
+     "id": "b1116",
      "after": "3.1",
      "found": "10.1"
     },
     {
      "page": 63,
-     "id": "b1138",
+     "id": "b1128",
      "after": "10.1",
      "found": "12.1"
     },
     {
      "page": 63,
-     "id": "b1141",
+     "id": "b1131",
      "after": "12.1",
      "found": "13.2"
     },
     {
      "page": 65,
-     "id": "b1171",
+     "id": "b1161",
      "after": "13.2",
      "found": "17.2"
     },
     {
      "page": 66,
-     "id": "b1195",
+     "id": "b1185",
      "after": "18.1",
      "found": "23.1"
     },
     {
      "page": 71,
-     "id": "b1284",
+     "id": "b1274",
      "after": "23.2",
      "found": "29.4"
     },
     {
      "page": 72,
-     "id": "b1302",
+     "id": "b1292",
      "after": "29.4",
      "found": "31.2"
     },
     {
      "page": 72,
-     "id": "b1304",
+     "id": "b1294",
      "after": "31.2",
      "found": "31.4"
     },
     {
      "page": 73,
-     "id": "b1315",
+     "id": "b1305",
      "after": "31.4",
      "found": "33.1"
     },
     {
      "page": 73,
-     "id": "b1328",
+     "id": "b1318",
      "after": "33.1",
      "found": "38.1"
     },
     {
      "page": 74,
-     "id": "b1344",
+     "id": "b1334",
      "after": "38.1",
      "found": "41.1"
     },
     {
      "page": 74,
-     "id": "b1349",
+     "id": "b1339",
      "after": "41.1",
      "found": "41.4"
     }
@@ -273,7 +273,7 @@
    "n_out_of_sequence": 13
   },
   "headings_uncertain_share": {
-   "n_headings": 356,
+   "n_headings": 354,
    "n_style_only": 2
   },
   "definitions_suspect_share": {
@@ -281,121 +281,121 @@
    "n_suspect": 112,
    "suspect": [
     {
-     "id": "b999",
+     "id": "b989",
      "page": 53,
      "term": "Appendice",
      "why": "repeated term"
     },
     {
-     "id": "b1000",
+     "id": "b990",
      "page": 53,
      "term": "Area dedicata",
      "why": "repeated term"
     },
     {
-     "id": "b1001",
+     "id": "b991",
      "page": 53,
      "term": "Asset Allocation",
      "why": "repeated term"
     },
     {
-     "id": "b1002",
+     "id": "b992",
      "page": 53,
      "term": "Assicurato",
      "why": "repeated term"
     },
     {
-     "id": "b1003",
+     "id": "b993",
      "page": 53,
      "term": "Beneficiario",
      "why": "repeated term"
     },
     {
-     "id": "b1004",
+     "id": "b994",
      "page": 53,
      "term": "Capitale Assicurato",
      "why": "repeated term"
     },
     {
-     "id": "b1006",
+     "id": "b996",
      "page": 53,
      "term": "Central Bank of Ireland",
      "why": "repeated term"
     },
     {
-     "id": "b1007",
+     "id": "b997",
      "page": 53,
      "term": "Cessione, pegno e vincolo",
      "why": "repeated term"
     },
     {
-     "id": "b1010",
+     "id": "b1000",
      "page": 54,
      "term": "Allianz Global Life dac",
      "why": "repeated term"
     },
     {
-     "id": "b1011",
+     "id": "b1001",
      "page": 54,
      "term": "Commissioni di incentivo (o di performance) Commissioni",
      "why": "repeated term"
     },
     {
-     "id": "b1012",
+     "id": "b1002",
      "page": 54,
      "term": "Comparto della SICAV",
      "why": "repeated term"
     },
     {
-     "id": "b1015",
+     "id": "b1005",
      "page": 54,
      "term": "Conclusione del contratto",
      "why": "repeated term"
     },
     {
-     "id": "b1017",
+     "id": "b1007",
      "page": 54,
      "term": "Consob",
      "why": "repeated term"
     },
     {
-     "id": "b1020",
+     "id": "b1010",
      "page": 54,
      "term": "Controvalore del Contratto",
      "why": "repeated term"
     },
     {
-     "id": "b1023",
+     "id": "b1013",
      "page": 55,
      "term": "Allianz Global Life dac",
      "why": "repeated term"
     },
     {
-     "id": "b1024",
+     "id": "b1014",
      "page": 55,
      "term": "Copertura assicurativa caso morte",
      "why": "repeated term"
     },
     {
-     "id": "b1027",
+     "id": "b1017",
      "page": 55,
      "term": "Costi",
      "why": "repeated term"
     },
     {
-     "id": "b1028",
+     "id": "b1018",
      "page": 55,
      "term": "Costi di switch",
      "why": "repeated term"
     },
     {
-     "id": "b1029",
+     "id": "b1019",
      "page": 55,
      "term": "Data di decorrenza",
      "why": "repeated term"
     },
     {
-     "id": "b1032",
+     "id": "b1022",
      "page": 55,
      "term": "Data di Riferimento",
      "why": "repeated term"
@@ -427,7 +427,7 @@
    "repeated_patterns": []
   },
   "table_empty_cell_share": {
-   "n_tables": 33,
+   "n_tables": 30,
    "mostly_empty_tables": []
   }
  },

@@ -1,6 +1,6 @@
 # Benchmark dei parser
 
-Generato da `tools/benchmark.py` il 26/11/2026 (commit 0830709 più modifiche locali). Docling con le regole e i file carrier; PyMuPDF lavora dentro la pipeline (strato di testo, testo recuperato, page check). Il confronto con PyMuPDF come parser è in `output/wp2`.
+Generato da `tools/benchmark.py` il 26/11/2026 (commit 1ed4935 più modifiche locali). Docling con le regole e i file carrier; PyMuPDF lavora dentro la pipeline (strato di testo, testo recuperato, page check). Il confronto con PyMuPDF come parser è in `output/wp2`.
 
 ## Accuratezza sul silver standard (media sui 5 PDF, 40 pagine)
 
@@ -12,13 +12,13 @@ Generato da `tools/benchmark.py` il 26/11/2026 (commit 0830709 più modifiche lo
 
 | Sistema | allianz_periodical4life | generali_immagina_adesso | italiana_risparmio | zurich_impresa | zurich_salute |
 |---|---|---|---|---|---|
-| Docling + regole | 0,801 / 0,727 / 0,976 | 0,892 / 0,820 / 1,000 | 0,842 / 0,839 / 0,966 | 0,961 / 0,857 / 0,970 | 0,889 / 0,879 / 0,921 |
+| Docling + regole | 0,802 / 0,727 / 0,976 | 0,892 / 0,820 / 1,000 | 0,842 / 0,839 / 0,966 | 0,961 / 0,857 / 0,970 | 0,889 / 0,879 / 0,921 |
 
 ## Qualità senza gold (PDF interi, media sui 5)
 
 | Sistema | Testo conservato | Verbatim | Margini residui | Definizioni sospette |
 |---|---|---|---|---|
-| Docling + regole | 0,992 | 0,981 | 0,001 | 0,190 |
+| Docling + regole | 0,992 | 0,982 | 0,001 | 0,190 |
 
 ## Etichette strutturali sul silver standard (media sui PDF che le contengono)
 
@@ -38,6 +38,6 @@ Nel gold (dopo la revisione umana di 5 pagine): key_value 21 (4 PDF), toc_entry 
 
 | Sistema | Secondi per pagina | Memoria GPU (picco) | RAM (picco) |
 |---|---|---|---|
-| Docling + regole | 0,265 | 1,8 GB | 6,2 GB |
+| Docling + regole | 0,264 | 1,8 GB | 6,8 GB |
 
 Le regole aggiungono circa 0,01 s per pagina. Il costo è misurato con `tools/parser_cost.py`, un processo per PDF (avvio a freddo incluso). Dettagli per PDF in `results.csv`.
