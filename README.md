@@ -23,11 +23,11 @@ Block types: `heading`, `text`, `list_item`, `table`, `caption`, `footnote`, `fi
 | Folder | Content |
 |---|---|
 | `code/` | `navisio_parsing/` (the package), `config/` (common rules + one file per carrier), `schema/`, `tests/`, `tools/` (benchmark, cost, silver standard and review-sheet scripts) |
-| `data/` | `silver/` (40-page silver standard: `specs/` per page, `gold/`), `gold_navisio/` (20-page set), `samples/` (synthetic PDFs and gold files of the tests) |
+| `data/` | `silver/` (40-page silver standard: `specs/` per page, `gold/`), `gold_navisio/` (20-page set), `samples/` (synthetic PDFs and gold files of the tests), `inputs/` (the PDFs to parse, ignored by git) |
 | `output/` | everything the code writes: `docling/json/` (saved Docling conversions of the 5 PDFs, reused by the benchmark), `bench/`, `benchmarks/` (results, kept in git), `silver_pages/`, `revisione/` |
 
-The 5 benchmark PDFs are outside the repository, in `../Products_polito/Products_polito/` (or the folder in
-`NAVISIO_PDF_DIR`). The virtual environment `.venv` stays at the root.
+The PDFs to parse, the 5 benchmark PDFs included, go in `data/inputs/` (or the folder in `NAVISIO_PDF_DIR`); git
+ignores them. The virtual environment `.venv` stays at the root.
 
 ## Install
 
