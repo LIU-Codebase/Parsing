@@ -559,6 +559,27 @@ def test_plain_text_page_is_cut_at_section_and_article_lines_only():
     assert rules.report["split_plain_page"] == 1
 
 
+def test_note_in_brackets_before_an_article_is_split_off_so_the_heading_is_found():
+    note = "(Disciplina valida se la durata è maggiore o uguale a due anni)"
+    head = "Art. 1.2 – Durata e proroga dell’assicurazione"
+    body = "Il contratto ha la durata indicata nella Polizza e si rinnova tacitamente di anno in anno."
+    same_line = Block("x1", "text", f"{note} {head}\n{body}", [Prov(1, [50, 100, 500, 160])], style={"n_lines": 2})
+    own_line = Block("x2", "text", f"{note}\n{head}\n{body}", [Prov(1, [50, 200, 500, 290])], style={"n_lines": 3})
+    xref = Block("x3", "text", "(vedi sopra) ai sensi dell’Art. 1892 del Codice Civile la dichiarazione è nulla.",
+                 [Prov(1, [50, 300, 500, 320])], style={})                       # no heading after the note
+    plain = Block("x4", "text", f"Premessa del contratto.\n{note} {head}\n{body}", [Prov(1, [50, 400, 500, 460])],
+                  style={"plain_text": True, "n_lines": 3})
+    rules = RuleNormalizer(load_config())
+    out = rules.headings(rules.split_inline_headings([same_line, own_line, xref, plain]))
+    got = [(b.type, b.text, (b.heading_hint or {}).get("number"), "pre_note" in b.flags) for b in out]
+    triple = [("text", note, None, True), ("heading", head, "1.2", False), ("text", body, None, False)]
+    assert got[:3] == triple and got[3:6] == triple
+    assert got[6] == ("text", xref.text, None, False)
+    assert got[7][1] == "Premessa del contratto." and got[8:] == triple
+    assert rules.report["split_pre_note"] == 3
+    assert out[0].bbox[1] == 100 and out[0].bbox[3] == out[1].bbox[1] < out[2].bbox[3] == 160
+
+
 def test_pymupdf_plain_text_fallback_keeps_the_text_the_fonts_extraction_lost():
     class Page:
         def get_text(self, mode="text"):

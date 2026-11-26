@@ -139,6 +139,19 @@ as `values` with their character span, so citations stay exact.
 Long documents are sent to the SLM in windows (`--window-chars`), with context-only
 neighbours, so they fit a small model's context.
 
+## Notes before a heading (pre_note)
+
+Some policies print a note in brackets right before an article, and the parser returns the three as one block:
+"(Disciplina valida se la durata è maggiore o uguale a due anni) Art. 1.2 – Durata e proroga\nIl contratto ...".
+The heading patterns only look at the start of a block, so the article was lost. `pre_note_patterns` (a note in
+brackets of 3–300 characters by default; a carrier file can add shapes) splits such a block when a section or
+article heading follows the note: the note becomes a `text` block flagged `pre_note` (never a heading), then the
+heading and its body are split as usual. It also cuts the plain-text pages (`split_plain_page`) at such lines.
+A note with no heading after it ("(vedi sopra) ai sensi dell'Art. 1892 ...") is left alone. Counter:
+`split_pre_note`. When the block has no line breaks (Docling joins the lines of a block), the note is split off
+but title and body stay together, since where the title ends cannot be told from the text: up to
+`heading_style.max_chars` the block is an article heading that also holds the body, beyond it it stays text.
+
 ## Definitions (glossary)
 
 The "Definizioni" / "Glossario" section of a policy wording becomes one block per entry:

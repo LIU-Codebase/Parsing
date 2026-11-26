@@ -31,6 +31,7 @@ boilerplate_patterns: []               # regex for text removed anywhere (final 
 # 3. Headings -----------------------------------------------------------------------------------------
 heading_patterns: []                   # extra {marker, regex} for numbering schemes common.yaml misses
                                        # marker: section | article | clause; group 1 = the number
+pre_note_patterns: []                  # extra shapes of a note before a section/article heading in the same block
 
 # 4. Glossary -----------------------------------------------------------------------------------------
 definitions:

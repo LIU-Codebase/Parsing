@@ -100,6 +100,7 @@ class RuleNormalizer:
         self.boiler_rx = [re.compile(p, re.I | re.S) for p in cfg.get("boilerplate_patterns", [])]
         self.heading_rx = [(h["marker"], re.compile(h["regex"]), h.get("max_chars"))
                            for h in cfg.get("heading_patterns", [])]
+        self.pre_note_rx = [re.compile(p) for p in cfg.get("pre_note_patterns", [])]
         self.removed_margin_keys: set[str] = set()
         self.zone_titles: dict[tuple, str] = {}       # glossary zone start -> title of its opening block
 
@@ -123,6 +124,15 @@ class RuleNormalizer:
                 return marker, (m.group(1).strip() if m.groups() else None), first
         return None
 
+    def _pre_note(self, text: str) -> int | None:
+        """End of a leading note in brackets that hides a section/article heading right after it
+        ("(Disciplina valida se la durata è ...) Art. 1.2 – Durata ..."), else None."""
+        for rx in self.pre_note_rx:
+            m = rx.match(text)
+            if m and (h := self._match_heading(text[m.end():].lstrip())) and h[0] in ("section", "article"):
+                return m.end()
+        return None
+
     # ---------------- 1. split "Art. 4 - Title\nbody..." ----------------
     def _split_plain(self, b: Block) -> list[Block]:
         """A page read with the plain text extraction is one block with no layout: cut it before every line
@@ -131,7 +141,8 @@ class RuleNormalizer:
             return [b]
         lines = b.text.split("\n")
         cuts = [0] + [i for i, ln in enumerate(lines)
-                      if i and (h := self._match_heading(ln)) and h[0] in ("section", "article")]
+                      if i and ((h := self._match_heading(ln)) and h[0] in ("section", "article")
+                                or self._pre_note(ln) is not None)]
         if len(cuts) == 1:
             return [b]
         x0, y0, x1, y1 = b.bbox
@@ -143,10 +154,27 @@ class RuleNormalizer:
         self.report["split_plain_page"] += 1
         return out
 
+    def _split_pre_note(self, b: Block) -> list[Block]:
+        """The note in brackets before a heading becomes a text block of its own (flag pre_note), so the heading
+        starts the next block and is found like any other."""
+        end = self._pre_note(b.text) if b.type == "text" else None
+        if end is None:
+            return [b]
+        note, rest = b.text[:end].strip(), b.text[end:].strip()
+        n = max(b.style.get("n_lines", b.text.count("\n") + 1), 2)
+        k = min(note.count("\n") + 1, n - 1)                  # lines of the note (bbox cut by line count)
+        x0, y0, x1, y1 = b.bbox
+        ys = y0 + (y1 - y0) * k / n
+        self.report["split_pre_note"] += 1
+        return [Block(b.id + "n", "text", note, [Prov(b.page, [x0, y0, x1, ys])],
+                      style={**b.style, "bold": False, "bold_prefix": "", "n_lines": k}, flags=["pre_note"]),
+                Block(b.id, "text", rest, [Prov(b.page, [x0, ys, x1, y1])],
+                      style={**b.style, "n_lines": max(n - k, 1)})]
+
     def split_inline_headings(self, blocks: list[Block]) -> list[Block]:
         out = []
         max_chars = self.cfg["heading_style"]["max_chars"]
-        for b in [piece for blk in blocks for piece in self._split_plain(blk)]:
+        for b in [p for blk in blocks for piece in self._split_plain(blk) for p in self._split_pre_note(piece)]:
             if b.type == "text" and "\n" in b.text:
                 hit = self._match_heading(b.text)
                 head, rest = b.text.split("\n", 1)
@@ -676,7 +704,7 @@ class RuleNormalizer:
                  if b.type == "text" and b.style.get("size") and len(b.text) > hs["max_chars"]]
         body = statistics.median(sizes) if sizes else None
         for b in blocks:
-            if b.type not in ("text", "heading", "list_item") or not b.text:
+            if b.type not in ("text", "heading", "list_item") or not b.text or "pre_note" in b.flags:
                 continue
             short = len(b.text) <= hs["max_chars"]
             hit = self._match_heading(b.text) if short else None

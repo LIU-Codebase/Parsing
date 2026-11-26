@@ -35,6 +35,8 @@ heading_patterns:
   - {marker: section, regex: '^(?:SEZIONE|Sezione|SEZ\.|Sez\.|CAPITOLO|Capitolo|PARTE|Parte)\s+([IVXLC]+|\d+|[A-Z])\b'}
   - {marker: article, regex: '^(?:ART\.|Art\.|ARTICOLO|Articolo)\s*(\d+(?:[.\-/]\d+)*(?:\s*(?:bis|ter|quater))?)'}
   - {marker: clause,  regex: '^(\d+\.\d+(?:\.\d+)*)\.?\s+\S', max_chars: 120}
+pre_note_patterns:       # a note in brackets right before a section/article heading in the same block
+  - '^\s*\([^()]{3,300}\)'   # "(Disciplina valida se la durata è ...) Art. 1.2 – ...": split off as text, flag pre_note
 heading_style:
   size_ratio: 1.15       # font size vs page body median to count as heading
   max_chars: 160         # longer blocks are never headings
