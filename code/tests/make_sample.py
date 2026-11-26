@@ -12,7 +12,7 @@ from reportlab.lib.pagesizes import A4
 from reportlab.pdfgen import canvas
 from reportlab.platypus import Table, TableStyle
 
-OUT = Path(__file__).resolve().parent.parent / "samples"
+OUT = Path(__file__).resolve().parents[2] / "data" / "samples"
 W, H = A4
 L, R, COLW = 50, 310, 235
 

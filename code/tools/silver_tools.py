@@ -2,7 +2,7 @@
 
 lines <doc> <page>   : print the page's text-layer lines, numbered, with font size/bold when available,
                        and render the page to PNG for visual checking.
-build <doc>          : turn silver/specs/<doc>/*.json (one file per page) into silver/gold/<doc>.json.
+build <doc>          : turn data/silver/specs/<doc>/*.json (one file per page) into data/silver/gold/<doc>.json.
 
 Spec format (one JSON list per page), each block:
   {"t": "text|heading|list_item|definition|table|caption|footnote|key_value|example|notice|toc_entry|form_field", "l": "3-5,9", "k": "1-2",
@@ -12,19 +12,21 @@ Spec format (one JSON list per page), each block:
 "cont": true appends the block to the previous page's last block (paragraph across pages).
 "child": true links the block to the last definition (gold "children" = indices in the gold block list).
 """
-import json, os, re, sys
+import json, re, sys
 from pathlib import Path
 import pymupdf
 
-# folder of the 5 PDFs: next to the repository unless NAVISIO_PDF_DIR says otherwise
-D = os.environ.get("NAVISIO_PDF_DIR", str(Path(__file__).resolve().parents[2] / "Products_polito" / "Products_polito")).rstrip("/") + "/"
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from navisio_parsing.paths import DATA, OUTPUT, PDF_DIR  # noqa: E402
+
+D = str(PDF_DIR) + "/"
 PDF = {"allianz_periodical4life": "Allianz Periodical4Life.pdf",
        "generali_immagina_adesso": "Generali-Immagina_Adesso-SET_INFORMATIVO-29a54c.pdf",
        "italiana_risparmio": "Italiana Risparmio&Investimento+.pdf",
        "zurich_impresa": "ZURICH-Zurich_Impresa-SET_INFORMATIVO-8435ac.pdf",
        "zurich_salute": "ZURICH-Zurich_Salute-SET_INFORMATIVO-ad05f1.pdf"}
-SCRATCH = Path(__file__).parent / "pages"
-ROOT = Path(__file__).resolve().parent
+SCRATCH = OUTPUT / "silver_pages"
+ROOT = DATA / "silver"
 
 
 def page_lines(doc, page):
@@ -49,7 +51,7 @@ def page_lines(doc, page):
 def cmd_lines(doc, page):
     for i, (t, f, y) in enumerate(page_lines(doc, page), 1):
         print(f"{i:3d} [{f:>5} y{y}] {t}")
-    SCRATCH.mkdir(exist_ok=True)
+    SCRATCH.mkdir(parents=True, exist_ok=True)
     pg = pymupdf.open(D + PDF[doc])[page - 1]
     png = SCRATCH / f"{doc}_p{page}.png"
     pg.get_pixmap(dpi=110).save(png)

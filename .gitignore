@@ -1,15 +1,14 @@
 .venv
 Guida al codice navisio_parsing.md
-samples/
 ZURICH-Zurich_Impresa-SET_INFORMATIVO-8435ac.pdf
 
-# generated: bytecode, parser outputs, benchmarks, page images, review sheet
+# generated: bytecode, parser outputs, page images, review sheet (output/benchmarks is kept)
 __pycache__/
 *.pyc
-out/
-prova/*
-!prova/gold/
-silver/pages/
-silver/revisione/
-silver/results.json
+output/*
+!output/benchmarks/
+data/prova/*
+!data/prova/gold/
 *.pdf
+# the synthetic samples are small and needed by the tests
+!data/samples/*.pdf

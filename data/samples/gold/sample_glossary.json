@@ -1,0 +1,289 @@
+{
+  "doc_id": "sample_glossary",
+  "blocks": [
+    {
+      "type": "heading",
+      "text": "DEFINIZIONI",
+      "heading_hint": {
+        "marker": "other",
+        "number": null
+      },
+      "prov": [
+        {
+          "page": 1,
+          "bbox": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Ai fini del presente contratto si intende per:",
+      "prov": [
+        {
+          "page": 1,
+          "bbox": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "type": "definition",
+      "term": "Assicurato",
+      "text": "il soggetto il cui interesse è protetto dall'assicurazione.",
+      "prov": [
+        {
+          "page": 1,
+          "bbox": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "type": "definition",
+      "term": "Contraente",
+      "text": "la persona che stipula l'assicurazione per proprio conto o altrui.",
+      "prov": [
+        {
+          "page": 1,
+          "bbox": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "type": "definition",
+      "term": "Franchigia",
+      "text": "la parte del danno indennizzabile che rimane a carico dell'Assicurato.",
+      "prov": [
+        {
+          "page": 1,
+          "bbox": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "type": "definition",
+      "term": "Fabbricato",
+      "text": "l'intera costruzione edile, compresi fissi, infissi e impianti.",
+      "prov": [
+        {
+          "page": 1,
+          "bbox": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "type": "definition",
+      "term": "Indennizzo",
+      "text": "la somma dovuta dalla Società all'Assicurato in caso di sinistro.",
+      "prov": [
+        {
+          "page": 1,
+          "bbox": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "type": "definition",
+      "term": "Massimale",
+      "text": "la somma massima per la quale la Società presta l'assicurazione per ciascun sinistro.",
+      "prov": [
+        {
+          "page": 1,
+          "bbox": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "type": "definition",
+      "term": "Polizza",
+      "text": "il documento che prova l'assicurazione.",
+      "prov": [
+        {
+          "page": 1,
+          "bbox": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "type": "definition",
+      "term": "Scoperto",
+      "text": "la parte del danno indennizzabile espressa in percentuale, che resta a carico dell'Assicurato.",
+      "prov": [
+        {
+          "page": 1,
+          "bbox": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "page": 2,
+          "bbox": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "type": "definition",
+      "term": "Sinistro",
+      "text": "il verificarsi del fatto per il quale è prestata l'assicurazione.",
+      "prov": [
+        {
+          "page": 2,
+          "bbox": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "type": "definition",
+      "term": "Società",
+      "text": "l'impresa assicuratrice.",
+      "prov": [
+        {
+          "page": 2,
+          "bbox": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "type": "definition",
+      "term": "Valore a nuovo",
+      "text": "il costo di rimpiazzo del bene con uno nuovo uguale o equivalente.",
+      "prov": [
+        {
+          "page": 2,
+          "bbox": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "type": "definition",
+      "term": "Sinistro in serie",
+      "text": "più sinistri originati dalla stessa causa e verificatisi nello stesso periodo di assicurazione.",
+      "prov": [
+        {
+          "page": 2,
+          "bbox": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Art. 1 - Oggetto dell'assicurazione",
+      "heading_hint": {
+        "marker": "article",
+        "number": "1"
+      },
+      "prov": [
+        {
+          "page": 3,
+          "bbox": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "La Società presta l'assicurazione nei limiti indicati in polizza.",
+      "prov": [
+        {
+          "page": 3,
+          "bbox": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Le parti convengono quanto segue: il contratto è regolato dalla legge italiana.",
+      "prov": [
+        {
+          "page": 3,
+          "bbox": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}

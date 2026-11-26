@@ -1,0 +1,268 @@
+{
+  "doc_id": "sample_cga",
+  "blocks": [
+    {
+      "type": "heading",
+      "text": "SEZIONE 2 - DANNI AI BENI",
+      "heading_hint": {
+        "marker": "section",
+        "number": "2"
+      },
+      "prov": [
+        {
+          "page": 1,
+          "bbox": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Art. 4 - Franchigia",
+      "heading_hint": {
+        "marker": "article",
+        "number": "4"
+      },
+      "prov": [
+        {
+          "page": 1,
+          "bbox": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "La Società corrisponde l'indennizzo previa deduzione della franchigia indicata per ciascuna garanzia. La franchigia si applica per sinistro.",
+      "prov": [
+        {
+          "page": 1,
+          "bbox": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Art. 5 - Esclusioni",
+      "heading_hint": {
+        "marker": "article",
+        "number": "5"
+      },
+      "prov": [
+        {
+          "page": 1,
+          "bbox": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Sono esclusi dall'assicurazione i danni causati da usura, corrosione o difetti di manutenzione.",
+      "prov": [
+        {
+          "page": 1,
+          "bbox": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "5.1 Esclusioni specifiche",
+      "heading_hint": {
+        "marker": "clause",
+        "number": "5.1"
+      },
+      "prov": [
+        {
+          "page": 1,
+          "bbox": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Sono altresì esclusi i danni derivanti da terremoto, salvo quanto previsto dalla garanzia Eventi catastrofali.",
+      "prov": [
+        {
+          "page": 1,
+          "bbox": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Art. 6 - Limiti di indennizzo",
+      "heading_hint": {
+        "marker": "article",
+        "number": "6"
+      },
+      "prov": [
+        {
+          "page": 1,
+          "bbox": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Per ciascun sinistro la Società non pagherà somma superiore ai limiti indicati nella tabella seguente, per anno assicurativo.",
+      "prov": [
+        {
+          "page": 1,
+          "bbox": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "page": 2,
+          "bbox": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "text": "",
+      "rows": [
+        [
+          "Garanzia",
+          "Limite / Franchigia"
+        ],
+        [
+          "Incendio",
+          "€ 500"
+        ],
+        [
+          "Alluvione",
+          "10% min. € 5.000"
+        ],
+        [
+          "Terremoto",
+          "50% della somma assicurata"
+        ],
+        [
+          "Furto",
+          "2.500,00 euro"
+        ],
+        [
+          "Eventi atmosferici",
+          "€ 1.000"
+        ]
+      ],
+      "prov": [
+        {
+          "page": 2,
+          "bbox": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "page": 3,
+          "bbox": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Art. 7 - Durata e disdetta",
+      "heading_hint": {
+        "marker": "article",
+        "number": "7"
+      },
+      "prov": [
+        {
+          "page": 3,
+          "bbox": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Il contratto ha durata annuale dal 01/01/2026 e si rinnova tacitamente salvo disdetta inviata almeno 30 giorni prima della scadenza.",
+      "prov": [
+        {
+          "page": 3,
+          "bbox": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Nota: per le PMI con fatturato inferiore a 2 milioni di euro si applica lo scoperto ridotto del 5%.",
+      "prov": [
+        {
+          "page": 3,
+          "bbox": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}

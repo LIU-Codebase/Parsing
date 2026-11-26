@@ -1,6 +1,6 @@
 # Gold set sui 5 PDF Navisio
 
-Un file per PDF in `gold/<doc_id>.json`, con gli stessi `doc_id` e lo stesso formato di `silver/gold/` (branch `silver-standard-glossary`). Si possono usare direttamente con `evaluate.py`.
+Un file per PDF in `data/gold_navisio/<doc_id>.json`, con gli stessi `doc_id` e lo stesso formato di `data/silver/gold/` (branch `silver-standard-glossary`). Si possono usare direttamente con `evaluate.py`.
 
 | doc_id | Pagine | Blocchi |
 |---|---|---|

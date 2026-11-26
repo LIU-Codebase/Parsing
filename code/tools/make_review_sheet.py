@@ -1,9 +1,9 @@
 """Build the human review sheet for the silver standard: 2 pages per PDF, one row per gold block.
 
-    .venv/bin/python silver/make_review_sheet.py                                  # the 10 pages below
-    .venv/bin/python silver/make_review_sheet.py zurich_salute:45 italiana_risparmio:5 -o scheda_2.xlsx
+    .venv/bin/python code/tools/make_review_sheet.py                              # the 10 pages below
+    .venv/bin/python code/tools/make_review_sheet.py zurich_salute:45 italiana_risparmio:5 -o scheda_2.xlsx
 
-Writes silver/revisione/<name> (default scheda_revisione.xlsx) and the page images in silver/revisione/pagine/.
+Writes output/revisione/<name> (default scheda_revisione.xlsx) and the page images in output/revisione/pagine/.
 """
 import sys
 import json
@@ -14,10 +14,9 @@ from openpyxl import Workbook
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.worksheet.datavalidation import DataValidation
 
-from silver_tools import D, PDF
+from silver_tools import D, OUTPUT, PDF, ROOT
 
-ROOT = Path(__file__).parent
-OUT = ROOT / "revisione"
+OUT = OUTPUT / "revisione"
 PAGES = {"allianz_periodical4life": [15, 51], "generali_immagina_adesso": [30, 44],
          "italiana_risparmio": [5, 66], "zurich_impresa": [72, 155], "zurich_salute": [4, 45]}
 TYPES = ["heading", "text", "list_item", "definition", "table", "caption", "footnote"]
@@ -76,7 +75,7 @@ def main():
          "'Blocchi mancanti'.", FONT),
         ("Tipi: heading = titolo; text = paragrafo; list_item = voce di elenco; definition = voce di glossario "
          "(termine + definizione); table = tabella; footnote = nota.", FONT),
-        ("Le regole seguite nell'annotazione sono in silver/CONVENZIONI.md: un errore è un blocco che le viola, "
+        ("Le regole seguite nell'annotazione sono in silver/CONVENZIONI.md (tag wp2): un errore è un blocco che le viola, "
          "non una scelta diversa ma ugualmente ragionevole (in quel caso scrivilo in Note).", FONT),
         ("", FONT),
         ("Esempio di riga compilata (non fa parte della revisione):", BOLD),

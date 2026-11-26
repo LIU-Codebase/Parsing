@@ -5,9 +5,10 @@ import sys
 from copy import deepcopy
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent.parent            # code/
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tests"))
+SAMPLES = ROOT.parent / "data" / "samples"
 
 from navisio_parsing import evaluate, run  # noqa: E402
 from navisio_parsing.config import load_config  # noqa: E402
@@ -16,13 +17,13 @@ from navisio_parsing.parsers import page_texts  # noqa: E402
 from navisio_parsing.quality import _next_clause, agreement, quality  # noqa: E402
 from navisio_parsing.rules import RuleNormalizer  # noqa: E402
 
-PDF = ROOT / "samples" / "sample_cga.pdf"
-DJSON = ROOT / "samples" / "docling_json" / "sample_cga.json"
-GOLD = json.loads((ROOT / "samples" / "gold" / "sample_cga.json").read_text(encoding="utf-8"))
+PDF = SAMPLES / "sample_cga.pdf"
+DJSON = SAMPLES / "docling_json" / "sample_cga.json"
+GOLD = json.loads((SAMPLES / "gold" / "sample_cga.json").read_text(encoding="utf-8"))
 KEYS = ["block_f1", "text_similarity", "heading_f1", "order_adjacent", "merge_accuracy", "table_cell_accuracy"]
 
-GPDF = ROOT / "samples" / "sample_glossary.pdf"
-GGOLD = json.loads((ROOT / "samples" / "gold" / "sample_glossary.json").read_text(encoding="utf-8"))
+GPDF = SAMPLES / "sample_glossary.pdf"
+GGOLD = json.loads((SAMPLES / "gold" / "sample_glossary.json").read_text(encoding="utf-8"))
 GKEYS = ["block_f1", "text_similarity", "heading_f1", "order_adjacent", "merge_accuracy",
          "definition_precision", "definition_recall", "definition_f1", "term_accuracy"]
 
@@ -287,7 +288,7 @@ def test_quality_cli_and_bench_columns():
         main(["quality", str(out), "--pdf", str(GPDF), "--compare", str(out), "-o", str(Path(tmp) / "q.json")])
         res = json.loads((Path(tmp) / "q.json").read_text(encoding="utf-8"))
         assert res["agreement"]["metrics"]["type_agreement"] == 1.0 and "details" in res["quality"]
-        main(["bench", str(ROOT / "samples"), "--out", str(Path(tmp) / "b")])
+        main(["bench", str(SAMPLES), "--out", str(Path(tmp) / "b")])
         header = (Path(tmp) / "b" / "results.csv").read_text(encoding="utf-8").splitlines()[0]
         assert "verbatim_rate" in header and "quality_warnings" in header
 

@@ -9,8 +9,8 @@ from docling_core.types.doc import (BoundingBox, CoordOrigin, DocItemLabel, Docl
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from navisio_parsing.parsers import parse_pymupdf  # noqa: E402
 
-root = Path(__file__).resolve().parent.parent
-raw = parse_pymupdf(root / "samples" / "sample_cga.pdf")
+samples = Path(__file__).resolve().parents[2] / "data" / "samples"
+raw = parse_pymupdf(samples / "sample_cga.pdf")
 doc = DoclingDocument(name="sample_cga")
 for p, (w, h) in raw.pages.items():
     doc.add_page(page_no=p, size=Size(width=w, height=h))
@@ -35,7 +35,7 @@ for b in blocks:
         doc.add_heading(text=b.text, prov=prov)
     else:
         doc.add_text(label=DocItemLabel.TEXT, text=b.text.replace("\n", " "), prov=prov)
-out = root / "samples" / "docling_json" / "sample_cga.json"
+out = samples / "docling_json" / "sample_cga.json"
 out.parent.mkdir(exist_ok=True)
 doc.save_as_json(out)
 print("written", out)

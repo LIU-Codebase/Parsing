@@ -1,13 +1,13 @@
 """Benchmark of every parser on the silver standard, in one comparable file.
 
-    PYTHONPATH=. .venv/bin/python tools/benchmark.py            # rerun the rules for every system, then report
-    PYTHONPATH=. .venv/bin/python tools/benchmark.py --no-run   # report on the outputs already in out/bench/
+    .venv/bin/python code/tools/benchmark.py            # rerun the rules for every system, then report
+    .venv/bin/python code/tools/benchmark.py --no-run   # report on the outputs already in output/bench/
 
-For each system (parser + rules) and each of the 5 PDFs it writes out/bench/<system>/<doc>.json, then
-benchmarks/BENCHMARK.md and benchmarks/results.csv with:
-- accuracy on the silver standard (silver/gold, 40 pages): blocks, types, headings, definitions, order, text;
+For each system (parser + rules) and each of the 5 PDFs it writes output/bench/<system>/<doc>.json, then
+output/benchmarks/BENCHMARK.md and output/benchmarks/results.csv with:
+- accuracy on the silver standard (data/silver/gold, 40 pages): blocks, types, headings, definitions, order, text;
 - quality without gold on the whole PDF (quality.py): text kept, verbatim, margin residue, suspect definitions;
-- cost of the parsing step from benchmarks/cost/<parser>.jsonl (tools/parser_cost.py output).
+- cost of the parsing step from output/benchmarks/cost/<parser>.jsonl (code/tools/parser_cost.py output).
 A new parser is one more entry in SYSTEMS (and one cost file).
 """
 import argparse
@@ -18,13 +18,13 @@ import sys
 from datetime import date
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "silver"))
+ROOT = Path(__file__).resolve().parent.parent            # code/
 from silver_tools import D, PDF  # noqa: E402
 
 from navisio_parsing.config import load_config  # noqa: E402
 from navisio_parsing.evaluate import evaluate  # noqa: E402
 from navisio_parsing.parsers import page_texts  # noqa: E402
+from navisio_parsing.paths import DATA, OUTPUT  # noqa: E402
 from navisio_parsing.pipeline import run  # noqa: E402
 from navisio_parsing.quality import quality  # noqa: E402
 
@@ -33,7 +33,7 @@ CARRIER = {"allianz_periodical4life": "allianz", "generali_immagina_adesso": "ge
 # (label, slug, parser, folder of saved conversions or None for the PDF, cost file, config overrides)
 SYSTEMS = [
     ("PyMuPDF + regole", "pymupdf", "pymupdf", None, "pymupdf", None),
-    ("Docling + regole", "docling", "docling", "out/docling/json", "docling", None),
+    ("Docling + regole", "docling", "docling", OUTPUT / "docling" / "json", "docling", None),
 ]
 ACC = [("block_f1", "Blocchi F1"), ("type_accuracy", "Tipi"), ("heading_f1", "Titoli F1"),
        ("definition_f1", "Definizioni F1"), ("term_accuracy", "Termini"), ("order_kendall_tau", "Ordine"),
@@ -57,7 +57,7 @@ def fmt(v, pct=False):
 
 
 def cost(name):
-    f = ROOT / "benchmarks" / "cost" / f"{name}.jsonl"
+    f = OUTPUT / "benchmarks" / "cost" / f"{name}.jsonl"
     if not f.exists():
         return None
     rows = [json.loads(l) for l in f.read_text().splitlines() if l.startswith("{")]
@@ -68,15 +68,15 @@ def cost(name):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--no-run", action="store_true", help="use the outputs already in out/bench/")
+    ap.add_argument("--no-run", action="store_true", help="use the outputs already in output/bench/")
     a = ap.parse_args()
     rows = []
     for label, slug, parser, folder, cost_name, overrides in SYSTEMS:
         for doc, carrier in CARRIER.items():
             pdf = D + PDF[doc]
-            out = ROOT / "out" / "bench" / slug / f"{doc}.json"
+            out = OUTPUT / "bench" / slug / f"{doc}.json"
             if not a.no_run:
-                src = (ROOT / folder / f"{doc}.json") if folder else Path(pdf)
+                src = (folder / f"{doc}.json") if folder else Path(pdf)
                 if not src.exists():
                     print(f"skip {slug}/{doc}: no {src}")
                     continue
@@ -86,13 +86,13 @@ def main():
             if not out.exists():
                 continue
             pred = json.loads(out.read_text(encoding="utf-8"))
-            ev = evaluate(pred, json.loads((ROOT / "silver" / "gold" / f"{doc}.json").read_text(encoding="utf-8")))
+            ev = evaluate(pred, json.loads((DATA / "silver" / "gold" / f"{doc}.json").read_text(encoding="utf-8")))
             q = quality(pred, page_texts(pdf), load_config(carrier).get("quality", {}))["metrics"]
             rows.append({"system": label, "doc": doc, **{k: ev.get(k) for k, _ in ACC}, **{k: q.get(k) for k, _ in QUAL},
                          **{k: ev.get(k) for k, _ in STRUCT}})
             print(f"{slug:8} {doc:26} blocks {fmt(ev['block_f1'])} defs {fmt(ev['definition_f1'])}")
 
-    bdir = ROOT / "benchmarks"
+    bdir = OUTPUT / "benchmarks"
     bdir.mkdir(exist_ok=True)
     with open(bdir / "results.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
@@ -135,7 +135,7 @@ def main():
     for label, slug, *_ in SYSTEMS:
         if label not in labels:
             continue
-        bl = [b for d in CARRIER for b in json.loads((ROOT / "out" / "bench" / slug / f"{d}.json").read_text(encoding="utf-8"))["blocks"]]
+        bl = [b for d in CARRIER for b in json.loads((OUTPUT / "bench" / slug / f"{d}.json").read_text(encoding="utf-8"))["blocks"]]
         cnt = {t: sum(b["type"] == t for b in bl) for t in new}
         L.append(f"| {label} | " + " | ".join(str(cnt[t]) for t in new)
                  + f" | {sum('legal_emphasis' in b['flags'] for b in bl)} | {sum(len(b.get('aliases', [])) for b in bl)}"

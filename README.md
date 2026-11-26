@@ -4,7 +4,7 @@ Parsing and normalisation of insurance PDFs (Team LIU, Challenge@PoliTO × Nano 
 
 PDF → **Docling** (layout: blocks, types, order) + **PyMuPDF** (the PDF's text layer: exact text, recovery,
 page check) → **rules** (common + carrier config) → **structure** (insurance labels, links) → one
-**parser-independent JSON** (`schema/parsed_document.schema.json`), ready for the segmentation step.
+**parser-independent JSON** (`code/schema/parsed_document.schema.json`), ready for the segmentation step.
 
 This is the `rules` branch: the code is reduced to what the WP2 benchmark chose (Docling + rules). PyMuPDF
 alone stays as a parser for the synthetic tests and as a baseline. The small language models (hybrid and
@@ -18,10 +18,22 @@ is **not** done here: that is segmentation. Headings only get a `heading_hint`
 Block types: `heading`, `text`, `list_item`, `table`, `caption`, `footnote`, `figure`,
 `page_header`, `page_footer`, `definition`.
 
+## Folders
+
+| Folder | Content |
+|---|---|
+| `code/` | `navisio_parsing/` (the package), `config/` (common rules + one file per carrier), `schema/`, `tests/`, `tools/` (benchmark, cost, silver standard and review-sheet scripts) |
+| `data/` | `silver/` (40-page silver standard: `specs/` per page, `gold/`), `gold_navisio/` (20-page set), `samples/` (synthetic PDFs and gold files of the tests), `prova/` (7-page Zurich test file) |
+| `output/` | everything the code writes: `docling/json/` (saved Docling conversions of the 5 PDFs, reused by the benchmark), `bench/`, `benchmarks/` (results, kept in git), `silver_pages/`, `revisione/` |
+
+The 5 benchmark PDFs are outside the repository, in `../Products_polito/Products_polito/` (or the folder in
+`NAVISIO_PDF_DIR`). The virtual environment `.venv` stays at the root.
+
 ## Install
 
 ```bash
 pip install -r requirements.txt
+export PYTHONPATH=code        # run everything from the repository root; scripts in code/tools find it alone
 ```
 
 Docling needs to download its models from Hugging Face the first time. If that is not
@@ -31,33 +43,33 @@ possible, export Docling JSON on another machine (`doc.save_as_json(...)`) and p
 
 ```bash
 # one document (Docling is the default parser)
-python -m navisio_parsing parse doc.pdf --carrier zurich -o out/doc.json
-python -m navisio_parsing parse doc.json --pdf doc.pdf --carrier zurich -o out/doc.json   # saved Docling JSON
-python -m navisio_parsing parse doc.pdf --parser pymupdf -o out/doc.json                  # PyMuPDF baseline
+python -m navisio_parsing parse doc.pdf --carrier zurich -o output/doc.json
+python -m navisio_parsing parse doc.json --pdf doc.pdf --carrier zurich -o output/doc.json   # saved Docling JSON
+python -m navisio_parsing parse doc.pdf --parser pymupdf -o output/doc.json                  # PyMuPDF baseline
 
 # gold set: write a template from the rules output, correct it by hand
 python -m navisio_parsing gold doc.pdf --pages 3,4,12 -o gold/doc.json
 
 # gold set from the systems' disagreement: pick the pages where other outputs of the same PDF differ most from the
 # rules (a block is in dispute when --min-votes systems give another type) and list each system's type in `candidates`
-python -m navisio_parsing gold doc.pdf --compare out/a.json out/b.json --top-pages 6 --min-votes 2 -o gold/doc.json
+python -m navisio_parsing gold doc.pdf --compare output/a.json output/b.json --top-pages 6 --min-votes 2 -o gold/doc.json
 
 # score one output
-python -m navisio_parsing eval out/doc.json gold/doc.json
+python -m navisio_parsing eval output/doc.json gold/doc.json
 
 # scorecard without gold, optionally compared with another system's output
-python -m navisio_parsing quality out/doc.json --pdf doc.pdf [--compare out/other.json]
+python -m navisio_parsing quality output/doc.json --pdf doc.pdf [--compare output/other.json]
 
 # benchmark: each parser (+ rules) on a folder, one CSV
 python -m navisio_parsing bench pdfs/ --gold gold/ --docling-json docling_json/ \
        --parsers pymupdf docling --out bench_out
 
-# new carrier: copy config/carriers/_template.yaml to config/carriers/<name>.yaml, then validate it
+# new carrier: copy code/config/carriers/_template.yaml to code/config/carriers/<name>.yaml, then validate it
 # (unknown keys, types, regexes, `meta` block) and print the scorecard of a sample PDF
 python -m navisio_parsing check-carrier <name> --pdf sample.pdf
 
 # resource cost of the parsing step (seconds per page, peak RAM, peak GPU memory)
-python tools/parser_cost.py docling doc1.pdf doc2.pdf
+python code/tools/parser_cost.py docling doc1.pdf doc2.pdf
 ```
 
 ## Try it on a real PDF
@@ -67,10 +79,11 @@ Put the PDF anywhere (for example in the project folder) and run everything from
 ```bash
 python3 -m venv .venv && source .venv/bin/activate        # once; later only the "source" part
 pip install -r requirements.txt
-python -m navisio_parsing parse doc.pdf --carrier zurich -o out/doc.json --debug
+export PYTHONPATH=code
+python -m navisio_parsing parse doc.pdf --carrier zurich -o output/doc.json --debug
 ```
 
-Without `--carrier` only `config/common.yaml` applies. `--debug` keeps `style`, `confidence`
+Without `--carrier` only `code/config/common.yaml` applies. `--debug` keeps `style`, `confidence`
 and `source` in each block.
 
 ### Inspect the JSON
@@ -79,7 +92,7 @@ and `source` in each block.
 # overview: parser, carrier, block types, counters of the rules, page check
 python - <<'EOF'
 import json, collections
-d = json.load(open("out/doc.json"))
+d = json.load(open("output/doc.json"))
 print({k: d[k] for k in ("doc_id", "parser", "carrier")}, "pages:", len(d["pages"]))
 print(collections.Counter(b["type"] for b in d["blocks"]))
 print(collections.Counter(b.get("source") for b in d["blocks"]), "(needs --debug)")
@@ -89,21 +102,21 @@ print("text_kept:", r["page_check"]["text_kept"], "pages below threshold:", r["p
 EOF
 
 # headings (marker + number), then the uncertain ones (style-only headings have confidence 0.6)
-python -c "import json;[print(b['prov'][0]['page'],(b.get('heading_hint') or {}).get('marker'),b['text'][:70]) for b in json.load(open('out/doc.json'))['blocks'] if b['type']=='heading']"
-python -c "import json;[print(b['prov'][0]['page'],b['confidence'],b['type'],b['text'][:70]) for b in json.load(open('out/doc.json'))['blocks'] if b['confidence']<0.8]"
+python -c "import json;[print(b['prov'][0]['page'],(b.get('heading_hint') or {}).get('marker'),b['text'][:70]) for b in json.load(open('output/doc.json'))['blocks'] if b['type']=='heading']"
+python -c "import json;[print(b['prov'][0]['page'],b['confidence'],b['type'],b['text'][:70]) for b in json.load(open('output/doc.json'))['blocks'] if b['confidence']<0.8]"
 
 # glossary entries and where they are (a count per page shows leaks outside the glossary)
-python -c "import json;[print(b['prov'][0]['page'],repr(b['term']),'|',b['text'][:60]) for b in json.load(open('out/doc.json'))['blocks'] if b['type']=='definition']"
-python -c "import json,collections;print(sorted(collections.Counter(b['prov'][0]['page'] for b in json.load(open('out/doc.json'))['blocks'] if b['type']=='definition').items()))"
+python -c "import json;[print(b['prov'][0]['page'],repr(b['term']),'|',b['text'][:60]) for b in json.load(open('output/doc.json'))['blocks'] if b['type']=='definition']"
+python -c "import json,collections;print(sorted(collections.Counter(b['prov'][0]['page'] for b in json.load(open('output/doc.json'))['blocks'] if b['type']=='definition').items()))"
 
 # every block of one page
-python -c "import json;[print(b['id'],b['type'],repr(b['text'][:80])) for b in json.load(open('out/doc.json'))['blocks'] if any(p['page']==5 for p in b['prov'])]"
+python -c "import json;[print(b['id'],b['type'],repr(b['text'][:80])) for b in json.load(open('output/doc.json'))['blocks'] if any(p['page']==5 for p in b['prov'])]"
 
 # pages where text is lost (share of the PDF's text layer kept, per page)
-python -c "import json;print({p:v for p,v in json.load(open('out/doc.json'))['report']['page_check']['per_page'].items() if v<1})"
+python -c "import json;print({p:v for p,v in json.load(open('output/doc.json'))['report']['page_check']['per_page'].items() if v<1})"
 
 # schema validation
-python -c "import json,jsonschema;jsonschema.validate(json.load(open('out/doc.json')),json.load(open('schema/parsed_document.schema.json')));print('schema ok')"
+python -c "import json,jsonschema;jsonschema.validate(json.load(open('output/doc.json')),json.load(open('code/schema/parsed_document.schema.json')));print('schema ok')"
 ```
 
 Reading the results: a definition outside the glossary pages means the zone did not close
@@ -199,20 +212,20 @@ terms in alphabetical order, counting the pattern entries of the zone too; a tab
 `table_min_term_rows` of its rows are. Pages read with the plain-text fallback (no layout, arbitrary line
 breaks) are skipped by `term_line` and `stacked`.
 
-On the silver standard (`silver/`, 40 pages) the definition F1 goes from 0 to 0.94 (PyMuPDF) / 0.79
+On the silver standard (`data/silver/`, 40 pages) the definition F1 goes from 0 to 0.94 (PyMuPDF) / 0.79
 (Docling) on Generali and to 0.93 / 0.97 on Italiana; Zurich is unchanged. Allianz goes to 0.98 with
 Docling only: its glossaries are on pages with an invisible text layer, read with Docling's layout and the
 layer's text (next section); with PyMuPDF alone it stays at 0.
 
-Config group `definitions` in `config/common.yaml` (lists are appended by carrier files):
+Config group `definitions` in `code/config/common.yaml` (lists are appended by carrier files):
 
 | Key | Meaning |
 |---|---|
 | `enabled` | switch the step off |
 | `section_patterns` | regexes for the heading that opens a glossary |
 | `section_max_chars` | the opening heading is a block at most this long |
-| `end_markers` | `heading_patterns` markers that close the glossary (`section`, `article`); a carrier can add `clause`, see `config/carriers/zurich.yaml` |
-| `end_patterns` | regexes on the first line of a block that also close the glossary, when what follows it has no heading (see `config/carriers/allianz.yaml`) |
+| `end_markers` | `heading_patterns` markers that close the glossary (`section`, `article`); a carrier can add `clause`, see `code/config/carriers/zurich.yaml` |
+| `end_patterns` | regexes on the first line of a block that also close the glossary, when what follows it has no heading (see `code/config/carriers/allianz.yaml`) |
 | `entry_patterns` | regexes for `Term: definition` / `Term – definition` / `Term indica ...`; named group `term` |
 | `term_max_chars` | longest accepted term (60) |
 | `pair_min_vertical_overlap` | two-column pairing: overlap as a share of the shorter block's height (0.5) |
@@ -242,7 +255,7 @@ in a table cell (they stay in the definition text).
 ## Structure labels (rules.structure)
 
 The last step adds insurance labels on top of
-the generic types. Config group `structure` in `config/common.yaml`.
+the generic types. Config group `structure` in `code/config/common.yaml`.
 
 | Label | What | How it is found |
 |---|---|---|
@@ -269,10 +282,10 @@ Fields added to the blocks:
   nullity and limits of cover. Bold comes from PyMuPDF's style, or for other parsers from the PyMuPDF blocks of
   the same PDF that overlap the block.
 
-The silver standard has these labels (`silver/CONVENZIONI.md`); `evaluate` gives `<label>_precision / _recall /
+The silver standard has these labels (`silver/CONVENZIONI.md` at the tag `wp2`); `evaluate` gives `<label>_precision / _recall /
 _f1`, `key_accuracy` and `children_precision / _recall` (parent -> child links on matched blocks). A gold file without any of them (written before) is compared through `legacy_view`
 (key_value -> heading + text, toc_entry -> list_item, form_field / notice -> text, example title -> heading).
-Results per parser in `benchmarks/BENCHMARK.md`. Counters: `toc_entries`, `form_fields`,
+Results per parser in `output/benchmarks/BENCHMARK.md`. Counters: `toc_entries`, `form_fields`,
 `form_pages`, `notices`, `examples`, `key_values`, `definition_aliases`, `definition_children`, `legal_emphasis`.
 
 ## Pages that PyMuPDF reads as fragments
@@ -302,7 +315,7 @@ lines of the PDF's text layer (`parsers.text_from_layer`):
 
 The report counts the blocks in `text_from_layer`. On the Allianz glossary pages of the silver standard the
 definition F1 goes from 0 to 0.98 (terms right 95%); the other four PDFs have no such page and are unchanged.
-`config/carriers/allianz.yaml` turns Docling's OCR on for this reason.
+`code/config/carriers/allianz.yaml` turns Docling's OCR on for this reason.
 
 ## Docling on real PDFs
 
@@ -312,14 +325,14 @@ for a PDF source; the carrier files of PDFs with a text layer turn it off. To co
 many times, save the Docling JSON and parse that, passing the PDF for the checks:
 
 ```bash
-python -m navisio_parsing parse out/docling_json/doc.json --parser docling --pdf doc.pdf --carrier zurich -o out/doc.json
+python -m navisio_parsing parse output/docling/json/doc.json --parser docling --pdf doc.pdf --carrier zurich -o output/doc.json
 ```
 
 ## Benchmark
 
-`tools/benchmark.py` reruns the rules for every system (PyMuPDF and Docling) on the 5 PDFs and writes `benchmarks/BENCHMARK.md` and `benchmarks/results.csv`: accuracy on the
+`code/tools/benchmark.py` reruns the rules for every system (PyMuPDF and Docling) on the 5 PDFs and writes `output/benchmarks/BENCHMARK.md` and `output/benchmarks/results.csv`: accuracy on the
 silver standard, quality without gold on the whole PDFs, and the cost of the parsing step read from
-`benchmarks/cost/<parser>.jsonl` (written by `tools/parser_cost.py`). A new parser is one more entry in
+`output/benchmarks/cost/<parser>.jsonl` (written by `code/tools/parser_cost.py`). A new parser is one more entry in
 `SYSTEMS` and one cost file, so every parser is compared on the same table.
 
 `quality --compare` then scores the Docling output against the PyMuPDF one. Docling labels list items
@@ -329,7 +342,7 @@ so a low value there says nothing about their quality.
 
 ## Carriers: common rules + configuration
 
-`config/common.yaml` holds the generic rules. `config/carriers/<name>.yaml` only adds
+`code/config/common.yaml` holds the generic rules. `code/config/carriers/<name>.yaml` only adds
 what is different (lists are appended, values replaced). The report gives
 `carrier_config_lines` and `rules_fired`: use them, with the time spent, to estimate the
 effort per carrier against the savings over an LLM approach.
@@ -337,7 +350,7 @@ effort per carrier against the savings over an LLM approach.
 ## Adding a parser
 
 Write one function in `parsers.py` that returns a `Document` of raw blocks
-(type, text, rows, page, bbox) and add it to `PARSERS`, then add it to `SYSTEMS` in `tools/benchmark.py`.
+(type, text, rows, page, bbox) and add it to `PARSERS`, then add it to `SYSTEMS` in `code/tools/benchmark.py`.
 Done: PyMuPDF, Docling (Granite-Docling at the tag `wp2`). Next candidates: MinerU, PP-StructureV3 /
 PaddleOCR-VL, Mistral OCR.
 
@@ -345,16 +358,16 @@ PaddleOCR-VL, Mistral OCR.
 
 A scorecard computed from the output JSON (and the PDF's raw text), with no model and no hand
 labels. It catches failures, not whether a type is right: that needs the gold set or the
-agreement between two systems. Limits live in the `quality` group of `config/common.yaml`;
+agreement between two systems. Limits live in the `quality` group of `code/config/common.yaml`;
 a metric past its limit is `warn`. There is no composite score on purpose: one number would hide
 which part got worse.
 
 ```bash
 # scorecard of one output; --pdf enables the verbatim check, -o writes the lists of suspect blocks
-python -m navisio_parsing quality out/doc.json --pdf doc.pdf -o out/doc_quality.json
+python -m navisio_parsing quality output/doc.json --pdf doc.pdf -o output/doc_quality.json
 
 # the same, plus agreement with another output of the same PDF (other parser or carrier)
-python -m navisio_parsing quality out/docling.json --pdf doc.pdf --compare out/pymupdf.json -o out/cmp.json
+python -m navisio_parsing quality output/docling.json --pdf doc.pdf --compare output/pymupdf.json -o output/cmp.json
 
 # bench adds the scorecard columns to results.csv and writes agreement.csv (every pair of systems per PDF)
 python -m navisio_parsing bench pdfs/ --parsers pymupdf docling --out bench_out
@@ -362,7 +375,7 @@ python -m navisio_parsing bench pdfs/ --parsers pymupdf docling --out bench_out
 
 | Metric | Meaning | Limit |
 |---|---|---|
-| `schema_valid` | output validates against `schema/parsed_document.schema.json` | = 1 |
+| `schema_valid` | output validates against `code/schema/parsed_document.schema.json` | = 1 |
 | `text_kept` | share of the PDF's words still in the output (`page_check`) | ≥ 0.99 |
 | `verbatim_rate` | blocks whose text is found in the PDF's raw text (definitions: term and text apart) | ≥ 0.995 |
 | `clause_sequence_ok` | clause numbers that follow each other (`1.22 → 2.1` ok, `6.5.18 → 6.5.20` not) | ≥ 0.99 |
@@ -397,10 +410,10 @@ For costs: `seconds_per_page`.
 ## Tests
 
 ```bash
-python tests/make_sample.py          # synthetic 3-page CGA with typical layout problems
-python tests/make_glossary_sample.py  # 3-page glossary: entries, two columns across a page break, continuation
-python tests/make_docling_json.py    # Docling-like export with order errors and a dropped text box
-python tests/test_pipeline.py        # rules on PyMuPDF and Docling JSON, glossary definitions, structure,
+python code/tests/make_sample.py          # synthetic 3-page CGA with typical layout problems
+python code/tests/make_glossary_sample.py  # 3-page glossary: entries, two columns across a page break, continuation
+python code/tests/make_docling_json.py    # Docling-like export with order errors and a dropped text box
+python code/tests/test_pipeline.py        # rules on PyMuPDF and Docling JSON, glossary definitions, structure,
                                      # quality scorecard and agreement, CLI
 ```
 
