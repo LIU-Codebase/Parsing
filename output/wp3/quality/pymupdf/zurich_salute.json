@@ -1,0 +1,139 @@
+{
+ "doc_id": "ZURICH-Zurich_Salute-SET_INFORMATIVO-ad05f1",
+ "parser": "pymupdf",
+ "mode": "rules",
+ "carrier": "zurich",
+ "metrics": {
+  "schema_valid": 1.0,
+  "text_kept": 1.0,
+  "verbatim_rate": 1.0,
+  "clause_sequence_ok": 0.875,
+  "headings_uncertain_share": 0.4138,
+  "definitions_suspect_share": 0.0,
+  "margin_residue_share": 0.0044,
+  "table_empty_cell_share": 0.033,
+  "sec_per_page": 0.141
+ },
+ "status": {
+  "schema_valid": "ok",
+  "text_kept": "ok",
+  "verbatim_rate": "ok",
+  "clause_sequence_ok": "warn",
+  "headings_uncertain_share": "warn",
+  "definitions_suspect_share": "ok",
+  "margin_residue_share": "ok",
+  "table_empty_cell_share": "ok"
+ },
+ "details": {
+  "schema_valid": {},
+  "text_kept": {
+   "pages_below_threshold": []
+  },
+  "verbatim_rate": {
+   "not_found": [],
+   "n_not_found": 0
+  },
+  "clause_sequence_ok": {
+   "n_clauses": 81,
+   "out_of_sequence": [
+    {
+     "page": 21,
+     "id": "b319",
+     "after": "2.1.2",
+     "found": "1.0"
+    },
+    {
+     "page": 21,
+     "id": "b324",
+     "after": "1.0",
+     "found": "2.1.3"
+    },
+    {
+     "page": 30,
+     "id": "b420",
+     "after": "2.13",
+     "found": "2.1.2"
+    },
+    {
+     "page": 30,
+     "id": "b422",
+     "after": "2.1.2",
+     "found": "2.1.2"
+    },
+    {
+     "page": 30,
+     "id": "b425",
+     "after": "2.1.2",
+     "found": "2.14"
+    },
+    {
+     "page": 30,
+     "id": "b432",
+     "after": "2.15",
+     "found": "2.17"
+    },
+    {
+     "page": 31,
+     "id": "b438",
+     "after": "2.17.1",
+     "found": "2.1.2"
+    },
+    {
+     "page": 31,
+     "id": "b443",
+     "after": "2.1.2",
+     "found": "2.17.2"
+    },
+    {
+     "page": 45,
+     "id": "b627",
+     "after": "4.6",
+     "found": "4.9"
+    },
+    {
+     "page": 46,
+     "id": "b641",
+     "after": "4.9",
+     "found": "4.7"
+    }
+   ],
+   "n_out_of_sequence": 10
+  },
+  "headings_uncertain_share": {
+   "n_headings": 145,
+   "n_style_only": 60
+  },
+  "definitions_suspect_share": {
+   "n_definitions": 69,
+   "n_suspect": 0,
+   "suspect": [],
+   "definitions_per_page": {
+    "8": 2,
+    "9": 1,
+    "10": 20,
+    "11": 18,
+    "12": 24,
+    "13": 4
+   }
+  },
+  "margin_residue_share": {
+   "n_margin_kept": 26,
+   "n_repeated": 3,
+   "repeated_patterns": [
+    {
+     "pattern": "# di # ultimo aggiornamento: luglio # p.#.dpa - ed. #.#",
+     "count": 3,
+     "example_page": 4
+    }
+   ]
+  },
+  "table_empty_cell_share": {
+   "n_tables": 11,
+   "mostly_empty_tables": []
+  }
+ },
+ "warnings": [
+  "clause_sequence_ok",
+  "headings_uncertain_share"
+ ]
+}

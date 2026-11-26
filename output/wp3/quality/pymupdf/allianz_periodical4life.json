@@ -1,0 +1,87 @@
+{
+ "doc_id": "Allianz Periodical4Life",
+ "parser": "pymupdf",
+ "mode": "rules",
+ "carrier": "allianz",
+ "metrics": {
+  "schema_valid": 1.0,
+  "text_kept": 0.9984,
+  "verbatim_rate": 1.0,
+  "clause_sequence_ok": 0.5,
+  "headings_uncertain_share": 0.6822,
+  "definitions_suspect_share": null,
+  "margin_residue_share": 0.0025,
+  "table_empty_cell_share": 0.3604,
+  "sec_per_page": 0.176
+ },
+ "status": {
+  "schema_valid": "ok",
+  "text_kept": "ok",
+  "verbatim_rate": "ok",
+  "clause_sequence_ok": "warn",
+  "headings_uncertain_share": "warn",
+  "definitions_suspect_share": "n/a",
+  "margin_residue_share": "ok",
+  "table_empty_cell_share": "warn"
+ },
+ "details": {
+  "schema_valid": {},
+  "text_kept": {
+   "pages_below_threshold": [
+    93
+   ]
+  },
+  "verbatim_rate": {
+   "not_found": [],
+   "n_not_found": 0
+  },
+  "clause_sequence_ok": {
+   "n_clauses": 3,
+   "out_of_sequence": [
+    {
+     "page": 68,
+     "id": "b852",
+     "after": "9.2",
+     "found": "24.4"
+    }
+   ],
+   "n_out_of_sequence": 1
+  },
+  "headings_uncertain_share": {
+   "n_headings": 214,
+   "n_style_only": 146
+  },
+  "definitions_suspect_share": {
+   "n_definitions": 0,
+   "n_suspect": 0,
+   "suspect": [],
+   "definitions_per_page": {}
+  },
+  "margin_residue_share": {
+   "n_margin_kept": 20,
+   "n_repeated": 3,
+   "repeated_patterns": [
+    {
+     "pattern": "dip aggiuntivo ibip allianz periodical#life ed. #/# pagina # di #",
+     "count": 3,
+     "example_page": 14
+    }
+   ]
+  },
+  "table_empty_cell_share": {
+   "n_tables": 32,
+   "mostly_empty_tables": [
+    {
+     "id": "b1026",
+     "page": 88,
+     "empty_share": 0.66
+    }
+   ]
+  }
+ },
+ "warnings": [
+  "clause_sequence_ok",
+  "headings_uncertain_share",
+  "table_empty_cell_share"
+ ]
+}

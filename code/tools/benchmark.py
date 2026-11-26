@@ -1,13 +1,15 @@
 """Benchmark of every parser on the silver standard, in one comparable file.
 
     .venv/bin/python code/tools/benchmark.py            # rerun the rules for every system, then report
-    .venv/bin/python code/tools/benchmark.py --no-run   # report on the outputs already in output/bench/
+    .venv/bin/python code/tools/benchmark.py --no-run   # report on the outputs already in <out>/bench/
+    .venv/bin/python code/tools/benchmark.py --out output/<run>   # another folder (default output/wp3)
 
-For each system (parser + rules) and each of the 5 PDFs it writes output/bench/<system>/<doc>.json, then
-output/benchmarks/BENCHMARK.md and output/benchmarks/results.csv with:
+For each system (parser + rules) and each of the 5 PDFs it writes <out>/bench/<system>/<doc>.json and the
+scorecard <out>/quality/<system>/<doc>.json, then <out>/BENCHMARK.md and <out>/results.csv with:
 - accuracy on the silver standard (data/silver/gold, 40 pages): blocks, types, headings, definitions, order, text;
 - quality without gold on the whole PDF (quality.py): text kept, verbatim, margin residue, suspect definitions;
-- cost of the parsing step from output/benchmarks/cost/<parser>.jsonl (code/tools/parser_cost.py output).
+- cost of the parsing step from <out>/cost/<parser>.jsonl (code/tools/parser_cost.py output).
+Docling runs on its saved conversions <out>/docling/json/<doc>.json (parser_cost.py with SAVE_JSON_DIR).
 A new parser is one more entry in SYSTEMS (and one cost file).
 """
 import argparse
@@ -24,16 +26,16 @@ from silver_tools import D, PDF  # noqa: E402
 from navisio_parsing.config import load_config  # noqa: E402
 from navisio_parsing.evaluate import evaluate  # noqa: E402
 from navisio_parsing.parsers import page_texts  # noqa: E402
-from navisio_parsing.paths import DATA, OUTPUT  # noqa: E402
+from navisio_parsing.paths import DATA, RUN  # noqa: E402
 from navisio_parsing.pipeline import run  # noqa: E402
 from navisio_parsing.quality import quality  # noqa: E402
 
 CARRIER = {"allianz_periodical4life": "allianz", "generali_immagina_adesso": "generali",
            "italiana_risparmio": "italiana", "zurich_impresa": "zurich", "zurich_salute": "zurich"}
-# (label, slug, parser, folder of saved conversions or None for the PDF, cost file, config overrides)
+# (label, slug, parser, saved conversions under <out> or None for the PDF, cost file, config overrides)
 SYSTEMS = [
     ("PyMuPDF + regole", "pymupdf", "pymupdf", None, "pymupdf", None),
-    ("Docling + regole", "docling", "docling", OUTPUT / "docling" / "json", "docling", None),
+    ("Docling + regole", "docling", "docling", "docling/json", "docling", None),
 ]
 ACC = [("block_f1", "Blocchi F1"), ("type_accuracy", "Tipi"), ("heading_f1", "Titoli F1"),
        ("definition_f1", "Definizioni F1"), ("term_accuracy", "Termini"), ("order_kendall_tau", "Ordine"),
@@ -56,8 +58,8 @@ def fmt(v, pct=False):
     return f"{v:.3f}".replace(".", ",")
 
 
-def cost(name):
-    f = OUTPUT / "benchmarks" / "cost" / f"{name}.jsonl"
+def cost(run_dir, name):
+    f = run_dir / "cost" / f"{name}.jsonl"
     if not f.exists():
         return None
     rows = [json.loads(l) for l in f.read_text().splitlines() if l.startswith("{")]
@@ -68,15 +70,17 @@ def cost(name):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--no-run", action="store_true", help="use the outputs already in output/bench/")
+    ap.add_argument("--no-run", action="store_true", help="use the outputs already in <out>/bench/")
+    ap.add_argument("--out", type=Path, default=RUN, help="folder of the run (default output/wp3)")
     a = ap.parse_args()
+    bench_dir = a.out / "bench"
     rows = []
     for label, slug, parser, folder, cost_name, overrides in SYSTEMS:
         for doc, carrier in CARRIER.items():
             pdf = D + PDF[doc]
-            out = OUTPUT / "bench" / slug / f"{doc}.json"
+            out = bench_dir / slug / f"{doc}.json"
             if not a.no_run:
-                src = (folder / f"{doc}.json") if folder else Path(pdf)
+                src = (a.out / folder / f"{doc}.json") if folder else Path(pdf)
                 if not src.exists():
                     print(f"skip {slug}/{doc}: no {src}")
                     continue
@@ -87,13 +91,17 @@ def main():
                 continue
             pred = json.loads(out.read_text(encoding="utf-8"))
             ev = evaluate(pred, json.loads((DATA / "silver" / "gold" / f"{doc}.json").read_text(encoding="utf-8")))
-            q = quality(pred, page_texts(pdf), load_config(carrier).get("quality", {}))["metrics"]
+            scorecard = quality(pred, page_texts(pdf), load_config(carrier).get("quality", {}))
+            q = scorecard["metrics"]
+            qf = a.out / "quality" / slug / f"{doc}.json"      # full scorecard (metrics + warnings)
+            qf.parent.mkdir(parents=True, exist_ok=True)
+            qf.write_text(json.dumps(scorecard, ensure_ascii=False, indent=1), encoding="utf-8")
             rows.append({"system": label, "doc": doc, **{k: ev.get(k) for k, _ in ACC}, **{k: q.get(k) for k, _ in QUAL},
                          **{k: ev.get(k) for k, _ in STRUCT}})
             print(f"{slug:8} {doc:26} blocks {fmt(ev['block_f1'])} defs {fmt(ev['definition_f1'])}")
 
-    bdir = OUTPUT / "benchmarks"
-    bdir.mkdir(exist_ok=True)
+    bdir = a.out
+    bdir.mkdir(parents=True, exist_ok=True)
     with open(bdir / "results.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
         w.writeheader()
@@ -135,7 +143,7 @@ def main():
     for label, slug, *_ in SYSTEMS:
         if label not in labels:
             continue
-        bl = [b for d in CARRIER for b in json.loads((OUTPUT / "bench" / slug / f"{d}.json").read_text(encoding="utf-8"))["blocks"]]
+        bl = [b for d in CARRIER for b in json.loads((bench_dir / slug / f"{d}.json").read_text(encoding="utf-8"))["blocks"]]
         cnt = {t: sum(b["type"] == t for b in bl) for t in new}
         L.append(f"| {label} | " + " | ".join(str(cnt[t]) for t in new)
                  + f" | {sum('legal_emphasis' in b['flags'] for b in bl)} | {sum(len(b.get('aliases', [])) for b in bl)}"
@@ -143,7 +151,7 @@ def main():
     L += ["", "## Costo del parsing (5 PDF, 560 pagine, RTX 5070 Ti 16 GB)", "",
           "| Sistema | Secondi per pagina | Memoria GPU (picco) | RAM (picco) |", "|---|---|---|---|"]
     for label, _, _, _, cost_name, _ in SYSTEMS:
-        c = cost(cost_name)
+        c = cost(bdir, cost_name)
         if c and label in labels:
             L.append(f"| {label} | {fmt(c['s_per_page'])} | {c['gpu_mb'] / 1024:.1f} GB | {c['ram_mb'] / 1024:.1f} GB |"
                      .replace(".", ","))

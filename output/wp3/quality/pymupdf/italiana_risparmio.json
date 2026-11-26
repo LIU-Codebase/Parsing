@@ -1,0 +1,95 @@
+{
+ "doc_id": "Italiana Risparmio&Investimento+",
+ "parser": "pymupdf",
+ "mode": "rules",
+ "carrier": "italiana",
+ "metrics": {
+  "schema_valid": 1.0,
+  "text_kept": 0.9996,
+  "verbatim_rate": 1.0,
+  "clause_sequence_ok": 0.875,
+  "headings_uncertain_share": 0.8182,
+  "definitions_suspect_share": 0.0,
+  "margin_residue_share": 0.0,
+  "table_empty_cell_share": 0.1945,
+  "sec_per_page": 0.175
+ },
+ "status": {
+  "schema_valid": "ok",
+  "text_kept": "ok",
+  "verbatim_rate": "ok",
+  "clause_sequence_ok": "warn",
+  "headings_uncertain_share": "warn",
+  "definitions_suspect_share": "ok",
+  "margin_residue_share": "ok",
+  "table_empty_cell_share": "ok"
+ },
+ "details": {
+  "schema_valid": {},
+  "text_kept": {
+   "pages_below_threshold": []
+  },
+  "verbatim_rate": {
+   "not_found": [],
+   "n_not_found": 0
+  },
+  "clause_sequence_ok": {
+   "n_clauses": 9,
+   "out_of_sequence": [
+    {
+     "page": 65,
+     "id": "b598",
+     "after": "6.1",
+     "found": "10.1"
+    }
+   ],
+   "n_out_of_sequence": 1
+  },
+  "headings_uncertain_share": {
+   "n_headings": 154,
+   "n_style_only": 126
+  },
+  "definitions_suspect_share": {
+   "n_definitions": 114,
+   "n_suspect": 0,
+   "suspect": [],
+   "definitions_per_page": {
+    "44": 14,
+    "45": 13,
+    "46": 12,
+    "47": 12,
+    "48": 16,
+    "49": 15,
+    "50": 14,
+    "51": 10,
+    "52": 3,
+    "62": 2,
+    "65": 3
+   }
+  },
+  "margin_residue_share": {
+   "n_margin_kept": 11,
+   "n_repeated": 0,
+   "repeated_patterns": []
+  },
+  "table_empty_cell_share": {
+   "n_tables": 53,
+   "mostly_empty_tables": [
+    {
+     "id": "b118",
+     "page": 13,
+     "empty_share": 0.54
+    },
+    {
+     "id": "b748",
+     "page": 80,
+     "empty_share": 0.53
+    }
+   ]
+  }
+ },
+ "warnings": [
+  "clause_sequence_ok",
+  "headings_uncertain_share"
+ ]
+}

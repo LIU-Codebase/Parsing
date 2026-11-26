@@ -1,6 +1,6 @@
 """Check the term references (block.term_refs) against the PDF's typography, with no gold.
 
-    .venv/bin/python code/tools/term_refs_check.py            # outputs in output/bench/docling
+    .venv/bin/python code/tools/term_refs_check.py            # outputs in output/wp3/bench/docling
 
 Many conditions print the defined terms in italics (Zurich: "Parole in corsivo e con l'iniziale maiuscola",
 Italiana: "nel testo contrattuale sono in corsivo"). So, per page:
@@ -17,12 +17,13 @@ from pathlib import Path
 
 import pymupdf
 
-from silver_tools import D, OUTPUT, PDF  # noqa: E402
+from silver_tools import D, PDF  # noqa: E402
+from navisio_parsing.paths import RUN  # noqa: E402
 
 WORD = re.compile(r"[^\W\d_]{4,}")
 
 
-def main(folder=OUTPUT / "bench" / "docling"):
+def main(folder=RUN / "bench" / "docling"):
     print(f"{'doc':26} {'refs':>6} {'blocks':>7} {'terms':>6} {'italic':>7} {'precision':>10} {'recall':>7}")
     for doc in PDF:
         out = json.loads((Path(folder) / f"{doc}.json").read_text(encoding="utf-8"))

@@ -24,7 +24,7 @@ Block types: `heading`, `text`, `list_item`, `table`, `caption`, `footnote`, `fi
 |---|---|
 | `code/` | `navisio_parsing/` (the package), `config/` (common rules + one file per carrier), `schema/`, `tests/`, `tools/` (benchmark, cost, silver standard and review-sheet scripts) |
 | `data/` | `silver/` (40-page silver standard: `specs/` per page, `gold/`), `gold_navisio/` (20-page set), `samples/` (synthetic PDFs and gold files of the tests), `inputs/` (the PDFs to parse, ignored by git) |
-| `output/` | everything the code writes: `docling/json/` (saved Docling conversions of the 5 PDFs, reused by the benchmark), `bench/`, `benchmarks/` (results, kept in git), `silver_pages/`, `revisione/` |
+| `output/` | everything the code writes: `wp3/` (current run: `docling/json/` saved Docling conversions of the 5 PDFs, `bench/`, `quality/`, `cost/`, `BENCHMARK.md`, `results.csv`), `wp2/` (the same for the results presented at WP2: `docling/json/`, `bench/`, `benchmarks/`), `silver_pages/`, `revisione/`. Only the reports are in git, not `bench/` and `docling/` |
 
 The PDFs to parse, the 5 benchmark PDFs included, go in `data/inputs/` (or the folder in `NAVISIO_PDF_DIR`); git
 ignores them. The virtual environment `.venv` stays at the root.
@@ -285,7 +285,7 @@ Fields added to the blocks:
 The silver standard has these labels (`silver/CONVENZIONI.md` at the tag `wp2`); `evaluate` gives `<label>_precision / _recall /
 _f1`, `key_accuracy` and `children_precision / _recall` (parent -> child links on matched blocks). A gold file without any of them (written before) is compared through `legacy_view`
 (key_value -> heading + text, toc_entry -> list_item, form_field / notice -> text, example title -> heading).
-Results per parser in `output/benchmarks/BENCHMARK.md`. Counters: `toc_entries`, `form_fields`,
+Results per parser in `output/wp3/BENCHMARK.md` (WP2: `output/wp2/benchmarks/BENCHMARK.md`). Counters: `toc_entries`, `form_fields`,
 `form_pages`, `notices`, `examples`, `key_values`, `definition_aliases`, `definition_children`, `legal_emphasis`.
 
 ## Pages that PyMuPDF reads as fragments
@@ -325,14 +325,14 @@ for a PDF source; the carrier files of PDFs with a text layer turn it off. To co
 many times, save the Docling JSON and parse that, passing the PDF for the checks:
 
 ```bash
-python -m navisio_parsing parse output/docling/json/doc.json --parser docling --pdf doc.pdf --carrier zurich -o output/doc.json
+python -m navisio_parsing parse output/wp3/docling/json/doc.json --parser docling --pdf doc.pdf --carrier zurich -o output/doc.json
 ```
 
 ## Benchmark
 
-`code/tools/benchmark.py` reruns the rules for every system (PyMuPDF and Docling) on the 5 PDFs and writes `output/benchmarks/BENCHMARK.md` and `output/benchmarks/results.csv`: accuracy on the
+`code/tools/benchmark.py` reruns the rules for every system (PyMuPDF and Docling) on the 5 PDFs and writes `output/wp3/BENCHMARK.md` and `output/wp3/results.csv` (`--out` for another folder): accuracy on the
 silver standard, quality without gold on the whole PDFs, and the cost of the parsing step read from
-`output/benchmarks/cost/<parser>.jsonl` (written by `code/tools/parser_cost.py`). A new parser is one more entry in
+`output/wp3/cost/<parser>.jsonl` (written by `code/tools/parser_cost.py`). A new parser is one more entry in
 `SYSTEMS` and one cost file, so every parser is compared on the same table.
 
 `quality --compare` then scores the Docling output against the PyMuPDF one. Docling labels list items
