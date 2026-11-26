@@ -3,14 +3,19 @@
     .venv/bin/python code/tools/benchmark.py            # rerun the rules for every system, then report
     .venv/bin/python code/tools/benchmark.py --no-run   # report on the outputs already in <out>/bench/
     .venv/bin/python code/tools/benchmark.py --out output/<run>   # another folder (default output/wp3)
+    .venv/bin/python code/tools/benchmark.py --convert --out output/<run>   # from the PDFs: Docling first, then all
+
+With --convert, Docling converts every PDF of data/inputs from scratch (OCR as in the carrier file), saves the
+conversion in <out>/docling/json/<doc>.json and its cost in <out>/cost/docling.jsonl; without it the saved
+conversions are reused.
 
 For each system (parser + rules) and each of the 5 PDFs it writes <out>/bench/<system>/<doc>.json and the
 scorecard <out>/quality/<system>/<doc>.json, then <out>/BENCHMARK.md and <out>/results.csv with:
 - accuracy on the silver standard (data/silver/gold, 40 pages): blocks, types, headings, definitions, order, text;
 - quality without gold on the whole PDF (quality.py): text kept, verbatim, margin residue, suspect definitions;
 - cost of the parsing step from <out>/cost/<parser>.jsonl (code/tools/parser_cost.py output).
-Docling runs on its saved conversions <out>/docling/json/<doc>.json (parser_cost.py with SAVE_JSON_DIR).
-A new parser is one more entry in SYSTEMS (and one cost file).
+Only Docling runs as a parser (WP2 choice); PyMuPDF works inside its pipeline (text layer, recovered text, page
+check). The PyMuPDF + rules baseline is in output/wp2. A new parser is one more entry in SYSTEMS (and one cost file).
 """
 import argparse
 import csv
@@ -21,6 +26,7 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent            # code/
+from parser_cost import measure  # noqa: E402
 from silver_tools import D, PDF  # noqa: E402
 
 from navisio_parsing.config import load_config  # noqa: E402
@@ -34,7 +40,6 @@ CARRIER = {"allianz_periodical4life": "allianz", "generali_immagina_adesso": "ge
            "italiana_risparmio": "italiana", "zurich_impresa": "zurich", "zurich_salute": "zurich"}
 # (label, slug, parser, saved conversions under <out> or None for the PDF, cost file, config overrides)
 SYSTEMS = [
-    ("PyMuPDF + regole", "pymupdf", "pymupdf", None, "pymupdf", None),
     ("Docling + regole", "docling", "docling", "docling/json", "docling", None),
 ]
 ACC = [("block_f1", "Blocchi F1"), ("type_accuracy", "Tipi"), ("heading_f1", "Titoli F1"),
@@ -72,7 +77,17 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-run", action="store_true", help="use the outputs already in <out>/bench/")
     ap.add_argument("--out", type=Path, default=RUN, help="folder of the run (default output/wp3)")
+    ap.add_argument("--convert", action="store_true", help="convert the PDFs with Docling first (and measure the cost)")
     a = ap.parse_args()
+    if a.convert:
+        costs = []
+        for doc, carrier in CARRIER.items():
+            ocr = load_config(carrier).get("docling", {}).get("ocr", True)
+            costs.append(measure("docling-ocr" if ocr else "docling", D + PDF[doc],
+                                 save_json=a.out / "docling" / "json" / f"{doc}.json"))
+            print(f"converted {doc}: {costs[-1]['pages']} pages, {costs[-1]['s_per_page']} s/page")
+        (a.out / "cost").mkdir(parents=True, exist_ok=True)
+        (a.out / "cost" / "docling.jsonl").write_text("".join(json.dumps(c) + "\n" for c in costs))
     bench_dir = a.out / "bench"
     rows = []
     for label, slug, parser, folder, cost_name, overrides in SYSTEMS:
@@ -112,7 +127,8 @@ def main():
     by = lambda s, d=None: [r for r in rows if r["system"] == s and (d is None or r["doc"] == d)]
     L = [f"# Benchmark dei parser", "",
          f"Generato da `tools/benchmark.py` il {date.today():%d/%m/%Y} (commit {commit} più modifiche locali). "
-         "Tutti i sistemi usano le stesse regole e gli stessi file carrier; cambia solo il parser.", "",
+         "Docling con le regole e i file carrier; PyMuPDF lavora dentro la pipeline (strato di testo, testo "
+         "recuperato, page check). Il confronto con PyMuPDF come parser è in `output/wp2`.", "",
          "## Accuratezza sul silver standard (media sui 5 PDF, 40 pagine)", "",
          "| Sistema | " + " | ".join(h for _, h in ACC) + " |", "|---" * (len(ACC) + 1) + "|"]
     for s in labels:

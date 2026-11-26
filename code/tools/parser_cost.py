@@ -58,26 +58,32 @@ def gpu_peak(pid, stop, out):
     out.append(peak)
 
 
+def measure(parser: str, pdf: str, save_json: Path | None = None) -> dict:
+    """Parse one PDF in a fresh process and return its cost; save_json keeps the Docling conversion."""
+    t0 = time.time()
+    env = {**os.environ, "PYTHONPATH": os.pathsep.join(filter(None, [CODE, os.environ.get("PYTHONPATH")]))}
+    if save_json:
+        env.update(SAVE_JSON_DIR=str(save_json.parent), SAVE_JSON_NAME=save_json.name)
+    proc = subprocess.Popen([sys.executable, "-c", WORKER, parser, str(pdf)], stdout=subprocess.PIPE,
+                            stderr=subprocess.DEVNULL, text=True, env=env)
+    stop, peak = threading.Event(), []
+    th = threading.Thread(target=gpu_peak, args=(proc.pid, stop, peak))
+    th.start()
+    out, _ = proc.communicate()
+    wall = time.time() - t0
+    stop.set()
+    th.join()
+    pages, parse_s = out.strip().splitlines()[-1].split()   # libraries may print to stdout first
+    rss = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss // 1024   # MB, max over children so far
+    return {"parser": parser, "pdf": Path(pdf).name, "pages": int(pages), "wall_s": round(wall, 1),
+            "parse_s": float(parse_s), "s_per_page": round(wall / int(pages), 3), "peak_ram_mb_max_so_far": rss,
+            "peak_gpu_mb": peak[0]}
+
+
 def main():
     parser, pdfs = sys.argv[1], sys.argv[2:]
     for pdf in pdfs:
-        t0 = time.time()
-        env = {**os.environ, "PYTHONPATH": os.pathsep.join(filter(None, [CODE, os.environ.get("PYTHONPATH")]))}
-        proc = subprocess.Popen([sys.executable, "-c", WORKER, parser, pdf], stdout=subprocess.PIPE,
-                                stderr=subprocess.DEVNULL, text=True, env=env)
-        stop, peak = threading.Event(), []
-        th = threading.Thread(target=gpu_peak, args=(proc.pid, stop, peak))
-        th.start()
-        out, _ = proc.communicate()
-        wall = time.time() - t0
-        stop.set()
-        th.join()
-        pages, parse_s = out.strip().splitlines()[-1].split()   # libraries may print to stdout first
-        rss = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss // 1024   # MB, max over children so far
-        print(json.dumps({"parser": parser, "pdf": pdf.split("/")[-1], "pages": int(pages),
-                          "wall_s": round(wall, 1), "parse_s": float(parse_s),
-                          "s_per_page": round(wall / int(pages), 3), "peak_ram_mb_max_so_far": rss,
-                          "peak_gpu_mb": peak[0]}), flush=True)
+        print(json.dumps(measure(parser, pdf)), flush=True)
 
 
 if __name__ == "__main__":

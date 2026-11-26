@@ -330,10 +330,20 @@ python -m navisio_parsing parse output/wp3/docling/json/doc.json --parser doclin
 
 ## Benchmark
 
-`code/tools/benchmark.py` reruns the rules for every system (PyMuPDF and Docling) on the 5 PDFs and writes `output/wp3/BENCHMARK.md` and `output/wp3/results.csv` (`--out` for another folder): accuracy on the
-silver standard, quality without gold on the whole PDFs, and the cost of the parsing step read from
-`output/wp3/cost/<parser>.jsonl` (written by `code/tools/parser_cost.py`). A new parser is one more entry in
-`SYSTEMS` and one cost file, so every parser is compared on the same table.
+From the 5 PDFs in `data/inputs/` to the results, in one command:
+
+```bash
+.venv/bin/python code/tools/benchmark.py --convert --out output/<run>   # about 3 minutes
+```
+
+`--convert` converts every PDF with Docling from scratch (OCR as in the carrier file), saving the conversion in
+`<run>/docling/json/` and its cost in `<run>/cost/docling.jsonl`; without it the saved conversions are reused
+(rules only, about 1 minute). `code/tools/benchmark.py` then runs Docling + rules on the 5 PDFs and writes
+`<run>/bench/`, `<run>/quality/` (scorecard per PDF), `<run>/BENCHMARK.md` and `<run>/results.csv`: accuracy on the
+silver standard, quality without gold on the whole PDFs and the cost of the parsing step. `--out` defaults to
+`output/wp3`. Only Docling runs as a parser (WP2 choice); PyMuPDF works inside its pipeline (text layer, recovered
+text, page check). The PyMuPDF + rules baseline stays in `output/wp2`. A new parser is one more entry in `SYSTEMS`
+and one cost file, so every parser is compared on the same table.
 
 `quality --compare` then scores the Docling output against the PyMuPDF one. Docling labels list items
 (`list_item`) and figures, which the PyMuPDF path never does, so the type agreement between the two is low
