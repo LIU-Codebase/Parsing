@@ -3,7 +3,7 @@
 meta:
   name: Zurich Insurance plc / Zurich Insurance Europe AG
   products: [Zurich Impresa, Zurich Salute]
-  documents: ["ZURICH-Zurich_Impresa-SET_INFORMATIVO-8435ac.pdf", "ZURICH-Zurich_Salute-SET_INFORMATIVO-ad05f1.pdf", "zurich_prova.pdf"]
+  documents: ["ZURICH-Zurich_Impresa-SET_INFORMATIVO-8435ac.pdf", "ZURICH-Zurich_Salute-SET_INFORMATIVO-ad05f1.pdf"]
   text_layer: true
   onboarded: 2026-11-06
   notes: "glossary 'Term: definition' / 'Term - definition'; a Definizioni list inside clause 2.9.3"

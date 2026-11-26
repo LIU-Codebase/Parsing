@@ -7,8 +7,6 @@ __pycache__/
 *.pyc
 output/*
 !output/benchmarks/
-data/prova/*
-!data/prova/gold/
 *.pdf
 # the synthetic samples are small and needed by the tests
 !data/samples/*.pdf
