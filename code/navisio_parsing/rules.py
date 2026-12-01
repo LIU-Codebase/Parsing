@@ -32,8 +32,20 @@ def _norm_for_match(text: str) -> str:
     return re.sub(r"\W+", "", text.lower())
 
 
+# a clause number has no zero-padded part and no part of three digits: "50.000", "2.05" are amounts or decimals,
+# and so is any number followed by a unit ("6.5 €", "2.5 %")
+_UNIT = re.compile(r"^\s*(?:€|%|euro\b|eur\b|kg\b|mq\b|m2\b|anni\b|mesi\b|giorni\b)", re.I)
+
+
+def _not_a_clause(number: str, rest: str) -> bool:
+    parts = number.split(".")[1:]
+    return any(len(x) >= 3 or (len(x) > 1 and x.startswith("0")) for x in parts) or bool(_UNIT.match(rest))
+
+
 def clean_text(text: str, space_hyphen: bool = False) -> str:
     text = text.replace("­", "")                                # soft hyphen
+    # Docling writes the glyph name of a no-break space it cannot map ("10%nobreakspace"): a parser artifact
+    text = re.sub(r"[ \t]*nobreakspace[ \t]*", " ", text)
     text = re.sub(r"(\w)-[ \t]*\n[ \t]*(?=[a-zàèéìòù])", r"\1", text)  # indenniz-\nzo
     if space_hyphen:  # parsers that already joined lines leave "indenniz- zo"
         text = re.sub(r"([a-zàèéìòù])- (?!(?:e|ed|o|od)\b)(?=[a-zàèéìòù])", r"\1", text)
@@ -126,7 +138,10 @@ class RuleNormalizer:
         for marker, rx, max_chars in self.heading_rx:
             m = rx.match(first)
             if m and (max_chars is None or len(first) <= max_chars):
-                return marker, (m.group(1).strip() if m.groups() else None), first
+                number = m.group(1).strip() if m.groups() else None
+                if marker == "clause" and number and _not_a_clause(number, first[m.end(1):]):
+                    continue
+                return marker, number, first
         return None
 
     def _pre_note(self, text: str) -> int | None:
@@ -201,12 +216,24 @@ class RuleNormalizer:
     def remove_margins(self, blocks: list[Block], pages) -> list[Block]:
         m = self.cfg["margins"]
         n_pages = len(pages)
+        # a header/footer repeats with its digits changing ("Pagina 3 di 140", a footer glued to the page number):
+        # repetition is counted with digits masked. It is repeated when it is on enough of the document, or on a
+        # run of consecutive pages (the running header of one section is on few pages of a long document)
+        mask = lambda t: re.sub(r"\d+", "#", _key(t))
         seen = defaultdict(set)
         for b in blocks:
             if b.type not in ("table", "figure") and b.text and self._in_margin(b, pages):
-                seen[_key(b.text)].add(b.page)
+                seen[mask(b.text)].add(b.page)
         need = max(m["repeat_min_pages"], m["repeat_min_ratio"] * n_pages)
-        repeated = {k for k, p in seen.items() if len(p) >= need}
+
+        def longest_run(ps):
+            ps, best, run = sorted(ps), 1, 1
+            for a, b in zip(ps, ps[1:]):
+                run = run + 1 if b == a + 1 else 1
+                best = max(best, run)
+            return best
+        repeated = {k for k, p in seen.items()
+                    if len(p) >= need or (len(p) >= m["repeat_min_pages"] and longest_run(p) >= m.get("repeat_min_run", 10 ** 6))}
 
         out = []
         for b in blocks:
@@ -219,7 +246,7 @@ class RuleNormalizer:
                 self.report["boilerplate_removed"] += 1
                 continue
             if text and self._in_margin(b, pages) and b.type not in ("table", "figure"):
-                k = _key(text)
+                k = mask(text)
                 if k in repeated:
                     self.report["margin_removed_repeated"] += 1
                     self.note_removed(text, b.page)
@@ -264,6 +291,27 @@ class RuleNormalizer:
                 added.append(nb)
         self.report["text_recovered"] += len(added)
         return blocks + added
+
+    # ---------------- 3a. symbols invented by OCR ----------------
+    def drop_ocr_symbols(self, blocks, raw_doc: Document | None) -> list[Block]:
+        """OCR run over a logo or a picture returns stray symbols ("自", "厂", "Oo"-like noise in another script):
+        a block of at most 3 characters, with no Latin letter or digit, none of which is in the page's text layer,
+        is dropped. Without the layer (raw_doc None) nothing is dropped."""
+        if raw_doc is None:
+            return blocks
+        layer = defaultdict(str)
+        for rb in raw_doc.blocks:
+            layer[rb.page] += rb.text or ""
+        out = []
+        for b in blocks:
+            t = (b.text or "").strip()
+            if (b.type in ("text", "heading", "list_item", "caption") and 0 < len(t) <= 3
+                    and not re.search(r"[A-Za-z0-9À-ÿ]", t) and layer[b.page].strip()
+                    and not any(c in layer[b.page] for c in t if not c.isspace())):
+                self.report["ocr_symbols_dropped"] += 1
+                continue
+            out.append(b)
+        return out
 
     # ---------------- 3b. glossary entries -> definition blocks ----------------
     @staticmethod
@@ -741,6 +789,10 @@ class RuleNormalizer:
                     and b.page == prev.prov[-1].page + 1
                     and len(b.rows[0]) == len(prev.rows[0])):
                 rows = b.rows[1:] if [c.lower() for c in b.rows[0]] == [c.lower() for c in prev.rows[0]] else b.rows
+                # which part (prov entry) each row comes from: a table split over pages is one block, but a row
+                # of it (a toc entry, say) must keep its own page
+                parts = prev.style.setdefault("row_parts", [0] * len(prev.rows))
+                parts.extend([len(prev.prov)] * len(rows))
                 prev.rows.extend(rows)
                 prev.prov.extend(b.prov)
                 if "merged" not in prev.flags:
@@ -866,6 +918,18 @@ class RuleNormalizer:
     def _first_line(b: Block) -> str:
         return (b.text or "").strip().split("\n", 1)[0].strip()
 
+    @staticmethod
+    def _row_text(row: list[str]) -> str:
+        """The cells of a table row as one line. A spanning cell comes back repeated in every column it covers
+        ("25 | 25 | 25 | 25"), or a column holds part of its neighbour: a cell equal to a kept one, or a longer
+        cell contained in one, is dropped (a short cell, a page number, may well sit inside a title)."""
+        kept = []
+        for c in (c.strip() for c in row):
+            n = _norm_for_match(c)
+            if c and not any(n == _norm_for_match(k) or (len(n) >= 8 and n in _norm_for_match(k)) for k in kept):
+                kept.append(c)
+        return " ".join(kept)
+
     def _toc(self, blocks, pages, sc) -> list[Block]:
         """A page opened by "Indice"/"Sommario": the blocks after the title are toc entries; a table there (or one
         Docling labels document_index) gives one entry per row. The next page goes on if most of its blocks end
@@ -890,12 +954,17 @@ class RuleNormalizer:
         for b in blocks:
             in_zone = b.page in start and b.bbox[1] > start[b.page] and b is not toc_pages.get(b.page)
             if b.type == "table" and b.rows and (in_zone or b.style.get("document_index")):
-                x0, y0, x1, y1 = b.bbox
-                rows = [r for r in b.rows if any(c.strip() for c in r)]
-                h = (y1 - y0) / max(len(rows), 1)
-                for i, r in enumerate(rows):
-                    out.append(Block(f"{b.id}t{i}", "toc_entry", " ".join(c.strip() for c in r if c.strip()),
-                                     [Prov(b.page, [x0, y0 + i * h, x1, y0 + (i + 1) * h])], flags=["toc_from_table"],
+                parts = b.style.get("row_parts") or [0] * len(b.rows)
+                rows = [(r, k) for r, k in zip(b.rows, parts) if any(c.strip() for c in r)]
+                by_part = defaultdict(list)
+                for i, (_, k) in enumerate(rows):
+                    by_part[k].append(i)
+                for i, (r, k) in enumerate(rows):
+                    pr, idx = b.prov[k], by_part[k]          # rows of one part share its bbox, one slice each
+                    x0, y0, x1, y1 = pr.bbox
+                    h, j = (y1 - y0) / len(idx), idx.index(i)
+                    out.append(Block(f"{b.id}t{i}", "toc_entry", self._row_text(r),
+                                     [Prov(pr.page, [x0, y0 + j * h, x1, y0 + (j + 1) * h])], flags=["toc_from_table"],
                                      source="rules", confidence=0.85))
                 self.report["toc_entries"] += len(rows)
                 continue
@@ -1126,6 +1195,7 @@ class RuleNormalizer:
         blocks = self.split_inline_headings(doc.blocks)
         blocks = self.remove_margins(blocks, doc.pages)
         blocks = self.recover_missing_text(blocks, raw_doc, doc.pages)
+        blocks = self.drop_ocr_symbols(blocks, raw_doc)
         blocks = self.definitions(blocks, doc.pages)
         blocks = self.reading_order(blocks, doc.pages, doc.parser)
         blocks = self.clean(blocks)

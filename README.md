@@ -190,12 +190,13 @@ entry in the carrier file.
 |---|---|
 | Text from the PDF layer | on pages where Docling's text is unreliable, its blocks keep type and order and take the PDF's exact text |
 | Split inline headings | "Art. 4 – Title" cut from its body; a bracketed note before it split off (`pre_note`) |
-| Margins | headers, footers, page numbers, boilerplate removed |
+| Margins | headers, footers, page numbers, boilerplate removed; repetition counted with digits masked, on enough pages or on a run of consecutive pages (`margins.repeat_min_run`) |
 | Recover missing text | text the parser dropped (text boxes) added back from the PDF's text layer |
+| OCR symbols | stray symbols OCR reads on logos ("自"), absent from the text layer, dropped |
 | Definitions | glossary entries → `definition` blocks (term + text) |
 | Reading order | two-column pages rebuilt |
 | Clean | whitespace and line-break hyphenation |
-| Headings | block type and heading hint |
+| Headings | block type and heading hint; an amount or a decimal ("50.000 €", "2.05") is never a clause number |
 | Merges | paragraphs and tables split across pages or columns |
 | Values | amounts, %, dates, days (`values`, with spans) |
 | Structure | toc entries, form fields, notices, examples, formulas, key/value, links, section paths |

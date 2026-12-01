@@ -7,6 +7,7 @@ margins:
   bottom: 0.08           # bottom band where footers live
   repeat_min_pages: 3    # a margin text must repeat on at least N pages...
   repeat_min_ratio: 0.3  # ...and on at least this share of pages
+  repeat_min_run: 5      # ...or on this many consecutive pages (the running header of one section)
 margin_patterns:         # removed in the margin bands even if not repeated
   - '^\s*pag(\.|ina)?\s*\d+(\s*(di|/)\s*\d+)?\s*$'
   - '^\s*\d+\s*(di|/)\s*\d+\s*$'

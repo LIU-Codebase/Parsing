@@ -12,7 +12,7 @@ SAMPLES = ROOT.parent / "data" / "samples"
 
 from navisio_parsing import evaluate, run  # noqa: E402
 from navisio_parsing.config import load_config  # noqa: E402
-from navisio_parsing.models import Block, Prov  # noqa: E402
+from navisio_parsing.models import Block, Document, Prov  # noqa: E402
 from navisio_parsing.parsers import page_texts  # noqa: E402
 from navisio_parsing.quality import _next_clause, agreement, quality  # noqa: E402
 from navisio_parsing.rules import RuleNormalizer  # noqa: E402
@@ -288,6 +288,33 @@ def test_page_check_ignores_soft_hyphens_removed_footers_and_empty_pages():
     raw = {1: ("Il danno indiret\xad\ntamente causato al terzo " * 3) + "\nPagina 22 di\n122\n", 2: "NOTES\n"}
     pc = page_coverage([blk], raw, set(), [], 0.95, {1: Counter({"pagina": 1, "22": 1, "di": 1, "122": 1})})
     assert pc["per_page"][1] == 1.0 and pc["pages_below_threshold"] == [], pc
+
+
+def test_general_rules_for_new_layouts():
+    from navisio_parsing.rules import _not_a_clause
+    # an amount or a decimal is not a clause number; 2.10 and 9.61 are
+    assert _not_a_clause("50.000", " € per danni") and _not_a_clause("2.05", " Titolo") and _not_a_clause("6.5", " % annuo")
+    assert not _not_a_clause("2.10", " Oggetto") and not _not_a_clause("9.61", " Contatti")
+    rn = RuleNormalizer(load_config())
+    # a table split over two pages: each toc entry keeps its page; a spanning cell repeated is kept once
+    t1 = Block("t", "table", "", [Prov(13, [50, 100, 500, 700])], rows=[["Art. 1 Oggetto", "3", "3"], ["Art. 2 Durata", "4", "4"]])
+    t2 = Block("u", "table", "", [Prov(14, [50, 80, 500, 600])], rows=[["Art. 9 Recesso", "46", "46"]])
+    merged = rn.merge_tables([t1, t2])
+    merged[0].style["document_index"] = True
+    toc = rn._toc(merged, {13: (595, 842), 14: (595, 842)}, rn.cfg["structure"])
+    assert [(b.text, b.page) for b in toc] == [("Art. 1 Oggetto 3", 13), ("Art. 2 Durata 4", 13), ("Art. 9 Recesso 46", 14)], \
+        [(b.text, b.page) for b in toc]
+    # a footer whose digits change, on a run of consecutive pages of a long document, is removed
+    pages = {p: (595, 842) for p in range(1, 101)}
+    foot = [Block(f"f{p}", "text", f"Via Po,{p} - Roma Capitale Sociale Euro {p}", [Prov(p, [50, 820, 500, 835])])
+            for p in range(40, 47)]
+    body = [Block(f"b{p}", "text", "Testo del contratto", [Prov(p, [50, 300, 500, 320])]) for p in range(40, 47)]
+    assert all(b.id.startswith("b") for b in rn.remove_margins(foot + body, pages))
+    # stray OCR symbols absent from the text layer are dropped, text is not
+    raw = Document("d", "pymupdf", {1: (595, 842)}, [Block("r", "text", "Che cosa è assicurato", [Prov(1, [0, 0, 9, 9])])])
+    kept = rn.drop_ocr_symbols([Block("x", "text", "自", [Prov(1, [0, 0, 9, 9])]),
+                                Block("y", "text", "Che cosa è assicurato", [Prov(1, [0, 9, 9, 18])])], raw)
+    assert [b.id for b in kept] == ["y"]
 
 
 def test_quality_margin_residue_definitions_and_tables():
