@@ -1,0 +1,10 @@
+{
+ "date": "2026-12-01T16:24",
+ "commit": "2f3d2ee",
+ "local_changes": true,
+ "set": "unseen2",
+ "n_docs": 8,
+ "docling_json": "output/runs/05_text_bbox/unseen2/docling/json",
+ "convert": false,
+ "rules_dir": null
+}

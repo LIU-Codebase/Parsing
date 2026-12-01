@@ -1,0 +1,309 @@
+{
+ "doc": "allianz_periodical4life",
+ "seconds": 72.3,
+ "overrides": {},
+ "chosen": 0,
+ "tried": [
+  {
+   "overrides": {},
+   "reason": "the rules as they are",
+   "rejected": null,
+   "gain": 0.0,
+   "text_kept": 0.9907,
+   "verbatim_rate": 0.9728,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 125,
+    "in_sequence": 63,
+    "out_of_sequence": 59,
+    "score": -55
+   },
+   "definitions": {
+    "definitions": 131,
+    "in_run": 122,
+    "out_of_run": 9,
+    "suspect": 8,
+    "score": 97
+   }
+  },
+  {
+   "overrides": {
+    "margins": {
+     "repeat_min_ratio": 0.15
+    },
+    "margin_patterns": [
+     "^\\s*N\\.\\s*$",
+     "^\\s*#\\s*\\w+.*$",
+     "^\\s*ALLIANZ\\s+Periodical[^\\n]*$",
+     "^\\s*Global\\s+Investors.*$"
+    ]
+   },
+   "reason": "The margin band still contains lines such as \"N.\", \"# Fiduciaria\", \"Allianz Periodical4Life\" and \"Global Investors\" that are not headings. Adding these patterns and lowering the repeat‑ratio makes Docling drop them while keeping true headers intact.",
+   "text_kept": 0.9914,
+   "verbatim_rate": 0.9743,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 125,
+    "in_sequence": 63,
+    "out_of_sequence": 59,
+    "score": -55
+   },
+   "definitions": {
+    "definitions": 131,
+    "in_run": 122,
+    "out_of_run": 9,
+    "suspect": 8,
+    "score": 97
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "heading_patterns": [
+     {
+      "marker": "section",
+      "regex": "^(?:QUALI|SINTESI|SRI|ALTRI|SESSO|MEZZI|DATI)\\b.*\\?$"
+     },
+     {
+      "marker": "clause",
+      "regex": "^\\\\d+\\.?\\s+\\\\S",
+      "max_chars": 120
+     }
+    ],
+    "heading_style": {
+     "size_ratio": 1.1
+    }
+   },
+   "reason": "Many important titles such as \"Quali sono i costi?\" or the single‑level numeric lines (e.g., \"1. Allineamento degli investimenti…\") are not matched by the default patterns. The new regexes flag them as section or clause, and a slightly lower size_ratio allows smaller headings to be recognised.",
+   "text_kept": 0.9907,
+   "verbatim_rate": 0.9728,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 125,
+    "in_sequence": 63,
+    "out_of_sequence": 59,
+    "score": -55
+   },
+   "definitions": {
+    "definitions": 131,
+    "in_run": 122,
+    "out_of_run": 9,
+    "suspect": 8,
+    "score": 97
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "definitions": {
+     "entry_patterns": [
+      "^(?P<term>[A-ZÀ-ÖØ-Þ][^:\\n]*?)$"
+     ],
+     "stacked_max_gap": 25,
+     "pair_min_vertical_overlap": 0.4
+    }
+   },
+   "reason": "The glossary in this policy often places the term alone on a line followed by the definition below, which is not captured by the existing entry_patterns. Adding a pattern for a lone‑term line and relaxing the vertical overlap/spacing thresholds makes Docling pick up more terms while still respecting alphabetical order.",
+   "text_kept": 0.9907,
+   "verbatim_rate": 0.9728,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 125,
+    "in_sequence": 63,
+    "out_of_sequence": 59,
+    "score": -55
+   },
+   "definitions": {
+    "definitions": 131,
+    "in_run": 122,
+    "out_of_run": 9,
+    "suspect": 8,
+    "score": 97
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "margin_patterns": [
+     "^\\s*Global Investors\\s*$",
+     "^\\s*Allianz Periodical4Life\\s*$",
+     "^N\\.$",
+     "^\\s*\\d+\\.\\s+Fiduciaria.*$"
+    ]
+   },
+   "reason": "The document still contains residual margin lines such as “Global Investors”, the title page text, a lone ‘N.’ and numbered‑style margin items (e.g. “1. Fiduciaria”). Adding these patterns removes them from the parsed blocks while keeping the existing repeat rules unchanged.",
+   "text_kept": 0.9907,
+   "verbatim_rate": 0.9743,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 125,
+    "in_sequence": 63,
+    "out_of_sequence": 59,
+    "score": -55
+   },
+   "definitions": {
+    "definitions": 131,
+    "in_run": 122,
+    "out_of_run": 9,
+    "suspect": 8,
+    "score": 97
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "heading_patterns": [
+     {
+      "marker": "clause",
+      "regex": "^\\d+\\.\\s+[A-Z][^\\.]*",
+      "max_chars": 120
+     },
+     {
+      "marker": "article",
+      "regex": "^(?:QUALI|SINTESI|ALTRI|MEZZI|DATI)\\b"
+     }
+    ]
+   },
+   "reason": "Several headings are not recognised because they use a single‑level number (e.g. “1. Allineamento…”) or start with an all‑caps word such as QUALI, SINTESI, ALTRI, MEZZI, DATI. Adding these regexes captures those lines as clause or article titles without affecting the existing patterns.",
+   "text_kept": 0.9907,
+   "verbatim_rate": 0.9728,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 125,
+    "in_sequence": 63,
+    "out_of_sequence": 59,
+    "score": -55
+   },
+   "definitions": {
+    "definitions": 131,
+    "in_run": 122,
+    "out_of_run": 9,
+    "suspect": 8,
+    "score": 97
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "definitions": {
+     "zone_from_headers": true
+    }
+   },
+   "reason": "Glossary sections in this policy are introduced only by a running header (e.g. “DEFINIZIONI”) and not by an explicit block heading. Enabling `zone_from_headers` allows the parser to open a glossary zone whenever the page header contains a glossary title, ensuring that all term/definition pairs are detected.",
+   "text_kept": 0.9907,
+   "verbatim_rate": 0.9728,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 125,
+    "in_sequence": 63,
+    "out_of_sequence": 59,
+    "score": -55
+   },
+   "definitions": {
+    "definitions": 131,
+    "in_run": 122,
+    "out_of_run": 9,
+    "suspect": 8,
+    "score": 97
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "margin_patterns": [
+     "^\\s*Global Investors\\s*$",
+     "^\\s*Allianz Periodical4Life\\s*$",
+     "^N\\.$",
+     "^\\s*\\d+\\.\\s+Fiduciaria.*$"
+    ],
+    "heading_patterns": [
+     {
+      "marker": "clause",
+      "regex": "^\\d+\\.\\s+[A-Z][^\\.]*",
+      "max_chars": 120
+     },
+     {
+      "marker": "article",
+      "regex": "^(?:QUALI|SINTESI|ALTRI|MEZZI|DATI)\\b"
+     }
+    ],
+    "definitions": {
+     "zone_from_headers": true
+    }
+   },
+   "reason": "Combines the three targeted fixes: removes remaining margin artefacts, expands heading detection for numbered and all‑caps titles, and opens glossary zones based on header text. This version should improve overall coverage without degrading any other quality metrics.",
+   "text_kept": 0.9907,
+   "verbatim_rate": 0.9743,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 125,
+    "in_sequence": 63,
+    "out_of_sequence": 59,
+    "score": -55
+   },
+   "definitions": {
+    "definitions": 131,
+    "in_run": 122,
+    "out_of_run": 9,
+    "suspect": 8,
+    "score": 97
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  }
+ ],
+ "answers": [
+  {
+   "content": "{\n  \"versions\": [\n    {\n      \"overrides_yaml\": \"# --- Version 1: Tighten margin removal\\nmargins:\\n  repeat_min_ratio: 0.15   # lower the threshold to catch more marginal repeats\\nmargin_patterns:\\n  - '^\\\\s*N\\\\.\\\\s*$'\\n  - '^\\\\s*#\\\\s*\\\\w+.*$'\\n  - '^\\\\s*ALLIANZ\\\\s+Periodical[^\\\\n]*$'\\n  - '^\\\\s*Global\\\\s+Investors.*$'\",\n      \"reason\": \"The margin band still contains lines such as \\\"N.\\\", \\\"# Fiduciaria\\\", \\\"Allianz Periodical4Life\\\" and \\\"Global Investors\\\" that are not headings. Adding these patterns and lowering the repeat‑ratio makes Docling drop them while keeping true headers intact.\"\n    },\n    {\n      \"overrides_yaml\": \"# --- Version 2: Capture question / numeric headings\\nheading_patterns:\\n  - {marker: section, regex: '^(?:QUALI|SINTESI|SRI|ALTRI|SESSO|MEZZI|DATI)\\\\b.*\\\\?$'}\\n  - {marker: clause, regex: '^\\\\\\\\d+\\\\.?\\\\s+\\\\\\\\S', max_chars: 120}\\nheading_style:\\n  size_ratio: 1.10   # lower threshold for smaller headings\\n\",\n      \"reason\": \"Many important titles such as \\\"Quali sono i costi?\\\" or the single‑level numeric lines (e.g., \\\"1. Allineamento degli investimenti…\\\") are not matched by the default patterns. The new regexes flag them as section or clause, and a slightly lower size_ratio allows smaller headings to be recognised.\"\n    },\n    {\n      \"overrides_yaml\": \"# --- Version 3: Improve glossary extraction\\ndefinitions:\\n  entry_patterns:\\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^:\\\\n]*?)$'   # term on its own line\\n  stacked_max_gap: 25\\n  pair_min_vertical_overlap: 0.4\\n\",\n      \"reason\": \"The glossary in this policy often places the term alone on a line followed by the definition below, which is not captured by the existing entry_patterns. Adding a pattern for a lone‑term line and relaxing the vertical overlap/spacing thresholds makes Docling pick up more terms while still respecting alphabetical order.\"\n    },\n    {\n      \"overrides_yaml\": \"# --- Version 4: Combined tweaks\\nmargins:\\n  repeat_min_ratio: 0.15\\nmargin_patterns:\\n  - '^\\\\s*N\\\\.\\\\s*$'\\n  - '^\\\\s*#\\\\s*\\\\w+.*$'\\n  - '^\\\\s*ALLIANZ\\\\s+Periodical[^\\\\n]*$'\\n  - '^\\\\s*Global\\\\s+Investors.*$\\nheading_patterns:\\n  - {marker: section, regex: '^(?:QUALI|SINTESI|SRI|ALTRI|SESSO|MEZZI|DATI)\\\\b.*\\\\?$'}\\n  - {marker: clause, regex: '^\\\\\\\\d+\\\\.?\\\\s+\\\\\\\\S', max_chars: 120}\\nheading_style:\\n  size_ratio: 1.10\\ndefinitions:\\n  entry_patterns:\\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^:\\\\n]*?)$'\\n  stacked_max_gap: 25\\n  pair_min_vertical_overlap: 0.4\\n\",\n      \"reason\": \"This version bundles all the previous adjustments: stricter margin removal, new heading patterns for question and numeric titles, relaxed heading size threshold, and enhanced glossary entry detection with looser spacing rules. It should give the best overall extraction without degrading any other aspect.\"\n    }\n  ]\n}",
+   "thinking": "We need to produce up to 4 different versions, each a fragment of YAML overriding settings. Each version should test a hypothesis about margins, titles, glossaries etc. Provide reason for each.\n\nWe must consider the document's issues:\n\n- Margins: there are margin lines still in text: some pages show \"Global Investors\" etc. We need to adjust margin_patterns or repeat_min_ratio maybe. The existing overrides set repeat_min_ratio 0.2 and added two patterns for margins. But still margin lines appear on pages 86,93 etc. Perhaps we need to add more margin patterns or lower repeat_min_ratio? Also the 'margin_residue' might be needed.\n\n- Titles: Recognised titles include article, section, clause. However many numbered lines not recognized: shape '#', 'QUALI', 'I', 'SINTESI', 'SRI', 'ALTRI', etc. These are likely headings but missing patterns. They may be considered as \"section\" or \"article\"? For example \"Quali sono i costi?\" appears multiple times; heading_patterns already includes article regex for 'Art.' but not for questions starting with QUALI. We might add a pattern for titles that are question sentences or uppercase words maybe. Or we could adjust heading_style size_ratio? But they appear as block lines with certain formatting (maybe bold?). The heading patterns only match specific markers: SEZIONE, CAPITOLO, PARTE, ART., etc. For \"Quali sono i costi?\" it's not matched. We can add a pattern for 'qual' or any uppercase question? But risk of false positives.\n\nBetter approach: use heading_style style_only_confidence 0.6; maybe they are bold but not recognized due to style? But we might set heading_style.size_ratio lower to capture them. Or enable \"heading_patterns\" with regex for lines that match a question pattern or start with uppercase words and end with ?. Example: '^(?:[A-Z][^?]*\\?)$' but maybe too broad.\n\nAlso we need to handle the shape '#': lines like \"1. Allineamento degli investimenti alla tassonomia\". These are numbered headings but not recognized because heading_patterns require number dot digits for clause pattern: '^(\\d+\\.\\d+(?:\\.\\d+)*)\\.?\\s+\\S'. That matches 1.2 etc. But not '1.' alone? Actually '1.' is just one digit then dot; the regex expects at least two numbers separated by dot. So we can adjust to include single-level numeric headings: '^(\\d+)\\.?[\\.\\-]\\s+\\S' maybe.\n\nAlso shape 'I': \"I principali effetti\" etc. That might be a heading but not recognized. We could add pattern for uppercase single letter with space? Not sure.\n\nSimpler: modify heading_patterns to include regex for lines that are all caps or start with question words and end with ?. Provide patterns for 'QUALI', 'SINTESI', 'SRI', 'ALTRI', 'SESSO', 'MEZZI', 'DATI' etc. But many of these might be subheadings within sections. Might risk false positives but acceptable.\n\n- Glossaries: definitions section seems to have glossary entries after \"Definizioni\" heading; but the doc has maybe a glossary with term on its own line? The meta notes that glossary has term on its own line.",
+   "seconds": 18.9,
+   "prompt_chars": 28448,
+   "discarded": [
+    {
+     "version": {
+      "overrides_yaml": "# --- Version 4: Combined tweaks\nmargins:\n  repeat_min_ratio: 0.15\nmargin_patterns:\n  - '^\\s*N\\.\\s*$'\n  - '^\\s*#\\s*\\w+.*$'\n  - '^\\s*ALLIANZ\\s+Periodical[^\\n]*$'\n  - '^\\s*Global\\s+Investors.*$\nheading_patterns:\n  - {marker: section, regex: '^(?:QUALI|SINTESI|SRI|ALTRI|SESSO|MEZZI|DATI)\\b.*\\?$'}\n  - {marker: clause, regex: '^\\\\d+\\.?\\s+\\\\S', max_chars: 120}\nheading_style:\n  size_ratio: 1.10\ndefinitions:\n  entry_patterns:\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^:\\n]*?)$'\n  stacked_max_gap: 25\n  pair_min_vertical_overlap: 0.4\n",
+      "reason": "This version bundles all the previous adjustments: stricter margin removal, new heading patterns for question and numeric titles, relaxed heading size threshold, and enhanced glossary entry detection with looser spacing rules. It should give the best overall extraction without degrading any other aspect."
+     },
+     "error": "not YAML: while parsing a block collection\n  in \"<unicode string>\", line 5, column 3:\n      - '^\\s*N\\.\\s*$'\n      ^\nexpected <block end>, but found '<scalar>'\n  in \"<unicode string>\", line 10, column "
+    }
+   ]
+  },
+  {
+   "content": "{\"versions\":[\n  {\n    \"overrides_yaml\":\"margin_patterns:\\n  - '^\\\\s*Global Investors\\\\s*$'\\n  - '^\\\\s*Allianz Periodical4Life\\\\s*$'\\n  - '^N\\\\.$'\\n  - '^\\\\s*\\\\d+\\\\.\\\\s+Fiduciaria.*$'\",\n    \"reason\":\"The document still contains residual margin lines such as “Global Investors”, the title page text, a lone ‘N.’ and numbered‑style margin items (e.g. “1. Fiduciaria”). Adding these patterns removes them from the parsed blocks while keeping the existing repeat rules unchanged.\"\n  },\n  {\n    \"overrides_yaml\":\"heading_patterns:\\n  - {marker: clause, regex: '^\\\\d+\\\\.\\\\s+[A-Z][^\\\\.]*', max_chars: 120}\\n  - {marker: article, regex: '^(?:QUALI|SINTESI|ALTRI|MEZZI|DATI)\\\\b'}\",\n    \"reason\":\"Several headings are not recognised because they use a single‑level number (e.g. “1. Allineamento…”) or start with an all‑caps word such as QUALI, SINTESI, ALTRI, MEZZI, DATI. Adding these regexes captures those lines as clause or article titles without affecting the existing patterns.\"\n  },\n  {\n    \"overrides_yaml\":\"definitions:\\n  zone_from_headers: true\",\n    \"reason\":\"Glossary sections in this policy are introduced only by a running header (e.g. “DEFINIZIONI”) and not by an explicit block heading. Enabling `zone_from_headers` allows the parser to open a glossary zone whenever the page header contains a glossary title, ensuring that all term/definition pairs are detected.\"\n  },\n  {\n    \"overrides_yaml\":\"margin_patterns:\\n  - '^\\\\s*Global Investors\\\\s*$'\\n  - '^\\\\s*Allianz Periodical4Life\\\\s*$'\\n  - '^N\\\\.$'\\n  - '^\\\\s*\\\\d+\\\\.\\\\s+Fiduciaria.*$'\\nheading_patterns:\\n  - {marker: clause, regex: '^\\\\d+\\\\.\\\\s+[A-Z][^\\\\.]*', max_chars: 120}\\n  - {marker: article, regex: '^(?:QUALI|SINTESI|ALTRI|MEZZI|DATI)\\\\b'}\\ndefinitions:\\n  zone_from_headers: true\",\n    \"reason\":\"Combines the three targeted fixes: removes remaining margin artefacts, expands heading detection for numbered and all‑caps titles, and opens glossary zones based on header text. This version should improve overall coverage without degrading any other quality metrics.\"\n  }\n]}",
+   "thinking": "We need to produce up to 4 different overrides fragments. Each version tests a hypothesis: e.g., margin settings to remove stray lines; heading patterns for missing titles (# shape etc). Glossary improvements: maybe set zone_from_headers true or adjust entry_patterns.\n\nAlso we can tweak heading_style size_ratio, max_chars? But the issue is that many headings not recognized because they are shape '#', 'QUALI', etc. They have uppercase and digits. The heading_patterns regex may be missing patterns for these shapes. For example, lines with \"1.\" or \"2.\" preceding text but no article/section marker; they might be considered as numbered titles but not matched by heading_patterns. We could add a pattern: e.g., number dot plus space. But the heading_patterns already has clause regex: '^(\\d+\\.\\d+(?:\\.\\d+)*)\\.?\\s+\\S', which matches numbers like 1.2 etc. But lines with just '1.' maybe not matched? The shape '#': digits replaced by '#'; but actual text might be \"1.\" or \"1\" followed by space then title. Not matched because clause regex expects at least two levels, e.g., 1.1? Actually '^(\\d+\\.\\d+(?:\\.\\d+)*)\\.?\\s+\\S' requires a dot after first number and second number: e.g., '1.2', but not '1.'. So we need to add pattern for single-level numbered titles.\n\nAlso shape 'QUALI': lines that start with \"QUALI\" maybe uppercase words; heading_patterns doesn't include them. We could add a pattern for lines starting with all caps word of length >3? But risk capturing normal text. Maybe add a pattern: '^([A-Z][A-Z]+)\\b' but limited to certain known patterns like 'QUALI', 'SINTESI', etc. Could create custom heading_patterns entries for those specific words.\n\nAlso shapes 'ALTRI RECAPITI', etc. These are headings in the form section_header lines, but they appear as [section_header] already recognized? Wait they show \"p86 [section_header] ALTRI RECAPITI (per le comunicazioni da parte della Società)\". So those are recognized.\n\nBut missing ones: shape 'QUALI', etc. They appear as page_header? Actually p3 [page_header] QUALI SONO I RISCHI E QUAL È IL POTENZIALE RENDIMENTO? That is a page header, not heading. But there might be other occurrences of \"QUALI\" as a heading inside the document, but not recognized.\n\nAlso shape '#': lines like '1. Allineamento degli investimenti alla tassonomia' appear on pages 28 and 38. They are likely part of section headings or subheadings. They should be recognized as headings maybe clause? But not matched because numbering scheme is different: just one number then space. So we add heading pattern for single-level numbers.\n\nAlso shape 'I': lines like \"I principali effetti\" appear on pages 22 and 32; they might be headings too. Add pattern for uppercase letter followed by space.\n\nAlso shape 'SINTESI', 'SRI', 'ALTRI', etc. Might need patterns.\n\nBut we could also rely on heading_style: size_ratio, max_chars, style_only_confidence. But these lines may not have larger font; but they might be same as normal text? They are headings though.\n\nSo propose a v",
+   "seconds": 18.5,
+   "prompt_chars": 28448,
+   "discarded": []
+  }
+ ]
+}

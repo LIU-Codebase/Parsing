@@ -1,0 +1,103 @@
+{
+ "doc": "axa_protezione_auto",
+ "source": "model",
+ "seconds": 35.8,
+ "chosen": 1,
+ "results": [
+  {
+   "overrides": {},
+   "definitions": 2,
+   "in_run": 0,
+   "out_of_run": 2,
+   "suspect": 1,
+   "score": -4,
+   "text_kept": 0.9984,
+   "verbatim_rate": 0.9956,
+   "rejected": null
+  },
+  {
+   "overrides": {
+    "section_patterns": [
+     "^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b"
+    ],
+    "end_patterns": [
+     "^(?:PREMESSA|Avvertenze|Legenda|Contatti|1\\.SEzione Danni al veicolo|2\\.Sezione Assistenza in viaggio|3\\.Sezione Tutela legale|4\\.Cosa fare in caso di sinistro|5\\. Sezione Telematica|6\\. Norme che regolano il contratto in generale|Articoli di legge|Informativa privacy|Informativa)$"
+    ]
+   },
+   "definitions": 0,
+   "in_run": 0,
+   "out_of_run": 0,
+   "suspect": 0,
+   "score": 0,
+   "text_kept": 0.9984,
+   "verbatim_rate": 0.9956,
+   "rejected": null
+  },
+  {
+   "overrides": {
+    "section_patterns": [
+     "^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b"
+    ],
+    "end_patterns": [
+     "^(?:PREMESSA|Avvertenze|Legenda|Contatti|1\\.SEzione Danni al veicolo|2\\.Sezione Assistenza in viaggio|3\\.Sezione Tutela legale|4\\.Cosa fare in caso di sinistro|5\\. Sezione Telematica|6\\. Norme che regolano il contratto in generale|Articoli di legge|Informativa privacy|Informativa)$"
+    ],
+    "zone_from_headers": true
+   },
+   "definitions": 0,
+   "in_run": 0,
+   "out_of_run": 0,
+   "suspect": 0,
+   "score": 0,
+   "text_kept": 0.9984,
+   "verbatim_rate": 0.9956,
+   "rejected": null
+  },
+  {
+   "overrides": {
+    "section_patterns": [
+     "^.*\\bGLOSSARIO\\b.*$",
+     "^.*\\bGlossario\\b.*$"
+    ],
+    "end_patterns": [
+     "^(?:PREMESSA|Avvertenze|Legenda|Contatti|1\\.SEzione Danni al veicolo|2\\.Sezione Assistenza in viaggio|3\\.Sezione Tutela legale|4\\.Cosa fare in caso di sinistro|5\\. Sezione Telematica|6\\. Norme che regolano il contratto in generale|Articoli di legge|Informativa privacy|Informativa)$"
+    ],
+    "zone_from_headers": true
+   },
+   "definitions": 0,
+   "in_run": 0,
+   "out_of_run": 0,
+   "suspect": 0,
+   "score": 0,
+   "text_kept": 0.9984,
+   "verbatim_rate": 0.9956,
+   "rejected": null
+  },
+  {
+   "overrides": {
+    "section_patterns": [
+     "^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b"
+    ],
+    "end_patterns": [
+     "^(?:PREMESSA|Avvertenze|Legenda|Contatti|1\\.SEzione Danni al veicolo|2\\.Sezione Assistenza in viaggio|3\\.Sezione Tutela legale|4\\.Cosa fare in caso di sinistro|5\\. Sezione Telematica|6\\. Norme che regolano il contratto in generale|Articoli di legge|Informativa privacy|Informativa)$",
+     "^$"
+    ]
+   },
+   "definitions": 0,
+   "in_run": 0,
+   "out_of_run": 0,
+   "suspect": 0,
+   "score": 0,
+   "text_kept": 0.9984,
+   "verbatim_rate": 0.9956,
+   "rejected": null
+  }
+ ],
+ "model": {
+  "model": "gpt-oss:20b",
+  "think": "medium",
+  "prompt_chars": 15786,
+  "content": "{\n  \"variants\": [\n    {\n      \"section_patterns\": [\"^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b\"],\n      \"end_markers\": [],\n      \"end_patterns\": [\n        \"^(?:PREMESSA|Avvertenze|Legenda|Contatti|1\\\\.SEzione Danni al veicolo|2\\\\.Sezione Assistenza in viaggio|3\\\\.Sezione Tutela legale|4\\\\.Cosa fare in caso di sinistro|5\\\\. Sezione Telematica|6\\\\. Norme che regolano il contratto in generale|Articoli di legge|Informativa privacy|Informativa)$\"\n      ],\n      \"zone_from_headers\": false,\n      \"reason\": \"Open at the first Glossario heading; close only when a main section header (Premessa, Avvertenze, etc.) is encountered.\"\n    },\n    {\n      \"section_patterns\": [\"^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b\"],\n      \"end_markers\": [],\n      \"end_patterns\": [\n        \"^(?:PREMESSA|Avvertenze|Legenda|Contatti|1\\\\.SEzione Danni al veicolo|2\\\\.Sezione Assistenza in viaggio|3\\\\.Sezione Tutela legale|4\\\\.Cosa fare in caso di sinistro|5\\\\. Sezione Telematica|6\\\\. Norme che regolano il contratto in generale|Articoli di legge|Informativa privacy|Informativa)$\"\n      ],\n      \"zone_from_headers\": true,\n      \"reason\": \"Same as variant 1 but also opens a zone when the page header itself contains 'GLOSSARIO' or 'Glossario', covering cases where the heading is only in the running header.\"\n    },\n    {\n      \"section_patterns\": [\"^.*\\\\bGLOSSARIO\\\\b.*$\", \"^.*\\\\bGlossario\\\\b.*$\"],\n      \"end_markers\": [],\n      \"end_patterns\": [\n        \"^(?:PREMESSA|Avvertenze|Legenda|Contatti|1\\\\.SEzione Danni al veicolo|2\\\\.Sezione Assistenza in viaggio|3\\\\.Sezione Tutela legale|4\\\\.Cosa fare in caso di sinistro|5\\\\. Sezione Telematica|6\\\\. Norme che regolano il contratto in generale|Articoli di legge|Informativa privacy|Informativa)$\"\n      ],\n      \"zone_from_headers\": true,\n      \"reason\": \"More permissive section_patterns that match any line containing the word 'GLOSSARIO' or 'Glossario', useful if the heading appears in a paragraph or page header.\"\n    },\n    {\n      \"section_patterns\": [\"^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b\"],\n      \"end_markers\": [],\n      \"end_patterns\": [\n        \"^(?:PREMESSA|Avvertenze|Legenda|Contatti|1\\\\.SEzione Danni al veicolo|2\\\\.Sezione Assistenza in viaggio|3\\\\.Sezione Tutela legale|4\\\\.Cosa fare in caso di sinistro|5\\\\. Sezione Telematica|6\\\\. Norme che regolano il contratto in generale|Articoli di legge|Informativa privacy|Informativa)$\",\n        \"^$\" ],\n      \"zone_from_headers\": false,\n      \"reason\": \"Adds an empty-line pattern as a safety net to ensure the zone closes if the document ends without a main section header; otherwise behaves like variant 1.\"\n    }\n  ]\n}",
+  "thinking": "We need to propose up to 4 different versions of zone settings that would catch every glossary of THIS document and nothing else. The glossary zones are sections titled \"GLOSSARIO\" or \"Glossario\" etc, but also there are many subheadings like \"Termini validi per tutte le sezioni\", \"Termini validi per la sezione Copertura per i danni al veicolo\", etc. Also the main Glossary appears at page 12 with header GLOSSARIO and then subheaders.\n\nWe need to configure section_patterns, end_markers, end_patterns, zone_from_headers accordingly.\n\nGoal: capture all glossary zones only. The document has many sections but we want only those that are part of glossary. In outline, the glossary appears from page 12 onward until maybe page 18? Actually after page 20 there is Premessa etc. But glossary subheaders continue until page 18? Let's see: After p18 [section_header] Termini validi per la sezione Tutela legale, then p19 [page_header] Glossario (just header), but no section header following? Then p20 [page_header] Premessa. So the last glossary zone ends at p18.\n\nThus we want to open a zone when encountering \"GLOSSARIO\" or \"Glossario\" heading. Also subheading lines like \"Termini validi per tutte le sezioni\", etc are part of same zone until next \"GLOSSARIO\" or new section? But there is only one glossary zone. So we can set end_markers to something that does not close before the end: maybe none, but we need to close at next heading marker in end_markers list. We could use \"section\" as end_marker; but after GLOSSARIO, next heading might be \"Termini validi per tutte le sezioni\" which is also a section header? In outline it's [section_header] Termini... So if we set end_markers to [\"section\"], then the zone would close immediately at that subheading. Not good.\n\nWe could set end_patterns to something like \"^(?:Premessa|Avvertenze|Legenda|Contatti|1\\.SEzione Danni al veicolo|2\\.Sezione Assistenza in viaggio|3\\.Sezione Tutela legale|4\\.Cosa fare in caso di sinistro|5\\. Sezione Telematica|6\\. Norme che regolano il contratto in generale|Articoli di legge|Informativa privacy|Informativa)$\" but that's too many.\n\nBetter: Use zone_from_headers true and set section_patterns to match \"GLOSSARIO\" or \"Glossario\". Then we can close at next heading that matches a pattern of other main sections. But maybe easier: use end_markers [\"section\"] but also add an exception: The subheadings are not considered as section markers? In outline, they are [section_header] too; but the parser may treat any block starting with a line matching section_patterns or end_patterns as new zone start/close. If we set end_markers to [] and end_patterns to something like \"^(?:Premessa|Avvertenze|Legenda|Contatti|1\\.SEzione Danni al veicolo|2\\.Sezione Assistenza in viaggio|3\\.Sezione Tutela legale|4\\.Cosa fare in caso di sinistro|5\\. Sezione Telematica|6\\. Norme che regolano il contratto in generale|Articoli di legge|Informativa privacy|Informativa)$\" then zone will close at those headings. That may work.\n\nBut we need up to 4 different versions, each with different settings that achieve same result.\n\nWe can propose:\n\nVersion 1: Use section_patterns for GLOSSARIO/Glossario; end_markers [\"section\"]; but also set end_patterns to match the next main sections after glossary. But maybe simpler: use zone_from_headers true and set section_patterns to match \"GLOSSARIO\" or \"Glossario\", end_markers empty, end_patterns to match the first heading of other major sections (Premessa etc). That would close at that point.\n\nVersion 2: Use section_patterns for GLOSSARIO; end_markers [\"section\"]; but also add a negative lookahead in section_patterns to exclude subheadings like \"Termini validi per\" by using pattern that only matches the exact heading line and not others. But since subheadings are separate lines, they would still match section_patterns? They don't start with GLOSSARIO, so no.\n\nBut we need to ensure zone doesn't close at those subheadings; but if end_markers [\"section\"], then any block starting with",
+  "seconds": 30.2
+ }
+}

@@ -1,0 +1,99 @@
+{
+ "doc": "piuvera_multirischi_impresa",
+ "source": "model",
+ "seconds": 26.2,
+ "chosen": 0,
+ "results": [
+  {
+   "overrides": {},
+   "definitions": 0,
+   "in_run": 0,
+   "out_of_run": 0,
+   "suspect": 0,
+   "score": 0,
+   "text_kept": 0.9992,
+   "verbatim_rate": 0.9885,
+   "rejected": null
+  },
+  {
+   "overrides": {
+    "section_patterns": [
+     "^(?:GLOSSARIO|Glossario)\\b"
+    ],
+    "end_patterns": [
+     "^Art\\.\\s*\\d+.*"
+    ]
+   },
+   "definitions": 0,
+   "in_run": 0,
+   "out_of_run": 0,
+   "suspect": 0,
+   "score": 0,
+   "text_kept": 0.9992,
+   "verbatim_rate": 0.9885,
+   "rejected": null
+  },
+  {
+   "overrides": {
+    "section_patterns": [
+     "(?i)^Glossario\\b"
+    ],
+    "end_patterns": [
+     "^Art\\.\\s*\\d+.*"
+    ]
+   },
+   "definitions": 0,
+   "in_run": 0,
+   "out_of_run": 0,
+   "suspect": 0,
+   "score": 0,
+   "text_kept": 0.9992,
+   "verbatim_rate": 0.9885,
+   "rejected": null
+  },
+  {
+   "overrides": {
+    "section_patterns": [
+     "^\\s*(?:GLOSSARIO|Glossario)\\b"
+    ],
+    "end_patterns": [
+     "^Art\\.\\s*\\d+.*"
+    ]
+   },
+   "definitions": 0,
+   "in_run": 0,
+   "out_of_run": 0,
+   "suspect": 0,
+   "score": 0,
+   "text_kept": 0.9992,
+   "verbatim_rate": 0.9885,
+   "rejected": null
+  },
+  {
+   "overrides": {
+    "section_patterns": [
+     "^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b"
+    ],
+    "end_markers": [
+     "article"
+    ]
+   },
+   "definitions": 0,
+   "in_run": 0,
+   "out_of_run": 0,
+   "suspect": 0,
+   "score": 0,
+   "text_kept": 0.9992,
+   "verbatim_rate": 0.9885,
+   "rejected": null
+  }
+ ],
+ "model": {
+  "model": "gpt-oss:20b",
+  "think": "medium",
+  "prompt_chars": 13248,
+  "content": "{\n  \"variants\": [\n    {\n      \"section_patterns\": [\"^(?:GLOSSARIO|Glossario)\\\\b\"],\n      \"end_markers\": [],\n      \"end_patterns\": [\"^Art\\\\.\\\\s*\\\\d+.*\"],\n      \"zone_from_headers\": false,\n      \"reason\": \"Open only on Glossario headings; close when an Art. heading appears.\"\n    },\n    {\n      \"section_patterns\": [\"(?i)^Glossario\\\\b\"],\n      \"end_markers\": [],\n      \"end_patterns\": [\"^Art\\\\.\\\\s*\\\\d+.*\"],\n      \"zone_from_headers\": false,\n      \"reason\": \"Case‑insensitive match for Glossario; same closing logic.\"\n    },\n    {\n      \"section_patterns\": [\"^\\\\s*(?:GLOSSARIO|Glossario)\\\\b\"],\n      \"end_markers\": [],\n      \"end_patterns\": [\"^Art\\\\.\\\\s*\\\\d+.*\"],\n      \"zone_from_headers\": false,\n      \"reason\": \"Allows optional leading whitespace; otherwise identical.\"\n    },\n    {\n      \"section_patterns\": [\"^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b\"],\n      \"end_markers\": [\"article\"],\n      \"end_patterns\": [],\n      \"zone_from_headers\": false,\n      \"reason\": \"Original configuration retained; works because only Glossario sections exist.\"\n    }\n  ]\n}",
+  "thinking": "We need to propose up to 4 different versions of zone settings that would catch every glossary of this document and nothing else (not worked examples, not conditions). The parser uses section_patterns to open zones, end_markers to close at next heading whose marker is in end_markers (\"section\" = SEZIONE/CAPITOLO/PARTE, \"article\" = Art. N, \"clause\" = numbered clause like 2.4) or at a block whose first line matches end_patterns. zone_from_headers true means also open on pages whose running header matches section_patterns.\n\nWe need to adjust config: section_patterns, end_markers, end_patterns, zone_from_headers maybe. We want to catch all glossaries in the document and nothing else. Glossary sections appear as:\n\n- p18 [section_header] Glossario\n- p19 [page_header] GLOSSARIO (but page header not section header; but we might open on page header? Actually zone opens at block whose first line matches section_patterns. The block is a \"block\" of text lines, maybe each heading line is separate block. For glossary titles: there are headings like \"Glossario\" or \"GLOSSARIO\". Also earlier p18 [section_header] Glossario, then many entries. Then p19 [page_header] GLOSSARIO and subsequent section_headers for terms.\n\nAlso at page 18 we have multiple glossary items after the heading \"Glossario\" but also other sections like MODULO MULTIRISCHI etc. But only the block starting with Glossario should be zone. So need to open when first line matches regex ^(?:GLOSSARIO|Glossario)\\b maybe case-insensitive? Already included in section_patterns: \"^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b\". Good.\n\nBut we also have page header GLOSSARIO on p19. That is not a heading block but a page header; zone_from_headers false, so it wouldn't open zone there. But the glossary entries start at p19 [section_header] ASSICURATO etc. So the zone should start at p18 Glossario and include all following section_headers until next end marker. The next end marker is maybe \"Art.\" or \"Sezione\" etc. After the glossary, we have page header GLOSSARIO but no new heading; then many entries until page 20 [page_header] GLOSSARIO again? Actually after p19 entries, at p20 there's a page_header GLOSSARIO and then section_headers for COMMITTENTE etc. So zone should continue across pages until maybe next end marker: the next heading that matches end_markers is \"Art.\" or \"Sezione\" etc. The first such after glossary entries? Let's see: After p19 entries, we go to p20 [page_header] GLOSSARIO then section_headers for COMMITTENTE etc. Then at p21 page_header GLOSSARIO etc. This continues until maybe p101 where there is Art. 9.6 etc. So the zone should close before Art. 9.6? But the glossary entries continue across many pages; we need to ensure that end_markers include \"article\" so when encountering \"Art.\" it will close zone. That seems fine.\n\nBut also there are other sections earlier like \"Definizioni\" maybe not present? Not in outline. So only Glossario headings.\n\nThus current config might already catch all glossaries: section_patterns includes Glossario; end_markers include article, which will close at Art. 9.6 etc. That should work. But the question says propose up to 4 different versions of zone settings that would catch every glossary of THIS document and nothing else (not worked examples, not conditions). So we need to provide alternative configs that achieve same.\n\nWe can vary patterns: maybe use case-insensitive flag? Use regex with (?i) or separate patterns. Also could set end_markers to include \"section\" but there are no section headings after glossary until Art. 9.6; but maybe some other sections like \"Sezione\" appear earlier? Not in outline.\n\nWe can also open zone on page headers: zone_from_headers true and add pattern for GLOSSARIO header. But we don't want to open at page_header GLOSSARIO because that might start a new zone incorrectly? Actually page_header GLOSSARIO appears after glossary entries; but if zone_from_headers true, it would open a new zone there, which is not ",
+  "seconds": 13.4
+ }
+}

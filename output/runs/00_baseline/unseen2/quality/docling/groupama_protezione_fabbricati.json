@@ -1,0 +1,273 @@
+{
+ "doc_id": "groupama_protezione_fabbricati",
+ "parser": "docling",
+ "mode": "rules",
+ "carrier": null,
+ "metrics": {
+  "schema_valid": 1.0,
+  "text_kept": 0.9982,
+  "verbatim_rate": 0.9713,
+  "ocr_only_share": 0.0015,
+  "clause_sequence_ok": null,
+  "headings_uncertain_share": 0.018,
+  "definitions_suspect_share": 0.0612,
+  "margin_residue_share": 0.0,
+  "table_empty_cell_share": 0.2028,
+  "sec_per_page": 0.013
+ },
+ "status": {
+  "schema_valid": "ok",
+  "text_kept": "ok",
+  "verbatim_rate": "warn",
+  "clause_sequence_ok": "n/a",
+  "headings_uncertain_share": "ok",
+  "definitions_suspect_share": "warn",
+  "margin_residue_share": "ok",
+  "table_empty_cell_share": "ok"
+ },
+ "details": {
+  "schema_valid": {},
+  "text_kept": {
+   "pages_below_threshold": []
+  },
+  "verbatim_rate": {
+   "not_found": [
+    {
+     "id": "b23",
+     "pages": [
+      3
+     ],
+     "text": "Che cosa è assicurato? ü SETTORE INCENDIO",
+     "part": "Che cosa è assicurato? ü SETTORE INCENDIO"
+    },
+    {
+     "id": "b194",
+     "pages": [
+      10
+     ],
+     "text": "PREMESSA PREMESSA 4",
+     "part": "PREMESSA PREMESSA 4"
+    },
+    {
+     "id": "b195",
+     "pages": [
+      10
+     ],
+     "text": "GLOSSARIO GLOSSARIO 5",
+     "part": "GLOSSARIO GLOSSARIO 5"
+    },
+    {
+     "id": "b227",
+     "pages": [
+      10
+     ],
+     "text": "Art. 27 Onorari e spese del perito 19 19",
+     "part": "Art. 27 Onorari e spese del perito 19 19"
+    },
+    {
+     "id": "b228",
+     "pages": [
+      10
+     ],
+     "text": "LIMITI DI COPERTURA - ESTENSIONE TERRITORIALE TABELLA DI RIEPILOGO DI SCOPERTI, ",
+     "part": "LIMITI DI COPERTURA - ESTENSIONE TERRITORIALE TABELLA DI RIEPILOGO DI SCOPERTI, FRANCHIGIE E LIMITI LIMITI DI COPERTURA - ESTENSIONE TERRITORIALE TABELLA DI RIEPILOGO DI SCOPERTI, FRANCHIGIE E LIMITI 20"
+    },
+    {
+     "id": "b229",
+     "pages": [
+      10
+     ],
+     "text": "SETTORE B - RESPONSABILITÀ CIVILE COSA DI INDENNIZZO - SETTORE COPRE LA GARANZIA",
+     "part": "SETTORE B - RESPONSABILITÀ CIVILE COSA DI INDENNIZZO - SETTORE COPRE LA GARANZIA"
+    },
+    {
+     "id": "b233",
+     "pages": [
+      10
+     ],
+     "text": "CON QUALI GARANZIE POSSO PERSONALIZZARE LA MIA COPERTURA CON QUALI GARANZIE POSS",
+     "part": "CON QUALI GARANZIE POSSO PERSONALIZZARE LA MIA COPERTURA CON QUALI GARANZIE POSSO PERSONALIZZARE LA MIA COPERTURA"
+    },
+    {
+     "id": "b240",
+     "pages": [
+      11
+     ],
+     "text": "LIMITI DI COPERTURA - ESTENSIONE TERRITORIALE LIMITI DI COPERTURA - ESTENSIONE T",
+     "part": "LIMITI DI COPERTURA - ESTENSIONE TERRITORIALE LIMITI DI COPERTURA - ESTENSIONE TERRITORIALE LIMITI DI COPERTURA - ESTENSIONE TERRITORIALE 25"
+    },
+    {
+     "id": "b241",
+     "pages": [
+      11
+     ],
+     "text": "TABELLA DI RIEPILOGO DI SCOPERTI, FRANCHIGIE E LIMITI DI INDENNIZZO - SETTORE B ",
+     "part": "TABELLA DI RIEPILOGO DI SCOPERTI, FRANCHIGIE E LIMITI DI INDENNIZZO - SETTORE B TABELLA DI RIEPILOGO DI SCOPERTI, FRANCHIGIE E LIMITI DI INDENNIZZO - SETTORE B TABELLA DI RIEPILOGO DI SCOPERTI, FRANCHIGIE E LIMITI DI INDENNIZZO - SETTORE B 25"
+    },
+    {
+     "id": "b242",
+     "pages": [
+      11
+     ],
+     "text": "SETTORE C - DANNI DA ACQUA CONDOTTA SETTORE C - DANNI DA ACQUA CONDOTTA SETTORE ",
+     "part": "SETTORE C - DANNI DA ACQUA CONDOTTA SETTORE C - DANNI DA ACQUA CONDOTTA SETTORE C - DANNI DA ACQUA CONDOTTA"
+    },
+    {
+     "id": "b243",
+     "pages": [
+      11
+     ],
+     "text": "COSA È ASSICURATO E CONTRO QUALI DANNI COSA È ASSICURATO E CONTRO QUALI DANNI CO",
+     "part": "COSA È ASSICURATO E CONTRO QUALI DANNI COSA È ASSICURATO E CONTRO QUALI DANNI COSA È ASSICURATO E CONTRO QUALI DANNI"
+    },
+    {
+     "id": "b246",
+     "pages": [
+      11
+     ],
+     "text": "CON QUALI GARANZIE POSSO PERSONALIZZARE LA MIA COPERTURA CON QUALI GARANZIE POSS",
+     "part": "CON QUALI GARANZIE POSSO PERSONALIZZARE LA MIA COPERTURA CON QUALI GARANZIE POSSO PERSONALIZZARE LA MIA COPERTURA CON QUALI GARANZIE POSSO PERSONALIZZARE LA MIA COPERTURA"
+    },
+    {
+     "id": "b247",
+     "pages": [
+      11
+     ],
+     "text": "GARANZIE FACOLTATIVE GARANZIE FACOLTATIVE GARANZIE FACOLTATIVE",
+     "part": "GARANZIE FACOLTATIVE GARANZIE FACOLTATIVE GARANZIE FACOLTATIVE"
+    },
+    {
+     "id": "b251",
+     "pages": [
+      11
+     ],
+     "text": "LIMITI DI COPERTURA - ESTENSIONE TERRITORIALE LIMITI DI COPERTURA - ESTENSIONE T",
+     "part": "LIMITI DI COPERTURA - ESTENSIONE TERRITORIALE LIMITI DI COPERTURA - ESTENSIONE TERRITORIALE LIMITI DI COPERTURA - ESTENSIONE TERRITORIALE 28"
+    },
+    {
+     "id": "b252",
+     "pages": [
+      11
+     ],
+     "text": "TABELLA DI RIEPILOGO DI SCOPERTI, FRANCHIGIE E LIMITI DI INDENNIZZO - SETTORE C ",
+     "part": "TABELLA DI RIEPILOGO DI SCOPERTI, FRANCHIGIE E LIMITI DI INDENNIZZO - SETTORE C TABELLA DI RIEPILOGO DI SCOPERTI, FRANCHIGIE E LIMITI DI INDENNIZZO - SETTORE C TABELLA DI RIEPILOGO DI SCOPERTI, FRANCHIGIE E LIMITI DI INDENNIZZO - SETTORE C 29"
+    },
+    {
+     "id": "b253",
+     "pages": [
+      11
+     ],
+     "text": "SETTORE D - ROTTURA LASTRE SETTORE D - ROTTURA LASTRE SETTORE D - ROTTURA LASTRE",
+     "part": "SETTORE D - ROTTURA LASTRE SETTORE D - ROTTURA LASTRE SETTORE D - ROTTURA LASTRE"
+    },
+    {
+     "id": "b254",
+     "pages": [
+      11
+     ],
+     "text": "COSA È ASSICURATO E CONTRO QUALI DANNI COSA È ASSICURATO E CONTRO QUALI DANNI CO",
+     "part": "COSA È ASSICURATO E CONTRO QUALI DANNI COSA È ASSICURATO E CONTRO QUALI DANNI COSA È ASSICURATO E CONTRO QUALI DANNI"
+    },
+    {
+     "id": "b257",
+     "pages": [
+      11
+     ],
+     "text": "LIMITI DI COPERTURA - ESTENSIONE TERRITORIALE LIMITI DI COPERTURA - ESTENSIONE T",
+     "part": "LIMITI DI COPERTURA - ESTENSIONE TERRITORIALE LIMITI DI COPERTURA - ESTENSIONE TERRITORIALE LIMITI DI COPERTURA - ESTENSIONE TERRITORIALE 30"
+    },
+    {
+     "id": "b258",
+     "pages": [
+      11
+     ],
+     "text": "TABELLA DI RIEPILOGO DI SCOPERTI, FRANCHIGIE E LIMITI DI INDENNIZZO - SETTORE D ",
+     "part": "TABELLA DI RIEPILOGO DI SCOPERTI, FRANCHIGIE E LIMITI DI INDENNIZZO - SETTORE D TABELLA DI RIEPILOGO DI SCOPERTI, FRANCHIGIE E LIMITI DI INDENNIZZO - SETTORE D TABELLA DI RIEPILOGO DI SCOPERTI, FRANCHIGIE E LIMITI DI INDENNIZZO - SETTORE D 30"
+    },
+    {
+     "id": "b259",
+     "pages": [
+      11
+     ],
+     "text": "COSA FARE IN CASO DI SINISTRO COSA FARE IN CASO DI SINISTRO COSA FARE IN CASO DI",
+     "part": "COSA FARE IN CASO DI SINISTRO COSA FARE IN CASO DI SINISTRO COSA FARE IN CASO DI SINISTRO"
+    }
+   ],
+   "n_not_found": 38,
+   "ocr_only": [
+    {
+     "id": "b184",
+     "pages": [
+      8,
+      9
+     ],
+     "text": "pagina non utilizzabile CASA"
+    },
+    {
+     "id": "b1310",
+     "pages": [
+      59
+     ],
+     "text": "ROMA 1"
+    }
+   ],
+   "n_ocr_only": 2,
+   "ocr_only_share": 0.0015
+  },
+  "clause_sequence_ok": {
+   "n_clauses": 0,
+   "out_of_sequence": [],
+   "n_out_of_sequence": 0,
+   "document_gaps": [],
+   "n_document_gaps": 0
+  },
+  "headings_uncertain_share": {
+   "n_headings": 333,
+   "n_style_only": 6
+  },
+  "definitions_suspect_share": {
+   "n_definitions": 49,
+   "n_suspect": 3,
+   "suspect": [
+    {
+     "id": "b331",
+     "page": 15,
+     "term": "Groupama Protezione",
+     "why": "repeated term"
+    },
+    {
+     "id": "b345",
+     "page": 16,
+     "term": "Groupama Protezione",
+     "why": "repeated term"
+    },
+    {
+     "id": "b376",
+     "page": 18,
+     "term": "Groupama Protezione",
+     "why": "repeated term"
+    }
+   ],
+   "definitions_per_page": {
+    "14": 12,
+    "15": 9,
+    "16": 16,
+    "17": 11,
+    "18": 1
+   }
+  },
+  "margin_residue_share": {
+   "n_margin_kept": 19,
+   "n_repeated": 0,
+   "repeated_patterns": []
+  },
+  "table_empty_cell_share": {
+   "n_tables": 14,
+   "mostly_empty_tables": []
+  }
+ },
+ "warnings": [
+  "verbatim_rate",
+  "definitions_suspect_share"
+ ]
+}

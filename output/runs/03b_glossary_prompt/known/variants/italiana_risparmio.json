@@ -1,0 +1,87 @@
+{
+ "doc": "italiana_risparmio",
+ "seconds": 33.9,
+ "chosen": 0,
+ "results": [
+  {
+   "overrides": {},
+   "definitions": 113,
+   "in_run": 109,
+   "out_of_run": 4,
+   "suspect": 0,
+   "score": 105,
+   "text_kept": 0.9994,
+   "verbatim_rate": 1.0,
+   "rejected": null
+  },
+  {
+   "overrides": {
+    "zone_from_headers": true
+   },
+   "definitions": 113,
+   "in_run": 109,
+   "out_of_run": 4,
+   "suspect": 0,
+   "score": 105,
+   "text_kept": 0.9994,
+   "verbatim_rate": 1.0,
+   "rejected": null
+  },
+  {
+   "overrides": {
+    "end_patterns": [
+     "^DOCUMENTO CONTENENTE LE INFORMAZIONI CHIAVE$"
+    ],
+    "zone_from_headers": true
+   },
+   "definitions": 113,
+   "in_run": 109,
+   "out_of_run": 4,
+   "suspect": 0,
+   "score": 105,
+   "text_kept": 0.9994,
+   "verbatim_rate": 1.0,
+   "rejected": null
+  },
+  {
+   "overrides": {
+    "end_patterns": [
+     "^(?:Glossario|DEFINIZIONI)$"
+    ],
+    "zone_from_headers": true
+   },
+   "definitions": 113,
+   "in_run": 109,
+   "out_of_run": 4,
+   "suspect": 0,
+   "score": 105,
+   "text_kept": 0.9994,
+   "verbatim_rate": 1.0,
+   "rejected": null
+  },
+  {
+   "overrides": {
+    "section_patterns": [
+     "^(?:Glossario)\\b"
+    ],
+    "zone_from_headers": true
+   },
+   "definitions": 113,
+   "in_run": 109,
+   "out_of_run": 4,
+   "suspect": 0,
+   "score": 105,
+   "text_kept": 0.9994,
+   "verbatim_rate": 1.0,
+   "rejected": null
+  }
+ ],
+ "model": {
+  "model": "gpt-oss:20b",
+  "think": "medium",
+  "prompt_chars": 16764,
+  "content": "{\n  \"variants\": [\n    {\n      \"section_patterns\": [],\n      \"end_markers\": [],\n      \"end_patterns\": [],\n      \"zone_from_headers\": true,\n      \"reason\": \"Opens zones on any page header that starts with \\\"DEFINIZIONI\\\", \\\"Definizioni\\\", \\\"GLOSSARIO\\\" or \\\"Glossario\\\".  Keeps the original end markers.\"\n    },\n    {\n      \"section_patterns\": [],\n      \"end_markers\": [],\n      \"end_patterns\": [\"^DOCUMENTO CONTENENTE LE INFORMAZIONI CHIAVE$\"],\n      \"zone_from_headers\": true,\n      \"reason\": \"Same as variant 1 but also closes a glossary zone when the next heading is \\\"DOCUMENTO CONTENENTE LE INFORMAZIONI CHIAVE\\\" (the heading that follows the page‑header glossaries).\"\n    },\n    {\n      \"section_patterns\": [],\n      \"end_markers\": [],\n      \"end_patterns\": [\"^(?:Glossario|DEFINIZIONI)$\"],\n      \"zone_from_headers\": true,\n      \"reason\": \"Variant 1 with an additional end pattern that stops a glossary zone if another glossary heading is encountered (unlikely but safe).\"\n    },\n    {\n      \"section_patterns\": [\"^(?:Glossario)\\\\b\"],\n      \"end_markers\": [],\n      \"end_patterns\": [],\n      \"zone_from_headers\": true,\n      \"reason\": \"Only opens zones on page headers that start with \\\"Glossario\\\".  This captures the single page‑header glossary and ignores any section‑header glossaries (none exist in this document).\"\n    }\n  ]\n}",
+  "thinking": "We need propose up to 4 different versions of zone settings that would catch every glossary of this document and nothing else.\n\nWe have current config: section_patterns includes \"^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b\" and second pattern for article with those words. end_markers include \"section\", \"article\". end_patterns empty, zone_from_headers false.\n\nBut we need to catch all glossaries in this document.\n\nLet's analyze the outline: Glossary titles appear as [page_header] or [section_header]. The [page_header] ones are removed when headers removed; so if zone_from_headers true then a zone can open on pages whose running header matches section_patterns. But currently zone_from_headers false, so those page_header glossaries won't open zones.\n\nWe need to catch all glossary sections: They appear as:\n\n- p13-18 [page_header] Glossario (but it's removed). So we need zone_from_headers true or add a pattern for that? Actually if header is removed, the text will not contain \"Glossario\" because page_header removed. But we can still open zone based on header patterns if zone_from_headers true.\n\nAlso there are section headers: e.g., p1 [section_header] DEFINIZIONI etc. So those are captured by current section_patterns.\n\nBut also there might be other glossary titles like \"GLOSSARIO\" maybe in other sections? Let's search outline for \"Glossario\" or \"DEFINIZIONI\". There is only the page_header one at p13-18. Also maybe \"Definizioni\" appears as a heading earlier? In outline, we see many [section_header] lines but not \"Definizioni\" except maybe in the first pages: p1 [section_header] Scopo etc. No.\n\nSo to catch all glossaries, we need:\n\n- zone_from_headers true to open zones on page headers that match glossary titles (like Glossario). But since header removed, we need to set section_patterns for headers? Actually zone_from_headers uses the running page header after removal of header lines. So if a page_header contains \"Glossario\", then zone will open at that page. We need to include pattern matching \"Glossario\" in section_patterns for zone_from_headers.\n\nBut also we might want to open zones on [section_header] headings like maybe \"DEFINIZIONI\" or \"GLOSSARIO\". But there is no such heading except the page header one. However, the config already includes patterns for those words. So that's fine.\n\nNow end_markers: The zone ends at next heading whose marker is in end_markers (\"section\", \"article\") or matches end_patterns. We need to choose a heading that comes right after the glossary. For the page_header glossaries, they are on pages 13-18; after that there is p19 [section_header] DOCUMENTO CONTENENTE LE INFORMAZIONI CHIAVE etc. So the next heading would be \"DOCUMENTO CONTENENTE LE INFORMAZIONI CHIAVE\" which has marker \"section\". So zone will end at that heading, good.\n\nFor section header glossaries: Suppose there is a glossary heading as [section_header] DEFINIZIONI; after that maybe some other heading like next section. But we don't have any such in this document? Actually the outline shows many sections but not \"DEFINIZIONI\". So maybe no zone needed for those.\n\nBut to be safe, we can keep patterns.\n\nNow propose up to 4 different versions exploring hypotheses:\n\n1) Basic: zone_from_headers false (current). But that would miss page_header glossaries. So not acceptable.\n\nWe need at least one version with zone_from_headers true.\n\nAlso maybe some glossary titles appear as \"Glossario\" but also \"Definizioni\". We can include patterns accordingly.\n\nAlso we might want to use end_patterns to close at specific headings like \"DOCUMENTO CONTENENTE LE INFORMAZIONI CHIAVE\" or \"GLOSSARIO\"? But not necessary.\n\nWe need to propose 4 different versions. They should catch every glossary and nothing else.\n\nPossible variations:\n\n- Version A: zone_from_headers true, section_patterns includes both page_header titles and section header titles; end_markers same as before.\n\n- Version B: zone_from_headers false but add a pattern for \"Glossario\" in section_pattern",
+  "seconds": 20.3
+ }
+}

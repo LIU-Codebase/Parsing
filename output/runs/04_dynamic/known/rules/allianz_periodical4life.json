@@ -1,0 +1,8 @@
+{
+ "heading_patterns": [
+  {
+   "marker": "clause",
+   "regex": "^\\s*(\\d+)\\.\\s+[^0-9].+$"
+  }
+ ]
+}

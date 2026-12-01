@@ -1,0 +1,230 @@
+{
+ "doc": "italiana_risparmio",
+ "seconds": 46.7,
+ "overrides": {
+  "margin_patterns": [
+   "^\\s*Abbiamo classificato questo prodotto a livello da \\d+ a \\d+ su \\d+\\s*$",
+   "^\\s*Come presentare reclami\\?\\s*$",
+   "^\\s*In caso di uscita dopo \\d+ anni\\s*$",
+   "^\\s*Composizione dei costi\\s*$",
+   "^\\s*Assicurazione sulla vita di tipo Unit Linked a premi annui\\s*$",
+   "^\\s*RISPARMIO & INVESTIMENTO \\+.*$",
+   "^\\s*CONDIZIONI DI ASSICURAZIONE(?: \\(mod\\. VITCC\\d+_\\d+/\\d+\\))?\\s*$"
+  ],
+  "margins": {
+   "repeat_min_ratio": 0.02,
+   "repeat_min_run": 2
+  }
+ },
+ "base": {
+  "margins": {
+   "margin_lines_left": 6,
+   "score": -6
+  },
+  "headings": {
+   "titles": 58,
+   "in_sequence": 53,
+   "out_of_sequence": 1,
+   "score": 51
+  },
+  "definitions": {
+   "definitions": 113,
+   "in_run": 109,
+   "out_of_run": 4,
+   "suspect": 0,
+   "score": 105
+  }
+ },
+ "groups": {
+  "margins": {
+   "tried": [
+    {
+     "version": {},
+     "overrides": {},
+     "margin_lines_left": 6,
+     "score": -6,
+     "rejected": null
+    },
+    {
+     "version": {
+      "margin_patterns": [
+       "^\\s*Abbiamo classificato questo prodotto a livello da \\d+ a \\d+ su \\d+\\s*$",
+       "^\\s*Come presentare reclami\\?\\s*$",
+       "^\\s*In caso di uscita dopo \\d+ anni\\s*$",
+       "^\\s*Composizione dei costi\\s*$",
+       "^\\s*Assicurazione sulla vita di tipo Unit Linked a premi annui\\s*$",
+       "^\\s*RISPARMIO & INVESTIMENTO \\+.*$",
+       "^\\s*CONDIZIONI DI ASSICURAZIONE(?: \\(mod\\. VITCC\\d+_\\d+/\\d+\\))?\\s*$"
+      ],
+      "repeat_min_ratio": 0.02,
+      "repeat_min_run": 2
+     },
+     "overrides": {
+      "margin_patterns": [
+       "^\\s*Abbiamo classificato questo prodotto a livello da \\d+ a \\d+ su \\d+\\s*$",
+       "^\\s*Come presentare reclami\\?\\s*$",
+       "^\\s*In caso di uscita dopo \\d+ anni\\s*$",
+       "^\\s*Composizione dei costi\\s*$",
+       "^\\s*Assicurazione sulla vita di tipo Unit Linked a premi annui\\s*$",
+       "^\\s*RISPARMIO & INVESTIMENTO \\+.*$",
+       "^\\s*CONDIZIONI DI ASSICURAZIONE(?: \\(mod\\. VITCC\\d+_\\d+/\\d+\\))?\\s*$"
+      ],
+      "margins": {
+       "repeat_min_ratio": 0.02,
+       "repeat_min_run": 2
+      }
+     },
+     "margin_lines_left": 0,
+     "score": 0,
+     "rejected": null,
+     "text_kept": 0.9994,
+     "verbatim_rate": 1.0
+    },
+    {
+     "version": {
+      "margin_patterns": [
+       "^\\s*Abbiamo classificato questo prodotto a livello da \\d+ a \\d+ su \\d+\\s*$",
+       "^\\s*Come presentare reclami\\??\\s*$",
+       "^\\s*In caso di uscita dopo \\d+ anni\\s*$",
+       "^\\s*Composizione dei costi\\s*$",
+       "^\\s*Assicurazione sulla vita di tipo Unit Linked a premi annui\\s*$",
+       "^\\s*Quali costi devo sostenere\\?\\s*$",
+       "^\\s*RISPARMIO & INVESTIMENTO \\+.*$",
+       "^\\s*CONDIZIONI DI ASSICURAZIONE.*$"
+      ]
+     },
+     "overrides": {
+      "margin_patterns": [
+       "^\\s*Abbiamo classificato questo prodotto a livello da \\d+ a \\d+ su \\d+\\s*$",
+       "^\\s*Come presentare reclami\\??\\s*$",
+       "^\\s*In caso di uscita dopo \\d+ anni\\s*$",
+       "^\\s*Composizione dei costi\\s*$",
+       "^\\s*Assicurazione sulla vita di tipo Unit Linked a premi annui\\s*$",
+       "^\\s*Quali costi devo sostenere\\?\\s*$",
+       "^\\s*RISPARMIO & INVESTIMENTO \\+.*$",
+       "^\\s*CONDIZIONI DI ASSICURAZIONE.*$"
+      ]
+     },
+     "margin_lines_left": 6,
+     "score": -6,
+     "rejected": null,
+     "text_kept": 0.9996,
+     "verbatim_rate": 1.0
+    }
+   ],
+   "chosen": 1
+  },
+  "headings": {
+   "tried": [
+    {
+     "version": {},
+     "overrides": {},
+     "titles": 58,
+     "in_sequence": 53,
+     "out_of_sequence": 1,
+     "score": 51,
+     "rejected": null
+    },
+    {
+     "version": {
+      "heading_patterns": [
+       {
+        "marker": "section",
+        "regex": "^(\\\\d+)\\.\\s+.*$"
+       },
+       {
+        "marker": "section",
+        "regex": "^Allegato\\s+(\\\\d+)\\b.*$"
+       }
+      ]
+     },
+     "overrides": {
+      "heading_patterns": [
+       {
+        "marker": "section",
+        "regex": "^(\\\\d+)\\.\\s+.*$"
+       },
+       {
+        "marker": "section",
+        "regex": "^Allegato\\s+(\\\\d+)\\b.*$"
+       }
+      ]
+     },
+     "titles": 58,
+     "in_sequence": 53,
+     "out_of_sequence": 1,
+     "score": 51,
+     "rejected": null,
+     "text_kept": 0.9994,
+     "verbatim_rate": 1.0
+    }
+   ],
+   "chosen": 0
+  },
+  "definitions": {
+   "tried": [
+    {
+     "version": {},
+     "overrides": {},
+     "definitions": 113,
+     "in_run": 109,
+     "out_of_run": 4,
+     "suspect": 0,
+     "score": 105,
+     "rejected": null
+    },
+    {
+     "version": {
+      "zone_from_headers": true
+     },
+     "overrides": {
+      "definitions": {
+       "zone_from_headers": true
+      }
+     },
+     "definitions": 113,
+     "in_run": 109,
+     "out_of_run": 4,
+     "suspect": 0,
+     "score": 105,
+     "rejected": null,
+     "text_kept": 0.9994,
+     "verbatim_rate": 1.0
+    }
+   ],
+   "chosen": 0
+  }
+ },
+ "final": {
+  "overrides": {
+   "margin_patterns": [
+    "^\\s*Abbiamo classificato questo prodotto a livello da \\d+ a \\d+ su \\d+\\s*$",
+    "^\\s*Come presentare reclami\\?\\s*$",
+    "^\\s*In caso di uscita dopo \\d+ anni\\s*$",
+    "^\\s*Composizione dei costi\\s*$",
+    "^\\s*Assicurazione sulla vita di tipo Unit Linked a premi annui\\s*$",
+    "^\\s*RISPARMIO & INVESTIMENTO \\+.*$",
+    "^\\s*CONDIZIONI DI ASSICURAZIONE(?: \\(mod\\. VITCC\\d+_\\d+/\\d+\\))?\\s*$"
+   ],
+   "margins": {
+    "repeat_min_ratio": 0.02,
+    "repeat_min_run": 2
+   }
+  },
+  "rejected": null
+ },
+ "answers": [
+  {
+   "content": "{\n  \"margins\": [\n    {\n      \"margin_patterns\": [\n        \"^\\\\s*Abbiamo classificato questo prodotto a livello da \\\\d+ a \\\\d+ su \\\\d+\\\\s*$\",\n        \"^\\\\s*Come presentare reclami\\\\?\\\\s*$\",\n        \"^\\\\s*In caso di uscita dopo \\\\d+ anni\\\\s*$\",\n        \"^\\\\s*Composizione dei costi\\\\s*$\",\n        \"^\\\\s*Assicurazione sulla vita di tipo Unit Linked a premi annui\\\\s*$\",\n        \"^\\\\s*RISPARMIO & INVESTIMENTO \\\\+.*$\",\n        \"^\\\\s*CONDIZIONI DI ASSICURAZIONE(?: \\\\(mod\\\\. VITCC\\\\d+_\\\\d+/\\\\d+\\\\))?\\\\s*$\"\n      ],\n      \"repeat_min_ratio\": 0.02,\n      \"repeat_min_run\": 2,\n      \"reason\": \"Catch remaining margin-like lines that were not removed by existing patterns.\"\n    }\n  ],\n  \"headings\": [\n    {\n      \"heading_patterns\": [\n        {\n          \"marker\": \"article\",\n          \"regex\": \"^\\\\s*(\\\\d+)\\\\.\\\\s+[A-Z][^0-9].*$\"\n        },\n        {\n          \"marker\": \"section\",\n          \"regex\": \"^\\\\s*Allegato \\\\d+ -.*$\"\n        }\n      ],\n      \"reason\": \"Recognise numbered titles such as \\\"1. PRESTAZIONI\\\" and attachment headings that were previously missed.\"\n    }\n  ],\n  \"definitions\": [\n    {\n      \"section_patterns\": [],\n      \"end_markers\": [],\n      \"end_patterns\": [],\n      \"zone_from_headers\": true,\n      \"reason\": \"Open glossary zones on pages whose running header matches a glossary title, ensuring all glossaries are captured even when the title appears only as a header.\"\n    }\n  ]\n}",
+   "thinking": "We need propose new settings for each group: margins, headings, definitions.\n\nGroup1: we need margin_patterns regexes that match the remaining margin lines in the text. The list shows many margin lines not removed: e.g., \"Abbiamo classificato questo prodotto a livello da # a # su #\" etc. Those are content lines inside body, not header/footer. They appear as part of page body but maybe they are footers? They have digits replaced by '#', so pattern like \"Abbiamo classificato questo prodotto a livello da \\d+ a \\d+ su \\d+\"? But we need generic patterns that match these margin-like lines.\n\nAlso there are other lines: \"Come presentare reclami?\" appears as margin line. That is likely a page header or footer? Actually it's a heading of section but maybe misidentified.\n\nWe can propose patterns for those specific shapes:\n\n- Pattern to catch \"Abbiamo classificato questo prodotto a livello da \\d+ a \\d+ su \\d+\".\n- Pattern for \"Come presentare reclami?\" (maybe \"Come presentare reclami\\?\").\n- Pattern for \"In caso di uscita dopo \\d+ anni\" repeated.\n- Pattern for \"Composizione dei costi\".\n- Pattern for \"Assicurazione sulla vita di tipo Unit Linked a premi annui\". This is a heading, but maybe appears as margin line; but we might not want to remove it. But if it's in margin lines list, maybe it's part of header? Actually page 1: that is the top-of-page header? Might be part of body? Hard.\n\n- Pattern for \"RISPARMIO & INVESTIMENTO + (tariffa ITAPACRINV)\".\n- Pattern for \"CONDIZIONI DI ASSICURAZIONE (mod. VITCC#_#/#)\". \n- Pattern for \"CONDIZIONI DI ASSICURAZIONE\".\n\nThus propose patterns like:\n\n\"^\\\\s*Abbiamo classificato questo prodotto a livello da \\\\d+ a \\\\d+ su \\\\d+\\\\s*$\"\n\"^\\\\s*Come presentare reclami\\\\?\\\\s*$\"\n\"^\\\\s*In caso di uscita dopo \\\\d+ anni\\\\s*$\"\n\"^\\\\s*Composizione dei costi\\\\s*$\"\n\"^\\\\s*Assicurazione sulla vita di tipo Unit Linked a premi annui\\\\s*$\"\n\"^\\\\s*RISPARMIO & INVESTIMENTO \\\\+.*$\" maybe.\n\"^\\\\s*CONDIZIONI DI ASSICURAZIONE(?: \\\\(mod\\\\. VITCC\\\\d+_\\\\d+/\\\\d+\\\\))?\\\\s*$\"\n\nAlso maybe pattern for \"Allegato 1 - ...\" but that appears in outline as header, not margin lines; we might ignore.\n\nSet repeat_min_ratio and repeat_min_run: current values 0.1 ratio, 5 run. These lines appear multiple times across pages: e.g., repeated on 3 pages each. Ratio of 3/total pages ~ 3/?? maybe 100? So ratio < 0.01; so not captured by repeat rule. Could increase repeat_min_ratio to 0.03 or 0.05 and run maybe 2? But we can propose new values: repeat_min_ratio 0.02, repeat_min_run 2.\n\nBut we need to add new settings to current list (append). So we produce arrays of new margin_patterns etc. Provide empty lists if no change.\n\nGroup2: headings. We need patterns for shapes not recognized but are numbering titles: shape '#': 18 lines like \"1. PRESTAZIONI\", \"2. LIMITI DI COPERTURA\". These look like heading numbers with a dot and space, followed by title. Pattern could be \"^\\\\s*(\\\\d+)\\\\.\\\\s+([A-Z][^0-9].*)$\" capturing number in group 1? But we need group 1 capturing the number. The patter",
+   "seconds": 16.1,
+   "prompt_chars": 17219
+  },
+  {
+   "content": "{\n  \"margins\": [\n    {\n      \"margin_patterns\": [\n        \"^\\\\s*Abbiamo classificato questo prodotto a livello da \\\\d+ a \\\\d+ su \\\\d+\\\\s*$\",\n        \"^\\\\s*Come presentare reclami\\\\??\\\\s*$\",\n        \"^\\\\s*In caso di uscita dopo \\\\d+ anni\\\\s*$\",\n        \"^\\\\s*Composizione dei costi\\\\s*$\",\n        \"^\\\\s*Assicurazione sulla vita di tipo Unit Linked a premi annui\\\\s*$\",\n        \"^\\\\s*Quali costi devo sostenere\\\\?\\\\s*$\",\n        \"^\\\\s*RISPARMIO & INVESTIMENTO \\\\+.*$\",\n        \"^\\\\s*CONDIZIONI DI ASSICURAZIONE.*$\"\n      ],\n      \"repeat_min_ratio\": 0,\n      \"repeat_min_run\": 0,\n      \"reason\": \"Added patterns to capture recurring header/footer lines that were still present in the text.\"\n    }\n  ],\n  \"headings\": [\n    {\n      \"heading_patterns\": [\n        {\n          \"marker\": \"section\",\n          \"regex\": \"^(\\\\\\\\d+)\\\\.\\\\s+.*$\"\n        },\n        {\n          \"marker\": \"section\",\n          \"regex\": \"^Allegato\\\\s+(\\\\\\\\d+)\\\\b.*$\"\n        }\n      ],\n      \"reason\": \"Added numeric section headings and 'Allegato' attachment headings that were not previously matched.\"\n    }\n  ],\n  \"definitions\": []\n}",
+   "thinking": "We need to propose new settings for each group, appended to current lists if needed. For groups where current is fine we leave empty list.\n\nGroup1: margins: We have margin lines still present. Need patterns or repeat thresholds.\n\nCurrent patterns cover many page numbers but missing some like \"Abbiamo classificato questo prodotto a livello da # a # su #\" etc. That line is not typical header/footer; it's in body. But maybe need to detect and remove lines that contain \"Abbiamo classificato\" etc? Actually margin lines still present: lines with digits (#) inside text, but those are not page numbers. They appear as part of sentences. We might want to set repeat_min_ratio or run to remove repeated patterns across pages; but these lines vary. But maybe we need a pattern that matches \"Abbiamo classificato questo prodotto a livello da # a # su #\" etc. That line is probably a leftover from PDF conversion: it's actually page header? Wait the text shows in margin lines still present with digits shown as \"#\". The line appears across 3 pages (5-29). It might be a repeated phrase \"Abbiamo classificato questo prodotto a livello da X a Y su Z\" which appears multiple times. We can add pattern to match that entire phrase, ignoring digits.\n\nAdd pattern: \"^\\\\s*Abbiamo classificato questo prodotto a livello da \\\\d+ a \\\\d+ su \\\\d+\\\\s*$\". But we need case-insensitive and ignore digits? Use \\d+. We'll propose.\n\nAlso other lines: \"Come presentare reclami?\" appears 3 pages (6-30). That is likely a header. Add pattern: \"^\\\\s*Come presentare reclami\\\\??\\\\s*$\".\n\nAlso \"In caso di uscita dopo # anni\" repeated on pages 8-14. Pattern: \"^\\\\s*In caso di uscita dopo \\\\d+ anni\\\\s*$\". Also \"Composizione dei costi\" appears 3 pages (9-15). Pattern: \"^\\\\s*Composizione dei costi\\\\s*$\".\n\nAlso page 1: \"Assicurazione sulla vita di tipo Unit Linked a premi annui\" maybe header. Pattern: \"^\\\\s*Assicurazione sulla vita di tipo Unit Linked a premi annui\\\\s*$\".\n\nPage 3: \"Quali costi devo sostenere?\" pattern.\n\nPage 41: \"RISPARMIO & INVESTIMENTO + (tariffa ITAPACRINV)\" pattern maybe already captured? Not sure; but we can add pattern for that.\n\nAlso page 41: \"CONDIZIONI DI ASSICURAZIONE (mod. VITCC#_#/#)\". Pattern: \"^\\\\s*CONDIZIONI DI ASSICURAZIONE.*$\".\n\nPage 53: same heading. Maybe pattern.\n\nThus propose new patterns list. Also maybe adjust repeat_min_ratio to capture repeated lines across many pages; but we already have patterns.\n\nSo group1 output: margin_patterns array with new regexes, repeat_min_ratio and run maybe unchanged (0). Provide values appended.\n\nGroup2: headings: need new pattern for shape '#', 'I', '#.#', 'Allegato #', 'BENVENUTI'.\n\nWe should propose patterns that match only numbering of titles. For shape '#': lines like \"1. PRESTAZIONI\". That's a heading but currently not recognized because current article pattern expects \"Art.\" etc; clause pattern captures 1.1 etc. But 1. is just a single number, maybe part of a section header? In the document, these appear as headings for sections? ",
+   "seconds": 16.6,
+   "prompt_chars": 17219
+  }
+ ]
+}

@@ -1,0 +1,377 @@
+{
+ "doc_id": "piuvera_multirischi_impresa",
+ "parser": "docling",
+ "mode": "rules",
+ "carrier": null,
+ "metrics": {
+  "schema_valid": 1.0,
+  "text_kept": 0.9992,
+  "verbatim_rate": 0.9884,
+  "ocr_only_share": 0.0003,
+  "clause_sequence_ok": null,
+  "headings_uncertain_share": 0.0375,
+  "definitions_suspect_share": 0.1731,
+  "margin_residue_share": 0.0,
+  "table_empty_cell_share": 0.0167,
+  "sec_per_page": 0.032
+ },
+ "status": {
+  "schema_valid": "ok",
+  "text_kept": "ok",
+  "verbatim_rate": "warn",
+  "clause_sequence_ok": "n/a",
+  "headings_uncertain_share": "ok",
+  "definitions_suspect_share": "warn",
+  "margin_residue_share": "ok",
+  "table_empty_cell_share": "ok"
+ },
+ "details": {
+  "schema_valid": {},
+  "text_kept": {
+   "pages_below_threshold": [
+    10
+   ]
+  },
+  "verbatim_rate": {
+   "not_found": [
+    {
+     "id": "b28",
+     "pages": [
+      2
+     ],
+     "text": "Sezione 8 Merci trasportate Indennizzo, nei limiti subiti dalle merci durante il",
+     "part": "Sezione 8 Merci trasportate Indennizzo, nei limiti subiti dalle merci durante il trasporto su veicoli."
+    },
+    {
+     "id": "b29",
+     "pages": [
+      2
+     ],
+     "text": "della Somma assicurata, dei Danni materiali e diretti L'assicurazione è prestata",
+     "part": "della Somma assicurata, dei Danni materiali e diretti L'assicurazione è prestata nella forma a primo rischio assoluto."
+    },
+    {
+     "id": "b211",
+     "pages": [
+      12
+     ],
+     "text": "ESEMPIO DI BOX ILLUSTRATIVO \"NOTA BENE\"\nLa Struttura Organizzativa non si sostit",
+     "part": "ESEMPIO DI BOX ILLUSTRATIVO \"NOTA BENE\"\nLa Struttura Organizzativa non si sostituisce né al servizio di guardia medica né al servizio nazionale di emergenza gestito tramite il numero unico 112 (ex-118 per le emergenze sanitarie).\nLa prestazione non si sostituisce ad una visita medica specialistica e non fornisce diagnosi e/o prescrizioni."
+    },
+    {
+     "id": "b242",
+     "pages": [
+      13
+     ],
+     "text": "Art. 1.9.4 RCT - Lavoratori a vario titolo o stagionali Art. 1.9.5 RCT - Appalto",
+     "part": "Art. 1.9.4 RCT - Lavoratori a vario titolo o stagionali Art. 1.9.5 RCT - Appalto, Subappalto e Cottimisti 30 30"
+    },
+    {
+     "id": "b254",
+     "pages": [
+      13
+     ],
+     "text": "Art. 1.13 RCO - BASE Art. 1.14 RCO - Esclusioni specifiche per 35 35",
+     "part": "Art. 1.13 RCO - BASE Art. 1.14 RCO - Esclusioni specifiche per 35 35"
+    },
+    {
+     "id": "b260",
+     "pages": [
+      13
+     ],
+     "text": "Art. 2.3 Estensione territoriale Art. 2.4 Opzione Mutuatario 38 38",
+     "part": "Art. 2.3 Estensione territoriale Art. 2.4 Opzione Mutuatario 38 38"
+    },
+    {
+     "id": "b285",
+     "pages": [
+      14
+     ],
+     "text": "2.9.6 Perdita pigioni Art. 2.9.7 Lastre e Insegne 48 48",
+     "part": "2.9.6 Perdita pigioni Art. 2.9.7 Lastre e Insegne 48 48"
+    },
+    {
+     "id": "b286",
+     "pages": [
+      14
+     ],
+     "text": "Art. 2.9.5 Guasti macchine Art. 47",
+     "part": "Art. 2.9.5 Guasti macchine Art. 47"
+    },
+    {
+     "id": "b287",
+     "pages": [
+      14
+     ],
+     "text": "Art. 2.10 Altre disposizioni relative alla copertura del Fabbricato 48",
+     "part": "Art. 2.10 Altre disposizioni relative alla copertura del Fabbricato 48"
+    },
+    {
+     "id": "b288",
+     "pages": [
+      14
+     ],
+     "text": "Art. 2.10.1 Caratteristiche costruttive e tolleranze 48",
+     "part": "Art. 2.10.1 Caratteristiche costruttive e tolleranze 48"
+    },
+    {
+     "id": "b289",
+     "pages": [
+      14
+     ],
+     "text": "Art. 2.10.2 Classi delle Merci Art. 2.10.3 Trasloco 49 49",
+     "part": "Art. 2.10.2 Classi delle Merci Art. 2.10.3 Trasloco 49 49"
+    },
+    {
+     "id": "b299",
+     "pages": [
+      14
+     ],
+     "text": "Sezione 3 - Elettronica Art. 3.1 Struttura della sezione 54 54",
+     "part": "Sezione 3 - Elettronica Art. 3.1 Struttura della sezione 54 54"
+    },
+    {
+     "id": "b302",
+     "pages": [
+      14
+     ],
+     "text": "Art. 3.4.1 BASE - Furto 55",
+     "part": "Art. 3.4.1 BASE - Furto 55"
+    },
+    {
+     "id": "b303",
+     "pages": [
+      14
+     ],
+     "text": "Art. 3.4.2 BASE - Danni in occasione di esposizioni, fiere o mostre temporanee 5",
+     "part": "Art. 3.4.2 BASE - Danni in occasione di esposizioni, fiere o mostre temporanee 54"
+    },
+    {
+     "id": "b306",
+     "pages": [
+      14
+     ],
+     "text": "Art. 3.5.2 TOP - Supporto Dati e Programmi in licenza d'uso 56 56",
+     "part": "Art. 3.5.2 TOP - Supporto Dati e Programmi in licenza d'uso 56 56"
+    },
+    {
+     "id": "b308",
+     "pages": [
+      14
+     ],
+     "text": "Art. 3.5.3 TOP - Spese in seguito a Sinistro Art. 3.5.4 TOP - Spese per periti e",
+     "part": "Art. 3.5.3 TOP - Spese in seguito a Sinistro Art. 3.5.4 TOP - Spese per periti e consulenti 57"
+    },
+    {
+     "id": "b309",
+     "pages": [
+      14
+     ],
+     "text": "Art. 3.6 Altre disposizioni relative alla copertura 57 57",
+     "part": "Art. 3.6 Altre disposizioni relative alla copertura 57 57"
+    },
+    {
+     "id": "b312",
+     "pages": [
+      14
+     ],
+     "text": "Art. 3.6.2 Dipendenze e/o Pertinenze separate Art. 3.6.3 Apparecchi di protezion",
+     "part": "Art. 3.6.2 Dipendenze e/o Pertinenze separate Art. 3.6.3 Apparecchi di protezione e di stabilizzazione 57"
+    },
+    {
+     "id": "b313",
+     "pages": [
+      14
+     ],
+     "text": "Art. 3.7 Esclusioni Franchigie, 57",
+     "part": "Art. 3.7 Esclusioni Franchigie, 57"
+    },
+    {
+     "id": "b314",
+     "pages": [
+      14
+     ],
+     "text": "Art. 3.8 Tabella Scoperti e Limiti di Indennizzo 58",
+     "part": "Art. 3.8 Tabella Scoperti e Limiti di Indennizzo 58"
+    }
+   ],
+   "n_not_found": 34,
+   "ocr_only": [
+    {
+     "id": "b1",
+     "pages": [
+      1
+     ],
+     "text": "Più Solidità Impresa"
+    }
+   ],
+   "n_ocr_only": 1,
+   "ocr_only_share": 0.0003
+  },
+  "clause_sequence_ok": {
+   "n_clauses": 0,
+   "out_of_sequence": [],
+   "n_out_of_sequence": 0,
+   "document_gaps": [],
+   "n_document_gaps": 0
+  },
+  "headings_uncertain_share": {
+   "n_headings": 427,
+   "n_style_only": 16
+  },
+  "definitions_suspect_share": {
+   "n_definitions": 156,
+   "n_suspect": 27,
+   "suspect": [
+    {
+     "id": "b495",
+     "page": 19,
+     "term": "ASSICURATO",
+     "why": "repeated term"
+    },
+    {
+     "id": "b496",
+     "page": 19,
+     "term": "ASSICURAZIONE",
+     "why": "repeated term"
+    },
+    {
+     "id": "b497",
+     "page": 19,
+     "term": "ASSISTENZA",
+     "why": "repeated term"
+    },
+    {
+     "id": "b506",
+     "page": 19,
+     "term": "CENTRALE OPERATIVA",
+     "why": "repeated term"
+    },
+    {
+     "id": "b512",
+     "page": 20,
+     "term": "CONTRAENTE",
+     "why": "repeated term"
+    },
+    {
+     "id": "b523",
+     "page": 21,
+     "term": "ERRORE UMANO",
+     "why": "repeated term"
+    },
+    {
+     "id": "b543",
+     "page": 22,
+     "term": "FURTO",
+     "why": "repeated term"
+    },
+    {
+     "id": "b552",
+     "page": 22,
+     "term": "Rientrano nei beni assicurati",
+     "why": "repeated term"
+    },
+    {
+     "id": "b561",
+     "page": 23,
+     "term": "LASTRE",
+     "why": "no words in the definition"
+    },
+    {
+     "id": "b567",
+     "page": 23,
+     "term": "MALWARE",
+     "why": "repeated term"
+    },
+    {
+     "id": "b579",
+     "page": 24,
+     "term": "Rientrano nei beni assicurati",
+     "why": "repeated term"
+    },
+    {
+     "id": "b583",
+     "page": 24,
+     "term": "POLIZZA",
+     "why": "repeated term"
+    },
+    {
+     "id": "b584",
+     "page": 24,
+     "term": "PREMIO",
+     "why": "repeated term"
+    },
+    {
+     "id": "b606",
+     "page": 26,
+     "term": "SINISTRO",
+     "why": "repeated term"
+    },
+    {
+     "id": "b627",
+     "page": 27,
+     "term": "DEFINIZIONI SPECIFICHE",
+     "why": "repeated term"
+    },
+    {
+     "id": "b628",
+     "page": 27,
+     "term": "ASSICURATO",
+     "why": "repeated term"
+    },
+    {
+     "id": "b629",
+     "page": 28,
+     "term": "ASSICURAZIONE",
+     "why": "repeated term"
+    },
+    {
+     "id": "b632",
+     "page": 28,
+     "term": "CONTRAENTE",
+     "why": "repeated term"
+    },
+    {
+     "id": "b642",
+     "page": 28,
+     "term": "ERRORE UMANO",
+     "why": "repeated term"
+    },
+    {
+     "id": "b646",
+     "page": 29,
+     "term": "FURTO",
+     "why": "repeated term"
+    }
+   ],
+   "definitions_per_page": {
+    "19": 14,
+    "20": 10,
+    "21": 10,
+    "22": 12,
+    "23": 14,
+    "24": 12,
+    "25": 14,
+    "26": 13,
+    "27": 12,
+    "28": 13,
+    "29": 14,
+    "30": 14,
+    "31": 4
+   }
+  },
+  "margin_residue_share": {
+   "n_margin_kept": 39,
+   "n_repeated": 0,
+   "repeated_patterns": []
+  },
+  "table_empty_cell_share": {
+   "n_tables": 32,
+   "mostly_empty_tables": []
+  }
+ },
+ "warnings": [
+  "verbatim_rate",
+  "definitions_suspect_share"
+ ]
+}

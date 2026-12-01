@@ -1,0 +1,82 @@
+{
+ "doc": "poste_protezione_piccola_impresa",
+ "source": "model",
+ "seconds": 22.5,
+ "chosen": 3,
+ "results": [
+  {
+   "overrides": {},
+   "definitions": 40,
+   "in_run": 35,
+   "out_of_run": 5,
+   "suspect": 3,
+   "score": 24,
+   "text_kept": 0.9983,
+   "verbatim_rate": 0.9486,
+   "rejected": null
+  },
+  {
+   "overrides": {
+    "section_patterns": [
+     "^\\s*(?:GLOSSARIO|Glossario)\\b"
+    ],
+    "end_markers": [
+     "section",
+     "article"
+    ]
+   },
+   "definitions": 40,
+   "in_run": 35,
+   "out_of_run": 5,
+   "suspect": 3,
+   "score": 24,
+   "text_kept": 0.9983,
+   "verbatim_rate": 0.9486,
+   "rejected": null
+  },
+  {
+   "overrides": {
+    "section_patterns": [
+     "^\\s*(?:GLOSSARIO|Glossario)\\b"
+    ],
+    "end_markers": [
+     "section"
+    ]
+   },
+   "definitions": 40,
+   "in_run": 35,
+   "out_of_run": 5,
+   "suspect": 3,
+   "score": 24,
+   "text_kept": 0.9983,
+   "verbatim_rate": 0.9486,
+   "rejected": null
+  },
+  {
+   "overrides": {
+    "section_patterns": [
+     "^\\s*(?:GLOSSARIO|Glossario)\\b"
+    ],
+    "end_patterns": [
+     "^\\s*FAC-SIMILE"
+    ]
+   },
+   "definitions": 35,
+   "in_run": 35,
+   "out_of_run": 0,
+   "suspect": 0,
+   "score": 35,
+   "text_kept": 0.9983,
+   "verbatim_rate": 0.9498,
+   "rejected": null
+  }
+ ],
+ "model": {
+  "model": "gpt-oss:20b",
+  "think": "medium",
+  "prompt_chars": 8415,
+  "content": "{\n  \"variants\": [\n    {\n      \"section_patterns\": [\"^\\\\s*(?:GLOSSARIO|Glossario)\\\\b\"],\n      \"end_markers\": [\"section\",\"article\"],\n      \"end_patterns\": [],\n      \"zone_from_headers\": false,\n      \"reason\": \"Precise glossary title, default closing markers.\"\n    },\n    {\n      \"section_patterns\": [\"^\\\\s*(?:GLOSSARIO|Glossario)\\\\b\"],\n      \"end_markers\": [\"section\"],\n      \"end_patterns\": [],\n      \"zone_from_headers\": false,\n      \"reason\": \"Only close at the next section heading, which follows the glossary.\"\n    },\n    {\n      \"section_patterns\": [\"^\\\\s*(?:GLOSSARIO|Glossario)\\\\b\"],\n      \"end_markers\": [],\n      \"end_patterns\": [\"^\\\\s*FAC-SIMILE\"],\n      \"zone_from_headers\": false,\n      \"reason\": \"Close explicitly when the FAC‑SIMILE heading is reached.\"\n    },\n    {\n      \"section_patterns\": [],\n      \"end_markers\": [],\n      \"end_patterns\": [],\n      \"zone_from_headers\": false,\n      \"reason\": \"Keep current configuration unchanged; it already captures the single glossary correctly.\"\n    }\n  ]\n}",
+  "thinking": "We need to propose up to 4 different versions of zone settings that would catch every glossary of THIS document and nothing else (not worked examples, not conditions). Use regexes that match the glossary titles you see in the outline; leave a field empty when current value is fine. Output JSON only.\n\nWe have two glossaries: \"DEFINIZIONI\" maybe? In outline we saw p1 [section_header] postaprotezione piccola impresa etc. But actual glossary headings: I see \"GLOSSARIO\" at page 24. Also earlier there might be a \"DEFINIZIONI\" heading somewhere? Let's search the outline: I don't see \"DEFINIZIONI\". There's only \"GLOSSARIO\". The current section_patterns include patterns for DEFINIZIONI and GLOSSARIO. But we need to catch glossary zones.\n\nWe want zone settings that open at block whose first line matches one of section_patterns, close at next heading with marker in end_markers or block matching end_patterns. Also zone_from_headers true would open on pages where header matches section_patterns.\n\nWe need to propose up to 4 different versions of the zone settings that would catch every glossary of THIS document and nothing else (not worked examples, not conditions). Use regexes that match the glossary titles you see in the outline; leave a field empty when current value is fine.\n\nSo we can adjust section_patterns, end_markers, end_patterns, zone_from_headers. We need to propose 4 variations. Each variation should be JSON with fields: \"section_patterns\", \"end_markers\", \"end_patterns\", \"zone_from_headers\". If some field remains same as current config, leave empty string? The instruction: \"leave a field empty when the current value is fine.\" So if we don't change that field, set it to \"\".\n\nThus for each version, we provide JSON with those fields. For example:\n\nVersion 1: Use section_patterns = [\"^GLOSSARIO\\\\b\", \"^DEFINIZIONI\\\\b\"] maybe? But we only have GLOSSARIO. Also maybe \"Glossario\" capitalized. So pattern: \"^(?:GLOSSARIO|Glossario)\\\\b\". We can keep end_markers as [\"section\",\"article\"], but maybe we want to close at next heading that is a section or article. In this doc, after GLOSSARIO there are no more sections? Actually after GLOSSARIO page 24, the next block is \"FAC-SIMILE...\" which might be considered a section header? It has [section_header] FAC-SIMILE... So end_markers should include \"section\" to close at that. That seems fine.\n\nBut maybe we want to avoid closing too early if there are other sections after GLOSSARIO but not glossary content. But we only have one glossary, so it's okay.\n\nWe might also set zone_from_headers true? The header lines: page_header 1/2 etc. Not relevant.\n\nMaybe we need to adjust end_patterns to close at \"FAC-SIMILE\" or something else. But using end_markers should suffice.\n\nBut the instruction says \"catch every glossary of THIS document and nothing else (not worked examples, not conditions)\". So we want to avoid capturing other sections like \"CONDIZIONI DI ASSICURAZIONE\", etc. Our section_patterns currently include patterns for DEFINIZIONI and GLOSSARIO. But there are many headings that start with \"Art.\" etc. Those would match the second pattern: \"^(?:ART\\\\.|Art\\\\.|ARTICOLO|Articolo)\\\\s*\\\\d+\\\\s*[-–.:]?\\\\s*(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b\". That pattern looks for lines like \"Art. 1 - DEFINIZIONI\" etc. But there are no such headings in this doc, so it's fine.\n\nThus the current config might already catch GLOSSARIO zone correctly. But maybe it also opens at other sections? Let's check: section_patterns includes first pattern matching \"DEFINIZIONI|Definizioni|GLOSSARIO|Glossario\". That will match any heading starting with those words. In this doc, we have headings like \"postaprotezione piccola impresa\" etc. Those don't start with GLOSSARIO. So only GLOSSARIO matches.\n\nThus current config might already work. But maybe the zone_from_headers false means it won't open on pages where header contains GLOSSARIO? Not relevant.\n\nBut we need to propose up to 4 different versions that would catch every glo",
+  "seconds": 20.9
+ }
+}

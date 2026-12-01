@@ -1,0 +1,90 @@
+{
+ "doc": "nobis_artigiano_impresa",
+ "source": "model",
+ "seconds": 30.2,
+ "chosen": 1,
+ "results": [
+  {
+   "overrides": {},
+   "definitions": 38,
+   "in_run": 0,
+   "out_of_run": 38,
+   "suspect": 10,
+   "score": -58,
+   "text_kept": 0.9991,
+   "verbatim_rate": 0.9669,
+   "rejected": null
+  },
+  {
+   "overrides": {
+    "section_patterns": [
+     "^SEZIONE\\s+[IVX]+\\s*-\\s*(?:GLOSSARIO|Glossario).*",
+     "^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b",
+     "^(?:ART\\.|Art\\.|ARTICOLO|Articolo)\\s*\\d+\\s*[-–.:]?\\s*(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b"
+    ],
+    "end_markers": [
+     "section",
+     "article"
+    ]
+   },
+   "definitions": 109,
+   "in_run": 68,
+   "out_of_run": 41,
+   "suspect": 10,
+   "score": 7,
+   "text_kept": 0.9991,
+   "verbatim_rate": 0.9676,
+   "rejected": null
+  },
+  {
+   "overrides": {
+    "section_patterns": [
+     "^SEZIONE\\s+[IVX]+\\s*-\\s*(?:GLOSSARIO|Glossario).*",
+     "^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b",
+     "^(?:ART\\.|Art\\.|ARTICOLO|Articolo)\\s*\\d+\\s*[-–.:]?\\s*(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b"
+    ],
+    "end_patterns": [
+     "^SEZIONE\\s+[IVX]+\\s*-"
+    ]
+   },
+   "definitions": 109,
+   "in_run": 68,
+   "out_of_run": 41,
+   "suspect": 10,
+   "score": 7,
+   "text_kept": 0.9991,
+   "verbatim_rate": 0.9676,
+   "rejected": null
+  },
+  {
+   "overrides": {
+    "section_patterns": [
+     "^SEZIONE\\s+[IVX]+\\s*-\\s*(?:GLOSSARIO|Glossario).*",
+     "^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b",
+     "^(?:ART\\.|Art\\.|ARTICOLO|Articolo)\\s*\\d+\\s*[-–.:]?\\s*(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b"
+    ],
+    "end_markers": [
+     "section",
+     "article"
+    ],
+    "zone_from_headers": true
+   },
+   "definitions": 109,
+   "in_run": 68,
+   "out_of_run": 41,
+   "suspect": 10,
+   "score": 7,
+   "text_kept": 0.9991,
+   "verbatim_rate": 0.9676,
+   "rejected": null
+  }
+ ],
+ "model": {
+  "model": "gpt-oss:20b",
+  "think": "medium",
+  "prompt_chars": 15672,
+  "content": "{\n  \"variants\": [\n    {\n      \"section_patterns\": [\n        \"^SEZIONE\\\\s+[IVX]+\\\\s*-\\\\s*(?:GLOSSARIO|Glossario).*\",\n        \"^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b\",\n        \"^(?:ART\\\\.|Art\\\\.|ARTICOLO|Articolo)\\\\s*\\\\d+\\\\s*[-–.:]?\\\\s*(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b\"\n      ],\n      \"end_markers\": [\n        \"section\",\n        \"article\"\n      ],\n      \"end_patterns\": [],\n      \"zone_from_headers\": false,\n      \"reason\": \"Adds a pattern that matches the heading \\\"SEZIONE I - GLOSSARIO E DEFINIZIONI\\\" while keeping existing markers.\"\n    },\n    {\n      \"section_patterns\": [\n        \"^SEZIONE\\\\s+[IVX]+\\\\s*-\\\\s*(?:GLOSSARIO|Glossario).*\",\n        \"^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b\",\n        \"^(?:ART\\\\.|Art\\\\.|ARTICOLO|Articolo)\\\\s*\\\\d+\\\\s*[-–.:]?\\\\s*(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b\"\n      ],\n      \"end_markers\": [],\n      \"end_patterns\": [\n        \"^SEZIONE\\\\s+[IVX]+\\\\s*-\"\n      ],\n      \"zone_from_headers\": false,\n      \"reason\": \"Uses an end_pattern that closes the zone at the next \\\"SEZIONE\\\" heading, avoiding reliance on generic markers.\"\n    },\n    {\n      \"section_patterns\": [\n        \"^SEZIONE\\\\s+[IVX]+\\\\s*-\\\\s*(?:GLOSSARIO|Glossario).*\",\n        \"^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b\",\n        \"^(?:ART\\\\.|Art\\\\.|ARTICOLO|Articolo)\\\\s*\\\\d+\\\\s*[-–.:]?\\\\s*(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b\"\n      ],\n      \"end_markers\": [\n        \"section\",\n        \"article\"\n      ],\n      \"end_patterns\": [],\n      \"zone_from_headers\": true,\n      \"reason\": \"Opens a zone on any page whose running header matches the section patterns, useful if headers contain \\\"GLOSSARIO\\\" or \\\"DEFINIZIONI\\\".\"\n    },\n    {\n      \"section_patterns\": [\n        \"^SEZIONE\\\\s+[IVX]+\\\\s*-\\\\s*(?:GLOSSARIO|Glossario).*\",\n        \"^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b\",\n        \"^(?:ART\\\\.|Art\\\\.|ARTICOLO|Articolo)\\\\s*\\\\d+\\\\s*[-–.:]?\\\\s*(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b\"\n      ],\n      \"end_markers\": [\n        \"section\",\n        \"article\"\n      ],\n      \"end_patterns\": [],\n      \"zone_from_headers\": true,\n      \"reason\": \"Combines header‑based opening with explicit markers to ensure the zone is captured even if headers vary.\"\n    }\n  ]\n}",
+  "thinking": "We need to propose up to 4 different versions of zone settings that would catch every glossary of THIS document and nothing else. The document has glossaries: \"DEFINIZIONI\", \"GLOSSARIO\" etc. In outline, we see at p29: SEZIONE I - GLOSSARIO E DEFINIZIONI. Also earlier maybe there are other sections with titles like \"Definizioni\". But the outline shows only that one glossary zone.\n\nWe need to configure section_patterns and end_markers/end_patterns accordingly. The current config has section_patterns matching lines starting with DEFINIZIONI or GLOSSARIO, also matches Art. ... with those words. That might open at p29? Let's check: p29 [section_header] SEZIONE I - GLOSSARIO E DEFINIZIONI. That line starts with \"SEZIONE\". The current section_patterns do not match that. So we need to add a pattern for \"SEZIONE.*GLOSSARIO\" or something.\n\nAlso the zone should close at next heading whose marker is in end_markers: \"section\", \"article\". In this document, after p29, the next headings are \"SEZIONE II - CONDIZIONI DI ASSICURAZIONE\" etc. Those are also section markers. So closing at next section header works.\n\nAlternatively we could use end_patterns to match \"SEZIONE II\" etc. But easier: keep end_markers as \"section\". That will close when encountering the next \"SEZIONE\".\n\nBut we need to ensure that no other sections open incorrectly. The current section_patterns also match lines starting with \"ART.\" etc. That might incorrectly open zones at article headings like Art. 1 - DICHIARAZIONI... But those start with \"Art.\", not \"DEFINIZIONI\" or \"GLOSSARIO\". However the second pattern in section_patterns matches \"^(?:ART\\.|Art\\.|ARTICOLO|Articolo)\\s*\\d+\\s*[-–.:]?\\s*(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\". That is for article headings that include DEFINIZIONI or GLOSSARIO. But there are no such lines in this document. So it's fine.\n\nThus we need to add a pattern matching \"SEZIONE I - GLOSSARIO E DEFINIZIONI\" and maybe also \"SEZIONE.*GLOSSARIO\". Let's propose patterns:\n\n- \"^(?:SEZIONE\\s*\\d+\\s*-\\s*)?(?:GLOSSARIO|Glossario).*\"\nBut we want to match the exact line. The heading is \"SEZIONE I - GLOSSARIO E DEFINIZIONI\". So pattern: \"^SEZIONE\\\\s+[IVX]+\\\\s*-\\\\s*(?:GLOSSARIO|Glossario)\".\n\nAlso maybe there could be other headings like \"SEZIONE II - ...\", but we don't want to open zone on those. So the pattern should include GLOSSARIO or DEFINIZIONI.\n\nThus section_patterns:\n\n[\n  \"^SEZIONE\\\\s+[IVX]+\\\\s*-\\\\s*(?:GLOSSARIO|Glossario).*\",\n  \"^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b\",\n  ...\n]\n\nBut we might need to escape properly.\n\nWe also may want to set zone_from_headers true? Probably not needed. The header lines are removed already, so no.\n\nAlso maybe end_markers should include \"section\" only; that's fine.\n\nAlternatively we could use end_patterns: \"^SEZIONE\\\\s+[IVX]+\\\\s*-\". But that would close at next SEZIONE heading. That might be same as section marker. So keep as is.\n\nWe need up to 4 different versions of zone settings. Each version may vary in patterns or markers. Provide JSON with each version as an object maybe? The answer should be JSON only.\n\nProbably we can provide array of objects, each representing a config variation. For each, we fill fields: section_patterns, end_markers, end_patterns, zone_from_headers.\n\nWe need to leave field empty when current value is fine. So for end_markers and zone_from_headers, if unchanged, maybe omit or set null? The instruction: \"leave a field empty when the current value is fine.\" That means we can just not include that field in the JSON object? Or set it to null? Usually leaving empty means omitted.\n\nThus each config will have section_patterns updated; others omitted.\n\nLet's propose 4 variations:\n\n1. Add pattern for SEZIONE I - GLOSSARIO E DEFINIZIONI.\n2. Another variation: use end_patterns instead of end_markers, matching next SEZIONE heading.\n3. Variation with zone_from_headers true and header patterns to open on pages where header contains \"GLOSSARIO\" or \"DEFINIZIONI\".\n4. Variation that uses both sec",
+  "seconds": 18.8
+ }
+}

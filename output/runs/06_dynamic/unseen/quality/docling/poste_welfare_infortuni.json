@@ -1,0 +1,106 @@
+{
+ "doc_id": "poste_welfare_infortuni",
+ "parser": "docling",
+ "mode": "rules",
+ "carrier": null,
+ "metrics": {
+  "schema_valid": 1.0,
+  "text_kept": 0.998,
+  "verbatim_rate": 0.996,
+  "ocr_only_share": 0.0,
+  "clause_sequence_ok": 0.8889,
+  "headings_uncertain_share": 0.0093,
+  "definitions_suspect_share": 0.0,
+  "margin_residue_share": 0.0,
+  "table_empty_cell_share": 0.0,
+  "sec_per_page": 0.008
+ },
+ "status": {
+  "schema_valid": "ok",
+  "text_kept": "ok",
+  "verbatim_rate": "ok",
+  "clause_sequence_ok": "warn",
+  "headings_uncertain_share": "ok",
+  "definitions_suspect_share": "ok",
+  "margin_residue_share": "ok",
+  "table_empty_cell_share": "ok"
+ },
+ "details": {
+  "schema_valid": {},
+  "text_kept": {
+   "pages_below_threshold": []
+  },
+  "verbatim_rate": {
+   "not_found": [
+    {
+     "id": "b397",
+     "pages": [
+      27
+     ],
+     "text": "Posteassicura GruppoAssicuratiyoPostevita",
+     "part": "Posteassicura GruppoAssicuratiyoPostevita"
+    },
+    {
+     "id": "b455",
+     "pages": [
+      29
+     ],
+     "text": "Posteassicura GruppoAssicuratiyoPostevita",
+     "part": "Posteassicura GruppoAssicuratiyoPostevita"
+    }
+   ],
+   "n_not_found": 2,
+   "ocr_only": [],
+   "n_ocr_only": 0,
+   "ocr_only_share": 0.0
+  },
+  "clause_sequence_ok": {
+   "n_clauses": 11,
+   "out_of_sequence": [
+    {
+     "page": 17,
+     "id": "b249",
+     "after": "23.2",
+     "found": "1",
+     "after_id": "b204"
+    }
+   ],
+   "n_out_of_sequence": 1,
+   "document_gaps": [
+    {
+     "page": 13,
+     "id": "b201",
+     "after": "20.2",
+     "found": "23.1",
+     "after_id": "b187"
+    }
+   ],
+   "n_document_gaps": 1
+  },
+  "headings_uncertain_share": {
+   "n_headings": 107,
+   "n_style_only": 1
+  },
+  "definitions_suspect_share": {
+   "n_definitions": 24,
+   "n_suspect": 0,
+   "suspect": [],
+   "definitions_per_page": {
+    "4": 19,
+    "5": 5
+   }
+  },
+  "margin_residue_share": {
+   "n_margin_kept": 21,
+   "n_repeated": 0,
+   "repeated_patterns": []
+  },
+  "table_empty_cell_share": {
+   "n_tables": 4,
+   "mostly_empty_tables": []
+  }
+ },
+ "warnings": [
+  "clause_sequence_ok"
+ ]
+}

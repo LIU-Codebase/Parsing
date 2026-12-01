@@ -317,6 +317,48 @@ def test_general_rules_for_new_layouts():
     assert [b.id for b in kept] == ["y"]
 
 
+def test_glossary_named_by_running_header_and_version_choice():
+    from navisio_parsing.dynamic import choose, glossary_score
+    cfg = load_config()
+    cfg["definitions"]["zone_from_headers"] = True
+    rn = RuleNormalizer(cfg)
+    pages = {p: (595, 842) for p in range(1, 21)}
+    heads = [Block(f"h{p}", "page_header", "Glossario", [Prov(p, [50, 20, 200, 35])]) for p in (7, 8)]
+    terms = ["ASSICURATO", "ASSICURAZIONE", "FRANCHIGIA", "MASSIMALE", "SINISTRO"]
+    body = [b for i, t in enumerate(terms) for b in (
+        Block(f"t{i}", "heading", t, [Prov(7 + i // 3, [50, 100 + 60 * (i % 3), 300, 115 + 60 * (i % 3)])]),
+        Block(f"d{i}", "text", f"La definizione del termine {t.lower()} nel contratto.",
+              [Prov(7 + i // 3, [50, 120 + 60 * (i % 3), 500, 140 + 60 * (i % 3)])]))]
+    out = rn.definitions(rn.remove_margins(heads + body, pages), pages)
+    defs = [b for b in out if b.type == "definition"]
+    assert [b.term for b in defs] == terms and all(b.glossary == "Glossario" for b in defs), [(b.term, b.glossary) for b in out]
+    # the score rewards terms in alphabetical order; the configuration as it is wins a tie
+    doc = {"blocks": [{"type": "definition", "term": t, "glossary": "G"} for t in terms]}
+    q = {"details": {"definitions_suspect_share": {"n_suspect": 0}}}
+    assert glossary_score(doc, q)["score"] == 5
+    res = [{"overrides": {}, "score": 5, "rejected": None}, {"overrides": {"x": 1}, "score": 5, "rejected": None},
+           {"overrides": {"y": 1}, "score": 9, "rejected": "loses text"}]
+    assert choose(res)["overrides"] == {}
+
+
+def test_model_answers_are_checked_and_titles_scored():
+    from navisio_parsing.dynamic import headings_score, parse_answer
+    ans = json.dumps({"versions": [
+        {"overrides_yaml": "margins:\n  top: 0.1\nmargin_patterns: ['^Copia per il Cliente$']\n", "reason": "a"},
+        {"overrides_yaml": "margins:\n  topp: 0.1\n", "reason": "typo in a key"},
+        {"overrides_yaml": "heading_patterns:\n- {marker: article, regex: '^(RCL\\\\. \\\\d+'}\n", "reason": "bad regex"},
+        {"overrides_yaml": "definitions:\n  end_markers!: [section]\ndocling:\n  ocr: false\n", "reason": "b"}]})
+    ok, bad = parse_answer(ans)
+    assert [v["overrides"] for v in ok] == [{"margins": {"top": 0.1}, "margin_patterns": ["^Copia per il Cliente$"]},
+                                           {"definitions": {"end_markers!": ["section"]}}], ok   # docling.ocr dropped
+    assert len(bad) == 2
+    hint = lambda m, n: {"marker": m, "number": n}
+    doc = {"blocks": [_qb(i, "heading", "t", heading_hint=hint(m, n)) for i, (m, n) in
+                      enumerate([("article", "1"), ("article", "2"), ("article", "3"), ("article", "1"), ("section", "II"), ("section", "III")])]}
+    q = {"details": {"clause_sequence_ok": {"n_document_gaps": 0}}}
+    assert headings_score(doc, q) == {"titles": 6, "in_sequence": 3, "out_of_sequence": 1, "score": 1}
+
+
 def test_quality_margin_residue_definitions_and_tables():
     foot = [_qb(i, "text", f"{i} di 52 modello X - ed. 03.2023", flags=["margin_candidate"]) for i in range(4)]
     legit = [_qb(10 + i, "text", "Firma del contraente", flags=["margin_candidate"]) for i in range(4)]

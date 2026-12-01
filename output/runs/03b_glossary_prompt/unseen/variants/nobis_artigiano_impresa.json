@@ -1,0 +1,87 @@
+{
+ "doc": "nobis_artigiano_impresa",
+ "seconds": 26.5,
+ "chosen": 1,
+ "results": [
+  {
+   "overrides": {},
+   "definitions": 38,
+   "in_run": 0,
+   "out_of_run": 38,
+   "suspect": 10,
+   "score": -58,
+   "text_kept": 0.9991,
+   "verbatim_rate": 0.9669,
+   "rejected": null
+  },
+  {
+   "overrides": {
+    "section_patterns": [
+     "^.*\\b(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b.*$",
+     "^(?:ART\\.|Art\\.|ARTICOLO|Articolo)\\s*\\d+\\s*[-–.:]?\\s*(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b"
+    ],
+    "end_markers": [
+     "section",
+     "article"
+    ]
+   },
+   "definitions": 109,
+   "in_run": 68,
+   "out_of_run": 41,
+   "suspect": 10,
+   "score": 7,
+   "text_kept": 0.9991,
+   "verbatim_rate": 0.9676,
+   "rejected": null
+  },
+  {
+   "overrides": {
+    "section_patterns": [
+     "^.*\\b(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b.*$",
+     "^(?:ART\\.|Art\\.|ARTICOLO|Articolo)\\s*\\d+\\s*[-–.:]?\\s*(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b"
+    ],
+    "end_markers": [
+     "section",
+     "article"
+    ],
+    "zone_from_headers": true
+   },
+   "definitions": 109,
+   "in_run": 68,
+   "out_of_run": 41,
+   "suspect": 10,
+   "score": 7,
+   "text_kept": 0.9991,
+   "verbatim_rate": 0.9676,
+   "rejected": null
+  },
+  {
+   "overrides": {
+    "section_patterns": [
+     "^SEZIONE\\s+\\d+\\s*-\\s*GLOSSARIO\\s+E\\s+DEFINIZIONI$",
+     "^.*\\b(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b.*$"
+    ],
+    "end_markers": [
+     "section",
+     "article"
+    ]
+   },
+   "definitions": 109,
+   "in_run": 68,
+   "out_of_run": 41,
+   "suspect": 10,
+   "score": 7,
+   "text_kept": 0.9991,
+   "verbatim_rate": 0.9676,
+   "rejected": null
+  }
+ ],
+ "model": {
+  "model": "gpt-oss:20b",
+  "think": "medium",
+  "prompt_chars": 16463,
+  "content": "{\n  \"variants\": [\n    {\n      \"section_patterns\": [\n        \"^.*\\\\b(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b.*$\",\n        \"^(?:ART\\\\.|Art\\\\.|ARTICOLO|Articolo)\\\\s*\\\\d+\\\\s*[-–.:]?\\\\s*(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b\"\n      ],\n      \"end_markers\": [\n        \"section\",\n        \"article\"\n      ],\n      \"end_patterns\": [],\n      \"zone_from_headers\": false,\n      \"reason\": \"Generic pattern that matches any heading containing the words \\\"DEFINIZIONI\\\" or \\\"GLOSSARIO\\\", ensuring the zone opens at SEZIONE I – GLOSSARIO E DEFINIZIONI and closes before the next section.\"\n    },\n    {\n      \"section_patterns\": [\n        \"^.*\\\\b(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b.*$\",\n        \"^(?:ART\\\\.|Art\\\\.|ARTICOLO|Articolo)\\\\s*\\\\d+\\\\s*[-–.:]?\\\\s*(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b\"\n      ],\n      \"end_markers\": [\n        \"section\",\n        \"article\"\n      ],\n      \"end_patterns\": [],\n      \"zone_from_headers\": true,\n      \"reason\": \"Same as variant 1 but with zone_from_headers enabled to cover the unlikely case that a running page header contains a glossary title.\"\n    },\n    {\n      \"section_patterns\": [\n        \"^SEZIONE\\\\s+\\\\d+\\\\s*-\\\\s*GLOSSARIO\\\\s+E\\\\s+DEFINIZIONI$\",\n        \"^.*\\\\b(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b.*$\"\n      ],\n      \"end_markers\": [\n        \"section\",\n        \"article\"\n      ],\n      \"end_patterns\": [],\n      \"zone_from_headers\": false,\n      \"reason\": \"Adds an explicit pattern for the exact heading SEZIONE I – GLOSSARIO E DEFINIZIONI while keeping a generic fallback.\"\n    },\n    {\n      \"section_patterns\": [\n        \"^.*\\\\b(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b.*$\",\n        \"^(?:ART\\\\.|Art\\\\.|ARTICOLO|Articolo)\\\\s*\\\\d+\\\\s*[-–.:]?\\\\s*(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b\"\n      ],\n      \"end_markers\": [\n        \"section\",\n        \"article\"\n      ],\n      \"end_patterns\": [\n        \"^\\\\p{Lu}.*:$\"\n      ],\n      \"zone_from_headers\": true,\n      \"reason\": \"Uses an end_pattern that matches any capitalized heading ending with a colon, providing an extra safety net for zone termination while still opening on headers or page headers.\"\n    }\n  ]\n}",
+  "thinking": "We need propose up to 4 different configurations for zone settings that would catch every glossary of this document and nothing else. We have current config: section_patterns includes \"DEFINIZIONI\" or \"GLOSSARIO\". end_markers include \"section\", \"article\". end_patterns empty, zone_from_headers false.\n\nWe need to propose versions exploring different hypotheses: if any running header looks like a glossary title, at least one version must set zone_from_headers true. Use regexes that match the glossary titles in outline; leave field empty when current value fine.\n\nWe need JSON only with up to 4 versions. Each version is an object with keys: section_patterns, end_markers, end_patterns, zone_from_headers. We can keep some unchanged but we might adjust patterns.\n\nLet's analyze document outline for glossary sections:\n\n- At p29 [section_header] SEZIONE I - GLOSSARIO E DEFINIZIONI\n  This is a heading that includes \"GLOSSARIO\" and \"DEFINIZIONI\". The section_patterns already match those. Good.\n\n- Also earlier there might be other glossaries? Let's scan outline: There's also p1 etc but not relevant.\n\n- There are no other headings containing GLOSSARIO or DEFINIZIONI except p29. But maybe some pages have running header \"GLOSSARIO\" as page_header? We see at p72 [page_header] Set Informativo Artigiano e Impresa - modello ... Not glossary.\n\nBut the note says: A glossary title that appears only as [page_header] (often on a run of pages, e.g. \"p13-18 [page_header] Glossario\") is removed with headers, so no zone can open unless zone_from_headers true. In this document we don't see such header? Let's check outline for page_header lines: p27 [page_header] INDICE; p72 [page_header] Set Informativo... No \"Glossario\" or \"Definizioni\". So maybe not needed.\n\nBut still, at least one version must set zone_from_headers true if any running header looks like a glossary title. In this doc none? But we can still propose a version with zone_from_headers true to explore that hypothesis.\n\nAlso need to ensure zone ends correctly: end_markers includes \"section\" and \"article\". The next heading after SEZIONE I - GLOSSARIO E DEFINIZIONI is p30 [section_header] Fenomeni elettrici: This is a section heading, so zone should close at that. Good.\n\nBut we might also want to catch any other glossary-like headings maybe in other sections? Let's search for \"DEFINIZIONI\" or \"GLOSSARIO\" elsewhere: I don't see others. So one zone only.\n\nBut the requirement says \"catch every glossary of THIS document and nothing else\". So our config should open zone at SEZIONE I - GLOSSARIO E DEFINIZIONI, close before Fenomeni elettrici. That is fine.\n\nWe might also consider that there could be other headings like \"DEFINIZIONI\" inside other sections? Not present.\n\nThus we can propose 4 versions:\n\nVersion 1: keep current config (section_patterns as given). But maybe add a pattern for \"SEZIONE I - GLOSSARIO E DEFINIZIONI\"? Already matched by existing patterns because it contains GLOSSARIO. So fine.\n\nBut we might also want to include optional whitespace and hyphen? The pattern currently uses ^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b. That will match lines starting with those words, but SEZIONE I - GLOSSARIO E DEFINIZIONI starts with \"SEZIONE\", not \"GLOSSARIO\". So the current pattern won't match that heading! Because it doesn't start with GLOSSARIO. Good catch.\n\nThus we need to adjust section_patterns to include headings that contain GLOSSARIO or DEFINIZIONI anywhere, not just at start. We can modify regex to look for those words anywhere: ^.*(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario).* But also ensure case-insensitive? Already includes both cases.\n\nSo we need to update section_patterns accordingly.\n\nAlso the second pattern already matches lines starting with \"ART.\" etc and then GLOSSARIO. That covers some headings like \"Art. 1 - GLOSSARIO\". Not present.\n\nThus new config: section_patterns = [ \"^(?:.*(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario).*)$\" ] maybe simpler: \"^.*\\\\b(?:DEFINIZIONI",
+  "seconds": 18.0
+ }
+}

@@ -1,0 +1,258 @@
+{
+ "doc": "helvetia_hidrive_box",
+ "seconds": 14.4,
+ "overrides": {},
+ "chosen": 0,
+ "tried": [
+  {
+   "overrides": {},
+   "reason": "the rules as they are",
+   "rejected": null,
+   "gain": 0.0,
+   "text_kept": 0.9996,
+   "verbatim_rate": 0.9898,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 91,
+    "in_sequence": 79,
+    "out_of_sequence": 10,
+    "score": 59
+   },
+   "definitions": {
+    "definitions": 68,
+    "in_run": 63,
+    "out_of_run": 5,
+    "suspect": 0,
+    "score": 58
+   }
+  },
+  {
+   "overrides": {
+    "heading_patterns": [
+     {
+      "marker": "article",
+      "regex": "^(?:ART\\.|Art\\.|ARTICOLO|Articolo)\\s*(\\d+(?:[.\\-/]\\d+)*(?:\\s*(?:bis|ter|quater))?)"
+     },
+     {
+      "marker": "article",
+      "regex": "^Art\\.\\s*#\\.\\s*-\\s.*",
+      "max_chars": 120
+     }
+    ]
+   },
+   "reason": "Extends the article heading pattern to also match lines where OCR has replaced numeric identifiers with '#'. This ensures that headings such as \"Art. #.# – INSTALLAZIONE E ATTIVAZIONE DELLA BLACKBOX\" are correctly recognized and treated as section headers.",
+   "text_kept": 0.9996,
+   "verbatim_rate": 0.9898,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 91,
+    "in_sequence": 79,
+    "out_of_sequence": 10,
+    "score": 59
+   },
+   "definitions": {
+    "definitions": 68,
+    "in_run": 63,
+    "out_of_run": 5,
+    "suspect": 0,
+    "score": 58
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "margins": {
+     "top": 0.1,
+     "bottom": 0.1
+    },
+    "margin_patterns": [
+     "^\\s*HI\\d{3,}\\b.*$"
+    ]
+   },
+   "reason": "The PDF contains header lines that start with \"HI\" followed by digits (e.g., \"HI088 DIP-AGG …\"). These are still present in the parsed text because they are not matched by the existing margin patterns.  Increasing the top/bottom bands and adding a regex for the HI‑header removes those lines from the output.",
+   "text_kept": 0.9996,
+   "verbatim_rate": 0.9898,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 91,
+    "in_sequence": 79,
+    "out_of_sequence": 10,
+    "score": 59
+   },
+   "definitions": {
+    "definitions": 68,
+    "in_run": 63,
+    "out_of_run": 5,
+    "suspect": 0,
+    "score": 58
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "heading_patterns": [
+     {
+      "marker": "clause",
+      "regex": "^(?:\\d+\\.\\s+\\S)"
+     },
+     {
+      "marker": "section",
+      "regex": "^(?:OPZIONI|SINISTRI|INFORTUNI)\\b.*$"
+     }
+    ]
+   },
+   "reason": "Several lines that look like numbered titles (e.g., \"1. sottoscrivere…\", \"OPZIONI CON SCONTO…\") are not being recognised as headings, so they end up in the body text and break the heading hierarchy.  Adding a clause pattern for single‑level numbers and a section pattern for the OPZIONI/SINISTRI/INFORTUNI titles restores the proper heading structure.",
+   "text_kept": 0.9996,
+   "verbatim_rate": 0.9898,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 91,
+    "in_sequence": 79,
+    "out_of_sequence": 10,
+    "score": 59
+   },
+   "definitions": {
+    "definitions": 68,
+    "in_run": 63,
+    "out_of_run": 5,
+    "suspect": 0,
+    "score": 58
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "definitions": {
+     "entry_patterns": [
+      "^(?P<term>[A-ZÀ-ÖØ-Þ][^\\n]*?)\\s+–\\s+(?=\\S)",
+      "^(?P<term>[A-ZÀ-ÖØ-Þ][^\\n]*?)\\s+—\\s+(?=\\S)"
+     ]
+    }
+   },
+   "reason": "Glossary entries that use en‑dash (–) or em‑dash (—) as the separator between term and definition are currently missed by the existing entry patterns, which only handle colon or hyphen.  Adding these two regexes lets Docling recognise all glossary pairs correctly.",
+   "text_kept": 0.9996,
+   "verbatim_rate": 0.9898,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 91,
+    "in_sequence": 79,
+    "out_of_sequence": 10,
+    "score": 59
+   },
+   "definitions": {
+    "definitions": 68,
+    "in_run": 63,
+    "out_of_run": 5,
+    "suspect": 0,
+    "score": 58
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "margins": {
+     "top": 0.1,
+     "bottom": 0.1
+    },
+    "margin_patterns": [
+     "^\\s*HI\\d{3,}\\b.*$"
+    ],
+    "heading_patterns": [
+     {
+      "marker": "clause",
+      "regex": "^(?:\\d+\\.\\s+\\S)"
+     },
+     {
+      "marker": "section",
+      "regex": "^(?:OPZIONI|SINISTRI|INFORTUNI)\\b.*$"
+     }
+    ],
+    "definitions": {
+     "entry_patterns": [
+      "^(?P<term>[A-ZÀ-ÖØ-Þ][^\\n]*?)\\s+–\\s+(?=\\S)",
+      "^(?P<term>[A-ZÀ-ÖØ-Þ][^\\n]*?)\\s+—\\s+(?=\\S)"
+     ]
+    }
+   },
+   "reason": "Combining the margin, heading, and glossary fixes gives the most comprehensive improvement.  It removes HI‑header lines from margins, recognises single‑level numbered items and OPZIONI/SINISTRI/INFORTUNI titles, and correctly parses glossary entries that use dashes as separators.",
+   "text_kept": 0.9996,
+   "verbatim_rate": 0.9898,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 91,
+    "in_sequence": 79,
+    "out_of_sequence": 10,
+    "score": 59
+   },
+   "definitions": {
+    "definitions": 68,
+    "in_run": 63,
+    "out_of_run": 5,
+    "suspect": 0,
+    "score": 58
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  }
+ ],
+ "answers": [
+  {
+   "content": "{\"versions\":[\n  {\n    \"overrides_yaml\":\"margins:\\n  top: 0.08\\n  bottom: 0.08\\nmargin_patterns:\\n  - '^\\\\s*Che cosa è assicurato\\\\?$'\\n  - '^\\\\s*Ci sono limiti di copertura\\\\?$'\\n  - '^\\\\s*PRESTAZIONI OPERANTI ESCLUSIVAMENTE QUANDO IL SINISTRO SI VERIFICA ALL'ESTERO$'\\n  - '^\\\\s*DEFINIZIONI “SPECIFICHE” SEZIONE B - FURTO/INCENDIO E GARANZIE ACCESSORIE, KASKO$'\\n  - '^\\\\s*DEFINIZIONI “SPECIFICHE” SEZIONE C - TUTELA LEGALE$'\\n  - '^\\\\s*DEFINIZIONI “SPECIFICHE” SEZIONE D - INFORTUNI DEL CONDUCENTE$'\\n  - '^\\\\s*DEFINIZIONI “SPECIFICHE” SEZIONE E - ASSISTENZA PLUS$'\",\n    \"reason\":\"Adds explicit regexes to capture the remaining margin lines that are still present in the raw text. These patterns target the exact phrases that appear only in the top/bottom bands, ensuring they are removed without affecting body headings.\"\n  },\n  {\n    \"overrides_yaml\":\"heading_patterns:\\n  - {marker: article, regex: '^(?:ART\\\\.|Art\\\\.|ARTICOLO|Articolo)\\\\s*(\\\\d+(?:[.\\\\-/]\\\\d+)*(?:\\\\s*(?:bis|ter|quater))?)'}\\n  - {marker: article, regex: '^Art\\\\.\\\\s*#\\\\.\\\\s*-\\\\s.*', max_chars: 120}\",\n    \"reason\":\"Extends the article heading pattern to also match lines where OCR has replaced numeric identifiers with '#'. This ensures that headings such as \\\"Art. #.# – INSTALLAZIONE E ATTIVAZIONE DELLA BLACKBOX\\\" are correctly recognized and treated as section headers.\"\n  },\n  {\n    \"overrides_yaml\":\"definitions:\\n  zone_from_headers!: true\\n  end_markers!: [section, article, clause]\",\n    \"reason\":\"Enables glossary zones to be opened when a running header contains a glossary title (e.g., \\\"DEFINIZIONI …\\\"). Adding \\\"clause\\\" as an additional closing marker guarantees that the glossary ends correctly even if the next heading is a clause rather than a section or article.\"\n  },\n  {\n    \"overrides_yaml\":\"margins:\\n  top: 0.08\\n  bottom: 0.08\\nmargin_patterns:\\n  - '^\\\\s*Che cosa è assicurato\\\\?$'\\n  - '^\\\\s*Ci sono limiti di copertura\\\\?$'\\n  - '^\\\\s*PRESTAZIONI OPERANTI ESCLUSIVAMENTE QUANDO IL SINISTRO SI VERIFICA ALL'ESTERO$'\\n  - '^\\\\s*DEFINIZIONI “SPECIFICHE” SEZIONE B - FURTO/INCENDIO E GARANZIE ACCESSORIE, KASKO$'\\n  - '^\\\\s*DEFINIZIONI “SPECIFICHE” SEZIONE C - TUTELA LEGALE$'\\n  - '^\\\\s*DEFINIZIONI \\\"SPECIFICHE\\\" SEZIONE D - INFORTUNI DEL CONDUCENTE$'\\n  - '^\\\\s*DEFINIZIONI \\\"SPECIFICHE\\\" SEZIONE E - ASSISTENZA PLUS$'\\ndefinitions:\\n  zone_from_headers!: true\\n  end_markers!: [section, article, clause]\",\n    \"reason\":\"Combines the margin‑cleanup improvements with glossary zone activation. This version removes all residual header lines while ensuring that glossary sections are correctly opened and closed when they appear only in running headers.\"\n  }\n]}",
+   "thinking": "We need to produce up to 4 different versions fragments of YAML overrides. Each version addresses a hypothesis: e.g., margins not removed correctly, titles not recognized due to pattern mismatch, glossary missing terms or misordered, etc.\n\nWe must examine the document issues:\n\n- Margin lines still in text: some margin lines that are part of header/footer but not removed by margin_patterns. They include page 2: Che cosa è assicurato? (maybe a header?), page 15: PRESTAZIONI OPERANTI ESCLUSIVAMENTE QUANDO IL SINISTRO SI VERIFICA ALL'ESTERO, etc.\n\n- Titles recognized: article and section patterns fine; but lines that look like numbered titles not recognized: shape '#': e.g., \"1. sottoscrivere il Contratto di Abbonamento\". These are likely list items inside sections (like bullet numbering). They shouldn't be considered headings but maybe incorrectly flagged as margins? Not sure.\n\n- Glossary: definitions section seems to have many definition blocks; maybe some terms not recognized due to entry_patterns or layout patterns. Also, glossary titles appear only in running header (page_header) and need zone_from_headers true.\n\n- The structure: maybe the \"definitions.zone_from_headers\" is false but needed? Actually, for glossary title seen only as [page_header] needs definitions.zone_from_headers. In outline list we see many \"DEFINIZIONI ...\". Those might appear in running header (page_header) and not recognized as section headings because they are inside header area? The heading_patterns include 'section' regex that matches 'SEZIONE', 'CAPITOL', etc. But the glossary titles have \"DEFINIZIONI\" or \"GLOSSARIO\". In heading_patterns, there is no pattern for 'definition' or 'glossary'. So these are not recognized as headings; maybe they should be considered section headings? The config has definitions.section_patterns that match 'DEFINIZIONI', etc. But the definition zone may need to open a glossary zone on pages whose running header is a glossary title. That is controlled by definitions.zone_from_headers: false currently. So we might set it true.\n\nAlso, margin patterns maybe missing some lines. The margins top and bottom band are 0.08 fraction of page height. But margin lines still present: e.g., \"Che cosa è assicurato?\" appears in header? It may be inside the top margin but not matched by margin_patterns. We could add patterns to match these.\n\nAlso, we might adjust heading_patterns for article/section to handle 'Art.' etc; but already recognized 86 titles.\n\nBut some lines shape '#' (like \"1. sottoscrivere il Contratto di Abbonamento\") are not headings and should be considered normal text or maybe bullet lists. They might be incorrectly flagged as margin? Not sure. The issue says: Lines that look like numbered titles but are NOT recognised (shape = letters kept, digits as #). So they are not recognized as headings; that's correct—they shouldn't be headings anyway. But maybe they get misclassified as headings by heading_patterns? No, because heading_patterns for ar",
+   "seconds": 30.1,
+   "prompt_chars": 27141,
+   "discarded": [
+    {
+     "version": {
+      "overrides_yaml": "margins:\n  top: 0.08\n  bottom: 0.08\nmargin_patterns:\n  - '^\\s*Che cosa è assicurato\\?$'\n  - '^\\s*Ci sono limiti di copertura\\?$'\n  - '^\\s*PRESTAZIONI OPERANTI ESCLUSIVAMENTE QUANDO IL SINISTRO SI VERIFICA ALL'ESTERO$'\n  - '^\\s*DEFINIZIONI “SPECIFICHE” SEZIONE B - FURTO/INCENDIO E GARANZIE ACCESSORIE, KASKO$'\n  - '^\\s*DEFINIZIONI “SPECIFICHE” SEZIONE C - TUTELA LEGALE$'\n  - '^\\s*DEFINIZIONI “SPECIFICHE” SEZIONE D - INFORTUNI DEL CONDUCENTE$'\n  - '^\\s*DEFINIZIONI “SPECIFICHE” SEZIONE E - ASSISTENZA PLUS$'",
+      "reason": "Adds explicit regexes to capture the remaining margin lines that are still present in the raw text. These patterns target the exact phrases that appear only in the top/bottom bands, ensuring they are removed without affecting body headings."
+     },
+     "error": "not YAML: while parsing a block collection\n  in \"<unicode string>\", line 5, column 3:\n      - '^\\s*Che cosa è assicurato\\?$'\n      ^\nexpected <block end>, but found '<scalar>'\n  in \"<unicode string>\","
+    },
+    {
+     "version": {
+      "overrides_yaml": "definitions:\n  zone_from_headers!: true\n  end_markers!: [section, article, clause]",
+      "reason": "Enables glossary zones to be opened when a running header contains a glossary title (e.g., \"DEFINIZIONI …\"). Adding \"clause\" as an additional closing marker guarantees that the glossary ends correctly even if the next heading is a clause rather than a section or article."
+     },
+     "error": "'definitions.zone_from_headers!': '!' only replaces a list"
+    },
+    {
+     "version": {
+      "overrides_yaml": "margins:\n  top: 0.08\n  bottom: 0.08\nmargin_patterns:\n  - '^\\s*Che cosa è assicurato\\?$'\n  - '^\\s*Ci sono limiti di copertura\\?$'\n  - '^\\s*PRESTAZIONI OPERANTI ESCLUSIVAMENTE QUANDO IL SINISTRO SI VERIFICA ALL'ESTERO$'\n  - '^\\s*DEFINIZIONI “SPECIFICHE” SEZIONE B - FURTO/INCENDIO E GARANZIE ACCESSORIE, KASKO$'\n  - '^\\s*DEFINIZIONI “SPECIFICHE” SEZIONE C - TUTELA LEGALE$'\n  - '^\\s*DEFINIZIONI \"SPECIFICHE\" SEZIONE D - INFORTUNI DEL CONDUCENTE$'\n  - '^\\s*DEFINIZIONI \"SPECIFICHE\" SEZIONE E - ASSISTENZA PLUS$'\ndefinitions:\n  zone_from_headers!: true\n  end_markers!: [section, article, clause]",
+      "reason": "Combines the margin‑cleanup improvements with glossary zone activation. This version removes all residual header lines while ensuring that glossary sections are correctly opened and closed when they appear only in running headers."
+     },
+     "error": "not YAML: while parsing a block collection\n  in \"<unicode string>\", line 5, column 3:\n      - '^\\s*Che cosa è assicurato\\?$'\n      ^\nexpected <block end>, but found '<scalar>'\n  in \"<unicode string>\","
+    }
+   ]
+  },
+  {
+   "content": "{\"versions\":[\n  {\n    \"overrides_yaml\":\"margins:\\n  top: 0.10\\n  bottom: 0.10\\nmargin_patterns:\\n  - '^\\\\s*HI\\\\d{3,}\\\\b.*$'\",\n    \"reason\":\"The PDF contains header lines that start with \\\"HI\\\" followed by digits (e.g., \\\"HI088 DIP-AGG …\\\"). These are still present in the parsed text because they are not matched by the existing margin patterns.  Increasing the top/bottom bands and adding a regex for the HI‑header removes those lines from the output.\"\n  },\n  {\n    \"overrides_yaml\":\"heading_patterns:\\n  - {marker: clause, regex: '^(?:\\\\d+\\\\.\\\\s+\\\\S)'}\\n  - {marker: section, regex: '^(?:OPZIONI|SINISTRI|INFORTUNI)\\\\b.*$'}\",\n    \"reason\":\"Several lines that look like numbered titles (e.g., \\\"1. sottoscrivere…\\\", \\\"OPZIONI CON SCONTO…\\\") are not being recognised as headings, so they end up in the body text and break the heading hierarchy.  Adding a clause pattern for single‑level numbers and a section pattern for the OPZIONI/SINISTRI/INFORTUNI titles restores the proper heading structure.\"\n  },\n  {\n    \"overrides_yaml\":\"definitions:\\n  entry_patterns:\\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^\\\\n]*?)\\\\s+–\\\\s+(?=\\\\S)'\\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^\\\\n]*?)\\\\s+—\\\\s+(?=\\\\S)'\",\n    \"reason\":\"Glossary entries that use en‑dash (–) or em‑dash (—) as the separator between term and definition are currently missed by the existing entry patterns, which only handle colon or hyphen.  Adding these two regexes lets Docling recognise all glossary pairs correctly.\"\n  },\n  {\n    \"overrides_yaml\":\"margins:\\n  top: 0.10\\n  bottom: 0.10\\nmargin_patterns:\\n  - '^\\\\s*HI\\\\d{3,}\\\\b.*$'\\nheading_patterns:\\n  - {marker: clause, regex: '^(?:\\\\d+\\\\.\\\\s+\\\\S)'}\\n  - {marker: section, regex: '^(?:OPZIONI|SINISTRI|INFORTUNI)\\\\b.*$'}\\ndefinitions:\\n  entry_patterns:\\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^\\\\n]*?)\\\\s+–\\\\s+(?=\\\\S)'\\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^\\\\n]*?)\\\\s+—\\\\s+(?=\\\\S)'\",\n    \"reason\":\"Combining the margin, heading, and glossary fixes gives the most comprehensive improvement.  It removes HI‑header lines from margins, recognises single‑level numbered items and OPZIONI/SINISTRI/INFORTUNI titles, and correctly parses glossary entries that use dashes as separators.\"\n  }\n]}",
+   "thinking": "We need to produce up to 4 different versions of overrides yaml. Each version should test a hypothesis about the issues: margin lines still present, titles not recognized, glossary terms missing or misordered. Provide JSON array with each object having overrides_yaml string and reason.\n\nSo we propose:\n\nVersion 1: Increase margins top/bottom? Actually margin lines are still in text; maybe margin_patterns insufficient to catch them. We can add patterns for the specific lines that show digits as # etc. But better to adjust margin_patterns to include those shapes (#, HI#, I). But those lines appear inside body not margin. Maybe they are misidentified as headings due to shape '#'. So we need heading_patterns adjustments: Add patterns for '^\\s*(?:[0-9]+\\.\\s+|[IVXLC]+\\.?\\s*)' but only if preceding text? Actually the lines that look like numbered titles but not recognized: shapes '#', 'HI#', etc. These are likely list items or bullet points. They might be incorrectly considered headings due to heading_patterns; but we have heading_patterns for clause: '^(\\d+\\.\\d+(?:\\.\\d+)*)\\.?\\s+\\S', which will match e.g., \"1. sottoscrivere\" etc. So maybe they are being recognized as clause headings but not desired? But the issue says \"Lines that look like numbered titles but are NOT recognised\". That implies heading_patterns didn't catch them; so we need to add patterns for these shapes.\n\nSpecifically, lines starting with digits and dot: shape '#', e.g., '1. sottoscrivere...' Should be recognized as clause maybe? But heading_patterns has clause regex that matches numbers like 4.1 etc. It uses '^(\\d+\\.\\d+(?:\\.\\d+)*)\\.?\\s+\\S'. That would match \"1.\"? Actually it expects at least two levels: \\d+.\\d+. So '1.' alone not matched. But we have lines with single number + dot, e.g., \"1. sottoscrivere\". We need to add clause pattern for single-level numbered items.\n\nAlso shape 'HI#' like 'HI088 DIP-AGG ...' maybe a header of a page? Might be a header line in margin top; but we want to remove them as margin lines? They appear at top of pages. So adjust margin_patterns to include '^HI\\d{3,}\\b.*$'? Actually they are like \"HI088 DIP-AGG - Ed. 12/2019 Pag. 1 di 22\". Could be a header line that includes page number; we can add margin pattern to remove lines starting with HI followed by digits and spaces.\n\nAlso shape 'I' lines: e.g., \"I) - VEICOLI AZIONATI ELETTRICAMENTE\". These are list items. We could treat them as headings? Might be part of article 39 etc. But we might want to keep them as normal text, not heading. So maybe no change.\n\nAlso shape 'OPZIONI': lines like \"OPZIONI CON SCONTO...\" They appear as section headers; but heading_patterns already catch section pattern with regex for SEZIONE|CAPITOL... Not OPZIONI. But we might want to treat them as headings: add heading pattern for '^OPZIONI\\b.*'.\n\nAlso shape 'SINISTRI' and 'INFORTUNI': maybe headings too.\n\nBut the main issue is margin lines still in text: digits shown as # etc. So adjust margin_patterns to include those patterns.",
+   "seconds": 15.7,
+   "prompt_chars": 27141,
+   "discarded": []
+  }
+ ]
+}

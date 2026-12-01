@@ -1,0 +1,5 @@
+{
+ "end_patterns": [
+  "^(?:SEZIONE|CAPITOLO|PARTE)\\b"
+ ]
+}

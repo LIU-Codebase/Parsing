@@ -1,0 +1,75 @@
+{
+ "doc": "zurich_professioni_sanitarie",
+ "source": "model",
+ "seconds": 21.1,
+ "chosen": 0,
+ "results": [
+  {
+   "overrides": {},
+   "definitions": 60,
+   "in_run": 53,
+   "out_of_run": 7,
+   "suspect": 0,
+   "score": 46,
+   "text_kept": 0.9975,
+   "verbatim_rate": 0.9888,
+   "rejected": null
+  },
+  {
+   "overrides": {
+    "end_markers": [
+     "section",
+     "article"
+    ]
+   },
+   "definitions": 60,
+   "in_run": 53,
+   "out_of_run": 7,
+   "suspect": 0,
+   "score": 46,
+   "text_kept": 0.9975,
+   "verbatim_rate": 0.9888,
+   "rejected": null
+  },
+  {
+   "overrides": {
+    "end_patterns": [
+     "^SEZIONE:|^CAPITOLO:"
+    ]
+   },
+   "definitions": 60,
+   "in_run": 53,
+   "out_of_run": 7,
+   "suspect": 0,
+   "score": 46,
+   "text_kept": 0.9975,
+   "verbatim_rate": 0.9888,
+   "rejected": null
+  },
+  {
+   "overrides": {
+    "end_markers": [
+     "section",
+     "article"
+    ],
+    "zone_from_headers": true
+   },
+   "definitions": 60,
+   "in_run": 53,
+   "out_of_run": 7,
+   "suspect": 0,
+   "score": 46,
+   "text_kept": 0.9975,
+   "verbatim_rate": 0.9888,
+   "rejected": null
+  }
+ ],
+ "model": {
+  "model": "gpt-oss:20b",
+  "think": "medium",
+  "prompt_chars": 15767,
+  "content": "{\n  \"variants\": [\n    {\n      \"section_patterns\": [],\n      \"end_markers\": [],\n      \"end_patterns\": [],\n      \"zone_from_headers\": false,\n      \"reason\": \"Keeps the current configuration unchanged – it already opens a zone on lines starting with \\\"Definizioni\\\" or \\\"Glossario\\\" and closes at the next section/article heading.\"\n    },\n    {\n      \"section_patterns\": [],\n      \"end_markers\": [\"section\", \"article\"],\n      \"end_patterns\": [],\n      \"zone_from_headers\": false,\n      \"reason\": \"Explicitly lists the closing markers; functionally identical to the current setup but makes the intent clear.\"\n    },\n    {\n      \"section_patterns\": [],\n      \"end_markers\": [],\n      \"end_patterns\": [\"^SEZIONE:|^CAPITOLO:\"],\n      \"zone_from_headers\": false,\n      \"reason\": \"Closes a glossary zone when the next heading starts with \\\"SEZIONE:\\\" or \\\"CAPITOLO:\\\" – covers all section headers in this document.\"\n    },\n    {\n      \"section_patterns\": [],\n      \"end_markers\": [\"section\", \"article\"],\n      \"end_patterns\": [],\n      \"zone_from_headers\": true,\n      \"reason\": \"Also opens a zone on page headers that match the glossary titles (e.g., if a header contains \\\"Glossario\\\"), ensuring any glossary appearing in a running header is captured.\"\n    }\n  ]\n}",
+  "thinking": "We need propose up to 4 different versions of zone settings that would catch every glossary of THIS document and nothing else (not worked examples, not conditions). Use regexes that match the glossary titles you see in the outline; leave a field empty when current value is fine.\n\nSo we need to adjust section_patterns, end_markers, end_patterns, maybe zone_from_headers. We want to capture glossaries: sections titled \"Definizioni\", \"Glossario\" etc. In outline, we have:\n\n- p7 [section_header] Glossario e Condizioni di Assicurazione\n- p12 [section_header] Glossario\n\nAlso earlier pages might have headings like \"DEFINIZIONI\" or \"GLOSSARIO\". But in outline only those two? Also maybe \"Glossario\" appears on p12. So we need to open zone when encountering these headings.\n\nWe also want to close at next heading that is not glossary, but maybe the end markers: section, article etc. In this doc, after Glossario e Condizioni di Assicurazione (p7) there might be many other sections; so closing should happen at next heading of type \"section\" or \"article\". But we don't want to include worked examples or conditions that may appear under glossary? The outline shows no subheadings under Glossario. So zone will just contain the single line.\n\nBut maybe there are multiple glossaries: \"Glossario e Condizioni di Assicurazione\" and \"Glossario\" alone. We need to match both.\n\nThus section_patterns should include regex for those titles. They already have patterns matching \"DEFINIZIONI|Definizioni|GLOSSARIO|Glossario\". That covers \"Glossario\" but not \"Glossario e Condizioni di Assicurazione\"? The pattern matches \"GLOSSARIO|Glossario\" at start of line; \"Glossario e Condizioni di Assicurazione\" starts with Glossario, so it will match. Good.\n\nBut we might need to ensure that the zone opens only on those headings and not on other headings like \"SEZIONE:\" etc. The pattern already matches only those words. So fine.\n\nNow end_markers: currently [\"section\",\"article\"]. That means zone closes at next heading whose marker is in these categories. In this doc, after Glossario e Condizioni di Assicurazione, the next heading might be \"Zurich Professioni Sanitarie\" (p7). That's a section header but not matching pattern? But the parser will treat it as a heading with marker \"section\"? The zone closing logic uses end_markers to detect headings of certain types. So after Glossario e Condizioni di Assicurazione, next heading is \"Zurich Professioni Sanitarie\" which likely has marker \"section\". So zone ends correctly.\n\nBut we also need to ensure that it doesn't capture other sections like \"Glossario\" inside the document? That will open again and close at next section. Good.\n\nHowever, there might be headings like \"Glossario e Condizioni di Assicurazione\" but also \"Glossario\" appears later; both will open zones.\n\nWe want to catch every glossary of THIS document and nothing else (not worked examples, not conditions). The current config may already capture them. But maybe it also captures other sections that start with Glossario? There are only those two. So fine.\n\nBut we might need to add end_patterns to close at \"Glossario\" lines? No.\n\nMaybe the parser might incorrectly open zone on headings like \"DEFINIZIONI\" if present elsewhere; but there is none.\n\nThus maybe current config works already. But we need propose up to 4 different versions of zone settings that would catch every glossary and nothing else. So we can propose variations: e.g., using end_patterns instead of markers, or using zone_from_headers true with header patterns etc.\n\nWe should produce JSON only. Each version is an object with fields section_patterns, end_markers, end_patterns, zone_from_headers. We leave field empty if current value fine. But the prompt says \"leave a field empty when the current value is fine.\" So we can keep existing values unchanged by leaving them blank? Actually if current config already fine for that field, we set it to \"\" or omit? The instruction: \"leave a field empty when the current value i",
+  "seconds": 16.3
+ }
+}

@@ -43,7 +43,7 @@ def _not_a_clause(number: str, rest: str) -> bool:
 
 
 def clean_text(text: str, space_hyphen: bool = False) -> str:
-    text = text.replace("­", "")                                # soft hyphen
+    text = re.sub(r"\xad\s*", "", text)                          # soft hyphen: a word broken at a line end
     # Docling writes the glyph name of a no-break space it cannot map ("10%nobreakspace"): a parser artifact
     text = re.sub(r"[ \t]*nobreakspace[ \t]*", " ", text)
     text = re.sub(r"(\w)-[ \t]*\n[ \t]*(?=[a-zàèéìòù])", r"\1", text)  # indenniz-\nzo
@@ -116,10 +116,11 @@ class RuleNormalizer:
         self.pre_note_rx = [re.compile(p) for p in cfg.get("pre_note_patterns", [])]
         self.removed_margin_keys: set[str] = set()
         self.removed_margin_tokens: dict[int, Counter] = defaultdict(Counter)   # page -> words removed there
+        self.removed_margin_blocks: list[Block] = []      # the headers/footers themselves (a glossary may be named there)
         self.zone_titles: dict[tuple, str] = {}       # glossary zone start -> title of its opening block
 
     # ---------------- helpers ----------------
-    def note_removed(self, text: str, page: int | None = None):
+    def note_removed(self, text: str, page: int | None = None, block: Block | None = None):
         """Remember a removed header/footer, whole and line by line: the page checker compares raw text lines,
         and a footer of two lines must not count as lost text. Its words are kept per page too, for the raw
         layers that split it into other lines ("Pagina 22 di" / "122")."""
@@ -127,6 +128,8 @@ class RuleNormalizer:
         self.removed_margin_keys.update(_key(l) for l in text.splitlines() if l.strip())
         if page is not None:
             self.removed_margin_tokens[page] += _tokens(text)
+        if block is not None:
+            self.removed_margin_blocks.append(block)
 
     def _in_margin(self, b: Block, pages) -> bool:
         h = pages[b.page][1] or 1
@@ -240,7 +243,7 @@ class RuleNormalizer:
             text = b.text or ""
             if b.type in ("page_header", "page_footer"):
                 self.report["margin_removed_parser_label"] += 1
-                self.note_removed(text, b.page)
+                self.note_removed(text, b.page, b)
                 continue
             if self.boiler_rx and any(rx.search(text) for rx in self.boiler_rx):
                 self.report["boilerplate_removed"] += 1
@@ -249,11 +252,11 @@ class RuleNormalizer:
                 k = mask(text)
                 if k in repeated:
                     self.report["margin_removed_repeated"] += 1
-                    self.note_removed(text, b.page)
+                    self.note_removed(text, b.page, b)
                     continue
                 if any(rx.search(text.strip()) for rx in self.margin_rx):
                     self.report["margin_removed_pattern"] += 1
-                    self.note_removed(text, b.page)
+                    self.note_removed(text, b.page, b)
                     continue
                 if len(text) < 120:          # short, in the margin, not repeated
                     b.flags.append("margin_candidate")
@@ -359,7 +362,31 @@ class RuleNormalizer:
                 self.zone_titles[start] = clean_text(b.text)
         if start is not None:
             zones.append((start, None))
+        if dc.get("zone_from_headers"):
+            zones += self._header_zones(zones, open_rx, dc)
         return zones
+
+    def _header_zones(self, zones: list[tuple], open_rx: list, dc: dict) -> list[tuple]:
+        """Glossary pages named by their running header ("Glossario" at the top of each page, removed with the
+        margins): each run of consecutive such pages is a zone, unless a zone already covers it."""
+        titles = {b.page: b.text for b in self.removed_margin_blocks
+                  if len(b.text.strip()) <= dc["section_max_chars"]
+                  and any(rx.match(b.text.strip().split("\n", 1)[0].strip()) for rx in open_rx)}
+        pages = sorted(titles)
+        covered = lambda p: any(s[0] <= p and (e is None or p < e[0] or (p == e[0] and e[1] > 0)) for s, e in zones)
+        runs, out = [], []
+        for p in pages:
+            if runs and p == runs[-1][-1] + 1:
+                runs[-1].append(p)
+            else:
+                runs.append([p])
+        for run in runs:
+            if not any(covered(p) for p in run):
+                start = (run[0], -1.0)
+                out.append((start, (run[-1] + 1, -1.0)))
+                self.zone_titles[start] = clean_text(titles[run[0]])
+                self.report["glossary_zones_from_headers"] += 1
+        return out
 
     def _entry(self, b: Block, patterns: list, max_chars: int):
         """(term, definition, how) if the block reads "Term: definition", else None."""

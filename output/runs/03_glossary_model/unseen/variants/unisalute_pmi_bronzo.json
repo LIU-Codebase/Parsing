@@ -1,0 +1,79 @@
+{
+ "doc": "unisalute_pmi_bronzo",
+ "source": "model",
+ "seconds": 19.9,
+ "chosen": 2,
+ "results": [
+  {
+   "overrides": {},
+   "definitions": 64,
+   "in_run": 52,
+   "out_of_run": 12,
+   "suspect": 7,
+   "score": 26,
+   "text_kept": 0.9983,
+   "verbatim_rate": 0.9988,
+   "rejected": null
+  },
+  {
+   "overrides": {
+    "section_patterns": [
+     "^(?:GLOSSARIO|Glossario)\\b"
+    ]
+   },
+   "definitions": 64,
+   "in_run": 52,
+   "out_of_run": 12,
+   "suspect": 7,
+   "score": 26,
+   "text_kept": 0.9983,
+   "verbatim_rate": 0.9988,
+   "rejected": null
+  },
+  {
+   "overrides": {
+    "section_patterns": [
+     "^(?:GLOSSARIO|Glossario)\\b"
+    ],
+    "end_patterns": [
+     "^\\d+\\.\\s*.*"
+    ]
+   },
+   "definitions": 52,
+   "in_run": 52,
+   "out_of_run": 0,
+   "suspect": 0,
+   "score": 52,
+   "text_kept": 0.9983,
+   "verbatim_rate": 0.9989,
+   "rejected": null
+  },
+  {
+   "overrides": {
+    "section_patterns": [
+     "^(?:GLOSSARIO|Glossario)\\b"
+    ],
+    "end_patterns": [
+     "^\\d+\\.\\s*.*"
+    ],
+    "zone_from_headers": true
+   },
+   "definitions": 52,
+   "in_run": 52,
+   "out_of_run": 0,
+   "suspect": 0,
+   "score": 52,
+   "text_kept": 0.9983,
+   "verbatim_rate": 0.9989,
+   "rejected": null
+  }
+ ],
+ "model": {
+  "model": "gpt-oss:20b",
+  "think": "medium",
+  "prompt_chars": 16435,
+  "content": "{\n  \"variants\": [\n    {\n      \"section_patterns\": [],\n      \"end_markers\": [],\n      \"end_patterns\": [],\n      \"zone_from_headers\": false,\n      \"reason\": \"Uses the original configuration exactly as provided – it opens on any block that starts with \\\"GLOSSARIO\\\" or \\\"Definizioni\\\" and closes only when a new section/ article heading is encountered.  This captures all glossary entries in the document.\"\n    },\n    {\n      \"section_patterns\": [\"^(?:GLOSSARIO|Glossario)\\\\b\"],\n      \"end_markers\": [],\n      \"end_patterns\": [],\n      \"zone_from_headers\": false,\n      \"reason\": \"Simplifies the opening pattern to match only the \\\"GLOSSARIO\\\" heading (the document contains no other glossary titles).  The rest of the configuration remains unchanged, so all glossary entries are still captured.\"\n    },\n    {\n      \"section_patterns\": [\"^(?:GLOSSARIO|Glossario)\\\\b\"],\n      \"end_markers\": [],\n      \"end_patterns\": [\"^\\\\d+\\\\.\\\\s*.*\"],\n      \"zone_from_headers\": false,\n      \"reason\": \"Adds an end pattern that matches any heading starting with a number followed by a dot (e.g., \\\"20. OGGETTO DELL' ASSICURAZIONE\\\").  This ensures the zone closes right before the first numbered section header, preventing accidental capture of non‑glossary content.\"\n    },\n    {\n      \"section_patterns\": [\"^(?:GLOSSARIO|Glossario)\\\\b\"],\n      \"end_markers\": [],\n      \"end_patterns\": [\"^\\\\d+\\\\.\\\\s*.*\"],\n      \"zone_from_headers\": true,\n      \"reason\": \"Enables zone opening on pages whose running header matches the \\\"GLOSSARIO\\\" pattern, while still using the numbered‑heading end pattern to close the zone.  This variant is useful if the glossary can start in the middle of a page and you want the parser to detect it automatically.\"\n    }\n  ]\n}",
+  "thinking": "We need propose up to 4 different versions of zone settings that would catch every glossary of THIS document and nothing else (not worked examples, not conditions). Glossary sections are titled \"GLOSSARIO\" or maybe \"Definizioni\". In outline we see:\n\np14 [section_header] GLOSSARIO\nthen many terms.\n\nAlso earlier there is no other glossary. So zone should open at block whose first line matches section_patterns: currently includes regex for DEFINIZIONI and GLOSSARIO. That seems fine.\n\nBut need ensure it doesn't capture other sections that start with \"GLOSSARIO\" but maybe not glossary? Only one such header. Also we might want to close when next heading of type \"section\", \"article\". In this doc, after GLOSSARIO block, the next section_header is \"Accertamento diagnostico\" etc. Those are also headings but they are part of glossary? Actually those are terms. They are not headings; they are entries. But the zone should close at next heading that matches end_markers or end_patterns. The end_markers include \"section\", \"article\". So after GLOSSARIO, the next block with a heading that is a section header (like \"Accertamento diagnostico\") would match? Wait those are also section_header lines but they are terms; they don't start with numbers etc. But they still match 'section' marker? The end_markers list includes \"section\" meaning any heading of type section? In config, section markers maybe defined elsewhere: \"section\" refers to headings like SEZIONE/CAPITOLO/PARTE. But \"Accertamento diagnostico\" is not a section header; it's just a term line but still has [section_header] tag. The parser may treat any block with first line starting with something as heading? We need to ensure zone ends after the glossary entries, before next real section like \"Accertamento diagnostico\"? Actually those are terms inside glossary, so they should be included. So we don't want to close at them.\n\nThus end_markers might not match these term lines because they may not start with numbers or capital letters? But they do start with a word; but maybe the parser distinguishes heading types by pattern: \"section\" maybe matches headings that are uppercase and not part of glossary? Hard.\n\nSimpler: we can set end_patterns to something that matches next section header after GLOSSARIO, like \"Accertamento diagnostico\"? That would close too early. Instead we might rely on zone_from_headers false; zone opens at GLOSSARIO and closes when next heading with marker in end_markers appears. But there may not be any such heading until maybe later? The next heading that is a section header could be \"Accertamento diagnostico\" but that's still a term, not a section. So maybe the parser will treat it as part of glossary because it's inside zone. So we might not need to adjust.\n\nBut requirement: catch every glossary and nothing else (not worked examples, not conditions). The only glossary is GLOSSARIO. Also there may be \"Definizioni\" but not present. So config fine.\n\nHowever maybe there are other sections that start with \"GLOSSARIO\" inside other parts? Not likely.\n\nThus propose 4 versions: minimal changes or alternative patterns.\n\nWe can add end_patterns to close at next section header that starts with uppercase letters and is not part of glossary terms, like \"Accertamento diagnostico\" but that's a term. So maybe we set end_patterns to match lines starting with capital letter followed by lowercase? Hard.\n\nBetter approach: use zone_from_headers true and specify header patterns for GLOSSARIO only; but we don't want to open on other headers.\n\nMaybe propose:\n\nVersion 1: keep as is (no changes). But requirement says \"leave a field empty when the current value is fine.\" So we can output JSON with same config. That would catch glossary.\n\nBut they ask up to 4 different versions. Provide variations that still meet criteria.\n\nPossible variations:\n\n- Use section_patterns only for GLOSSARIO, not DEFINIZIONI.\n- Add end_patterns to close at next heading that starts with uppercase letter but has no lowerc",
+  "seconds": 16.6
+ }
+}

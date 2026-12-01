@@ -1,0 +1,15 @@
+{
+ "heading_patterns": [
+  {
+   "marker": "section",
+   "regex": "^(?:SEZIONE|Sezione|CAPITOLO|Capitolo|PARTE|Parte)\\s+.*"
+  },
+  {
+   "marker": "section",
+   "regex": "^(?:OPZIONI|RCL\\. |RCF\\. |INF\\. |TL\\. |RCBC\\. |RCS\\. |RCCG\\. |INC\\. |FR\\. |DPP\\. |AS\\. |SXEL\\. |SXAS\\.)\\s+.*"
+  }
+ ],
+ "heading_style": {
+  "size_ratio": 1.05
+ }
+}

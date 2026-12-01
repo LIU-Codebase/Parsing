@@ -1,0 +1,350 @@
+{
+ "doc": "argo_easy_office",
+ "seconds": 11.6,
+ "overrides": {},
+ "chosen": 0,
+ "tried": [
+  {
+   "overrides": {},
+   "reason": "the rules as they are",
+   "rejected": null,
+   "gain": 0.0,
+   "text_kept": 0.9987,
+   "verbatim_rate": 0.9936,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 83,
+    "in_sequence": 57,
+    "out_of_sequence": 24,
+    "score": 9
+   },
+   "definitions": {
+    "definitions": 39,
+    "in_run": 39,
+    "out_of_run": 0,
+    "suspect": 0,
+    "score": 39
+   }
+  },
+  {
+   "overrides": {
+    "margins": {
+     "top": 0.12,
+     "bottom": 0.12
+    },
+    "margin_patterns": [
+     "^(?:Polizza|DIP|Compagnia|Le informazioni|Che tipo di assicurazione è?|Che cosa è assicurato?|Che cosa non è assicurato?)\\b.*"
+    ]
+   },
+   "reason": "The margin band is too narrow, so the running headers that appear at the top of many pages (e.g. \"Polizza Multirischio per ufficio – Incendio con formula All Risks\", \"DIP – Documento informativo precontrattuale…\") are not removed.  Increasing both the top and bottom margins to 12 % of page height captures those header lines, while the added pattern explicitly matches the most common header texts so they can be discarded even if their font size is close to body text.",
+   "text_kept": 0.9987,
+   "verbatim_rate": 0.9936,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 83,
+    "in_sequence": 57,
+    "out_of_sequence": 24,
+    "score": 9
+   },
+   "definitions": {
+    "definitions": 39,
+    "in_run": 39,
+    "out_of_run": 0,
+    "suspect": 0,
+    "score": 39
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "definitions": {
+     "enabled": true,
+     "end_markers": [
+      "section",
+      "article"
+     ],
+     "section_max_chars": 80,
+     "entry_patterns": [
+      "^(?P<term>[A-ZÀ-ÖØ-Þ][^:\\n]*?)\\s*:\\s+(?=\\S)",
+      "^(?P<term>[A-ZÀ-ÖØ-Þ][^\\n]*?)\\s+[–—-]\\s+(?=\\S)",
+      "^(?P<term>[A-ZÀ-ÖØ-Þ][^\\n:]*?)\\s+(?=(?:indica|indicano|significa|significano)\\b)"
+     ],
+     "term_max_chars": 60,
+     "pair_min_vertical_overlap": 0.5,
+     "layouts": [
+      "table",
+      "term_line",
+      "stacked",
+      "columns"
+     ],
+     "term_line_max_ratio": 0.8,
+     "stacked_max_gap": 20,
+     "table_min_term_rows": 0.4,
+     "alphabetical_min_run": 2,
+     "zone_from_headers": true
+    }
+   },
+   "reason": "Glossary extraction is incomplete because the default thresholds are too strict for this document.  Lowering `table_min_term_rows` to 0.4 allows tables with fewer term rows, increasing `term_line_max_ratio` and `stacked_max_gap` accommodates longer terms or slightly mis‑aligned definitions, and reducing `alphabetical_min_run` to 2 tolerates short alphabetical runs that are still valid.  Enabling `zone_from_headers` ensures that the glossary zone is opened even when its title appears only as a running header.",
+   "text_kept": 0.9987,
+   "verbatim_rate": 0.9936,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 83,
+    "in_sequence": 57,
+    "out_of_sequence": 24,
+    "score": 9
+   },
+   "definitions": {
+    "definitions": 39,
+    "in_run": 39,
+    "out_of_run": 0,
+    "suspect": 0,
+    "score": 39
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "margins": {
+     "top": 0.12,
+     "bottom": 0.12
+    },
+    "margin_patterns": [
+     "^(?:Polizza|DIP|Compagnia|Le informazioni|Che tipo di assicurazione è?|Che cosa è assicurato?|Che cosa non è assicurato?)\\b.*"
+    ],
+    "definitions": {
+     "enabled": true,
+     "end_markers": [
+      "section",
+      "article"
+     ],
+     "section_max_chars": 80,
+     "entry_patterns": [
+      "^(?P<term>[A-ZÀ-ÖØ-Þ][^:\\n]*?)\\s*:\\s+(?=\\S)",
+      "^(?P<term>[A-ZÀ-ÖØ-Þ][^\\n]*?)\\s+[–—-]\\s+(?=\\S)",
+      "^(?P<term>[A-ZÀ-ÖØ-Þ][^\\n:]*?)\\s+(?=(?:indica|indicano|significa|significano)\\b)"
+     ],
+     "term_max_chars": 60,
+     "pair_min_vertical_overlap": 0.5,
+     "layouts": [
+      "table",
+      "term_line",
+      "stacked",
+      "columns"
+     ],
+     "term_line_max_ratio": 0.8,
+     "stacked_max_gap": 20,
+     "table_min_term_rows": 0.4,
+     "alphabetical_min_run": 2,
+     "zone_from_headers": true
+    }
+   },
+   "reason": "Combines the margin and glossary fixes to address both residual header text (improving margin removal) and incomplete glossary extraction.  This version should reduce the margin residue metric while also capturing all definition entries, giving a higher overall quality score.",
+   "text_kept": 0.9987,
+   "verbatim_rate": 0.9936,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 83,
+    "in_sequence": 57,
+    "out_of_sequence": 24,
+    "score": 9
+   },
+   "definitions": {
+    "definitions": 39,
+    "in_run": 39,
+    "out_of_run": 0,
+    "suspect": 0,
+    "score": 39
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "margins": {
+     "top": 0.12,
+     "bottom": 0.12
+    },
+    "margin_patterns": [
+     "^[a-z]\\)\\s*.*$",
+     "^c\\)\\s*.*$",
+     "^d\\)\\s*.*$",
+     "^\\s*#\\s*.*$",
+     "^[IVXLC]+[.)]\\s*$"
+    ]
+   },
+   "reason": "The default margin patterns miss several footer/heading lines such as the lettered footers (c), d)…) and short bullet‑style headers. Increasing the top/bottom bands and appending specific regexes removes these stray lines while still keeping content that lies outside the margin bands.",
+   "text_kept": 0.9989,
+   "verbatim_rate": 0.9936,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 83,
+    "in_sequence": 57,
+    "out_of_sequence": 24,
+    "score": 9
+   },
+   "definitions": {
+    "definitions": 39,
+    "in_run": 39,
+    "out_of_run": 0,
+    "suspect": 0,
+    "score": 39
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "heading_patterns": [
+     {
+      "marker": "clause",
+      "regex": "^[A-ZÀ-ÖØ-Þ]{3,20}$",
+      "max_chars": 30
+     },
+     {
+      "marker": "clause",
+      "regex": "^(?:[IVXLC]+|\\d+)[.)]?\\s*$",
+      "max_chars": 10
+     }
+    ]
+   },
+   "reason": "Numerous section titles such as \"OPZIONI\", \"MEZZI\", \"TITOLI\" and enumerated items like \"I) …\" are not recognised because the existing regexes only target numeric or longer patterns. Adding these short‑word and enumeration patterns captures them as proper headings, improving structural parsing.",
+   "text_kept": 0.9987,
+   "verbatim_rate": 0.9937,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 83,
+    "in_sequence": 57,
+    "out_of_sequence": 24,
+    "score": 9
+   },
+   "definitions": {
+    "definitions": 16,
+    "in_run": 16,
+    "out_of_run": 0,
+    "suspect": 0,
+    "score": 16
+   },
+   "gain": -0.59,
+   "rejected": "worse on definitions"
+  },
+  {
+   "overrides": {
+    "heading_style": {
+     "size_ratio": 1.1,
+     "max_chars": 200
+    }
+   },
+   "reason": "Some numbered headings (e.g., \"4.\") were missed because their font size was only slightly larger than body text, falling below the 1.15 threshold. Lowering the ratio to 1.10 lets these be identified while still filtering out ordinary body blocks.",
+   "text_kept": 0.9987,
+   "verbatim_rate": 0.9936,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 83,
+    "in_sequence": 57,
+    "out_of_sequence": 24,
+    "score": 9
+   },
+   "definitions": {
+    "definitions": 39,
+    "in_run": 39,
+    "out_of_run": 0,
+    "suspect": 0,
+    "score": 39
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "margins": {
+     "top": 0.12,
+     "bottom": 0.12
+    },
+    "margin_patterns": [
+     "^[a-z]\\)\\s*.*$",
+     "^c\\)\\s*.*$",
+     "^d\\)\\s*.*$",
+     "^\\s*#\\s*.*$",
+     "^[IVXLC]+[.)]\\s*$"
+    ],
+    "heading_patterns": [
+     {
+      "marker": "clause",
+      "regex": "^[A-ZÀ-ÖØ-Þ]{3,20}$",
+      "max_chars": 30
+     },
+     {
+      "marker": "clause",
+      "regex": "^(?:[IVXLC]+|\\d+)[.)]?\\s*$",
+      "max_chars": 10
+     }
+    ],
+    "heading_style": {
+     "size_ratio": 1.1
+    }
+   },
+   "reason": "Combining the margin‑band expansion with the new heading patterns and relaxed style threshold gives the most comprehensive cleanup: it removes all footer/heading artefacts, captures short capitalised section titles and enumerated items, and correctly detects numbered headings that were previously missed.",
+   "text_kept": 0.9989,
+   "verbatim_rate": 0.9936,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 83,
+    "in_sequence": 57,
+    "out_of_sequence": 24,
+    "score": 9
+   },
+   "definitions": {
+    "definitions": 16,
+    "in_run": 16,
+    "out_of_run": 0,
+    "suspect": 0,
+    "score": 16
+   },
+   "gain": -0.59,
+   "rejected": "worse on definitions"
+  }
+ ],
+ "answers": [
+  {
+   "content": "{\n  \"versions\": [\n    {\n      \"overrides_yaml\": \"---\\nmargins:\\n  top: 0.12\\n  bottom: 0.12\\nmargin_patterns:\\n  - '^(?:Polizza|DIP|Compagnia|Le informazioni|Che tipo di assicurazione è?|Che cosa è assicurato?|Che cosa non è assicurato?)\\\\b.*'\\n\",\n      \"reason\": \"The margin band is too narrow, so the running headers that appear at the top of many pages (e.g. \\\"Polizza Multirischio per ufficio – Incendio con formula All Risks\\\", \\\"DIP – Documento informativo precontrattuale…\\\") are not removed.  Increasing both the top and bottom margins to 12 % of page height captures those header lines, while the added pattern explicitly matches the most common header texts so they can be discarded even if their font size is close to body text.\"\n    },\n    {\n      \"overrides_yaml\": \"---\\ndefinitions:\\n  enabled: true\\n  end_markers: [section, article]\\n  section_max_chars: 80\\n  entry_patterns:\\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^:\\\\n]*?)\\\\s*:\\\\s+(?=\\\\S)'\\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^\\\\n]*?)\\\\s+[–—-]\\\\s+(?=\\\\S)'\\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^\\\\n:]*?)\\\\s+(?=(?:indica|indicano|significa|significano)\\\\b)'\\n  term_max_chars: 60\\n  pair_min_vertical_overlap: 0.5\\n  layouts: [table, term_line, stacked, columns]\\n  term_line_max_ratio: 0.8\\n  stacked_max_gap: 20\\n  table_min_term_rows: 0.4\\n  alphabetical_min_run: 2\\n  zone_from_headers: true\\n\",\n      \"reason\": \"Glossary extraction is incomplete because the default thresholds are too strict for this document.  Lowering `table_min_term_rows` to 0.4 allows tables with fewer term rows, increasing `term_line_max_ratio` and `stacked_max_gap` accommodates longer terms or slightly mis‑aligned definitions, and reducing `alphabetical_min_run` to 2 tolerates short alphabetical runs that are still valid.  Enabling `zone_from_headers` ensures that the glossary zone is opened even when its title appears only as a running header.\"\n    },\n    {\n      \"overrides_yaml\": \"---\\nmargins:\\n  top: 0.12\\n  bottom: 0.12\\nmargin_patterns:\\n  - '^(?:Polizza|DIP|Compagnia|Le informazioni|Che tipo di assicurazione è?|Che cosa è assicurato?|Che cosa non è assicurato?)\\\\b.*'\\ndefinitions:\\n  enabled: true\\n  end_markers: [section, article]\\n  section_max_chars: 80\\n  entry_patterns:\\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^:\\\\n]*?)\\\\s*:\\\\s+(?=\\\\S)'\\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^\\\\n]*?)\\\\s+[–—-]\\\\s+(?=\\\\S)'\\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^\\\\n:]*?)\\\\s+(?=(?:indica|indicano|significa|significano)\\\\b)'\\n  term_max_chars: 60\\n  pair_min_vertical_overlap: 0.5\\n  layouts: [table, term_line, stacked, columns]\\n  term_line_max_ratio: 0.8\\n  stacked_max_gap: 20\\n  table_min_term_rows: 0.4\\n  alphabetical_min_run: 2\\n  zone_from_headers: true\\n\",\n      \"reason\": \"Combines the margin and glossary fixes to address both residual header text (improving margin removal) and incomplete glossary extraction.  This version should reduce the margin residue metric while also capturing all definition entries, giving a higher overall quality score.\"\n    }\n  ]\n}",
+   "thinking": "We need to propose up to 4 different configurations (YAML fragments) that modify settings for this specific Italian insurance PDF. We should target issues: margin lines still present, titles not recognized, glossary terms missing or misordered.\n\nWe must produce JSON array with each object having overrides_yaml and reason.\n\nWe can propose:\n\n1. Adjust margins: increase top/bottom to capture more header/footer area? Actually margin patterns include page numbers etc. But we see margin lines still in text: e.g., \"Polizza Multirischio per ufficio – Incendio con formula All Risks\" is a running header that appears on page 2 but the parser didn't remove it because margin detection may be too small or pattern not matching. We can add new margin_patterns to catch these header lines, maybe using regex for typical title patterns: e.g., \"Polizza.*Incendio\". But we don't want to match content inside body.\n\nBetter: set margins.top and bottom larger? They are 0.08 each; maybe too small to capture those header lines? The header appears near top of page 2, maybe within 8% height but still not removed due to missing pattern. We can add margin_patterns for \"Polizza Multirischio per ufficio – Incendio con formula All Risks\" etc. But we might use generic patterns: e.g., '^(?:Polizza|DIP|Compagnia|Le informazioni).*' maybe too broad.\n\nBut we could also set repeat_min_pages or ratio to catch repeated header lines. They are repeating on each page? The header appears on many pages with same text. We can add margin_patterns for \"^[A-Z][^:]*$\" but that's too generic.\n\nMaybe better to adjust margins.top to 0.12 to capture more of the top area, and also set repeat_min_pages to 2 to allow removal if repeated on at least 2 pages. Already default is 3 pages; maybe header appears only 2? But we saw many pages with same header lines. So okay.\n\nAlso margin_patterns include page numbers etc. We can add pattern for \"Polizza Multirischio per ufficio – Incendio con formula All Risks\" but that's long. Might be easier to set margins.top bigger and margin_patterns for generic header patterns like '^[A-Z][^:]*$' with some length threshold? But risk of removing body lines.\n\nPerhaps we can modify heading_patterns: the article headings recognized are 59, but some titles not recognized: shape '#', e.g., \"4. mareggiate...\" etc. These appear as bullet list items maybe? They might be part of a list inside a section; they look like numbered items but not recognized as headings because they don't match heading_patterns. We could add pattern for '^\\d+\\.\\s' to treat them as article or clause? But we don't want to misclassify many lists.\n\nBut these lines appear under \"SEZIONE I) CAPITOLO 2 CHE COSA NON E' ASSICURATO - ESCLUSIONI\" etc. They may be list items inside a section not headings, but the heading recognition might treat them as headings incorrectly? Actually they are not recognized as titles; we want to keep them as normal text and not misclassify.\n\nSo maybe no change needed.\n\nGlossary: The defi",
+   "seconds": 26.0,
+   "prompt_chars": 24590,
+   "discarded": []
+  },
+  {
+   "content": "{\n  \"versions\": [\n    {\n      \"overrides_yaml\": \"\\n# 1️⃣ Margin‑band tweak – capture header/footer and lettered footers\\nmargins:\\n  top: 0.12            # widen the top band so that page headers are caught\\n  bottom: 0.12          # widen the bottom band for footers\\nmargin_patterns:\\n  - '^[a-z]\\\\)\\\\s*.*$'   # lettered footers like \\\"c) derivanti …\\\"\\n  - '^c\\\\)\\\\s*.*$'\\n  - '^d\\\\)\\\\s*.*$'\\n  - '^\\\\s*#\\\\s*.*$'     # lines that start with a bullet‑like symbol\\n  - '^[IVXLC]+[.)]\\\\s*$'  # enumerated items \\\"I) …\\\" or “II)”\\n\",\n      \"reason\": \"The default margin patterns miss several footer/heading lines such as the lettered footers (c), d)…) and short bullet‑style headers. Increasing the top/bottom bands and appending specific regexes removes these stray lines while still keeping content that lies outside the margin bands.\"\n    },\n    {\n      \"overrides_yaml\": \"\\n# 2️⃣ Add heading patterns for short capitalised words and enumerated items\\nheading_patterns:\\n  - {marker: clause, regex: '^[A-ZÀ-ÖØ-Þ]{3,20}$', max_chars: 30}\\n  - {marker: clause, regex: '^(?:[IVXLC]+|\\\\d+)[.)]?\\\\s*$', max_chars: 10}\\n\",\n      \"reason\": \"Numerous section titles such as \\\"OPZIONI\\\", \\\"MEZZI\\\", \\\"TITOLI\\\" and enumerated items like \\\"I) …\\\" are not recognised because the existing regexes only target numeric or longer patterns. Adding these short‑word and enumeration patterns captures them as proper headings, improving structural parsing.\"\n    },\n    {\n      \"overrides_yaml\": \"\\n# 3️⃣ Relax heading style detection\\nheading_style:\\n  size_ratio: 1.10          # allow a smaller font difference for headings\\n  max_chars: 200            # keep the maximum length high enough to include numeric titles\\n\",\n      \"reason\": \"Some numbered headings (e.g., \\\"4.\\\") were missed because their font size was only slightly larger than body text, falling below the 1.15 threshold. Lowering the ratio to 1.10 lets these be identified while still filtering out ordinary body blocks.\"\n    },\n    {\n      \"overrides_yaml\": \"\\n# 4️⃣ Combined margin and heading improvements\\nmargins:\\n  top: 0.12\\n  bottom: 0.12\\nmargin_patterns:\\n  - '^[a-z]\\\\)\\\\s*.*$'\\n  - '^c\\\\)\\\\s*.*$'\\n  - '^d\\\\)\\\\s*.*$'\\n  - '^\\\\s*#\\\\s*.*$'\\n  - '^[IVXLC]+[.)]\\\\s*$'\\nheading_patterns:\\n  - {marker: clause, regex: '^[A-ZÀ-ÖØ-Þ]{3,20}$', max_chars: 30}\\n  - {marker: clause, regex: '^(?:[IVXLC]+|\\\\d+)[.)]?\\\\s*$', max_chars: 10}\\nheading_style:\\n  size_ratio: 1.10\\n\",\n      \"reason\": \"Combining the margin‑band expansion with the new heading patterns and relaxed style threshold gives the most comprehensive cleanup: it removes all footer/heading artefacts, captures short capitalised section titles and enumerated items, and correctly detects numbered headings that were previously missed.\"\n    }\n  ]\n}",
+   "thinking": "We need to produce up to 4 different overrides yaml fragments, each addressing a hypothesis. Must be complete fragments only containing changed settings. Provide reason for each.\n\nWe have issues:\n\n- Margin lines still in the text: many margin lines with digits (#). They appear as running headers or footers not removed due to margins rules maybe too strict. We could adjust margins patterns or increase repeat_min_pages etc? The margin_patterns list includes regex that may not match some of these lines, e.g., page 6 \"c) derivanti dal formarsi di umidità o stillicidio.\" This is likely a footer line with letter c). Not captured by pattern. We can add new patterns to remove such lines: maybe '^[a-z]\\)' or '^#\\s*' etc.\n\nBut the margin_patterns are used for removing in margin bands even if not repeated. They might need adjustment for these lines.\n\nAlso we have titles recognized but some shape '#', 'OPZIONI', 'MEZZI', etc. They look like headings but not recognized because heading_patterns may be too strict: they rely on regex patterns that match certain markers. The shapes are e.g., \"4. mareggiate e penetrazioni di acqua marina;\" This appears as a bullet list item? Actually shape '#': 16 lines with pattern '4.' etc. They might be part of sections like \"Art. 4\" but maybe not recognized because heading_patterns marker: clause regex '^(\\d+\\.\\d+(?:\\.\\d+)*)\\.?\\s+\\S', max_chars 120. That would match '4. mareggiate e penetrazioni di acqua marina;'? It has '4.' followed by space and word, but there is semicolon at end. Should match. But maybe these lines are not recognized because they are inside a bullet list or within a paragraph block that doesn't have enough font size difference? Maybe heading_style size_ratio 1.15 too high; we can lower to 1.10.\n\nAlso 'OPZIONI' lines: \"OPZIONI CON RIDUZIONE DEL PREMIO\". They don't match regex because not numeric. Could treat as heading if they are in all caps and longer than some threshold? But maybe they should be considered headings or not? They appear to be sub-headings under a section; we might want to mark them as headings. We can add new heading_patterns for uppercase words with no digits, like '^[A-ZÀ-ÖØ-Þ]{3,}$' but we need to avoid capturing other text lines that are all caps but not headings. But maybe fine.\n\nAlso 'MEZZI', 'TITOLI', 'DANNI', etc. These are single words in uppercase; they may be sub-headings. We might add heading_patterns for patterns like '^([A-ZÀ-ÖØ-Þ]{3,})$' with max_chars 30? But risk of capturing other lines incorrectly.\n\nBetter to treat them as headings if they appear in block that is all caps and not too long; we can set a pattern: '^[A-Z]{2,20}$' maybe.\n\nAlso 'I)' 'II)' lines: these are enumerated items. They might be subheadings for items within an article (like \"I) ...\"). We could treat them as headings if they match '^([IVXLC]+|\\d+)\\)$' maybe.\n\nBut we can also adjust heading_style max_chars 160; but not relevant.\n\nAlso margin lines: page 13 [page_header] 'al netto dell'imposta, relativa ",
+   "seconds": 20.0,
+   "prompt_chars": 24590,
+   "discarded": []
+  }
+ ]
+}

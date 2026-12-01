@@ -1,0 +1,251 @@
+{
+ "doc": "piuvera_multirischi_impresa",
+ "seconds": 24.3,
+ "overrides": {
+  "definitions": {
+   "zone_from_headers": true,
+   "end_markers!": [
+    "section",
+    "article"
+   ],
+   "table_min_term_rows": 0.4,
+   "entry_patterns": [
+    "^(?P<term>[A-ZÀ-ÖØ-Þ][^:\\\\n]*?)\\\\s*–\\\\s+(?=\\\\S)"
+   ]
+  }
+ },
+ "chosen": 5,
+ "tried": [
+  {
+   "overrides": {},
+   "reason": "the rules as they are",
+   "rejected": null,
+   "gain": 0.0,
+   "text_kept": 0.9995,
+   "verbatim_rate": 0.9888,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 262,
+    "in_sequence": 251,
+    "out_of_sequence": 9,
+    "score": 233
+   },
+   "definitions": {
+    "definitions": 0,
+    "in_run": 0,
+    "out_of_run": 0,
+    "suspect": 0,
+    "score": 0
+   }
+  },
+  {
+   "overrides": {
+    "margin_patterns": [
+     "^(?:\\s*(?:Sezione|Franchigie|COSA\\s+È))\\b.*$",
+     "^[A-Z][A-Z\\s]+$"
+    ],
+    "definitions": {
+     "zone_from_headers": true
+    }
+   },
+   "reason": "Adds explicit margin patterns that catch the heading‑like lines that are currently leaking into the text (e.g. \"Sezione # – Danni Indiretti\", \"Franchigie e Scoperti\", \"COSA È IL DIRITTO ALL’OBLIO ONCOLOGICO?\" and all‑caps terms such as \"IMPIANTI E MACCHINARI\").  Setting `zone_from_headers: true` ensures that when the header *GLOSSARIO* appears, a glossary zone is opened so that subsequent blocks are treated as definitions rather than headings.",
+   "text_kept": 0.9999,
+   "verbatim_rate": 0.9886,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 261,
+    "in_sequence": 251,
+    "out_of_sequence": 8,
+    "score": 235
+   },
+   "definitions": {
+    "definitions": 146,
+    "in_run": 140,
+    "out_of_run": 6,
+    "suspect": 21,
+    "score": 92
+   },
+   "gain": 9.209,
+   "rejected": null
+  },
+  {
+   "overrides": {
+    "heading_patterns": [
+     {
+      "marker": "section",
+      "regex": "^(?:\\\\d+\\s*-\\s*)?[A-Z][^\\\\n]*$"
+     }
+    ]
+   },
+   "reason": "Catches the numeric‑style headings that are currently missed (e.g. \"11 Modulo Multirischi – Edizione 05/2026\", \"1) operino…\" etc.).  These patterns do not interfere with the existing section markers because they only match lines that start with a number followed by a dash and an all‑caps word.",
+   "text_kept": 0.9996,
+   "verbatim_rate": 0.9888,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 262,
+    "in_sequence": 251,
+    "out_of_sequence": 9,
+    "score": 233
+   },
+   "definitions": {
+    "definitions": 0,
+    "in_run": 0,
+    "out_of_run": 0,
+    "suspect": 0,
+    "score": 0
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "margin_patterns": [
+     "^(?:\\s*(?:Sezione|Franchigie|COSA\\s+È))\\b.*$",
+     "^[A-Z][A-Z\\s]+$"
+    ],
+    "heading_patterns": [
+     {
+      "marker": "section",
+      "regex": "^(?:\\\\d+\\s*-\\s*)?[A-Z][^\\\\n]*$"
+     }
+    ],
+    "definitions": {
+     "zone_from_headers": true
+    }
+   },
+   "reason": "Combines the margin‑removal strategy of version 1 with the numeric heading detection of version 2 and ensures that a glossary zone is opened at the *GLOSSARIO* header.  This single configuration addresses both the lingering margin lines and the unrecognised numbered headings in one pass.",
+   "text_kept": 0.9999,
+   "verbatim_rate": 0.9887,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 261,
+    "in_sequence": 251,
+    "out_of_sequence": 8,
+    "score": 235
+   },
+   "definitions": {
+    "definitions": 9,
+    "in_run": 0,
+    "out_of_run": 9,
+    "suspect": 5,
+    "score": -19
+   },
+   "gain": -1.891,
+   "rejected": "worse on definitions"
+  },
+  {
+   "overrides": {
+    "margins": {
+     "repeat_min_pages": 2
+    },
+    "margin_patterns": [
+     "^\\\\s*#\\\\s*$",
+     "^\\\\s*\\\\d+\\\\s*$",
+     "^\\\\s*[A-Z]{1,3}\\.\\\\s*$"
+    ]
+   },
+   "reason": "Many margin lines contain only a digit, a hash or a short Roman‑numeral heading (e.g. \"#\", \"11\" or \"I.\"). Adding these patterns and lowering the repeat_min_pages to 2 ensures such lines are removed even if they appear on only two pages.",
+   "text_kept": 0.9995,
+   "verbatim_rate": 0.9888,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 262,
+    "in_sequence": 251,
+    "out_of_sequence": 9,
+    "score": 233
+   },
+   "definitions": {
+    "definitions": 0,
+    "in_run": 0,
+    "out_of_run": 0,
+    "suspect": 0,
+    "score": 0
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "definitions": {
+     "zone_from_headers": true,
+     "end_markers!": [
+      "section",
+      "article"
+     ],
+     "table_min_term_rows": 0.4,
+     "entry_patterns": [
+      "^(?P<term>[A-ZÀ-ÖØ-Þ][^:\\\\n]*?)\\\\s*–\\\\s+(?=\\\\S)"
+     ]
+    }
+   },
+   "reason": "Glossary titles sometimes appear only as running headers; setting zone_from_headers to true opens a glossary zone on those pages. Lowering table_min_term_rows makes the parser accept tables with fewer term rows, and the new entry pattern captures terms separated by an en‑dash which is common in this document.",
+   "text_kept": 0.9995,
+   "verbatim_rate": 0.9887,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 262,
+    "in_sequence": 251,
+    "out_of_sequence": 9,
+    "score": 233
+   },
+   "definitions": {
+    "definitions": 156,
+    "in_run": 154,
+    "out_of_run": 2,
+    "suspect": 27,
+    "score": 98
+   },
+   "gain": 9.8,
+   "rejected": null
+  }
+ ],
+ "answers": [
+  {
+   "content": "{\n  \"versions\": [\n    {\n      \"overrides_yaml\": \"\\nmargin_patterns:\\n  - '^(?:\\\\s*(?:Sezione|Franchigie|COSA\\\\s+È))\\\\b.*$'\\n  - '^[A-Z][A-Z\\\\s]+$'\\ndefinitions:\\n  zone_from_headers: true\\n\",\n      \"reason\": \"Adds explicit margin patterns that catch the heading‑like lines that are currently leaking into the text (e.g. \\\"Sezione # – Danni Indiretti\\\", \\\"Franchigie e Scoperti\\\", \\\"COSA È IL DIRITTO ALL’OBLIO ONCOLOGICO?\\\" and all‑caps terms such as \\\"IMPIANTI E MACCHINARI\\\").  Setting `zone_from_headers: true` ensures that when the header *GLOSSARIO* appears, a glossary zone is opened so that subsequent blocks are treated as definitions rather than headings.\"\n    },\n    {\n      \"overrides_yaml\": \"\\nheading_patterns:\\n  - {marker: section, regex: '^(?:\\\\\\\\d+\\\\s*-\\\\s*)?[A-Z][^\\\\\\\\n]*$'}\\n\",\n      \"reason\": \"Catches the numeric‑style headings that are currently missed (e.g. \\\"11 Modulo Multirischi – Edizione 05/2026\\\", \\\"1) operino…\\\" etc.).  These patterns do not interfere with the existing section markers because they only match lines that start with a number followed by a dash and an all‑caps word.\"\n    },\n    {\n      \"overrides_yaml\": \"\\ndefinitions:\\n  table_min_term_rows!: 0.4\\n  term_line_max_ratio!: 0.8\\n  stacked_max_gap!: 20\\n  entry_patterns:\\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^\\\\\\\\n]*?)$'\\n\",\n      \"reason\": \"Lowers the threshold for table‑based glossaries (`table_min_term_rows`) and relaxes the term/definition line ratio, allowing more rows to be considered glossary entries.  The new `entry_patterns` entry recognises single‑line terms (no following definition) which are common in this document’s glossary section.\"\n    },\n    {\n      \"overrides_yaml\": \"\\nmargin_patterns:\\n  - '^(?:\\\\s*(?:Sezione|Franchigie|COSA\\\\s+È))\\\\b.*$'\\n  - '^[A-Z][A-Z\\\\s]+$'\\nheading_patterns:\\n  - {marker: section, regex: '^(?:\\\\\\\\d+\\\\s*-\\\\s*)?[A-Z][^\\\\\\\\n]*$'}\\ndefinitions:\\n  zone_from_headers: true\\n\",\n      \"reason\": \"Combines the margin‑removal strategy of version 1 with the numeric heading detection of version 2 and ensures that a glossary zone is opened at the *GLOSSARIO* header.  This single configuration addresses both the lingering margin lines and the unrecognised numbered headings in one pass.\"\n    }\n  ]\n}",
+   "thinking": "We need to propose up to 4 different versions of overrides yaml fragments. Each version should test a hypothesis: e.g., missing margins removal, heading patterns improved, glossary definition detection improved, maybe combination.\n\nWe have details: margin lines still in the text (digits shown as #). They are on many pages. The margin_patterns currently include page numbers and simple numeric patterns. But there are also other digits like \"Sezione # - Danni Indiretti\" etc. So we need to add more margin patterns or adjust margins top/bottom thresholds.\n\nAlso headings: some lines that look like numbered titles but not recognized (shape '#', 'IMPIANTI', etc.). These are likely headings but not matched by heading_patterns. We could add regex for such patterns, maybe \"^(?:[IVXLC]+|[0-9]+)\\s*-\\s*\" or something.\n\nAlso glossary: definitions zone_from_headers false; but there is a glossary title only as page_header (GLOSSARIO). So we might need to set zone_from_headers: true to open glossary on pages with that header. Also maybe adjust entry_patterns for term/definition detection, like include \"–\" hyphen etc. Already present.\n\nAlso maybe adjust table_min_term_rows or alphabetical_min_run.\n\nWe also have many lines in the margin list that are not recognized as headings but should be removed: e.g., page 6: Ci sono limiti di copertura? This is a heading (section). Actually it's already recognized as [section_header] earlier. But margin lines still appear: maybe due to margin patterns not capturing them. For example page 6: \"Ci sono limiti di copertura?\" appears both in headings and margins. The margin list shows page 6: Ci sono limiti di copertura? This suggests that the same text is present as a margin line, perhaps at top or bottom of page.\n\nWe need to adjust margin_patterns to remove those lines. For example \"Ci sono limiti di copertura?\" appears in headings and also margin lines (maybe header). We might add pattern like '^\\s*Ci\\s+sono\\s+limiti\\s+di\\s+copertura\\?\\s*$'.\n\nAlso page 7: Franchigie e Scoperti (heading). Add to margin_patterns.\n\nPage 9: COSA È IL DIRITTO ALL’OBLIO ONCOLOGICO? Add pattern.\n\nPage 15: Sezione # - Danni Indiretti. Already recognized as heading but also margin line. We need pattern like '^Sezione\\s+[IVXLC]+|\\d+\\s*-\\s*[A-Z]'.\n\nAlso page 19-31: GLOSSARIO (page_header). Might be removed by margins? Not sure.\n\nPage 20: COMMITTENTE, etc. Many headings appear as margin lines; we need patterns to remove them.\n\nWe can create a new pattern list with many specific phrases. But the instruction says propose patterns for what is really in this document (not list items, amounts or references inside sentences). So we can add patterns for each heading that appears as margin line but not recognized: maybe use regex like '^(?:[A-Z][a-z]+(?:\\s+[A-Z][a-z]+)*)$' but that's too generic.\n\nBut the margin_patterns already includes numeric patterns, dashes etc. But not these headings.\n\nWe could set margin_patterns to include a pattern that matches any line wit",
+   "seconds": 36.6,
+   "prompt_chars": 24496,
+   "discarded": []
+  },
+  {
+   "content": "{\n  \"versions\": [\n    {\n      \"overrides_yaml\": \"margins:\\n  repeat_min_pages: 2\\nmargin_patterns:\\n  - '^\\\\\\\\s*#\\\\\\\\s*$'\\n  - '^\\\\\\\\s*\\\\\\\\d+\\\\\\\\s*$'\\n  - '^\\\\\\\\s*[A-Z]{1,3}\\\\.\\\\\\\\s*$'\",\n      \"reason\": \"Many margin lines contain only a digit, a hash or a short Roman‑numeral heading (e.g. \\\"#\\\", \\\"11\\\" or \\\"I.\\\"). Adding these patterns and lowering the repeat_min_pages to 2 ensures such lines are removed even if they appear on only two pages.\"\n    },\n    {\n      \"overrides_yaml\": \"heading_patterns:\\n  - {marker: section, regex: '^#\\\\\\\\s.*', max_chars: 120}\\n  - {marker: article, regex: '^[A-Z][^0-9]*$', max_chars: 80}\\nh heading_style:\\n  size_ratio: 1.05\\n  max_chars: 200\",\n      \"reason\": \"Some headings are single words or start with a hash (e.g. \\\"# Sezione …\\\") that the current patterns miss. Adding explicit patterns for these forms and relaxing the font‑size ratio + max_chars allows Docling to recognise them while still filtering out short non‑heading lines.\"\n    },\n    {\n      \"overrides_yaml\": \"definitions:\\n  zone_from_headers: true\\n  end_markers!: [section, article]\\n  table_min_term_rows: 0.4\\n  entry_patterns:\\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^:\\\\\\\\n]*?)\\\\\\\\s*–\\\\\\\\s+(?=\\\\\\\\S)'\",\n      \"reason\": \"Glossary titles sometimes appear only as running headers; setting zone_from_headers to true opens a glossary zone on those pages. Lowering table_min_term_rows makes the parser accept tables with fewer term rows, and the new entry pattern captures terms separated by an en‑dash which is common in this document.\"\n    },\n    {\n      \"overrides_yaml\": \"margins:\\n  repeat_min_pages: 1\\nmargin_patterns:\\n  - '^\\\\\\\\s*#\\\\\\\\s*$'\\n  - '^\\\\\\\\s*\\\\\\\\d+\\\\\\\\s*$'\\nh heading_style:\\n  size_ratio: 1.0\\n  max_chars: 250\\nheading_patterns:\\n  - {marker: section, regex: '^[A-Z]{2,5}$', max_chars: 80}\",\n      \"reason\": \"Combines the margin and heading fixes into a single conservative configuration: any line matching the new margin patterns is removed regardless of repetition; headings that are only two to five capital letters (e.g. \\\"I\\\", \\\"II\\\") or start with a hash are now recognised, while a lower size_ratio catches smaller headings.\"\n    }\n  ]\n}",
+   "thinking": "We need to produce up to 4 different versions of overrides_yaml fragments. Each should target a hypothesis about the issues: margin lines still present, missing headings recognized incorrectly, glossary terms not sorted or not recognized? The document shows many margin lines (digits #). Also headings recognized but some shape '#', etc. Likely we want to adjust heading patterns to capture more headings like those with numeric prefixes (#) and letters shapes.\n\nAlso glossaries: definitions may be misidentified due to entry_patterns not matching? But the document has glossary sections, but maybe terms are not being extracted because of the \"end_markers\" or \"section_max_chars\" etc. Also zone_from_headers might help open glossary zones on pages where header is a glossary title.\n\nWe need to propose 4 different overrides. Let's think:\n\nVersion 1: Improve margin removal for digits (#). The margin_patterns currently only match certain patterns; we can add patterns that catch lines with digits and maybe letters? For example, pattern '^\\s*\\d+\\s*$' or '^\\s*#\\s*$'? But the document shows lines like \"Sezione # - Danni Indiretti\" where # stands for a number. So margin_patterns should match those. Add patterns: '^\\\\s*#\\\\s*$', '^\\\\s*\\\\d+\\\\s*$', maybe also '^\\s*[A-Z]\\.\\s*$'? But we need to avoid removing legitimate headings that are just letters? But likely these lines are margins.\n\nAlso the margin removal may be too strict due to repeat_min_pages etc. We could lower repeat_min_pages from 3 to 2 and adjust ratio? But the issue is the margin lines appear only on some pages, not repeated enough to satisfy thresholds. So we can add patterns that match them regardless of repetition? The config says margin_patterns are removed in the margin bands even if not repeated. So adding patterns will remove those lines.\n\nSo version 1: Add new margin_patterns for digits and #.\n\nVersion 2: Improve heading recognition for shape '#', 'IMPIANTI', etc. We can add heading_patterns to match headings that start with a number or letter followed by punctuation? For example, pattern '^#\\s*' or '^\\\\d+\\\\.?'? But we already have clause pattern capturing numbers like '4.1.' but not single letters. We could add patterns for headings starting with capital letters and maybe no digits: e.g., '{marker: article, regex: \"^[A-Z][^0-9]*$\"}' but that might conflict.\n\nBetter to add heading_patterns for markers 'section', 'article', or new marker 'letter_heading' that matches lines consisting of a single word in all caps? But we want them as headings. We can set size_ratio etc. But simpler: Add pattern to match '^[A-Z][^0-9]*$' but only if length < 40 maybe.\n\nAlso for shape '#', we could add heading_patterns with marker: 'section', regex '^#\\s*.*'.\n\nBut we need to ensure not misclassifying other lines. Maybe use pre_note_patterns? But simpler: Add a new heading pattern that matches lines starting with '#' or digits, up to 80 chars.\n\nAlso we might want to adjust heading_style: size_ratio maybe lower to dete",
+   "seconds": 18.3,
+   "prompt_chars": 24496,
+   "discarded": [
+    {
+     "version": {
+      "overrides_yaml": "heading_patterns:\n  - {marker: section, regex: '^#\\\\s.*', max_chars: 120}\n  - {marker: article, regex: '^[A-Z][^0-9]*$', max_chars: 80}\nh heading_style:\n  size_ratio: 1.05\n  max_chars: 200",
+      "reason": "Some headings are single words or start with a hash (e.g. \"# Sezione …\") that the current patterns miss. Adding explicit patterns for these forms and relaxing the font‑size ratio + max_chars allows Docling to recognise them while still filtering out short non‑heading lines."
+     },
+     "error": "unknown key 'h heading_style' (not in common.yaml: typo?)"
+    },
+    {
+     "version": {
+      "overrides_yaml": "margins:\n  repeat_min_pages: 1\nmargin_patterns:\n  - '^\\\\s*#\\\\s*$'\n  - '^\\\\s*\\\\d+\\\\s*$'\nh heading_style:\n  size_ratio: 1.0\n  max_chars: 250\nheading_patterns:\n  - {marker: section, regex: '^[A-Z]{2,5}$', max_chars: 80}",
+      "reason": "Combines the margin and heading fixes into a single conservative configuration: any line matching the new margin patterns is removed regardless of repetition; headings that are only two to five capital letters (e.g. \"I\", \"II\") or start with a hash are now recognised, while a lower size_ratio catches smaller headings."
+     },
+     "error": "unknown key 'h heading_style' (not in common.yaml: typo?)"
+    }
+   ]
+  }
+ ]
+}

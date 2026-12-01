@@ -1,0 +1,9 @@
+{
+ "section_patterns": [
+  "^(?:GLOSSARIO|Glossario)\\b"
+ ],
+ "end_patterns": [
+  "^ATTI.*$"
+ ],
+ "zone_from_headers": true
+}

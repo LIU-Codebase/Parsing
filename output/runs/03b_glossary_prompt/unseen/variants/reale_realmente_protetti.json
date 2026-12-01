@@ -1,0 +1,87 @@
+{
+ "doc": "reale_realmente_protetti",
+ "seconds": 37.4,
+ "chosen": 1,
+ "results": [
+  {
+   "overrides": {},
+   "definitions": 57,
+   "in_run": 42,
+   "out_of_run": 15,
+   "suspect": 4,
+   "score": 19,
+   "text_kept": 0.9992,
+   "verbatim_rate": 0.9974,
+   "rejected": null
+  },
+  {
+   "overrides": {
+    "section_patterns": [
+     "^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b",
+     "^(?:ART\\.|Art\\.|ARTICOLO|Articolo)\\s*\\d+\\s*[-–.:]?\\s*(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b"
+    ],
+    "end_patterns": [
+     "^\\d+(\\.\\s|\\))"
+    ]
+   },
+   "definitions": 37,
+   "in_run": 37,
+   "out_of_run": 0,
+   "suspect": 0,
+   "score": 37,
+   "text_kept": 0.9992,
+   "verbatim_rate": 0.9974,
+   "rejected": null
+  },
+  {
+   "overrides": {
+    "section_patterns": [
+     "^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b",
+     "^(?:ART\\.|Art\\.|ARTICOLO|Articolo)\\s*\\d+\\s*[-–.:]?\\s*(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b"
+    ],
+    "end_patterns": [
+     "^\\d+(\\.\\s|\\))"
+    ],
+    "zone_from_headers": true
+   },
+   "definitions": 37,
+   "in_run": 37,
+   "out_of_run": 0,
+   "suspect": 0,
+   "score": 37,
+   "text_kept": 0.9992,
+   "verbatim_rate": 0.9974,
+   "rejected": null
+  },
+  {
+   "overrides": {
+    "section_patterns": [
+     "^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b",
+     "^(?:ART\\.|Art\\.|ARTICOLO|Articolo)\\s*\\d+\\s*[-–.:]?\\s*(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b"
+    ],
+    "end_patterns": [
+     "^\\d+(\\.\\s|\\))"
+    ],
+    "end_markers": [
+     "article"
+    ]
+   },
+   "definitions": 37,
+   "in_run": 37,
+   "out_of_run": 0,
+   "suspect": 0,
+   "score": 37,
+   "text_kept": 0.9992,
+   "verbatim_rate": 0.9974,
+   "rejected": null
+  }
+ ],
+ "model": {
+  "model": "gpt-oss:20b",
+  "think": "medium",
+  "prompt_chars": 16308,
+  "content": "{\n  \"variants\": [\n    {\n      \"section_patterns\": [\n        \"^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b\",\n        \"^(?:ART\\\\.|Art\\\\.|ARTICOLO|Articolo)\\\\s*\\\\d+\\\\s*[-–.:]?\\\\s*(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b\"\n      ],\n      \"end_markers\": [],\n      \"end_patterns\": [\"^\\\\d+(\\\\.\\\\s|\\\\))\"],\n      \"zone_from_headers\": false,\n      \"reason\": \"Opens a zone on the Glossario/Definizioni heading and closes it at the first numbered heading (e.g. \\\"1. CHE OBBLIGHI…\\\"), so only glossary terms are captured.\"\n    },\n    {\n      \"section_patterns\": [\n        \"^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b\",\n        \"^(?:ART\\\\.|Art\\\\.|ARTICOLO|Articolo)\\\\s*\\\\d+\\\\s*[-–.:]?\\\\s*(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b\"\n      ],\n      \"end_markers\": [],\n      \"end_patterns\": [\"^\\\\d+(\\\\.\\\\s|\\\\))\"],\n      \"zone_from_headers\": true,\n      \"reason\": \"Same as v1 but also allows a Glossario heading that appears only in the running header to open a zone.\"\n    },\n    {\n      \"section_patterns\": [\n        \"^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b\",\n        \"^(?:ART\\\\.|Art\\\\.|ARTICOLO|Articolo)\\\\s*\\\\d+\\\\s*[-–.:]?\\\\s*(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b\"\n      ],\n      \"end_markers\": [\"article\"],\n      \"end_patterns\": [\"^\\\\d+(\\\\.\\\\s|\\\\))\"],\n      \"zone_from_headers\": false,\n      \"reason\": \"Opens on Glossario/Definizioni and closes at the next article heading (if any), otherwise falls back to numbered headings.\"\n    },\n    {\n      \"section_patterns\": [\n        \"^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b\",\n        \"^(?:ART\\\\.|Art\\\\.|ARTICOLO|Articolo)\\\\s*\\\\d+\\\\s*[-–.:]?\\\\s*(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b\"\n      ],\n      \"end_markers\": [],\n      \"end_patterns\": [\"^\\\\d+(\\\\.\\\\s|\\\\))\"],\n      \"zone_from_headers\": true,\n      \"reason\": \"Same as v1 but with zone_from_headers enabled to capture any Glossario heading that might appear only in a running header.\"\n    }\n  ]\n}",
+  "thinking": "We need propose up to 4 different versions of zone settings. Each config is JSON object with fields: section_patterns, end_markers, end_patterns, zone_from_headers. We must catch every glossary in this document and nothing else. Glossaries appear as:\n\n- \"DEFINIZIONI\" or \"Definizioni\"\n- \"GLOSSARIO\" or \"Glossario\"\n\nIn outline we see many [section_header] entries: e.g., p9 [section_header] GLOSSARIO, p13 [section_header] 1. CHE OBBLIGHI HO IN QUALITÀ DI CONTRAENTE/ ASSICURATO etc. But the glossary sections are likely:\n\n- On page 9: \"GLOSSARIO\" as section header\n- Also earlier maybe \"DEFINIZIONI\" but I don't see in outline? The first lines show p1 [section_header] AVVISO/WARNING, etc.\n\nAlso there may be a running header that says \"Glossario\" on pages 13-18? Actually the outline shows: p13-18 [page_header] A S S I S T E N Z A (that's not glossary). Wait earlier we saw p8 [section_header] LEGENDA, etc. The only explicit \"GLOSSARIO\" appears at p9 [section_header] GLOSSARIO. Also maybe \"DEFINIZIONI\" appears somewhere else? Not in outline.\n\nBut the problem statement says: \"The parser turns the entries of a glossary (\"Definizioni\", \"Glossario\") into term/definition pairs, but only inside a glossary ZONE.\" So we need to open zone when encountering heading that matches section_patterns. The current config includes patterns for DEFINIZIONI and GLOSSARIO.\n\nWe also need to close zone at next heading whose marker is in end_markers: \"section\" or \"article\". That means if the next heading after GLOSSARIO is a section header (like \"AMBITO EXTRAPROFESSIONALE\") or article? Actually those are still section headers. So zone will close when encountering next section header. That seems correct.\n\nBut we need to ensure that no other headings trigger zones incorrectly. For example, there might be headings like \"DEFINIZIONI\" inside other sections? Not present. But maybe \"Glossario\" appears as page_header on some pages (like p13-18 [page_header] A S S I S T E N Z A). That is not glossary.\n\nBut the problem says: \"A glossary title that appears only as [page_header] (often on a run of pages, e.g. 'p13-18 [page_header] Glossario') is removed with the headers, so no zone can open on it unless `zone_from_headers` is true.\" So if we set zone_from_headers to true, then a running header that matches section_patterns would open a zone. But in this document, there may be page headers like \"GLOSSARIO\" maybe? Let's check outline: I don't see any [page_header] Glossario except p13-18 [page_header] A S S I S T E N Z A. So no.\n\nBut the requirement says at least one version must set zone_from_headers to true if any running header looks like a glossary title. In this doc, none appear as page headers? But maybe there is \"Glossario\" on pages 13-18? Wait earlier we saw p13 [section_header] 1. CHE OBBLIGHI HO IN QUALITÀ DI CONTRAENTE/ ASSICURATO etc. So not.\n\nThus zone_from_headers may stay false in all versions, but requirement says at least one version must set it true if any running header looks like a glossary title. Since none appear as page_header, maybe we can still include a version with zone_from_headers true to satisfy the exploration of hypothesis. But we need to ensure that this does not open zones incorrectly. If we set zone_from_headers true, and there is no page_header matching \"Glossario\" or \"Definizioni\", then it won't open any zone. So safe.\n\nBut maybe some running header like \"GLOSSARIO\" appears on pages 13-18? The outline shows p13-18 [page_header] A S S I S T E N Z A, not Glossario. So no risk.\n\nThus we can propose four versions:\n\n1. Basic: same as current config (zone_from_headers false). Should catch GLOSSARIO at p9 and close at next section header \"AMBITO EXTRAPROFESSIONALE\" etc. But need to ensure that the zone ends correctly before other sections like \"ASSICURATO\". Actually after GLOSSARIO, there are many headings: AMBITO EXTRAPROFESSIONALE, ASSICURATO, etc. All these are section headers, so zone will close at first one (AMBITO...). That means only entr",
+  "seconds": 33.7
+ }
+}

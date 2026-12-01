@@ -82,6 +82,37 @@ Each step of the work is a run of both sets in `output/runs/<NN>_<step>/`, compa
 tolerance: 0.02 on the silver accuracy). `--progress` rebuilds `output/runs/PROGRESS.md`, one row per run. A change
 is kept when the target metric improves on `unseen` and the silver accuracy of `known` does not drop beyond 0.02.
 
+### Rules chosen per document
+
+Each PDF gets its own rules (`code/navisio_parsing/dynamic.py`). A local model (gpt-oss:20b) gets the general
+rules (`common.yaml` with its comments, and the carrier file if any) and what the document shows (an outline of its
+headings, the margin lines left in the text, the lines that look like numbered titles but are not recognised). It
+may change **any setting** it finds missing or wrong for this document, as a carrier-file fragment: a scalar
+replaces the value, a list is appended, a key ending with `!` replaces a list (`end_markers!: [section]`). It
+answers twice; every version is checked like a carrier file (`carrier_check.check_overrides`) and run on the PDF.
+
+Each version is scored without gold, aspect by aspect:
+
+| Aspect | Score |
+|---|---|
+| margins | − margin lines that repeat with digits masked |
+| headings | titles of each kind whose numbers follow each other − 2 × those that do not |
+| definitions | terms in alphabetical order − terms out of order − 2 × suspect definitions |
+| text | text kept and verbatim must not drop |
+
+A version is accepted only if **no aspect gets worse and one gets better**; among those the largest gain wins
+(each aspect's gain relative to its size). With no accepted version the rules stay as they are.
+
+```bash
+OLLAMA_CONTEXT_LENGTH=24576 ollama serve        # once, in another terminal
+.venv/bin/python code/tools/dynamic_rules.py --set unseen --docling-json output/unseen/baseline/docling/json --out output/runs/<NN>_<step>/unseen
+```
+
+A few minutes per PDF. The run folder gets `rules/<doc>.json` (the chosen fragment) and `variants/<doc>.json`
+(every version tried with its scores and why it was rejected, and the model's answers: the data a later bandit or
+RL step learns from), then the usual benchmark report (`benchmark.py --rules-dir`). `--samples` sets the answers
+per PDF, `--model-cache <run>` reuses the answers of an earlier run.
+
 ## 3. Run the steps separately
 
 ```bash
@@ -164,7 +195,7 @@ entry in the carrier file.
 
 | Folder | Content |
 |---|---|
-| `code/navisio_parsing/` | the package: `parsers.py` (Docling, PyMuPDF), `rules.py`, `pipeline.py`, `quality.py`, `checks.py`, `evaluate.py`, `cli.py` |
+| `code/navisio_parsing/` | the package: `parsers.py` (Docling, PyMuPDF), `rules.py`, `pipeline.py`, `quality.py`, `checks.py`, `evaluate.py`, `dynamic.py` (rules chosen per document), `cli.py` |
 | `code/config/` | `common.yaml` (rules for every PDF) and `carriers/<name>.yaml` (one per insurer, `_template.yaml` to start) |
 | `code/schema/` | JSON schema of the output |
 | `code/tools/` | benchmark, parsing cost, silver standard, review sheet, term references check |
@@ -221,10 +252,16 @@ the carrier files turn it off for PDFs with a text layer, so among the 5 PDFs on
 text is drawn as images over an invisible text layer: Docling without OCR sees nothing there, with OCR it finds
 the layout (each glossary term a heading, its definition below) but part of the recognised text is garbage.
 
-`docling.text_from_layer: failing` (the default) combines the two. A page "fails" when PyMuPDF's font-aware
-extraction keeps less than `pymupdf.min_text_share` (0.9) of the plain text layer. On those pages Docling's
-blocks, types and order are kept and their text is replaced by the lines of the text layer
-(`parsers.text_from_layer`):
+Docling decides where the blocks are and what they are; the text comes from the PDF's text layer, through
+PyMuPDF (`docling.text_from_layer`, `parsers.text_from_layer`):
+
+- `bbox` (the default): on every page with a reliable layer, each word of the layer goes to the block whose box
+  holds its centre (the smallest, if boxes overlap); the block's text becomes those words, in the layer's order,
+  but only when they are the same words as Docling's (a box drawn too narrow or over a neighbour keeps Docling's
+  text). About 98% of the blocks get the exact text of the PDF; a word cut at the box edge ("medio-l") comes back
+  whole. A block with no word in its box (OCR of an image) keeps Docling's text.
+- on the pages that "fail" (PyMuPDF's font-aware extraction keeps less than `pymupdf.min_text_share`, 0.9, of the
+  plain text: text drawn as images over an invisible layer), positions are unreliable, so the lines are aligned:
 
 1. each layer line gets the position where `page.search_for` finds it (only a hint for short lines);
 2. a line holding a term glued to its definition ("AppendiceDocumento") is cut after the term;
@@ -233,6 +270,7 @@ blocks, types and order are kept and their text is replaced by the lines of the 
 4. a block that gets no line is dropped (OCR text with nothing behind it in the PDF).
 
 On the Allianz glossary pages of the silver standard this takes the definition F1 from 0 to 0.98.
+`failing` uses the layer on those pages only, `all` on every page line by line, `off` never.
 
 ### Definitions (glossary)
 

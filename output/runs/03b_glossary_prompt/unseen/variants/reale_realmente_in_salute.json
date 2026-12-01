@@ -1,0 +1,87 @@
+{
+ "doc": "reale_realmente_in_salute",
+ "seconds": 41.4,
+ "chosen": 1,
+ "results": [
+  {
+   "overrides": {},
+   "definitions": 0,
+   "in_run": 0,
+   "out_of_run": 0,
+   "suspect": 0,
+   "score": 0,
+   "text_kept": 0.9992,
+   "verbatim_rate": 0.9936,
+   "rejected": null
+  },
+  {
+   "overrides": {
+    "section_patterns": [
+     "GLOSSARIO"
+    ],
+    "end_patterns": [
+     "^MALATTIA$"
+    ],
+    "zone_from_headers": true
+   },
+   "definitions": 12,
+   "in_run": 12,
+   "out_of_run": 0,
+   "suspect": 0,
+   "score": 12,
+   "text_kept": 0.9992,
+   "verbatim_rate": 0.9936,
+   "rejected": null
+  },
+  {
+   "overrides": {
+    "section_patterns": [
+     "APPENDICE\\s*\\d+\\s*-\\s*GLOSSARIO",
+     "GLOSSARIO GIURIDICO"
+    ],
+    "end_markers": [
+     "article"
+    ]
+   },
+   "definitions": 0,
+   "in_run": 0,
+   "out_of_run": 0,
+   "suspect": 0,
+   "score": 0,
+   "text_kept": 0.9992,
+   "verbatim_rate": 0.9936,
+   "rejected": null
+  },
+  {
+   "overrides": {
+    "section_patterns": [
+     "GLOSSARIO",
+     "APPENDICE\\s*\\d+\\s*-\\s*GLOSSARIO"
+    ],
+    "end_patterns": [
+     "^MALATTIA$"
+    ],
+    "end_markers": [
+     "article"
+    ],
+    "zone_from_headers": true
+   },
+   "definitions": 12,
+   "in_run": 12,
+   "out_of_run": 0,
+   "suspect": 0,
+   "score": 12,
+   "text_kept": 0.9992,
+   "verbatim_rate": 0.9936,
+   "rejected": null
+  }
+ ],
+ "model": {
+  "model": "gpt-oss:20b",
+  "think": "medium",
+  "prompt_chars": 9556,
+  "content": "{\n  \"variants\": [\n    {\n      \"section_patterns\": [\"GLOSSARIO\"],\n      \"end_markers\": [],\n      \"end_patterns\": [\"^MALATTIA$\"],\n      \"zone_from_headers\": true,\n      \"reason\": \"Catches the glossary that starts with a page header 'GLOSSARIO'. The zone ends when the heading 'MALATTIA' is reached.\"\n    },\n    {\n      \"section_patterns\": [\n        \"APPENDICE\\\\s*\\\\d+\\\\s*-\\\\s*GLOSSARIO\",\n        \"GLOSSARIO GIURIDICO\"\n      ],\n      \"end_markers\": [\"article\"],\n      \"end_patterns\": [],\n      \"zone_from_headers\": false,\n      \"reason\": \"Catches the second glossary that begins with a section header 'APPENDICE 2 - GLOSSARIO GIURIDICO'. The zone ends at the first article heading.\"\n    },\n    {\n      \"section_patterns\": [\n        \"GLOSSARIO\",\n        \"APPENDICE\\\\s*\\\\d+\\\\s*-\\\\s*GLOSSARIO\"\n      ],\n      \"end_markers\": [\"article\"],\n      \"end_patterns\": [\"^MALATTIA$\"],\n      \"zone_from_headers\": true,\n      \"reason\": \"Combines both approaches: opens on page header 'GLOSSARIO' or section header 'APPENDICE…', ends at 'MALATTIA' for the first glossary and at the next article heading for the second.\"\n    }\n  ]\n}",
+  "thinking": "We need propose up to 4 different versions of zone settings that would catch every glossary of this document and nothing else. The document has multiple glossaries: there are at least two: one on page 8 [page_header] GLOSSARIO (but it's a header, not section header). Then the glossary entries appear as [section_header] lines like \"ACCERTAMENTO DIAGNOSTICO\", etc. So zone should open when encountering the page_header \"GLOSSARIO\" if zone_from_headers true. Also there is another glossary on page 43: APPENDICE 2 - GLOSSARIO GIURIDICO appears as section header; then following entries are ART. lines. That is also a glossary.\n\nAlso maybe earlier there was \"DEFINIZIONI\" or \"Glossario\" at start of some sections? In outline, we have no other \"Definizioni\" except the ones in section_patterns but not present. So only two glossaries: one on page 8 [page_header] GLOSSARIO and one on page 43 [section_header] APPENDICE 2 - GLOSSARIO GIURIDICO.\n\nAlso maybe at page 15-18 there is \"I N D E N N I T A R I E\" but that's not glossary. So we need zone settings that open zones for these glossaries and close properly.\n\nWe have section_patterns: currently includes regexes for DEFINIZIONI, GLOSSARIO etc. But those patterns match only if the line starts with those words. For page 8 [page_header] GLOSSARIO, it's a header removed; so zone_from_headers false means no zone opens on that header. So we need to set zone_from_headers true in at least one version.\n\nAlso for APPENDICE 2 - GLOSSARIO GIURIDICO: the section header line is \"APPENDICE 2 - GLOSSARIO GIURIDICO\". Our current section_patterns don't match that because it doesn't start with GLOSSARIO or DEFINIZIONI. We could add a pattern to match \"GLOSSARIO\" anywhere in the line, or specifically \"APPENDICE.*GLOSSARIO\". So we need to modify section_patterns accordingly.\n\nAlso end_markers: currently includes \"section\", \"article\". That means zone ends at next heading of kind 'section' or 'article'. For glossary after page 8, the next heading is \"ACCERTAMENTO DIAGNOSTICO\" etc. Those are also [section_header] lines. So zone will close when encountering the next section header? Wait: The zone opens on a block whose first line matches one of section_patterns. That block could be the page_header GLOSSARIO? No, because it's not matched by section_patterns unless we add pattern for \"GLOSSARIO\" in any position. But if we set zone_from_headers true, then zone can open on pages where running header matches section_patterns. So for page 8 [page_header] GLOSSARIO, the header is removed and considered as a block? The parser likely treats each page's header separately; but zone_from_headers true means that when a page has a header matching section_patterns, it opens a zone at that point. That would open on page 8 before the first section header \"ACCERTAMENTO DIAGNOSTICO\". Then zone ends at next heading of kind 'section' or 'article'. But the next heading is also a [section_header] line; but it's still a heading of kind 'section', so zone will close immediately? Wait: The rule says zone opens at block whose first line matches section_patterns. For page header, the block might be the entire page content? If zone_from_headers true, then a zone also opens on pages whose running page header (removed as header) matches section_patterns. That means that if the header is \"GLOSSARIO\", it will open a zone at the start of that page. Then the zone continues until next heading whose marker is in end_markers or block whose first line matches end_patterns. The next heading after the page header would be the first [section_header] line \"ACCERTAMENTO DIAGNOSTICO\". That heading's marker type? It's a section heading, so 'section' marker. Since 'section' is in end_markers, zone will close at that point. But we want to include all glossary entries (the section headers). So this approach would not work: zone would close immediately before the first entry.\n\nThus maybe we need to adjust end_markers to exclude 'section', or use a different marker typ",
+  "seconds": 38.3
+ }
+}

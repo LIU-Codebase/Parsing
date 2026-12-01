@@ -1,0 +1,22 @@
+{
+ "heading_patterns": [
+  {
+   "marker": "section",
+   "regex": "^(\\d+)\\.\\s+.*"
+  }
+ ],
+ "definitions": {
+  "section_patterns": [
+   "^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b",
+   "^(?:ART\\.|Art\\.|ARTICOLO|Articolo)\\s*\\d+\\s*[-–.:]?\\s*(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b"
+  ],
+  "end_patterns": [
+   "^\\d+\\.\\s+.*$"
+  ],
+  "end_markers": [
+   "section",
+   "article"
+  ],
+  "zone_from_headers": true
+ }
+}

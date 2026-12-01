@@ -1,0 +1,9 @@
+{
+ "section_patterns": [
+  "^.*\\b(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b.*$"
+ ],
+ "end_markers": [
+  "section",
+  "article"
+ ]
+}

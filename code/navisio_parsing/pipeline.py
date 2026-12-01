@@ -36,11 +36,13 @@ def run(source: str | Path, parser: str = "docling", carrier: str | None = None,
     opts = extract if parser == "pymupdf" else {"ocr": cfg.get("docling", {}).get("ocr", True)}
     doc = PARSERS[parser](source, **opts)
     n_layer = 0
-    # text_from_layer: failing (pages whose font extraction fails), all (every page), off
+    # text_from_layer: failing (pages whose font extraction fails), all (every page, line by line), bbox (every
+    # page, word by word in each block's box), off
     tfl = (cfg.get(parser) or {}).get("text_from_layer", "off") if parser != "pymupdf" else "off"
     tfl = {True: "failing", False: "off"}.get(tfl, tfl)
-    if pdf and tfl in ("failing", "all"):
-        doc, n_layer = text_from_layer(doc, pdf, extract["min_text_share"], all_pages=tfl == "all")
+    if pdf and tfl in ("failing", "all", "bbox"):
+        doc, n_layer = text_from_layer(doc, pdf, extract["min_text_share"], all_pages=tfl in ("all", "bbox"),
+                                       words=tfl == "bbox")
     timings["parse_s"] = time.perf_counter() - t
     n_raw = len(doc.blocks)
 

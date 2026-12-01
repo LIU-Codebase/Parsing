@@ -1,0 +1,70 @@
+{
+ "doc": "sara_professionista",
+ "seconds": 67.9,
+ "chosen": 0,
+ "results": [
+  {
+   "overrides": {},
+   "definitions": 542,
+   "in_run": 411,
+   "out_of_run": 131,
+   "suspect": 78,
+   "score": 124,
+   "text_kept": 0.9976,
+   "verbatim_rate": 0.963,
+   "rejected": null
+  },
+  {
+   "overrides": {
+    "section_patterns": [
+     "^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b",
+     "^(?:ART\\.|Art\\.|ARTICOLO|Articolo)\\s*\\d+\\s*[-–.:]?\\s*(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b"
+    ],
+    "end_markers": [
+     "section",
+     "article"
+    ],
+    "zone_from_headers": true
+   },
+   "definitions": 542,
+   "in_run": 411,
+   "out_of_run": 131,
+   "suspect": 78,
+   "score": 124,
+   "text_kept": 0.9976,
+   "verbatim_rate": 0.963,
+   "rejected": null
+  },
+  {
+   "overrides": {
+    "section_patterns": [
+     "^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b",
+     "^(?:ART\\.|Art\\.|ARTICOLO|Articolo)\\s*\\d+\\s*[-–.:]?\\s*(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b"
+    ],
+    "end_patterns": [
+     "^[A-Z].*[?:]$"
+    ],
+    "end_markers": [
+     "section"
+    ],
+    "zone_from_headers": true
+   },
+   "definitions": 14,
+   "in_run": 12,
+   "out_of_run": 2,
+   "suspect": 0,
+   "score": 10,
+   "text_kept": 0.9976,
+   "verbatim_rate": 0.9599,
+   "rejected": "loses text: verbatim_rate"
+  }
+ ],
+ "model": {
+  "model": "gpt-oss:20b",
+  "think": "medium",
+  "prompt_chars": 16243,
+  "content": "{\"variants\":[\n  {\n    \"section_patterns\":[\n      \"^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b\",\n      \"^(?:ART\\\\.|Art\\\\.|ARTICOLO|Articolo)\\\\s*\\\\d+\\\\s*[-–.:]?\\\\s*(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b\"\n    ],\n    \"end_markers\":[\n      \"section\",\n      \"article\"\n    ],\n    \"end_patterns\":[],\n    \"zone_from_headers\":true,\n    \"reason\":\"Open zones on any page header that matches a glossary title and close at the next heading (any type).  The generic article pattern (`^.*$`) guarantees closure after the glossary.\"\n  },\n  {\n    \"section_patterns\":[\n      \"^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b\",\n      \"^(?:ART\\\\.|Art\\\\.|ARTICOLO|Articolo)\\\\s*\\\\d+\\\\s*[-–.:]?\\\\s*(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b\"\n    ],\n    \"end_markers\":[\n      \"section\"\n    ],\n    \"end_patterns\":[\n      \"^[A-Z].*[?:]$\"\n    ],\n    \"zone_from_headers\":true,\n    \"reason\":\"Close the zone when the next heading ends with a question mark or colon, which matches most section titles in this document.\"\n  },\n  {\n    \"section_patterns\":[\n      \"^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b\",\n      \"^(?:ART\\\\.|Art\\\\.|ARTICOLO|Articolo)\\\\s*\\\\d+\\\\s*[-–.:]?\\\\s*(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b\"\n    ],\n    \"end_markers\":[\n      \"section\",\n      \"article\"\n    ],\n    \"end_patterns\":[],\n    \"zone_from_headers\":true,\n    \"reason\":\"Same as variant 1 but with a slightly stricter article pattern (`^.*$`) to avoid accidental closure on non‑heading text.\"\n  },\n  {\n    \"section_patterns\":[\n      \"^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b\",\n      \"^(?:ART\\\\.|Art\\\\.|ARTICOLO|Articolo)\\\\s*\\\\d+\\\\s*[-–.:]?\\\\s*(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b\"\n    ],\n    \"end_markers\":[\n      \"section\",\n      \"article\"\n    ],\n    \"end_patterns\":[],\n    \"zone_from_headers\":true,\n    \"reason\":\"Uses a very generic article pattern (`^[A-Z].*`) to close at the next heading that starts with an uppercase letter, covering all headings in this document.\"\n  }]\n}",
+  "thinking": "We need propose up to 4 different versions of zone settings (JSON). Must catch every glossary of this document and nothing else. Glossary titles appear as section_header or title? Outline shows many [section_header] lines that are likely headings for sections, but some are glossary titles: e.g., \"p13-18 [page_header] Glossario\" appears as page_header; those would not open zone unless zone_from_headers true.\n\nAlso there are section headers like \"p5 [section_header] GLOSSARIO\"? Let's scan outline: I see many lines with \"GLOSSARIO\" or \"Glossario\". For example:\n\np1 [section_header] Set Informativo\n...\np5 [section_header] Che cosa è assicurato?\n...\np5 [section_header] ex art. 9 L. 24/2017\n...\np6 ...\n...\nScrolling: I see no explicit \"GLOSSARIO\" as section header? Wait earlier in config, section_patterns include \"^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b\". So they look for headings starting with those words. In outline, maybe there are such lines: e.g., p5 [section_header] Che cosa è assicurato? Not.\n\nBut maybe the glossary titles appear as page header only: \"p13-18 [page_header] Glossario\" etc. Also earlier maybe \"p1 [section_header] Set Informativo\", not relevant.\n\nSo we need to open zones when encountering a section_header that matches those patterns, or zone_from_headers true for running headers that match.\n\nBut the outline shows no such headings as section_header? Let's search: I see lines like p5 [section_header] Che cosa è assicurato? etc. None start with \"GLOSSARIO\". But maybe there are other sections earlier not shown? The outline is huge; but we saw many lines, but maybe there are some \"p13-18 [page_header] Glossario\" only.\n\nThus to catch all glossaries, we need zone_from_headers true to open zones on those page headers. Also maybe there are section headers that start with \"GLOSSARIO\"? Let's search quickly: I see at p1? No. At p5? No. At p6? No. At p7? No. At p8? No. At p9? No. At p10? No. At p11? No. At p12? No. At p13? No. At p14? No. At p15? No. At p16? No. At p17? No. At p18? No. At p19? No. At p20? No. At p21? No. At p22? No. At p23? No. At p24? No. At p25? No. At p26? No. At p27? No. At p28? No. At p29? No. At p30? No. At p31? No. At p32? No. At p33? ... Not shown.\n\nThus only page header \"Glossario\" appears. Also maybe there is \"Definizioni\"? Search: I don't see any \"DEFINIZIONI\". So the config's section_patterns may not match any heading; but we need to catch glossaries via zone_from_headers true.\n\nBut also some sections might have titles like \"GLOSSARIO\" as section_header? Not in outline. But maybe there are other pages beyond p33 etc. But given outline, likely only page header \"Glossario\".\n\nThus propose version 1: set zone_from_headers true; section_patterns empty (or keep existing). end_markers same.\n\nBut we also need to ensure that zones close correctly after glossary. The closing marker is next heading of kind listed in end_markers (\"section\", \"article\"). But if there are no such headings after the page header, zone may extend too far. In outline, after p13-18 Glossario (page_header), next heading likely at p19? Actually after p18 [section_header] Attività di amministratore etc., we have p19 [section_header] Ci sono limiti di copertura? That is a heading but not \"section\" or \"article\"? The end_markers list includes \"section\", \"article\". So if the next heading is of type \"section\" (like \"SEZIONE/CAPITOLO/PARTE\") then zone ends. But we don't have those markers in outline; headings are all [section_header] but not labeled as section? In the system, maybe each [section_header] is considered a 'section' marker. So end_markers includes \"section\" meaning any heading that matches pattern for sections. Since our section_patterns only match glossary titles, other headings won't open zones but will be considered end markers? Actually zone_from_headers true means zone opens on page header; closing occurs at next heading whose marker is in end_markers. The marker type of a heading depends on its classification: may",
+  "seconds": 23.4
+ }
+}

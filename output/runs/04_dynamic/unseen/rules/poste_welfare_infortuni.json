@@ -1,0 +1,13 @@
+{
+ "margin_patterns": [
+  "^\\s*\\d+\\s*(?:-\\s*\\d+)?\\s*$",
+  "^\\s*\\d+/\\d+\\s*$",
+  "^\\s*MOD\\. .*"
+ ],
+ "heading_patterns": [
+  {
+   "marker": "clause",
+   "regex": "^\\s*(\\d+)\\)\\s+.*$"
+  }
+ ]
+}

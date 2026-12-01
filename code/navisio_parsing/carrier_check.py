@@ -46,6 +46,31 @@ def _get(d, keys):
     return d
 
 
+def _plain(d):
+    """A fragment with the replace marks dropped ("end_markers!" -> "end_markers"), for the checks."""
+    if not isinstance(d, dict):
+        return d
+    return {(k[:-1] if isinstance(k, str) and k.endswith("!") else k): _plain(v) for k, v in d.items()}
+
+
+def check_overrides(data: dict, config_dir: str | Path | None = None) -> tuple[list[str], list[str]]:
+    """The checks of a carrier file without its `meta` block: for a fragment of rules written by a model."""
+    cdir = Path(config_dir) if config_dir else CONFIG_DIR
+    common = yaml.safe_load((cdir / "common.yaml").read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        return ["not a mapping of settings"], []
+    errors = []
+
+    def marks(d, path):              # "!" replaces a list only: replacing a whole group would drop its other keys
+        for k, v in d.items():
+            if isinstance(k, str) and k.endswith("!") and not isinstance(v, list):
+                errors.append(f"'{'.'.join(path + [k])}': '!' only replaces a list")
+            elif isinstance(v, dict):
+                marks(v, path + [k])
+    marks(data, [])
+    return _check_rules(_plain(data), common, errors, [])
+
+
 def check_carrier(path: str | Path, config_dir: str | Path | None = None) -> tuple[list[str], list[str]]:
     cdir = Path(config_dir) if config_dir else CONFIG_DIR
     common = yaml.safe_load((cdir / "common.yaml").read_text(encoding="utf-8"))
@@ -65,6 +90,10 @@ def check_carrier(path: str | Path, config_dir: str | Path | None = None) -> tup
         if meta.get("text_layer") is False and not _get(data, ["docling", "ocr"]):
             warnings.append("meta.text_layer is false but docling.ocr is not true: scanned pages will be empty")
 
+    return _check_rules(data, common, errors, warnings)
+
+
+def _check_rules(data: dict, common: dict, errors: list, warnings: list) -> tuple[list[str], list[str]]:
     _walk(data, common, [], errors)
 
     for keys in REGEX_LISTS:

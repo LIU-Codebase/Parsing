@@ -1,0 +1,253 @@
+{
+ "doc": "unisalute_pmi_bronzo",
+ "seconds": 7.0,
+ "overrides": {
+  "heading_patterns": [
+   {
+    "marker": "clause",
+    "regex": "^([\\d]+)\\.\\s+\\S"
+   }
+  ]
+ },
+ "base": {
+  "margins": {
+   "margin_lines_left": 0,
+   "score": 0
+  },
+  "headings": {
+   "titles": 8,
+   "in_sequence": 7,
+   "out_of_sequence": 0,
+   "score": 7
+  },
+  "definitions": {
+   "definitions": 55,
+   "in_run": 52,
+   "out_of_run": 3,
+   "suspect": 1,
+   "score": 47
+  }
+ },
+ "groups": {
+  "margins": {
+   "tried": [
+    {
+     "version": {},
+     "overrides": {},
+     "margin_lines_left": 0,
+     "score": 0,
+     "rejected": null
+    },
+    {
+     "version": {
+      "margin_patterns": [
+       "^\\s*(?:Assicurazione Spese Sanitarie|SPECIALISTI NELL'ASSICURAZIONE SALUTE|UniSalute(?:\\s+UniSalute)?|La Centrale Operativa con linea telefonica 'verde' provvede a:|conseguenza diretta di Infortunio).*$",
+       "^\\s*UniSalute La Centrale Operativa con linea telefonica 'verde' provvede a:\\s*$"
+      ]
+     },
+     "overrides": {
+      "margin_patterns": [
+       "^\\s*(?:Assicurazione Spese Sanitarie|SPECIALISTI NELL'ASSICURAZIONE SALUTE|UniSalute(?:\\s+UniSalute)?|La Centrale Operativa con linea telefonica 'verde' provvede a:|conseguenza diretta di Infortunio).*$",
+       "^\\s*UniSalute La Centrale Operativa con linea telefonica 'verde' provvede a:\\s*$"
+      ]
+     },
+     "margin_lines_left": 0,
+     "score": 0,
+     "rejected": "loses text: text_kept",
+     "text_kept": 0.9921,
+     "verbatim_rate": 0.9988
+    },
+    {
+     "version": {
+      "margin_patterns": [
+       "^\\s*Assicurazione\\s+Spese\\s+Sanitarie\\s*$",
+       "^\\s*SPECIALISTI\\s+NELL'?'.?ASSICURAZIONE\\s+SALUTE\\s*$",
+       "^\\s*UniSalute\\s+UniSalute\\s*$",
+       "^\\s*UniSalute.*provvede a:.*$"
+      ]
+     },
+     "overrides": {
+      "margin_patterns": [
+       "^\\s*Assicurazione\\s+Spese\\s+Sanitarie\\s*$",
+       "^\\s*SPECIALISTI\\s+NELL'?'.?ASSICURAZIONE\\s+SALUTE\\s*$",
+       "^\\s*UniSalute\\s+UniSalute\\s*$",
+       "^\\s*UniSalute.*provvede a:.*$"
+      ]
+     },
+     "margin_lines_left": 0,
+     "score": 0,
+     "rejected": null,
+     "text_kept": 0.9998,
+     "verbatim_rate": 0.9989
+    }
+   ],
+   "chosen": 0
+  },
+  "headings": {
+   "tried": [
+    {
+     "version": {},
+     "overrides": {},
+     "titles": 8,
+     "in_sequence": 7,
+     "out_of_sequence": 0,
+     "score": 7,
+     "rejected": null
+    },
+    {
+     "version": {
+      "heading_patterns": [
+       {
+        "marker": "section",
+        "regex": "^(\\d+)\\.\\s+(.+)"
+       }
+      ]
+     },
+     "overrides": {
+      "heading_patterns": [
+       {
+        "marker": "section",
+        "regex": "^(\\d+)\\.\\s+(.+)"
+       }
+      ]
+     },
+     "titles": 65,
+     "in_sequence": 55,
+     "out_of_sequence": 8,
+     "score": 39,
+     "rejected": null,
+     "text_kept": 0.9998,
+     "verbatim_rate": 0.9989
+    },
+    {
+     "version": {
+      "heading_patterns": [
+       {
+        "marker": "clause",
+        "regex": "^([\\d]+)\\.\\s+\\S"
+       }
+      ]
+     },
+     "overrides": {
+      "heading_patterns": [
+       {
+        "marker": "clause",
+        "regex": "^([\\d]+)\\.\\s+\\S"
+       }
+      ]
+     },
+     "titles": 65,
+     "in_sequence": 56,
+     "out_of_sequence": 8,
+     "score": 40,
+     "rejected": null,
+     "text_kept": 0.9998,
+     "verbatim_rate": 0.9989
+    }
+   ],
+   "chosen": 2
+  },
+  "definitions": {
+   "tried": [
+    {
+     "version": {},
+     "overrides": {},
+     "definitions": 55,
+     "in_run": 52,
+     "out_of_run": 3,
+     "suspect": 1,
+     "score": 47,
+     "rejected": null
+    },
+    {
+     "version": {
+      "section_patterns": [
+       "^Contraente\\b"
+      ]
+     },
+     "overrides": {
+      "definitions": {
+       "section_patterns": [
+        "^Contraente\\b"
+       ]
+      }
+     },
+     "definitions": 54,
+     "in_run": 51,
+     "out_of_run": 3,
+     "suspect": 1,
+     "score": 46,
+     "rejected": null,
+     "text_kept": 0.9998,
+     "verbatim_rate": 0.9989
+    },
+    {
+     "version": {
+      "section_patterns": [
+       "^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b",
+       "^(?:ART\\.|Art\\.|ARTICOLO|Articolo)\\s*\\d+\\s*[-–.:]?\\s*(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b"
+      ],
+      "end_patterns": [
+       "^[A-Z][a-z]+$"
+      ],
+      "end_markers": [
+       "section",
+       "article",
+       "clause"
+      ]
+     },
+     "overrides": {
+      "definitions": {
+       "section_patterns": [
+        "^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b",
+        "^(?:ART\\.|Art\\.|ARTICOLO|Articolo)\\s*\\d+\\s*[-–.:]?\\s*(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b"
+       ],
+       "end_patterns": [
+        "^[A-Z][a-z]+$"
+       ],
+       "end_markers": [
+        "section",
+        "article",
+        "clause"
+       ]
+      }
+     },
+     "definitions": 0,
+     "in_run": 0,
+     "out_of_run": 0,
+     "suspect": 0,
+     "score": 0,
+     "rejected": null,
+     "text_kept": 0.9998,
+     "verbatim_rate": 0.9989
+    }
+   ],
+   "chosen": 0
+  }
+ },
+ "final": {
+  "overrides": {
+   "heading_patterns": [
+    {
+     "marker": "clause",
+     "regex": "^([\\d]+)\\.\\s+\\S"
+    }
+   ]
+  },
+  "rejected": null
+ },
+ "answers": [
+  {
+   "content": "{\n  \"margins\": [\n    {\n      \"margin_patterns\": [\n        \"^\\\\s*(?:Assicurazione Spese Sanitarie|SPECIALISTI NELL'ASSICURAZIONE SALUTE|UniSalute(?:\\\\s+UniSalute)?|La Centrale Operativa con linea telefonica 'verde' provvede a:|conseguenza diretta di Infortunio).*$\",\n        \"^\\\\s*UniSalute La Centrale Operativa con linea telefonica 'verde' provvede a:\\\\s*$\"\n      ],\n      \"repeat_min_ratio\": 0,\n      \"repeat_min_run\": 0,\n      \"reason\": \"Catch header/footer lines that are not page numbers and the long footer line on page 14.\"\n    }\n  ],\n\n  \"headings\": [\n    {\n      \"heading_patterns\": [\n        {\n          \"marker\": \"section\",\n          \"regex\": \"^(\\\\d+)\\\\.\\\\s+(.+)\"\n        }\n      ],\n      \"reason\": \"Capture headings that consist of a single number followed by a period and title (e.g. \\\"41. OBBLIGO DI RESTITUZIONE...\\\"), which are not matched by the existing numeric pattern.\"\n    }\n  ],\n\n  \"definitions\": [\n    {\n      \"section_patterns\": [\"^Contraente\\\\b\"],\n      \"end_markers\": [],\n      \"end_patterns\": [],\n      \"zone_from_headers\": false,\n      \"reason\": \"Close the glossary zone when a new heading (e.g. \\\"Contraente\\\") is encountered, preventing the rest of the document from being treated as part of the glossary.\"\n    }\n  ]\n}",
+   "thinking": "We need propose new settings for each group: margins, headings, definitions.\n\nGroup1: margin patterns and repeat_min_ratio/run. The current patterns remove certain page numbers etc. But still margin lines appear: \"UniSalute UniSalute\" on 3 pages (10-40) - that's not a page number but header/footer text repeating. Also page 1: \"Assicurazione Spese Sanitarie\", \"SPECIALISTI NELL'ASSICURAZIONE SALUTE\". And page2: some long line containing \"conseguenza diretta di Infortunio o di intervento demolitivo indennizzabile a termini di Polizza);\" That's maybe part of body but appears as margin? Also page14: \"UniSalute La Centrale Operativa con linea telefonica 'verde' provvede a:\".\n\nSo need patterns to match these lines. Use regex that matches those strings ignoring digits. For example, pattern for header/footer repeating text: something like r\"^\\s*(?:Assicurazione Spese Sanitarie|SPECIALISTI NELL'ASSICURAZIONE SALUTE|UniSalute(?:\\s+UniSalute)?|La Centrale Operativa con linea telefonica 'verde' provvede a:)\\s*$\". But we need generic patterns. Maybe use pattern that matches \"Assicurazione Spese Sanitarie\" and \"SPECIALISTI NELL'ASSICURAZIONE SALUTE\" etc.\n\nAlso the page 2 long line maybe part of body; not sure if it's margin but appears as repeated? Not sure but likely a footer containing some clause. We could add pattern that matches lines starting with \"conseguenza diretta di Infortunio o di intervento demolitivo indennizzabile a termini di Polizza\" and also page14 line.\n\nAlso repeat_min_ratio/run: maybe set to 0.1,5? But margin patterns may suffice; but we can keep current values (0). We propose new patterns list appended.\n\nGroup2: headings. Need pattern for lines that look like numbered titles not recognized. Provided shapes '#', 'QUALI', 'SERVIZI', 'I'. We need to identify which shape is really numbering of titles in this document, not list items etc. The shape '#' includes 49 lines e.g. \"39. PRESCRIZIONE E DECADENZA DEI DIRITTI DERIVANTI DALLA POLIZZA ........... 35\" This looks like heading numbers with a period and title; the trailing number maybe page number. So pattern should match numbers with optional dot, space, title word(s). But we already have patterns for \"^(\\\\d+\\\\.\\\\d+(?:\\\\.\\\\d+)*)\\\\.?\\\\s+\\\\S\". That matches numeric headings like 20.1 etc. The shape '#' lines might be \"39.\" or \"41.\" but they might also be inside body, e.g., in section 48: \"41. OBBLIGO DI RESTITUZIONE DELLE SOMME INDEBITAMENTE PAGATE\" which is a heading (section). That pattern may not match because the regex expects digits dot digits maybe? Actually \"41.\" alone would be matched by pattern? The pattern uses ^(\\d+\\.\\d+(?:\\.\\d+)*)\\.?\\s+... so it expects at least two levels like 20.1 or 39.0? Wait \\d+\\.\\d+ requires digit '.' digit. So \"41.\" doesn't match because missing second level. But we want to capture headings that are just a single number with period, e.g., \"41.\" So pattern should be ^(\\d+)\\.\\s+(.*). Also maybe for numbers without dot like \"39\" but they have dot.\n\nAlso shape 'QU",
+   "seconds": 26.3,
+   "prompt_chars": 14646
+  },
+  {
+   "content": "{\n  \"margins\": [\n    {\n      \"margin_patterns\": [\n        \"^\\\\s*Assicurazione\\\\s+Spese\\\\s+Sanitarie\\\\s*$\",\n        \"^\\\\s*SPECIALISTI\\\\s+NELL'?'.?ASSICURAZIONE\\\\s+SALUTE\\\\s*$\",\n        \"^\\\\s*UniSalute\\\\s+UniSalute\\\\s*$\",\n        \"^\\\\s*UniSalute.*provvede a:.*$\"\n      ],\n      \"repeat_min_ratio\": 0,\n      \"repeat_min_run\": 0,\n      \"reason\": \"Adds specific patterns to catch remaining margin lines that were not removed by the current regexes.\"\n    }\n  ],\n  \"headings\": [\n    {\n      \"heading_patterns\": [\n        {\n          \"marker\": \"clause\",\n          \"regex\": \"^([\\\\d]+)\\\\.\\\\s+\\\\S\"\n        }\n      ],\n      \"reason\": \"Catches numbered headings that consist of a single integer followed by a period (e.g., \\\"39.\\\") which were previously missed.\"\n    }\n  ],\n  \"definitions\": [\n    {\n      \"section_patterns\": [\n        \"^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b\",\n        \"^(?:ART\\\\.|Art\\\\.|ARTICOLO|Articolo)\\\\s*\\\\d+\\\\s*[-–.:]?\\\\s*(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b\"\n      ],\n      \"end_markers\": [\n        \"section\",\n        \"article\",\n        \"clause\"\n      ],\n      \"end_patterns\": [\n        \"^[A-Z][a-z]+$\"\n      ],\n      \"zone_from_headers\": false,\n      \"reason\": \"Closes the glossary zone at any single‑word heading that follows the GLOSSARIO section, preventing non‑glossary headings from being included.\"\n    }\n  ]\n}",
+   "thinking": "We need propose up to 4 versions per group, adding new settings if needed. For each group, if current fine leave empty list.\n\nGroup1: margin patterns and repeat thresholds. We have margin lines still present: \"UniSalute UniSalute\" on pages 10-40 (3 pages). Also page1 header \"Assicurazione Spese Sanitarie\", \"SPECIALISTI NELL'ASSICURAZIONE SALUTE\". Page2 line \"conseguenza diretta di Infortunio...\" and page14 \"UniSalute La Centrale Operativa con linea telefonica 'verde' provvede a:\"\n\nWe need patterns to match these. Patterns currently include ^\\s*pag... etc. We can add new regexes.\n\nPossible pattern for \"Assicurazione Spese Sanitarie\": maybe ^\\s*Assicurazione\\s+Spese\\s+Sanitarie\\s*$ . Also for \"SPECIALISTI NELL'ASSICURAZIONE SALUTE\" similar: ^\\s*SPECIALISTI\\s+NELL'?'.?ASSICURAZIONE\\s+SALUTE\\s*$.\n\nAlso \"UniSalute UniSalute\": maybe ^\\s*UniSalute\\s+UniSalute\\s*$ . Also page14 line \"UniSalute La Centrale Operativa con linea telefonica 'verde' provvede a:\" - maybe pattern ^\\s*UniSalute.*provvede a:.*$? But that might be too generic. Maybe match lines starting with UniSalute and containing \"Provvede\" etc.\n\nAlso page2 line about \"conseguenza diretta di Infortunio...\" Might not be margin but part of text; maybe ignore.\n\nSo propose new patterns list.\n\nRepeat thresholds: current ratio 0.3, run 5. For 3 pages (10-40) only 3 pages out of 50? Actually page numbers range 1-52. So 3/52 ~ 5.7% < 30%. Not removed. Could adjust to lower ratio like 0.05 or run 2. But maybe better to rely on patterns.\n\nThus propose new margin_patterns list with additions; keep repeat values unchanged (use 0). So group1 version: add patterns.\n\nGroup2: headings. Need pattern for shape '#': lines starting with digits dot etc but not recognized. Already have regex \"^(\\\\d+\\\\.\\\\d+(?:\\\\.\\\\d+)*)\\\\.?\\\\s+\\\\S\" which matches numeric titles like \"20.1 RICOVERO\". But maybe missing patterns like \"39.\" or \"41.\"? Actually shape '#': 49 lines e.g. p12 \"39. PRESCRIZIONE E DECADENZA...\" and \"41. OBBLIGO DI RESTITUZIONE...\". These are numeric headings but not recognized because pattern expects digits dot digits maybe? For 39., it's just integer followed by period. So need pattern: ^(\\d+)\\.\\s+\\S+. Also shape 'QUALI': lines like \"QUALI DATI RACCOGLIAMO.\" etc. Those likely part of glossary or privacy section, not headings. Should not be matched as heading.\n\nShape SERVIZI: \"SERVIZI DI CONSULENZA E ASSISTENZA\" - this is a heading maybe but we don't want to treat as numbered title; it's a normal heading? But rule says only propose pattern for shape that is really numbering of titles in document. So we should not add pattern for SERVIZI.\n\nShape 'I': \"I Dati saranno conservati...\" This looks like letter I maybe heading? Could be part of section 1 but not numeric. Should ignore.\n\nThus new pattern: ^(\\d+)\\.\\s+\\S+. Also maybe handle \"39.\" with trailing space; yes.\n\nAlso maybe handle \"41.\" etc. That should capture them.\n\nGroup3: definitions glossary zone. Current settings open at block first line matches section_patte",
+   "seconds": 28.2,
+   "prompt_chars": 14646
+  }
+ ]
+}

@@ -1,0 +1,218 @@
+{
+ "doc": "poste_welfare_infortuni",
+ "seconds": 2.1,
+ "overrides": {},
+ "chosen": 0,
+ "tried": [
+  {
+   "overrides": {},
+   "reason": "the rules as they are",
+   "rejected": null,
+   "gain": 0.0,
+   "text_kept": 0.998,
+   "verbatim_rate": 0.9961,
+   "margins": {
+    "margin_lines_left": 3,
+    "score": -3
+   },
+   "headings": {
+    "titles": 33,
+    "in_sequence": 30,
+    "out_of_sequence": 0,
+    "score": 30
+   },
+   "definitions": {
+    "definitions": 24,
+    "in_run": 24,
+    "out_of_run": 0,
+    "suspect": 0,
+    "score": 24
+   }
+  },
+  {
+   "overrides": {
+    "margin_patterns": [
+     "^(?:INDICE|Indice|SOMMARIO|Summario|GLOSSARIO|Glossario|DEFINIZIONI|Definizioni|ALCUNE DEFINIZIONI PRINCIPALI)\\b.*$",
+     "^Mod\\. #D Ed\\. Dicembre #"
+    ]
+   },
+   "reason": "Add margin patterns that match the remaining margin lines (e.g., \"INDICE\", \"GLOSSARIO\", \"DEFINIZIONI\" and the page‑specific heading \"ALCUNE DEFINIZIONI PRINCIPALI\") so they are removed before parsing. This should reduce margin residue, improve the text‑kept metric, and keep the margins clean without affecting other rules.",
+   "text_kept": 0.998,
+   "verbatim_rate": 0.9961,
+   "margins": {
+    "margin_lines_left": 3,
+    "score": -3
+   },
+   "headings": {
+    "titles": 33,
+    "in_sequence": 30,
+    "out_of_sequence": 0,
+    "score": 30
+   },
+   "definitions": {
+    "definitions": 24,
+    "in_run": 24,
+    "out_of_run": 0,
+    "suspect": 0,
+    "score": 24
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "definitions": {
+     "zone_from_headers": true,
+     "table_min_term_rows": 0.4,
+     "end_markers!": [
+      "clause"
+     ]
+    }
+   },
+   "reason": "Open glossary zones when the running header itself is a glossary title, lower the required proportion of term rows in a table (to 40 %) to capture more definitions, and allow a section/article/​clause heading to close a glossary. These changes target the definition extraction quality without altering other parts of the pipeline.",
+   "text_kept": 0.998,
+   "verbatim_rate": 0.9961,
+   "margins": {
+    "margin_lines_left": 3,
+    "score": -3
+   },
+   "headings": {
+    "titles": 33,
+    "in_sequence": 30,
+    "out_of_sequence": 0,
+    "score": 30
+   },
+   "definitions": {
+    "definitions": 27,
+    "in_run": 24,
+    "out_of_run": 3,
+    "suspect": 0,
+    "score": 21
+   },
+   "gain": -0.125,
+   "rejected": "worse on definitions"
+  },
+  {
+   "overrides": {
+    "margin_patterns": [
+     "^\\\\s*[#]+\\\\s*$",
+     "^Posteassicura GruppoAssicuratiyoPostevita$",
+     "^Mod\\\\.\\\\s*#D\\\\s+Ed\\\\.\\\\s+Dicembre\\\\s+#$"
+    ]
+   },
+   "reason": "Cleans the residual margin artefacts that are still present in the raw text – page numbers rendered as ‘#’, repeated company names, and a partially OCR‑corrupted header line. Removing these keeps the parser from duplicating headings or misclassifying them.",
+   "text_kept": 0.998,
+   "verbatim_rate": 1.0,
+   "margins": {
+    "margin_lines_left": 3,
+    "score": -3
+   },
+   "headings": {
+    "titles": 33,
+    "in_sequence": 30,
+    "out_of_sequence": 0,
+    "score": 30
+   },
+   "definitions": {
+    "definitions": 24,
+    "in_run": 24,
+    "out_of_run": 0,
+    "suspect": 0,
+    "score": 24
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "definitions": {
+     "entry_patterns": [
+      "^(?P<term>[A-ZÀ-ÖØ-Þ][^: ]*?)\\\\s+(?=[a-z])"
+     ]
+    }
+   },
+   "reason": "Extends the glossary‑entry detection to catch lines where a term is followed directly by its definition without an explicit separator (colon or dash). This covers definitions that were previously missed because they lack a colon or dash.",
+   "text_kept": 0.998,
+   "verbatim_rate": 0.9961,
+   "margins": {
+    "margin_lines_left": 3,
+    "score": -3
+   },
+   "headings": {
+    "titles": 33,
+    "in_sequence": 30,
+    "out_of_sequence": 0,
+    "score": 30
+   },
+   "definitions": {
+    "definitions": 24,
+    "in_run": 24,
+    "out_of_run": 0,
+    "suspect": 0,
+    "score": 24
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  }
+ ],
+ "answers": [
+  {
+   "content": "{\n  \"versions\": [\n    {\n      \"overrides_yaml\": \"\\nmargin_patterns:\\n  - '^(?:INDICE|Indice|SOMMARIO|Summario|GLOSSARIO|Glossario|DEFINIZIONI|Definizioni|ALCUNE DEFINIZIONI PRINCIPALI)\\\\b.*$'\\n  - '^Mod\\\\. #D Ed\\\\. Dicembre #'\\n\",\n      \"reason\": \"Add margin patterns that match the remaining margin lines (e.g., \\\"INDICE\\\", \\\"GLOSSARIO\\\", \\\"DEFINIZIONI\\\" and the page‑specific heading \\\"ALCUNE DEFINIZIONI PRINCIPALI\\\") so they are removed before parsing. This should reduce margin residue, improve the text‑kept metric, and keep the margins clean without affecting other rules.\"\n    },\n    {\n      \"overrides_yaml\": \"\\nheading_patterns:\\n  - {marker: clause, regex: '^\\\\\\\\s*(\\\\\\\\d+)\\\\\\\\)\\\\\\\\s+(.*)', max_chars: 120}\\n  - {marker: section, regex: '^(?:SOGGETTI|DIRITTI)\\\\\\\\b.*', max_chars: 200}\\n\",\n      \"reason\": \"Introduce new heading patterns to capture titles that were missed: parenthesised numbers such as \\\"1) Rischio Volo\\\" (treated as clauses) and uppercase headings like \\\"SOGGETTI AUTORIZZATI…\\\" or \\\"DIRITTI DELL’INTERESSATO\\\" (treated as sections). This should improve the heading sequence quality score and reduce false negatives for article/section detection.\"\n    },\n    {\n      \"overrides_yaml\": \"\\ndefinitions:\\n  zone_from_headers: true\\n  table_min_term_rows: 0.4\\n  end_markers!:\\n    - clause\\n\",\n      \"reason\": \"Open glossary zones when the running header itself is a glossary title, lower the required proportion of term rows in a table (to 40 %) to capture more definitions, and allow a section/article/​clause heading to close a glossary. These changes target the definition extraction quality without altering other parts of the pipeline.\"\n    },\n    {\n      \"overrides_yaml\": \"\\nmargin_patterns:\\n  - '^(?:INDICE|Indice|SOMMARIO|Summario|GLOSSARIO|Glossario|DEFINIZIONI|Definizioni|ALCUNE DEFINIZIONI PRINCIPALI)\\\\b.*$'\\n  - '^Mod\\\\. #D Ed\\\\. Dicembre #'\\nheading_patterns:\\n  - {marker: clause, regex: '^\\\\\\\\s*(\\\\\\\\d+)\\\\\\\\)\\\\\\\\s+(.*)', max_chars: 120}\\n  - {marker: section, regex: '^(?:SOGGETTI|DIRITTI)\\\\\\\\b.*', max_chars: 200}\\ndefinitions:\\n  zone_from_headers: true\\n  table_min_term_rows: 0.4\\n  end_markers!:\\n    - clause\\n\",\n      \"reason\": \"Combine all the above hypotheses into a single configuration that simultaneously cleans margin artefacts, captures previously missed headings, and improves glossary extraction. This comprehensive approach should provide the greatest overall gain in quality metrics while keeping each rule change minimal.\"\n    }\n  ]\n}",
+   "thinking": "We need to produce up to 4 different versions. Each version includes overrides yaml fragment and reason.\n\nWe should consider issues:\n\n- Margins: margin lines still in text, digits (#). Many pages have margin lines like page 2 INDICE, page 4 GLOSSARIO, etc. These appear as block headings but not recognized? They are within margins? The top band is 0.08 fraction of page height; bottom also 0.08. Margins may need adjustment or patterns to remove them.\n\n- Titles: some lines look like numbered titles but not recognized due to shape '#', digits replaced with #. For example \"1) Rischio Volo\" etc. These are likely headings but the parser didn't detect because of regex expecting '^\\d+\\.\\d+'? The heading_patterns for clause expects '^(\\d+\\.\\d+(?:\\.\\d+)*)\\.?\\s+\\S' maybe not matching '1)' pattern. Also article patterns: '^(?:ART\\.|Art\\.|ARTICOLO|Articolo)\\s*(\\d+...'. Some titles like \"Art. 4.\" etc recognized. But lines like \"1) Rischio Volo\" are missing. They may be considered clauses? The heading_patterns includes clause pattern only for numeric sequences with dot, not parentheses.\n\nWe could add a new heading_pattern to catch '^\\s*(\\d+)\\)\\s+(.*)' as clause or article? maybe treat as clause. But also \"2) Rischio Guerra\", etc.\n\nAlso lines like \"SOGGETTI AUTORIZZATI A TRATTARE I DATI PERSONALI\" not recognized: shape SOGGETTI. Might be a heading but not matched by patterns; could add pattern for uppercase words? But we may need to avoid false positives. Maybe treat as article? maybe as section? The heading_patterns includes 'section' marker with regex that matches SEZIONE, CAPITOLO, etc. Could add pattern for SOGGETTI.*? But that's more generic.\n\nAlso \"DIRITTI DELL’INTERESSATO\" similar.\n\nBut we may just ignore them; they are not headings but maybe part of text. But they appear as heading style? They might be section headers in privacy info. We could leave them unrecognized.\n\n- Glossaries: The document has a glossary at page 4 \"DEFINIZIONI\" and also \"GLOSSARIO\". There is also \"ALCUNE DEFINIZIONI PRINCIPALI\" near page 19. Also \"AIC\" etc. The definitions section seems to have entries like \"SOGGETTI AUTORIZZATI A TRATTARE I DATI PERSONALI\"? Wait that's a heading, not definition.\n\nBut we need to parse glossary entries: Terms and definitions. Might be at pages 4-5? We need to check if the current config recognizes them. The definitions config has section_patterns for 'DEFINIZIONI', etc. That covers page 4 \"DEFINIZIONI\" heading. But maybe the actual terms are not being recognized because of formatting: maybe they are in two columns, or term/definition lines with colon? We might need to adjust entry_patterns or layouts.\n\nAlso there is a glossary at page 19 \"ALCUNE DEFINIZIONI PRINCIPALI\". That may be recognized as new section but not captured by definitions config. Could add pattern for 'DEFINIZIONE' singular?\n\nAlso the term patterns: first pattern expects uppercase start; but terms might be capitalized? In Italian, terms often in all caps or initial caps. Might need t",
+   "seconds": 26.3,
+   "prompt_chars": 19037,
+   "discarded": [
+    {
+     "version": {
+      "overrides_yaml": "\nheading_patterns:\n  - {marker: clause, regex: '^\\\\s*(\\\\d+)\\\\)\\\\s+(.*)', max_chars: 120}\n  - {marker: section, regex: '^(?:SOGGETTI|DIRITTI)\\\\b.*', max_chars: 200}\n",
+      "reason": "Introduce new heading patterns to capture titles that were missed: parenthesised numbers such as \"1) Rischio Volo\" (treated as clauses) and uppercase headings like \"SOGGETTI AUTORIZZATI…\" or \"DIRITTI DELL’INTERESSATO\" (treated as sections). This should improve the heading sequence quality score and reduce false negatives for article/section detection."
+     },
+     "error": "heading_patterns[0]: regex does not compile (unbalanced parenthesis at position 13)"
+    },
+    {
+     "version": {
+      "overrides_yaml": "\nmargin_patterns:\n  - '^(?:INDICE|Indice|SOMMARIO|Summario|GLOSSARIO|Glossario|DEFINIZIONI|Definizioni|ALCUNE DEFINIZIONI PRINCIPALI)\\b.*$'\n  - '^Mod\\. #D Ed\\. Dicembre #'\nheading_patterns:\n  - {marker: clause, regex: '^\\\\s*(\\\\d+)\\\\)\\\\s+(.*)', max_chars: 120}\n  - {marker: section, regex: '^(?:SOGGETTI|DIRITTI)\\\\b.*', max_chars: 200}\ndefinitions:\n  zone_from_headers: true\n  table_min_term_rows: 0.4\n  end_markers!:\n    - clause\n",
+      "reason": "Combine all the above hypotheses into a single configuration that simultaneously cleans margin artefacts, captures previously missed headings, and improves glossary extraction. This comprehensive approach should provide the greatest overall gain in quality metrics while keeping each rule change minimal."
+     },
+     "error": "heading_patterns[0]: regex does not compile (unbalanced parenthesis at position 13)"
+    }
+   ]
+  },
+  {
+   "content": "{\"versions\":[\n  {\n    \"overrides_yaml\":\"heading_patterns!:\\\\n  - {marker: section, regex: '^(?:SEZIONE|Sezione|SEZ\\\\\\\\.|Sez\\\\\\\\.|CAPITOLO|Capitolo|PARTE|Parte)\\\\s+([IVXLC]+|\\\\\\\\d+|[A-Z])\\\\\\\\b', max_chars: 160}\\\\n  - {marker: article, regex: '^(?:ART\\\\\\\\.|Art\\\\\\\\.|ARTICOLO|Articolo)\\\\s*(#|\\\\\\\\d+(?:[\\\\.\\\\-\\\\/]\\\\d+)*(?:\\\\s*(?:bis|ter|quater))?)', max_chars: 120}\\\\n  - {marker: clause, regex: '^\\\\\\\\d+\\\\.\\\\d+(?:\\\\.\\\\\\\\d+)*\\\\.?\\\\\\\\s+\\\\\\\\S', max_chars: 120}\\\\n  - {marker: clause, regex: '^(\\\\\\\\d+)\\\\\\\\s*\\\\\\\\)', max_chars: 120}\\\\n  - {marker: section, regex: '^(?:SOGGETTI|DIRITTI|X|I).*', max_chars: 160}\",\n    \"reason\":\"Adds a broader heading detection that (1) accepts ‘#’ in article numbers, (2) recognises numeric‐parenthesised clauses like ‘1)’ and ‘2)’, and (3) treats long all‑caps lines such as ‘SOGGETTI …’ or ‘DIRITTI …’ as section headings. This should capture the missing titles that were previously ignored.\"\n  },\n  {\n    \"overrides_yaml\":\"margin_patterns:\\\\n  - '^\\\\\\\\s*[#]+\\\\\\\\s*$'\\\\n  - '^Posteassicura GruppoAssicuratiyoPostevita$'\\\\n  - '^Mod\\\\\\\\.\\\\\\\\s*#D\\\\\\\\s+Ed\\\\\\\\.\\\\\\\\s+Dicembre\\\\\\\\s+#$'\",\n    \"reason\":\"Cleans the residual margin artefacts that are still present in the raw text – page numbers rendered as ‘#’, repeated company names, and a partially OCR‑corrupted header line. Removing these keeps the parser from duplicating headings or misclassifying them.\"\n  },\n  {\n    \"overrides_yaml\":\"definitions:\\\\n  entry_patterns:\\\\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^:\\\\n]*?)\\\\\\\\s+(?=[a-z])'\",\n    \"reason\":\"Extends the glossary‑entry detection to catch lines where a term is followed directly by its definition without an explicit separator (colon or dash). This covers definitions that were previously missed because they lack a colon or dash.\"\n  },\n  {\n    \"overrides_yaml\":\"heading_patterns!:\\\\n  - {marker: section, regex: '^(?:SEZIONE|Sezione|SEZ\\\\\\\\.|Sez\\\\\\\\.|CAPITOLO|Capitolo|PARTE|Parte)\\\\s+([IVXLC]+|\\\\\\\\d+|[A-Z])\\\\\\\\b', max_chars: 160}\\\\n  - {marker: article, regex: '^(?:ART\\\\\\\\.|Art\\\\\\\\.|ARTICOLO|Articolo)\\\\s*(#|\\\\\\\\d+(?:[\\\\.\\\\-\\\\/]\\\\d+)*(?:\\\\s*(?:bis|ter|quater))?)', max_chars: 120}\\\\n  - {marker: clause, regex: '^\\\\\\\\d+\\\\.\\\\d+(?:\\\\.\\\\\\\\d+)*\\\\.?\\\\\\\\s+\\\\\\\\S', max_chars: 120}\\\\n  - {marker: clause, regex: '^(\\\\\\\\d+)\\\\\\\\s*\\\\\\\\)', max_chars: 120}\\\\n  - {marker: section, regex: '^(?:SOGGETTI|DIRITTI|X|I).*', max_chars: 160}\\\\n\\\\nmargin_patterns:\\\\n  - '^\\\\\\\\s*[#]+\\\\\\\\s*$'\\\\n  - '^Posteassicura GruppoAssicuratiyoPostevita$'\\\\n  - '^Mod\\\\\\\\.\\\\\\\\s*#D\\\\\\\\s+Ed\\\\\\\\.\\\\\\\\s+Dicembre\\\\\\\\s+#$'\\\\n\\\\ndefinitions:\\\\n  entry_patterns:\\\\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^:\\\\n]*?)\\\\\\\\s+(?=[a-z])'\",\n    \"reason\":\"Combines all three fixes – improved heading recognition, margin cleanup, and robust glossary parsing – into a single configuration. This should provide the best overall quality by addressing every identified shortcoming in one pass.\"\n  }\n]}",
+   "thinking": "We need to propose up to 4 different versions of overrides yaml. Each version should test a hypothesis about margins, titles, glossaries etc.\n\nWe must include only changes needed for this document; not list items etc.\n\nGoal: fix margin lines still present, missing headings recognition (like shape '#', 'SOGGETTI', 'DIRITTI', 'X', 'I'), and glossary definitions.\n\nAlso maybe adjust heading patterns or pre_note_patterns? The document has many headings that are not recognized because they have parentheses or special characters. For example: \"Art. #.\" with missing number replaced by '#'. That indicates the OCR turned digits into '#'. So heading regex should allow '#' placeholder for numbers? But we can't modify OCR; but maybe we can adjust heading patterns to accept '#' as digit placeholder. Eg pattern '^(?:ART\\.|Art\\.|ARTICOLO|Articolo)\\s*(\\d+(?:[.\\-/]\\d+)*(?:\\s*(?:bis|ter|quater))?)' currently expects digits. We could modify to allow '#', like '(\\#|\\d+)'. But we need to keep capturing numeric part? Could use regex that matches optional # or digit, but still capture.\n\nAlso shape 'SOGGETTI AUTORIZZATI A TRATTARE I DATI PERSONALI' is a heading but not recognized as article because pattern expects 'Art.' prefix. But maybe it's a section header; we could add to heading_patterns: marker: section with regex for uppercase words? Already there is heading_pattern for section, which matches 'SEZIONE|Sezione|SEZ\\.|Sez\\.|CAPITOLO|Capitolo|PARTE|Parte' plus number. But SOGGETTI doesn't match that; but we might want to treat it as a section header anyway? In structure, toc_patterns etc.\n\nBut maybe better: add heading pattern for 'SOGGETTI', 'DIRITTI', 'X f', 'I premi versati:' etc. These are not headings with article prefix. They could be considered \"section\" or \"clause\"? But they might be part of a section? For example, page 20 has SOGGETTI AUTORIZZATI... It's likely a heading for a subsection. We can add heading pattern marker: 'subsection' maybe? But we only have markers used: section, article, clause. Could use 'article' or 'clause'? The numbering is not numeric but letters; e.g., \"SOGGETTI AUTORIZZATI A TRATTARE I DATI PERSONALI\". Not numeric. Might treat as 'article'. But heading patterns for article only match ART prefix. So we need a new pattern: maybe marker: section? But section header already used for other headings like \"CONDI...\" etc. We could add a pattern to detect uppercase long lines without numbers but with no digits, as section headers.\n\nAlso shape '#': e.g., '1) Rischio Volo', '2) Rischio Guerra'. These are likely clause titles? They have parentheses and number; we might treat them as 'clause' or 'article'? They don't start with \"Art.\" but they have numeric. Could add heading pattern for numbers followed by ')'.\n\nAlso shape 'X': maybe a placeholder? 'X f'. Might be a placeholder for something missing. Maybe ignore.\n\nShape 'I': 'I premi versati:' likely a clause heading; we could treat as 'clause' too.\n\nThus propose modifications:\n\nVersion 1: Add",
+   "seconds": 72.9,
+   "prompt_chars": 19037,
+   "discarded": [
+    {
+     "version": {
+      "overrides_yaml": "heading_patterns!:\\n  - {marker: section, regex: '^(?:SEZIONE|Sezione|SEZ\\\\.|Sez\\\\.|CAPITOLO|Capitolo|PARTE|Parte)\\s+([IVXLC]+|\\\\d+|[A-Z])\\\\b', max_chars: 160}\\n  - {marker: article, regex: '^(?:ART\\\\.|Art\\\\.|ARTICOLO|Articolo)\\s*(#|\\\\d+(?:[\\.\\-\\/]\\d+)*(?:\\s*(?:bis|ter|quater))?)', max_chars: 120}\\n  - {marker: clause, regex: '^\\\\d+\\.\\d+(?:\\.\\\\d+)*\\.?\\\\s+\\\\S', max_chars: 120}\\n  - {marker: clause, regex: '^(\\\\d+)\\\\s*\\\\)', max_chars: 120}\\n  - {marker: section, regex: '^(?:SOGGETTI|DIRITTI|X|I).*', max_chars: 160}",
+      "reason": "Adds a broader heading detection that (1) accepts ‘#’ in article numbers, (2) recognises numeric‐parenthesised clauses like ‘1)’ and ‘2)’, and (3) treats long all‑caps lines such as ‘SOGGETTI …’ or ‘DIRITTI …’ as section headings. This should capture the missing titles that were previously ignored."
+     },
+     "error": "not YAML: mapping values are not allowed here\n  in \"<unicode string>\", line 1, column 48:\n     ... s!:\\n  - {marker: section, regex: '^(?:SEZIONE|Sezione|SEZ\\\\.|Se ... \n                               "
+    },
+    {
+     "version": {
+      "overrides_yaml": "margin_patterns:\\n  - '^\\\\s*[#]+\\\\s*$'\\n  - '^Posteassicura GruppoAssicuratiyoPostevita$'\\n  - '^Mod\\\\.\\\\s*#D\\\\s+Ed\\\\.\\\\s+Dicembre\\\\s+#$'",
+      "reason": "Cleans the residual margin artefacts that are still present in the raw text – page numbers rendered as ‘#’, repeated company names, and a partially OCR‑corrupted header line. Removing these keeps the parser from duplicating headings or misclassifying them."
+     },
+     "error": "not a mapping of settings"
+    },
+    {
+     "version": {
+      "overrides_yaml": "definitions:\\n  entry_patterns:\\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^:\\n]*?)\\\\s+(?=[a-z])'",
+      "reason": "Extends the glossary‑entry detection to catch lines where a term is followed directly by its definition without an explicit separator (colon or dash). This covers definitions that were previously missed because they lack a colon or dash."
+     },
+     "error": "not a mapping of settings"
+    },
+    {
+     "version": {
+      "overrides_yaml": "heading_patterns!:\\n  - {marker: section, regex: '^(?:SEZIONE|Sezione|SEZ\\\\.|Sez\\\\.|CAPITOLO|Capitolo|PARTE|Parte)\\s+([IVXLC]+|\\\\d+|[A-Z])\\\\b', max_chars: 160}\\n  - {marker: article, regex: '^(?:ART\\\\.|Art\\\\.|ARTICOLO|Articolo)\\s*(#|\\\\d+(?:[\\.\\-\\/]\\d+)*(?:\\s*(?:bis|ter|quater))?)', max_chars: 120}\\n  - {marker: clause, regex: '^\\\\d+\\.\\d+(?:\\.\\\\d+)*\\.?\\\\s+\\\\S', max_chars: 120}\\n  - {marker: clause, regex: '^(\\\\d+)\\\\s*\\\\)', max_chars: 120}\\n  - {marker: section, regex: '^(?:SOGGETTI|DIRITTI|X|I).*', max_chars: 160}\\n\\nmargin_patterns:\\n  - '^\\\\s*[#]+\\\\s*$'\\n  - '^Posteassicura GruppoAssicuratiyoPostevita$'\\n  - '^Mod\\\\.\\\\s*#D\\\\s+Ed\\\\.\\\\s+Dicembre\\\\s+#$'\\n\\ndefinitions:\\n  entry_patterns:\\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^:\\n]*?)\\\\s+(?=[a-z])'",
+      "reason": "Combines all three fixes – improved heading recognition, margin cleanup, and robust glossary parsing – into a single configuration. This should provide the best overall quality by addressing every identified shortcoming in one pass."
+     },
+     "error": "not YAML: mapping values are not allowed here\n  in \"<unicode string>\", line 1, column 48:\n     ... s!:\\n  - {marker: section, regex: '^(?:SEZIONE|Sezione|SEZ\\\\.|Se ... \n                               "
+    }
+   ]
+  }
+ ]
+}

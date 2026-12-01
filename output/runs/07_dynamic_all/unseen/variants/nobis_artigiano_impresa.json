@@ -1,0 +1,329 @@
+{
+ "doc": "nobis_artigiano_impresa",
+ "seconds": 17.8,
+ "overrides": {
+  "margin_patterns": [
+   "^\\s*INOBIS\\s*$",
+   "^\\s*NOBIS\\s*$",
+   "^\\s*CONTATTI UTILI\\s*$",
+   "^\\s*Documento redatto secondo le linee guida del tavolo tecnico ANIA - Associazioni dei consumatori - As.*$"
+  ]
+ },
+ "chosen": 1,
+ "tried": [
+  {
+   "overrides": {},
+   "reason": "the rules as they are",
+   "rejected": null,
+   "gain": 0.0,
+   "text_kept": 0.9999,
+   "verbatim_rate": 0.9674,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 145,
+    "in_sequence": 115,
+    "out_of_sequence": 25,
+    "score": 65
+   },
+   "definitions": {
+    "definitions": 38,
+    "in_run": 0,
+    "out_of_run": 38,
+    "suspect": 10,
+    "score": -58
+   }
+  },
+  {
+   "overrides": {
+    "margin_patterns": [
+     "^\\s*INOBIS\\s*$",
+     "^\\s*NOBIS\\s*$",
+     "^\\s*CONTATTI UTILI\\s*$",
+     "^\\s*Documento redatto secondo le linee guida del tavolo tecnico ANIA - Associazioni dei consumatori - As.*$"
+    ]
+   },
+   "reason": "Adds explicit patterns for the most frequent margin lines that are currently not matched by the generic list. These include the \"INOBIS\" block, the \"CONTATTI UTILI\" heading and the long introductory text that appears only in the first pages.",
+   "text_kept": 0.9999,
+   "verbatim_rate": 0.9679,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 145,
+    "in_sequence": 115,
+    "out_of_sequence": 25,
+    "score": 65
+   },
+   "definitions": {
+    "definitions": 37,
+    "in_run": 0,
+    "out_of_run": 37,
+    "suspect": 9,
+    "score": -55
+   },
+   "gain": 0.052,
+   "rejected": null
+  },
+  {
+   "overrides": {
+    "heading_patterns": [
+     {
+      "marker": "clause",
+      "regex": "^\\s*\\d+\\)\\s+\\S",
+      "max_chars": 120
+     }
+    ]
+   },
+   "reason": "Captures numbered clauses written with a parenthesis (e.g. \"6) Infortuni accaduti…\") that are currently missed by the existing clause pattern which expects dotted numbers.",
+   "text_kept": 0.9999,
+   "verbatim_rate": 0.9674,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 145,
+    "in_sequence": 115,
+    "out_of_sequence": 25,
+    "score": 65
+   },
+   "definitions": {
+    "definitions": 38,
+    "in_run": 0,
+    "out_of_run": 38,
+    "suspect": 10,
+    "score": -58
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "definitions": {
+     "zone_from_headers": true
+    }
+   },
+   "reason": "Enables glossary zones to be opened when a running header matches a glossary opening pattern. The current document shows the glossary title only as a page_header, so without this setting no definitions would be extracted.",
+   "text_kept": 0.9999,
+   "verbatim_rate": 0.9674,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 145,
+    "in_sequence": 115,
+    "out_of_sequence": 25,
+    "score": 65
+   },
+   "definitions": {
+    "definitions": 38,
+    "in_run": 0,
+    "out_of_run": 38,
+    "suspect": 10,
+    "score": -58
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "margin_patterns": [
+     "^\\s*INOBIS\\s*$",
+     "^\\s*NOBIS\\s*$",
+     "^\\s*CONTATTI UTILI\\s*$",
+     "^\\s*Documento redatto secondo le linee guida del tavolo tecnico ANIA - Associazioni dei consumatori - As.*$"
+    ],
+    "heading_patterns": [
+     {
+      "marker": "clause",
+      "regex": "^\\s*\\d+\\)\\s+\\S",
+      "max_chars": 120
+     }
+    ],
+    "definitions": {
+     "zone_from_headers": true
+    }
+   },
+   "reason": "Combines the margin, heading and glossary improvements into a single configuration. This version should remove all residual margin lines, correctly identify numbered clauses with parentheses, and open the glossary even when its title is only present in the running header.",
+   "text_kept": 0.9999,
+   "verbatim_rate": 0.9679,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 145,
+    "in_sequence": 115,
+    "out_of_sequence": 25,
+    "score": 65
+   },
+   "definitions": {
+    "definitions": 37,
+    "in_run": 0,
+    "out_of_run": 37,
+    "suspect": 9,
+    "score": -55
+   },
+   "gain": 0.052,
+   "rejected": null
+  },
+  {
+   "overrides": {
+    "margins": {
+     "top": 0.12,
+     "bottom": 0.12,
+     "repeat_min_pages": 1
+    }
+   },
+   "reason": "The page headers and footers are larger than the default 8 % margin band, so many still remain in the text. Increasing the margin height to 12 % and lowering the repetition requirement to 1 removes single‑page headers such as \"CONTATTI UTILI\" or \"ALTRI EVENTI COPERTI PER LA GARANZIA INCENDIO\" that otherwise stay in the output.",
+   "text_kept": 0.9999,
+   "verbatim_rate": 0.9674,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 145,
+    "in_sequence": 115,
+    "out_of_sequence": 25,
+    "score": 65
+   },
+   "definitions": {
+    "definitions": 38,
+    "in_run": 0,
+    "out_of_run": 38,
+    "suspect": 10,
+    "score": -58
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "heading_patterns": [
+     {
+      "marker": "roman_heading",
+      "regex": "^\\\\s*(?:[IVXLCDM]+)\\.\\s+\\S",
+      "max_chars": 120
+     }
+    ]
+   },
+   "reason": "Several lines that look like numbered titles (e.g. \"I danni derivanti…\", \"II. per più danni verificatisi…\") are not matched by the existing heading patterns and therefore become part of the main body instead of being recognised as sub‑headings. Adding a pattern for Roman numerals captures these lines as headings, improving the structure.",
+   "text_kept": 0.9999,
+   "verbatim_rate": 0.9674,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 145,
+    "in_sequence": 115,
+    "out_of_sequence": 25,
+    "score": 65
+   },
+   "definitions": {
+    "definitions": 38,
+    "in_run": 0,
+    "out_of_run": 38,
+    "suspect": 10,
+    "score": -58
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "definitions": {
+     "entry_patterns": [
+      "^(?P<term>[A-Za-zÀ-ÖØ-öø-ÿ][^:\\n]*?)\\s*[:–—-]\\s+(?=\\S)",
+      "^(?P<term>[A-Za-zÀ-ÖØ-öø-ÿ][^\\n]*?)\\s+[–—-]\\s+(?=\\S)"
+     ],
+     "term_max_chars": 80,
+     "table_min_term_rows": 0.4
+    }
+   },
+   "reason": "Glossary terms in this policy are often lowercase or separated by a dash rather than a colon, so the original entry patterns miss many definitions. The new patterns allow any alphabetic start (including accented letters) and accept both colon and dash separators. Increasing the term length limit and lowering the minimum number of rows that must contain a term improves extraction of all glossary entries.",
+   "text_kept": 0.9999,
+   "verbatim_rate": 0.9668,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 145,
+    "in_sequence": 115,
+    "out_of_sequence": 25,
+    "score": 65
+   },
+   "definitions": {
+    "definitions": 49,
+    "in_run": 0,
+    "out_of_run": 49,
+    "suspect": 11,
+    "score": -71
+   },
+   "gain": -0.224,
+   "rejected": "worse on definitions"
+  },
+  {
+   "overrides": {
+    "margins": {
+     "top": 0.12,
+     "bottom": 0.12,
+     "repeat_min_pages": 1
+    },
+    "definitions": {
+     "entry_patterns": [
+      "^(?P<term>[A-Za-zÀ-ÖØ-öø-ÿ][^:\\n]*?)\\s*[:–—-]\\s+(?=\\S)",
+      "^(?P<term>[A-Za-zÀ-ÖØ-öø-ÿ][^\\n]*?)\\s+[–—-]\\s+(?=\\S)"
+     ],
+     "term_max_chars": 80,
+     "table_min_term_rows": 0.4
+    }
+   },
+   "reason": "Combining the margin adjustment (to remove residual headers/footers) with the improved glossary extraction rules gives a robust configuration that handles both structural and content‑level issues in this document.",
+   "text_kept": 0.9999,
+   "verbatim_rate": 0.9668,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 145,
+    "in_sequence": 115,
+    "out_of_sequence": 25,
+    "score": 65
+   },
+   "definitions": {
+    "definitions": 49,
+    "in_run": 0,
+    "out_of_run": 49,
+    "suspect": 11,
+    "score": -71
+   },
+   "gain": -0.224,
+   "rejected": "worse on definitions"
+  }
+ ],
+ "answers": [
+  {
+   "content": "{\n  \"versions\": [\n    {\n      \"overrides_yaml\": \"margin_patterns:\\n  - '^\\\\s*INOBIS\\\\s*$'\\n  - '^\\\\s*NOBIS\\\\s*$'\\n  - '^\\\\s*CONTATTI UTILI\\\\s*$'\\n  - '^\\\\s*Documento redatto secondo le linee guida del tavolo tecnico ANIA - Associazioni dei consumatori - As.*$'\",\n      \"reason\": \"Adds explicit patterns for the most frequent margin lines that are currently not matched by the generic list. These include the \\\"INOBIS\\\" block, the \\\"CONTATTI UTILI\\\" heading and the long introductory text that appears only in the first pages.\"\n    },\n    {\n      \"overrides_yaml\": \"heading_patterns:\\n  - {marker: clause, regex: '^\\\\s*\\\\d+\\\\)\\\\s+\\\\S', max_chars: 120}\",\n      \"reason\": \"Captures numbered clauses written with a parenthesis (e.g. \\\"6) Infortuni accaduti…\\\") that are currently missed by the existing clause pattern which expects dotted numbers.\"\n    },\n    {\n      \"overrides_yaml\": \"definitions:\\n  zone_from_headers: true\",\n      \"reason\": \"Enables glossary zones to be opened when a running header matches a glossary opening pattern. The current document shows the glossary title only as a page_header, so without this setting no definitions would be extracted.\"\n    },\n    {\n      \"overrides_yaml\": \"margin_patterns:\\n  - '^\\\\s*INOBIS\\\\s*$'\\n  - '^\\\\s*NOBIS\\\\s*$'\\n  - '^\\\\s*CONTATTI UTILI\\\\s*$'\\n  - '^\\\\s*Documento redatto secondo le linee guida del tavolo tecnico ANIA - Associazioni dei consumatori - As.*$'\\nheading_patterns:\\n  - {marker: clause, regex: '^\\\\s*\\\\d+\\\\)\\\\s+\\\\S', max_chars: 120}\\ndefinitions:\\n  zone_from_headers: true\",\n      \"reason\": \"Combines the margin, heading and glossary improvements into a single configuration. This version should remove all residual margin lines, correctly identify numbered clauses with parentheses, and open the glossary even when its title is only present in the running header.\"\n    }\n  ]\n}",
+   "thinking": "We need to produce up to 4 different versions of overrides_yaml. Each fragment changes settings to improve parsing.\n\nDocument issues: margin lines still in text, many digits replaced by #. Titles recognized but some numbered titles not recognized due to shape '#', 'I', etc. Glossaries maybe mis-ordered? Terms maybe not alphabetical? Also definitions zone from headers may need enabling because glossary title appears only as page_header (removed). So we should enable zone_from_headers: true.\n\nAlso margins: margin patterns include digits and lines; but many margin lines are in text but not removed because they don't match patterns or repeated enough. We might adjust margin_patterns to include more patterns, e.g., for lines like \"3) Infortuni...\" etc. But those are shape '#', but maybe not considered margin? They appear as numbered headings but not recognized; could be heading patterns.\n\nAlso header/footer detection: margins top/bottom 0.08 maybe too high? The margin lines that remain include many on page 1-2, etc. We might reduce margin band or adjust repeat_min_pages/ratio to allow removal of single-page headers. But those are not repeated across pages? They appear only once per page; but we want them removed as margins anyway (margin_patterns remove even if not repeated). So maybe pattern missing: lines like \"CONTATTI UTILI\" etc. Add patterns for '^[A-Z][A-Z ]+$' maybe too broad.\n\nBut better to adjust margin_patterns to include these specific lines: e.g., '^\\s*CONTATTI\\s+UTILI\\s*$', '^\\s*NOBIS\\s*$', '^\\s*Documento redatto secondo le linee guida del tavolo tecnico ANIA - Associazioni dei consumatori - As$', etc. But we might not want too many.\n\nAlso headings: article titles recognized fine; but some numbered headings like \"2) Infortuni...\" are not recognized because heading_patterns for clause pattern expects digits separated by '.' and maybe 'I' etc. We can add a new heading pattern to capture shape '#', e.g., regex '^#\\s*\\d+\\s*-\\s*(.+)'? Actually the lines show as \"#\": 81 lines, example \"6) Infortuni accaduti...\" but digits shown as # in representation because they are replaced by #. So actual text has digits but maybe formatting like \"6)\" or \"14)\". The heading pattern for clause covers '^\\d+\\.\\d+(?:\\.\\d+)*\\.?\\s+\\S', not this. We can add a pattern: marker: clause, regex: '^\\s*\\d+\\)\\s+\\S' to capture numbered items with parenthesis.\n\nAlso headings like \"I\" lines maybe section markers? They are letter I preceding text. Could treat as heading patterns for section or article? But they might be part of content not headings. Maybe ignore.\n\nGlossary: definitions zone_from_headers false; but glossary title appears only in page_header removed earlier; so definitions may not open because header removed. So set zone_from_headers: true to create definition zones when header matches glossary opening patterns. Also maybe adjust end_markers or end_patterns? But likely fine.\n\nAlso definitions entry_patterns: maybe need to include \"Term – definition\" with en dash ",
+   "seconds": 18.5,
+   "prompt_chars": 26981,
+   "discarded": []
+  },
+  {
+   "content": "{\n  \"versions\": [\n    {\n      \"overrides_yaml\": \"margins:\\n  top: 0.12\\n  bottom: 0.12\\n  repeat_min_pages: 1\",\n      \"reason\": \"The page headers and footers are larger than the default 8 % margin band, so many still remain in the text. Increasing the margin height to 12 % and lowering the repetition requirement to 1 removes single‑page headers such as \\\"CONTATTI UTILI\\\" or \\\"ALTRI EVENTI COPERTI PER LA GARANZIA INCENDIO\\\" that otherwise stay in the output.\"\n    },\n    {\n      \"overrides_yaml\": \"heading_patterns:\\n  - {marker: roman_heading, regex: '^\\\\\\\\s*(?:[IVXLCDM]+)\\\\.\\\\s+\\\\S', max_chars: 120}\",\n      \"reason\": \"Several lines that look like numbered titles (e.g. \\\"I danni derivanti…\\\", \\\"II. per più danni verificatisi…\\\") are not matched by the existing heading patterns and therefore become part of the main body instead of being recognised as sub‑headings. Adding a pattern for Roman numerals captures these lines as headings, improving the structure.\"\n    },\n    {\n      \"overrides_yaml\": \"definitions:\\n  entry_patterns:\\n    - '^(?P<term>[A-Za-zÀ-ÖØ-öø-ÿ][^:\\\\n]*?)\\\\s*[:–—-]\\\\s+(?=\\\\S)'\\n    - '^(?P<term>[A-Za-zÀ-ÖØ-öø-ÿ][^\\\\n]*?)\\\\s+[–—-]\\\\s+(?=\\\\S)'\\n  term_max_chars: 80\\n  table_min_term_rows: 0.4\",\n      \"reason\": \"Glossary terms in this policy are often lowercase or separated by a dash rather than a colon, so the original entry patterns miss many definitions. The new patterns allow any alphabetic start (including accented letters) and accept both colon and dash separators. Increasing the term length limit and lowering the minimum number of rows that must contain a term improves extraction of all glossary entries.\"\n    },\n    {\n      \"overrides_yaml\": \"margins:\\n  top: 0.12\\n  bottom: 0.12\\n  repeat_min_pages: 1\\n\\ndefinitions:\\n  entry_patterns:\\n    - '^(?P<term>[A-Za-zÀ-ÖØ-öø-ÿ][^:\\\\n]*?)\\\\s*[:–—-]\\\\s+(?=\\\\S)'\\n    - '^(?P<term>[A-Za-zÀ-ÖØ-öø-ÿ][^\\\\n]*?)\\\\s+[–—-]\\\\s+(?=\\\\S)'\\n  term_max_chars: 80\\n  table_min_term_rows: 0.4\",\n      \"reason\": \"Combining the margin adjustment (to remove residual headers/footers) with the improved glossary extraction rules gives a robust configuration that handles both structural and content‑level issues in this document.\"\n    }\n  ]\n}",
+   "thinking": "We need to produce up to 4 different versions of overrides yaml fragments. Each version should test a hypothesis about improving parsing quality.\n\nWe must analyze the issues described:\n\n- Margins still in text: many margin lines remain, including page headers that are not removed; some appear as # placeholders for digits. These may be due to margins detection or OCR mismatches. We might need to adjust margins top/bottom or patterns. Also \"margin_patterns\" maybe missing patterns for these lines. For example, the lines with \"#\". Many of those appear like \"page 5: ! La garanzia 'protezione del reddito' non è operante per l'inabilità temporanea a seguito di:\" etc. These are likely page headers or footers that include \"!\" maybe part of margin. Also some lines like \"page 30: - insegne e tende frangisole\" etc appear as bullet list items but may be misinterpreted.\n\n- Titles recognized: section, article, clause patterns seem good. But there are many lines that look like numbered titles but not recognized: shape '#', 'I', 'II', 'CONTATTI', etc. These likely correspond to page headers or footers that contain numbers and letters. The heading_patterns might need more regex for these shapes? However we can treat them as margin patterns to remove.\n\n- Glossary: definitions section recognized (section header SEZIONE I – GLOSSARIO E DEFINIZIONI). But maybe terms not extracted correctly due to formatting. We could adjust entry_patterns or term_line_max_ratio, stacked_max_gap etc.\n\n- Also the \"zone_from_headers\" maybe needed for glossary titles that appear only as running headers; but we already have a section header for glossary: SEZIONE I – GLOSSARIO E DEFINIZIONI appears as page_header? In the outline list, p29 [page_header] INDICE. For glossary, p29 [section_header] SEZIONE I - GLOSSARIO E DEFINIZIONI. So it's recognized.\n\n- We might need to adjust \"margin_patterns\" to catch lines like 'CONTATTI', 'ALTRI EVENTI COPERTI PER LA GARANZIA INCENDIO', etc. But those are actually section headers; we want them as headings, not margin removal. However they appear in the outline as [section_header]. So they are recognized. The margin patterns only remove lines that look like footers or page numbers. Many of those lines with '#' digits may be removed by existing margin_patterns? Patterns include: '^\\s*pag(\\.|ina)?\\s*\\d+(\\s*(di|/)\\s*\\d+)?\\s*$'; '^\\s*\\d+\\s*(di|/)\\s*\\d+\\s*$'; '^\\s*-?\\s*\\d{1,3}\\s*-?\\s*$'. But lines like \"#\": e.g., page 5: ! La garanzia \"protezione del reddito\" ... may not match. The '#' placeholder indicates digits replaced; maybe the line is something like \"5) Infortuni...\"? Actually shape '#': \"81 lines, e.g. p5 '6) Infortuni accaduti a causa di uso non terapeutico di stupefacenti, allucinoge', p5 '14) eliminazione o correzione di difetti fisici preesistenti alla stipulazione d'\". So these are numbered lists items but recognized as headings? They should be part of content, not headings. But heading_patterns might incorrectly treat them because they match cla",
+   "seconds": 27.2,
+   "prompt_chars": 26981,
+   "discarded": []
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+{
+ "section_patterns": [
+  "^(?:GLOSSARIO|Glossario)\\b"
+ ],
+ "end_patterns": [
+  "^\\d+\\.\\s*.*"
+ ]
+}

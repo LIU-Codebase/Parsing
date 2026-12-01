@@ -1,0 +1,60 @@
+{
+ "heading_patterns": [
+  {
+   "marker": "article",
+   "regex": "^EL\\.\\s+(\\d+)\\s*-.*$"
+  },
+  {
+   "marker": "article",
+   "regex": "^RCL\\.\\s+(\\d+)\\s*-.*$"
+  },
+  {
+   "marker": "article",
+   "regex": "^RCF\\.\\s+(\\d+)\\s*-.*$"
+  },
+  {
+   "marker": "article",
+   "regex": "^INF\\.\\s+(\\d+)\\s*-.*$"
+  },
+  {
+   "marker": "article",
+   "regex": "^TL\\.\\s+(\\d+)\\s*-.*$"
+  },
+  {
+   "marker": "article",
+   "regex": "^RCBC\\.\\s+(\\d+)\\s*-.*$"
+  },
+  {
+   "marker": "article",
+   "regex": "^RCS\\.\\s+(\\d+)\\s*-.*$"
+  },
+  {
+   "marker": "article",
+   "regex": "^RCCG\\.\\s+(\\d+)\\s*-.*$"
+  },
+  {
+   "marker": "article",
+   "regex": "^INC\\.\\s+(\\d+)\\s*-.*$"
+  },
+  {
+   "marker": "article",
+   "regex": "^FR\\.\\s+(\\d+)\\s*-.*$"
+  },
+  {
+   "marker": "article",
+   "regex": "^DPP\\.\\s+(\\d+)\\s*-.*$"
+  },
+  {
+   "marker": "article",
+   "regex": "^AS\\.\\s+(\\d+)\\s*-.*$"
+  },
+  {
+   "marker": "article",
+   "regex": "^SXEL\\.\\s+(\\d+)\\s*-.*$"
+  },
+  {
+   "marker": "article",
+   "regex": "^SXAS\\.\\s+(\\d+)\\s*-.*$"
+  }
+ ]
+}

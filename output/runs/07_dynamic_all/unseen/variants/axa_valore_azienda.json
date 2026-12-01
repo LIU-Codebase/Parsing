@@ -1,0 +1,272 @@
+{
+ "doc": "axa_valore_azienda",
+ "seconds": 2.6,
+ "overrides": {},
+ "chosen": 0,
+ "tried": [
+  {
+   "overrides": {},
+   "reason": "the rules as they are",
+   "rejected": null,
+   "gain": 0.0,
+   "text_kept": 0.9996,
+   "verbatim_rate": 0.9913,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 43,
+    "in_sequence": 34,
+    "out_of_sequence": 5,
+    "score": 24
+   },
+   "definitions": {
+    "definitions": 0,
+    "in_run": 0,
+    "out_of_run": 0,
+    "suspect": 0,
+    "score": 0
+   }
+  },
+  {
+   "overrides": {
+    "margin_patterns!": [
+     "^#\\s"
+    ]
+   },
+   "reason": "Remove residual margin lines that start with a hash (e.g., \"# Ad esempio…\" on page 13 and \"# Cfr. nota #.\" on page 15). The new pattern is appended to the existing list so it does not interfere with other margin detections.",
+   "text_kept": 0.9996,
+   "verbatim_rate": 0.9913,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 43,
+    "in_sequence": 34,
+    "out_of_sequence": 5,
+    "score": 24
+   },
+   "definitions": {
+    "definitions": 0,
+    "in_run": 0,
+    "out_of_run": 0,
+    "suspect": 0,
+    "score": 0
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "heading_style": {
+     "max_chars": 250
+    }
+   },
+   "reason": "Long section titles such as \"INFORMATIVA GENERALE SUL TRATTAMENTO DEI DATI PERSONALI\" exceed the current 160‑character limit and are therefore not treated as headings. Raising the threshold to 250 ensures these blocks are recognised, improving the heading hierarchy and clause sequencing.",
+   "text_kept": 0.9996,
+   "verbatim_rate": 0.9913,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 43,
+    "in_sequence": 34,
+    "out_of_sequence": 5,
+    "score": 24
+   },
+   "definitions": {
+    "definitions": 0,
+    "in_run": 0,
+    "out_of_run": 0,
+    "suspect": 0,
+    "score": 0
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "definitions": {
+     "table_min_term_rows": 0.3,
+     "zone_from_headers": true
+    }
+   },
+   "reason": "Glossary tables in this document contain fewer rows than the default 60 % threshold; lowering it to 30 % allows detection of smaller definition tables. Enabling `zone_from_headers` ensures that any glossary title appearing in a running header (e.g., a \"Glossario\" page header) opens a definitions zone automatically.",
+   "text_kept": 0.9996,
+   "verbatim_rate": 0.9913,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 43,
+    "in_sequence": 34,
+    "out_of_sequence": 5,
+    "score": 24
+   },
+   "definitions": {
+    "definitions": 0,
+    "in_run": 0,
+    "out_of_run": 0,
+    "suspect": 0,
+    "score": 0
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "margin_patterns!": [
+     "^#\\s"
+    ],
+    "heading_style": {
+     "max_chars": 250
+    },
+    "definitions": {
+     "table_min_term_rows": 0.3,
+     "zone_from_headers": true
+    }
+   },
+   "reason": "Combine all three hypotheses in one run: strip hash‑prefixed margin lines, allow longer headings to be recognised, and make the glossary detector more permissive while also opening zones on headers that contain a glossary title.",
+   "text_kept": 0.9996,
+   "verbatim_rate": 0.9913,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 43,
+    "in_sequence": 34,
+    "out_of_sequence": 5,
+    "score": 24
+   },
+   "definitions": {
+    "definitions": 0,
+    "in_run": 0,
+    "out_of_run": 0,
+    "suspect": 0,
+    "score": 0
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "margin_patterns": [
+     "^\\\\s*#.*$"
+    ]
+   },
+   "reason": "The document contains margin lines that start with a hash (e.g., \"# Ad esempio…\") on pages 13 and 15. Adding this pattern removes those lines from the parsed text without affecting other margin‑removal logic.",
+   "text_kept": 0.9996,
+   "verbatim_rate": 0.9913,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 43,
+    "in_sequence": 34,
+    "out_of_sequence": 5,
+    "score": 24
+   },
+   "definitions": {
+    "definitions": 0,
+    "in_run": 0,
+    "out_of_run": 0,
+    "suspect": 0,
+    "score": 0
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "heading_patterns": [
+     {
+      "marker": "roman_section",
+      "regex": "^(?:[IVXLCDM]+)\\\\s+\\\\S",
+      "max_chars": 120
+     }
+    ]
+   },
+   "reason": "Lines that look like numbered titles but are not recognised (e.g., \"I premi versati…\", \"I Dati raccolti…\") start with a Roman numeral followed by a space. This new pattern captures them as headings, improving the heading hierarchy and preventing mis‑classification of these lines as normal text.",
+   "text_kept": 0.9996,
+   "verbatim_rate": 0.9913,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 43,
+    "in_sequence": 34,
+    "out_of_sequence": 5,
+    "score": 24
+   },
+   "definitions": {
+    "definitions": 0,
+    "in_run": 0,
+    "out_of_run": 0,
+    "suspect": 0,
+    "score": 0
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "definitions": {
+     "zone_from_headers": true
+    }
+   },
+   "reason": "The glossary opening appears only in the running header (e.g., \"Glossario\" on page 2). Enabling `zone_from_headers` allows Docling to treat that header as a glossary start, ensuring all subsequent definition blocks are correctly grouped.",
+   "text_kept": 0.9996,
+   "verbatim_rate": 0.9913,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 43,
+    "in_sequence": 34,
+    "out_of_sequence": 5,
+    "score": 24
+   },
+   "definitions": {
+    "definitions": 0,
+    "in_run": 0,
+    "out_of_run": 0,
+    "suspect": 0,
+    "score": 0
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  }
+ ],
+ "answers": [
+  {
+   "content": "{\n  \"versions\": [\n    {\n      \"overrides_yaml\": \"margin_patterns!:\\n  - '^#\\\\s'\",\n      \"reason\": \"Remove residual margin lines that start with a hash (e.g., \\\"# Ad esempio…\\\" on page 13 and \\\"# Cfr. nota #.\\\" on page 15). The new pattern is appended to the existing list so it does not interfere with other margin detections.\"\n    },\n    {\n      \"overrides_yaml\": \"heading_style:\\n  max_chars: 250\",\n      \"reason\": \"Long section titles such as \\\"INFORMATIVA GENERALE SUL TRATTAMENTO DEI DATI PERSONALI\\\" exceed the current 160‑character limit and are therefore not treated as headings. Raising the threshold to 250 ensures these blocks are recognised, improving the heading hierarchy and clause sequencing.\"\n    },\n    {\n      \"overrides_yaml\": \"definitions:\\n  table_min_term_rows: 0.3\\n  zone_from_headers: true\",\n      \"reason\": \"Glossary tables in this document contain fewer rows than the default 60 % threshold; lowering it to 30 % allows detection of smaller definition tables. Enabling `zone_from_headers` ensures that any glossary title appearing in a running header (e.g., a \\\"Glossario\\\" page header) opens a definitions zone automatically.\"\n    },\n    {\n      \"overrides_yaml\": \"margin_patterns!:\\n  - '^#\\\\s'\\nheading_style:\\n  max_chars: 250\\ndefinitions:\\n  table_min_term_rows: 0.3\\n  zone_from_headers: true\",\n      \"reason\": \"Combine all three hypotheses in one run: strip hash‑prefixed margin lines, allow longer headings to be recognised, and make the glossary detector more permissive while also opening zones on headers that contain a glossary title.\"\n    }\n  ]\n}",
+   "thinking": "We need to propose up to 4 different versions of overrides yaml. Each should target a hypothesis: margins, titles, glossaries, combined.\n\nThe document shows margin lines still in the text: page13 \"# Ad esempio, ai sensi della normativa contro il riciclaggio.\" page15 \"# Cfr. nota #.\"\n\nAlso titles recognized now: section 4 titles, clause 39 titles. Lines that look like numbered titles but not recognised: shape 'I': two lines with letter I (capital I) and digits as #.\n\nOutline of headings shows many section headers; some are \"Glossario\" at p2 which is a glossary title seen only as page_header needs definitions.zone_from_headers maybe? But already zone_from_headers false. So we might set zone_from_headers: true to open glossary zones on pages whose running header (removed with margins) is a glossary title.\n\nAlso margin patterns may need adjustment because margin lines still present digits shown as #; the margin_patterns list includes patterns for page numbers etc but not these types of lines. We could add pattern to remove lines starting with \"# \" maybe? But we want to keep only margin lines that are typical, but this might also remove legitimate content lines starting with \"#\". In Italian insurance policy, maybe headings start with \"I\" or \"II\" etc. So we need to be careful: margin patterns should match lines that look like margin lines: e.g., \"# Ad esempio, ai sensi della normativa contro il riciclaggio.\" This line starts with # followed by space and text. Another is \"# Cfr. nota #.\" Also maybe other margin lines. We can add a pattern '^#\\s' to remove lines starting with '# '.\n\nBut we must ensure it doesn't remove legitimate headings that start with \"#\". But likely not used.\n\nAlso shape 'I': lines like \"I premi versati sono esenti da imposta.\" These are letter I followed by space; maybe they are section titles? They look like headings but currently not recognized. The heading_patterns include clause regex '^(\\d+\\.\\d+(?:\\.\\d+)*)\\.?\\s+\\S' which matches numeric patterns, not letters. So we might add a pattern to recognize 'I' as a heading marker for sections or clauses? But these lines are maybe part of the text, not headings. However they look like headings in shape I: \"I premi versati sono esenti da imposta.\" That's likely a subheading? Actually could be a clause number 1 but with Roman numeral I instead of Arabic digits. We might add heading_patterns for roman numerals.\n\nBut we have to keep titles in sequence and alphabetical order for glossary terms.\n\nAlso definitions: section_patterns includes 'DEFINIZIONI', etc. But the outline shows \"Glossario\" at p2 [section_header] Glossario, but also earlier \"Indice\" maybe not a glossary. The glossary might be in page 2 header: \"CONDIZIONI DI ASSICURAZIONE\". That is not glossary.\n\nBut there is a section titled \"Glossario\" at p2, which may indicate glossary zone. However definitions.section_patterns currently includes 'DEFINIZIONI', 'GLOSSARIO'. The heading for glossary appears as [section_header] Glossario; b",
+   "seconds": 20.3,
+   "prompt_chars": 13922,
+   "discarded": []
+  },
+  {
+   "content": "{\n  \"versions\": [\n    {\n      \"overrides_yaml\": \"margin_patterns:\\n  - '^\\\\\\\\s*#.*$'\",\n      \"reason\": \"The document contains margin lines that start with a hash (e.g., \\\"# Ad esempio…\\\") on pages 13 and 15. Adding this pattern removes those lines from the parsed text without affecting other margin‑removal logic.\"\n    },\n    {\n      \"overrides_yaml\": \"heading_patterns:\\n  - {marker: roman_section, regex: '^(?:[IVXLCDM]+)\\\\\\\\s+\\\\\\\\S', max_chars: 120}\",\n      \"reason\": \"Lines that look like numbered titles but are not recognised (e.g., \\\"I premi versati…\\\", \\\"I Dati raccolti…\\\") start with a Roman numeral followed by a space. This new pattern captures them as headings, improving the heading hierarchy and preventing mis‑classification of these lines as normal text.\"\n    },\n    {\n      \"overrides_yaml\": \"definitions:\\n  zone_from_headers: true\",\n      \"reason\": \"The glossary opening appears only in the running header (e.g., \\\"Glossario\\\" on page 2). Enabling `zone_from_headers` allows Docling to treat that header as a glossary start, ensuring all subsequent definition blocks are correctly grouped.\"\n    },\n    {\n      \"overrides_yaml\": \"margin_patterns:\\n  - '^\\\\\\\\s*#.*$\\nheading_patterns:\\n  - {marker: roman_section, regex: '^(?:[IVXLCDM]+)\\\\\\\\s+\\\\\\\\S', max_chars: 120}\\ndefinitions:\\n  zone_from_headers: true\",\n      \"reason\": \"Combining all three hypotheses guarantees removal of stray hash‑prefixed margin lines, correct recognition of Roman‑numeral headings, and proper glossary zoning from running headers. This version tests whether the cumulative changes together produce a better overall quality score without any regressions.\"\n    }\n  ]\n}",
+   "thinking": "We need to propose up to 4 different versions of overrides.yaml fragments. Each must be a complete fragment with only the settings that should change. They test different hypotheses: margins, titles, glossaries, or combined.\n\nWe have to look at issues:\n\n- Margin lines still in text: page 13 and 15 lines starting with #. These are margin lines not removed by margin_patterns? The patterns include '^\\s*pag(\\.|ina)?\\s*\\d+...' etc. Not covering '#'. So we need to add a pattern that matches lines starting with '#' maybe optional spaces. Also digits shown as # in example: \"Ad esempio, ai sensi della normativa contro il riciclaggio.\" preceded by \"#\". So margin_patterns should include '^#.*$' or '^\\\\s*#.*$'.\n\n- Titles recognized: sections and clauses. But some lines that look like numbered titles but not recognized: shape 'I': e.g., \"I premi versati sono esenti da imposta.\", \"I Dati raccolti saranno trattati altresì da:\" These are capital letter I at start of line, maybe considered a heading pattern? They currently have clause regex '^(\\d+\\.\\d+(?:\\.\\d+)*)\\.?\\s+\\S' which matches digits. But not 'I'. So we need to add a heading_pattern for Roman numeral headings (like \"I\", \"II\", etc.) that are not part of numbering but maybe section titles? They might be misinterpreted as normal text; but they should be recognized as headings? Actually they are lines starting with I, maybe an enumeration. Might want to treat them as headings if preceded by a number or if capital letter followed by space and rest. But we need careful: many Italian documents use Roman numerals for sections (I, II). In this doc, there are such lines but not recognized.\n\nWe can add heading_patterns entry:\n\n- marker: section? maybe 'roman' but the parser uses markers like section, article, clause. We could add a new marker \"roman_section\" or reuse \"section\". But we need to match ^[IVXLCDM]+\\s+.*$ maybe with optional trailing colon? The lines show \"I premi versati sono esenti da imposta.\" So pattern '^([IVXLCDM]+)\\s+\\S' would match. But we must ensure not to capture normal text that starts with I letter but is not heading: e.g., \"Il contratto\" etc. That might be false positives. But maybe okay.\n\nAlternatively, we can adjust heading_style max_chars or size_ratio? The lines have a capital I and long; maybe style doesn't treat as heading because font size not large enough. We could lower size_ratio to 1.0 or add an explicit pattern for Roman numerals.\n\nAlso the glossary: definitions: section_patterns includes 'DEFINIZIONI' etc. In outline, we see \"Glossario\" at page2 [section_header]. That's a header but maybe not recognized as glossary opening? The definition section is probably after Glossario heading. But the current section_patterns might match it because '^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b' matches. So that should open glossary.\n\nBut we need to check that definitions zone_from_headers: false currently; maybe set true so that if running header is a glossary title, open zone. But ",
+   "seconds": 12.6,
+   "prompt_chars": 13922,
+   "discarded": [
+    {
+     "version": {
+      "overrides_yaml": "margin_patterns:\n  - '^\\\\s*#.*$\nheading_patterns:\n  - {marker: roman_section, regex: '^(?:[IVXLCDM]+)\\\\s+\\\\S', max_chars: 120}\ndefinitions:\n  zone_from_headers: true",
+      "reason": "Combining all three hypotheses guarantees removal of stray hash‑prefixed margin lines, correct recognition of Roman‑numeral headings, and proper glossary zoning from running headers. This version tests whether the cumulative changes together produce a better overall quality score without any regressions."
+     },
+     "error": "not YAML: while parsing a block collection\n  in \"<unicode string>\", line 2, column 3:\n      - '^\\\\s*#.*$\n      ^\nexpected <block end>, but found '<scalar>'\n  in \"<unicode string>\", line 4, column 37:\n"
+    }
+   ]
+  }
+ ]
+}

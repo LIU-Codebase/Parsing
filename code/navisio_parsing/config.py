@@ -10,8 +10,12 @@ CONFIG_DIR = Path(__file__).resolve().parent.parent / "config"
 
 
 def _merge(base, extra):
+    """Lists are appended, scalars replaced; a key ending with "!" replaces whatever is there
+    ("end_markers!": [section] drops the common list instead of adding to it)."""
     for k, v in (extra or {}).items():
-        if isinstance(v, dict) and isinstance(base.get(k), dict):
+        if isinstance(k, str) and k.endswith("!") and isinstance(v, list):
+            base[k[:-1]] = v
+        elif isinstance(v, dict) and isinstance(base.get(k), dict):
             _merge(base[k], v)
         elif isinstance(v, list) and isinstance(base.get(k), list):
             base[k] = base[k] + v          # lists are appended

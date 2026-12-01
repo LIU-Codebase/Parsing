@@ -1,0 +1,106 @@
+{
+ "doc": "poste_protezione_piccola_impresa",
+ "seconds": 14.3,
+ "chosen": 0,
+ "results": [
+  {
+   "overrides": {},
+   "definitions": 40,
+   "in_run": 35,
+   "out_of_run": 5,
+   "suspect": 3,
+   "score": 24,
+   "text_kept": 0.9983,
+   "verbatim_rate": 0.9486,
+   "rejected": null
+  },
+  {
+   "overrides": {
+    "section_patterns": [
+     "^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b"
+    ],
+    "end_markers": [
+     "section",
+     "article"
+    ]
+   },
+   "definitions": 40,
+   "in_run": 35,
+   "out_of_run": 5,
+   "suspect": 3,
+   "score": 24,
+   "text_kept": 0.9983,
+   "verbatim_rate": 0.9486,
+   "rejected": null
+  },
+  {
+   "overrides": {
+    "section_patterns": [
+     "^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)[\\s:–-]*\\b"
+    ],
+    "end_markers": [
+     "section",
+     "article"
+    ]
+   },
+   "definitions": 40,
+   "in_run": 35,
+   "out_of_run": 5,
+   "suspect": 3,
+   "score": 24,
+   "text_kept": 0.9983,
+   "verbatim_rate": 0.9486,
+   "rejected": null
+  },
+  {
+   "overrides": {
+    "section_patterns": [
+     "^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b"
+    ],
+    "end_markers": [
+     "section",
+     "article"
+    ],
+    "zone_from_headers": true
+   },
+   "definitions": 40,
+   "in_run": 35,
+   "out_of_run": 5,
+   "suspect": 3,
+   "score": 24,
+   "text_kept": 0.9983,
+   "verbatim_rate": 0.9486,
+   "rejected": null
+  },
+  {
+   "overrides": {
+    "section_patterns": [
+     "^\\s*(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b"
+    ],
+    "end_patterns": [
+     "^\\s*Art\\.\\s*\\d+"
+    ],
+    "end_markers": [
+     "section",
+     "article"
+    ]
+   },
+   "definitions": 40,
+   "in_run": 35,
+   "out_of_run": 5,
+   "suspect": 3,
+   "score": 24,
+   "text_kept": 0.9983,
+   "verbatim_rate": 0.9486,
+   "rejected": null
+  }
+ ],
+ "model": {
+  "model": "gpt-oss:20b",
+  "think": "medium",
+  "prompt_chars": 9206,
+  "content": "{\n  \"variants\": [\n    {\n      \"section_patterns\": [\n        \"^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b\"\n      ],\n      \"end_markers\": [\n        \"section\",\n        \"article\"\n      ],\n      \"end_patterns\": [],\n      \"zone_from_headers\": false,\n      \"reason\": \"Basic pattern that matches the glossary titles exactly.\"\n    },\n    {\n      \"section_patterns\": [\n        \"^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)[\\\\s:–-]*\\\\b\"\n      ],\n      \"end_markers\": [\n        \"section\",\n        \"article\"\n      ],\n      \"end_patterns\": [],\n      \"zone_from_headers\": false,\n      \"reason\": \"Allows optional trailing punctuation or spaces after the title.\"\n    },\n    {\n      \"section_patterns\": [\n        \"^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b\"\n      ],\n      \"end_markers\": [\n        \"section\",\n        \"article\"\n      ],\n      \"end_patterns\": [],\n      \"zone_from_headers\": true,\n      \"reason\": \"Covers the unlikely case where a running header contains the glossary title.\"\n    },\n    {\n      \"section_patterns\": [\n        \"^\\\\s*(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b\"\n      ],\n      \"end_markers\": [\n        \"section\",\n        \"article\"\n      ],\n      \"end_patterns\": [\n        \"^\\\\s*Art\\\\.\\\\s*\\\\d+\"\n      ],\n      \"zone_from_headers\": false,\n      \"reason\": \"Accepts leading whitespace and explicitly closes on article headings.\"\n    }\n  ]\n}",
+  "thinking": "We need propose up to 4 different versions of zone settings (JSON objects) that would catch every glossary of this document and nothing else.\n\nGlossaries: In outline, we have \"DEFINIZIONI\" or \"Definizioni\", \"GLOSSARIO\", \"Glossario\". They appear as [section_header] lines at p24. Also earlier maybe there is a glossary in the beginning? Let's scan: At top, we see no glossary until p24. But there might be earlier \"DEFINIZIONI\" etc. In outline, I don't see any earlier headings with those words except p24. So only one glossary.\n\nBut requirement: catch all glossaries of this document and nothing else. The zone should open at a block whose first line matches section_patterns (regex). It opens until next heading that is in end_markers or matches end_patterns. End markers are \"section\", \"article\". That means any heading like \"Art.\" etc will close the glossary.\n\nWe need to propose 4 different configurations exploring hypotheses: maybe zone_from_headers true if running header looks like a glossary title. In this doc, there is no page_header with Glossario; only section_header. But we should still include variant where zone_from_headers true just in case.\n\nAlso we might vary section_patterns to capture \"DEFINIZIONI\" and \"GLOSSARIO\". Also maybe \"Glossario\" etc.\n\nWe need JSON only: each object presumably separate? They want up to 4 different versions of the zone settings. So output a JSON array with objects? Or just multiple top-level keys? The instruction: \"Answer with JSON only.\" We can provide an array of objects, each representing a configuration.\n\nLet's craft four configs:\n\n1) Basic: section_patterns includes regex for DEFINIZIONI and GLOSSARIO case-insensitive; end_markers same; zone_from_headers false. This should catch the glossary at p24 until next heading (none after). But maybe it will close at next heading? After p24 Glossario, next block is p25 page_header 2/2 then p26 section_header etc. The first heading after glossary is \"FAC-SIMILE...\" which is a section header but not an article; end_markers includes \"section\" so that heading will close zone. So it will capture only the glossary content lines between Glossario and FAC-SIMILE. That seems correct.\n\nBut we need to ensure no other headings match section_patterns inadvertently. The regex should be anchored at start of line: \"^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b\". Good.\n\n2) Variation: include optional leading whitespace; also allow possible trailing colon or dash. Add pattern for \"DEFINIZIONI:\" etc. Also maybe include \"Glossario:\".\n\n3) Variation with zone_from_headers true and header patterns that match page_header lines containing Glossario. But there is no such header in this doc, but we can still set it to catch if present. So section_patterns same; end_markers same; zone_from_headers true; add header_patterns? Actually zone_from_headers uses running page header removed as header: the config may need \"header_patterns\" field? Not specified. In original config, only section_patterns, end_markers, end_patterns, zone_from_headers. So we just set zone_from_headers true.\n\n4) Variation that also includes end_patterns to close at any heading that starts with \"Art.\" or \"ART.\" etc; but that's already covered by end_markers. Maybe include pattern for \"Art.\" lines as end_patterns? But not needed.\n\nAlternatively, use different end_markers: maybe only \"article\" and add \"section\" removed? Already there.\n\nMaybe a config where we set end_markers to empty and use end_patterns that match any heading starting with \"Art.\" etc. That would close at article headings but also at section headings? Wait, if we remove end_markers, zone will not close on section headings; only on article headings via end_patterns. But we want zone to close at next heading of kind listed in end_markers or matching end_patterns. If we set end_markers empty and end_patterns to match \"Art.\" etc, then the zone would close at Art. lines but not at other section headers. In our doc, after Glossario there is a secti",
+  "seconds": 12.3
+ }
+}

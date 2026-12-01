@@ -1,0 +1,118 @@
+{
+ "doc": "zurich_professioni_sanitarie",
+ "seconds": 27.5,
+ "chosen": 0,
+ "results": [
+  {
+   "overrides": {},
+   "definitions": 60,
+   "in_run": 53,
+   "out_of_run": 7,
+   "suspect": 0,
+   "score": 46,
+   "text_kept": 0.9975,
+   "verbatim_rate": 0.9888,
+   "rejected": null
+  },
+  {
+   "overrides": {
+    "section_patterns": [
+     "^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b",
+     "^(?:ART\\\\.|Art\\\\.|ARTICOLO|Articolo)\\s*\\d+\\s*[-–.:]?\\s*(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b"
+    ],
+    "end_markers": [
+     "section",
+     "article"
+    ]
+   },
+   "definitions": 60,
+   "in_run": 53,
+   "out_of_run": 7,
+   "suspect": 0,
+   "score": 46,
+   "text_kept": 0.9975,
+   "verbatim_rate": 0.9888,
+   "rejected": null
+  },
+  {
+   "overrides": {
+    "section_patterns": [
+     "^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b",
+     "^(?:ART\\\\.|Art\\\\.|ARTICOLO|Articolo)\\s*\\d+\\s*[-–.:]?\\s*(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b"
+    ],
+    "end_markers": [
+     "section",
+     "article"
+    ],
+    "zone_from_headers": true
+   },
+   "definitions": 60,
+   "in_run": 53,
+   "out_of_run": 7,
+   "suspect": 0,
+   "score": 46,
+   "text_kept": 0.9975,
+   "verbatim_rate": 0.9888,
+   "rejected": null
+  },
+  {
+   "overrides": {
+    "section_patterns": [
+     "^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b",
+     "^(?:ART\\\\.|Art\\\\.|ARTICOLO|Articolo)\\s*\\d+\\s*[-–.:]?\\s*(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b",
+     "^Glossario e Condizioni di Assicurazione$"
+    ],
+    "end_patterns": [
+     "^Non sono considerati Fatti noti:",
+     "^Art\\. "
+    ],
+    "end_markers": [
+     "section",
+     "article"
+    ]
+   },
+   "definitions": 24,
+   "in_run": 16,
+   "out_of_run": 8,
+   "suspect": 0,
+   "score": 8,
+   "text_kept": 0.9975,
+   "verbatim_rate": 0.9885,
+   "rejected": null
+  },
+  {
+   "overrides": {
+    "section_patterns": [
+     "^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b",
+     "^(?:ART\\\\.|Art\\\\.|ARTICOLO|Articolo)\\s*\\d+\\s*[-–.:]?\\s*(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b",
+     "^Glossario e Condizioni di Assicurazione$"
+    ],
+    "end_patterns": [
+     "^Non sono considerati Fatti noti:",
+     "^Art\\. "
+    ],
+    "end_markers": [
+     "section",
+     "article"
+    ],
+    "zone_from_headers": true
+   },
+   "definitions": 24,
+   "in_run": 16,
+   "out_of_run": 8,
+   "suspect": 0,
+   "score": 8,
+   "text_kept": 0.9975,
+   "verbatim_rate": 0.9885,
+   "rejected": null
+  }
+ ],
+ "model": {
+  "model": "gpt-oss:20b",
+  "think": "medium",
+  "prompt_chars": 16558,
+  "content": "{\n  \"variants\": [\n    {\n      \"section_patterns\": [\n        \"^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b\",\n        \"^(?:ART\\\\\\\\.|Art\\\\\\\\.|ARTICOLO|Articolo)\\\\s*\\\\d+\\\\s*[-–.:]?\\\\s*(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b\"\n      ],\n      \"end_markers\": [\n        \"section\",\n        \"article\"\n      ],\n      \"end_patterns\": [],\n      \"zone_from_headers\": false,\n      \"reason\": \"Catches only the \\\"Glossario\\\" section header (p12). Does not open on page‑header glossaries.\"\n    },\n    {\n      \"section_patterns\": [\n        \"^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b\",\n        \"^(?:ART\\\\\\\\.|Art\\\\\\\\.|ARTICOLO|Articolo)\\\\s*\\\\d+\\\\s*[-–.:]?\\\\s*(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b\"\n      ],\n      \"end_markers\": [\n        \"section\",\n        \"article\"\n      ],\n      \"end_patterns\": [],\n      \"zone_from_headers\": true,\n      \"reason\": \"Same section patterns as above, but now a zone can also open on running page headers that match the patterns.\"\n    },\n    {\n      \"section_patterns\": [\n        \"^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b\",\n        \"^(?:ART\\\\\\\\.|Art\\\\\\\\.|ARTICOLO|Articolo)\\\\s*\\\\d+\\\\s*[-–.:]?\\\\s*(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b\",\n        \"^Glossario e Condizioni di Assicurazione$\"\n      ],\n      \"end_markers\": [\n        \"section\",\n        \"article\"\n      ],\n      \"end_patterns\": [\n        \"^Non sono considerati Fatti noti:\",\n        \"^Art\\\\. \"\n      ],\n      \"zone_from_headers\": false,\n      \"reason\": \"Adds a pattern for the page‑header title (if it ever appears as a section header) and explicit end patterns to close at the next heading.\"\n    },\n    {\n      \"section_patterns\": [\n        \"^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b\",\n        \"^(?:ART\\\\\\\\.|Art\\\\\\\\.|ARTICOLO|Articolo)\\\\s*\\\\d+\\\\s*[-–.:]?\\\\s*(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b\",\n        \"^Glossario e Condizioni di Assicurazione$\"\n      ],\n      \"end_markers\": [\n        \"section\",\n        \"article\"\n      ],\n      \"end_patterns\": [\n        \"^Non sono considerati Fatti noti:\",\n        \"^Art\\\\. \"\n      ],\n      \"zone_from_headers\": true,\n      \"reason\": \"Combines the extended section patterns with zone opening on running headers, ensuring all glossaries are captured.\"\n    }\n  ]\n}",
+  "thinking": "We need propose up to 4 different versions of zone settings. Each JSON object with fields: section_patterns, end_markers, end_patterns, zone_from_headers.\n\nWe must catch all glossaries in this document and nothing else. Glossary titles appear as [page_header] or [section_header]. In outline we see:\n\n- p7 [page_header] Glossario e Condizioni di Assicurazione\n- p12 [section_header] Glossario\n\nAlso p13 [section_header] Non sono considerati Fatti noti: (not glossary)\np16 etc.\n\nSo glossaries: \"Glossario e Condizioni di Assicurazione\" appears as page header. Also maybe \"Glossario\" at p12 section header. Also earlier there is \"Glossario\" in p7? Actually p7 [page_header] Glossario e Condizioni di Assicurazione. That is a running header, not section header.\n\nAlso maybe \"Glossario\" appears again later? Not sure.\n\nWe need zone to open when encountering these titles and end at next heading that matches end_markers or end_patterns. The current config has section_patterns matching ^(DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b etc. That will match \"Glossario\" but not \"Glossario e Condizioni di Assicurazione\". We can add a pattern to match that phrase.\n\nAlso need to close at next heading of kind: end_markers includes \"section\", \"article\". In outline, after p12 Glossario, the next heading is p13 [section_header] Non sono considerati Fatti noti: which is a section header. So zone will close correctly.\n\nBut we also have page header glossary; if zone_from_headers false, it won't open on that header. So need version with true to catch that.\n\nAlso maybe there are other glossaries? \"Glossario\" appears only once as section_header at p12. Also earlier there is \"Glossario e Condizioni di Assicurazione\" as page header but not section header; we might also have a heading \"Glossario\" inside the document? Let's search: In outline, after p7 [page_header] Glossario e Condizioni di Assicurazione, there's p7 [section_header] Zurich Professioni Sanitarie etc. So maybe the glossary is only that page header. So need to open zone at that header.\n\nAlso there might be \"Glossario\" as a heading later? Not seen.\n\nThus propose 4 versions:\n\n1) Basic: keep current config but add pattern for \"Glossario e Condizioni di Assicurazione\". zone_from_headers false. Should catch p12 Glossario and also maybe the page header if we added pattern? Wait section_patterns only match block first line; page header is removed as header, not part of block text. So adding pattern won't help because it's not a section_header. So version 1 will catch only p12 Glossario.\n\n2) Add zone_from_headers true to capture page header glossary. Keep same patterns for section headers.\n\n3) Another variant: use end_patterns to close at next heading that is \"Glossario\" or \"Non sono considerati Fatti noti:\"? But we want to close at next heading of kind 'section' which includes all section headers. So fine.\n\n4) Maybe include pattern for \"Glossario e Condizioni di Assicurazione\" as a section header if it appears as [section_header] somewhere else; but not needed.\n\nAlternatively, we can use end_patterns to match headings that start with \"Non sono considerati Fatti noti:\" etc? But that's fine.\n\nWe need up to 4 versions exploring different hypotheses. Let's propose:\n\nVersion A: zone_from_headers false, section_patterns includes both Glossario and Glossario e Condizioni di Assicurazione (though latter won't be used). end_markers same.\n\nVersion B: zone_from_headers true, section_patterns same as original plus maybe pattern for \"Glossario e Condizioni di Assicurazione\" to catch if it appears as section_header somewhere else. end_markers same.\n\nVersion C: Use end_patterns to close at heading that starts with \"Non sono considerati Fatti noti:\" or any other heading after glossary; but we can keep end_markers same.\n\nBut maybe there is a case where the next heading after glossary is an article, e.g., \"Art. 1\" etc. But not present.\n\nAlternatively, we could set end_patterns to match \"Glossario\" again? Not needed.\n\nMaybe pr",
+  "seconds": 21.9
+ }
+}

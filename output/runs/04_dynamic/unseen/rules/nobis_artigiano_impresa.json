@@ -1,0 +1,17 @@
+{
+ "heading_patterns": [
+  {
+   "marker": "clause",
+   "regex": "^([IVXLC]+)\\.\\s+(.+)$"
+  },
+  {
+   "marker": "clause",
+   "regex": "^(\\d+)\\.\\s+(?!\\d)(.+)$"
+  }
+ ],
+ "definitions": {
+  "section_patterns": [
+   "^\\s*SEZIONE\\s+\\w+\\s*-\\s*(?:GLOSSARIO|DEFINIZIONI)\\b"
+  ]
+ }
+}

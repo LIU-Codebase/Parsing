@@ -1,0 +1,116 @@
+{
+ "doc": "reale_casamia",
+ "seconds": 31.5,
+ "chosen": 1,
+ "results": [
+  {
+   "overrides": {},
+   "definitions": 0,
+   "in_run": 0,
+   "out_of_run": 0,
+   "suspect": 0,
+   "score": 0,
+   "text_kept": 0.998,
+   "verbatim_rate": 0.9973,
+   "rejected": null
+  },
+  {
+   "overrides": {
+    "section_patterns": [
+     "^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b",
+     "^(?:ART\\.|Art\\.|ARTICOLO|Articolo)\\s*\\d+\\s*[-–.:]?\\s*(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b"
+    ],
+    "end_patterns": [
+     "^ATTI.*$"
+    ],
+    "end_markers": [
+     "section",
+     "article"
+    ],
+    "zone_from_headers": true
+   },
+   "definitions": 8,
+   "in_run": 8,
+   "out_of_run": 0,
+   "suspect": 0,
+   "score": 8,
+   "text_kept": 0.998,
+   "verbatim_rate": 0.9973,
+   "rejected": null
+  },
+  {
+   "overrides": {
+    "section_patterns": [
+     "^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b",
+     "^(?:ART\\.|Art\\.|ARTICOLO|Articolo)\\s*\\d+\\s*[-–.:]?\\s*(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b"
+    ],
+    "end_markers": [
+     "section",
+     "article"
+    ],
+    "zone_from_headers": true
+   },
+   "definitions": 8,
+   "in_run": 8,
+   "out_of_run": 0,
+   "suspect": 0,
+   "score": 8,
+   "text_kept": 0.998,
+   "verbatim_rate": 0.9973,
+   "rejected": null
+  },
+  {
+   "overrides": {
+    "section_patterns": [
+     "^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b",
+     "^(?:ART\\.|Art\\.|ARTICOLO|Articolo)\\s*\\d+\\s*[-–.:]?\\s*(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b"
+    ],
+    "end_patterns": [
+     "^ATTI.*$",
+     "^SEZIONE.*$"
+    ],
+    "end_markers": [
+     "section",
+     "article"
+    ],
+    "zone_from_headers": true
+   },
+   "definitions": 8,
+   "in_run": 8,
+   "out_of_run": 0,
+   "suspect": 0,
+   "score": 8,
+   "text_kept": 0.998,
+   "verbatim_rate": 0.9973,
+   "rejected": null
+  },
+  {
+   "overrides": {
+    "section_patterns": [
+     "^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b",
+     "^(?:ART\\.|Art\\.|ARTICOLO|Articolo)\\s*\\d+\\s*[-–.:]?\\s*(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b"
+    ],
+    "end_patterns": [
+     "^ATTI.*$"
+    ],
+    "zone_from_headers": true
+   },
+   "definitions": 8,
+   "in_run": 8,
+   "out_of_run": 0,
+   "suspect": 0,
+   "score": 8,
+   "text_kept": 0.998,
+   "verbatim_rate": 0.9973,
+   "rejected": null
+  }
+ ],
+ "model": {
+  "model": "gpt-oss:20b",
+  "think": "medium",
+  "prompt_chars": 15125,
+  "content": "{\n  \"variants\": [\n    {\n      \"section_patterns\": [\n        \"^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b\",\n        \"^(?:ART\\\\.|Art\\\\.|ARTICOLO|Articolo)\\\\s*\\\\d+\\\\s*[-–.:]?\\\\s*(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b\"\n      ],\n      \"end_markers\": [\n        \"section\",\n        \"article\"\n      ],\n      \"end_patterns\": [\n        \"^ATTI.*$\"\n      ],\n      \"zone_from_headers\": true,\n      \"reason\": \"Opens on the page header \\\"GLOSSARIO\\\" (removed as header) and closes at the first non‑glossary heading that starts with ATTI, which is the next section after the glossary.\"\n    },\n    {\n      \"section_patterns\": [\n        \"^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b\",\n        \"^(?:ART\\\\.|Art\\\\.|ARTICOLO|Articolo)\\\\s*\\\\d+\\\\s*[-–.:]?\\\\s*(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b\"\n      ],\n      \"end_markers\": [\n        \"section\",\n        \"article\"\n      ],\n      \"end_patterns\": [],\n      \"zone_from_headers\": true,\n      \"reason\": \"Opens on the page header \\\"GLOSSARIO\\\" and relies solely on the next heading that matches an end_marker (e.g. a SEZIONE or CAPITOLO).  This variant is useful if the document contains only one glossary and you want to close it at the first major section.\"\n    },\n    {\n      \"section_patterns\": [\n        \"^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b\",\n        \"^(?:ART\\\\.|Art\\\\.|ARTICOLO|Articolo)\\\\s*\\\\d+\\\\s*[-–.:]?\\\\s*(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b\"\n      ],\n      \"end_markers\": [\n        \"section\",\n        \"article\"\n      ],\n      \"end_patterns\": [\n        \"^ATTI.*$\",\n        \"^SEZIONE.*$\"\n      ],\n      \"zone_from_headers\": true,\n      \"reason\": \"Closes the glossary either at the first ATTI heading or at any SEZIONE heading, whichever comes first.  This is a safety net if the document has multiple major sections after the glossary.\"\n    },\n    {\n      \"section_patterns\": [\n        \"^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b\",\n        \"^(?:ART\\\\.|Art\\\\.|ARTICOLO|Articolo)\\\\s*\\\\d+\\\\s*[-–.:]?\\\\s*(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b\"\n      ],\n      \"end_markers\": [],\n      \"end_patterns\": [\n        \"^ATTI.*$\"\n      ],\n      \"zone_from_headers\": true,\n      \"reason\": \"Only uses an end_pattern to close the glossary at ATTI.  No end_markers are needed, which keeps the configuration minimal while still preventing the zone from spilling into unrelated sections.\"\n    }\n  ]\n}",
+  "thinking": "We need propose up to 4 different versions of zone settings that would catch every glossary of this document and nothing else. We have current config: section_patterns includes regexes for \"DEFINIZIONI\", \"GLOSSARIO\" etc. But we might need more patterns because there are many glossary sections with titles like \"ALBERI AD ALTO FUSTO\", etc. Actually those are not glossary titles but entries within a glossary? Wait the outline shows many [section_header] lines that look like glossary terms, e.g., at page 7: GLOSSARIO header then list of terms. So each term is a section header inside the glossary zone. The zone should open on the \"GLOSSARIO\" header (page_header) but since it's removed as header, zone_from_headers false means no zone opens. But we need to catch that glossary. We could set zone_from_headers true so that page headers like \"GLOSSARIO\" open a zone. Alternatively, we can rely on section_patterns matching the heading \"GLOSSARIO\" if it appears as [section_header] somewhere else? In outline, at p7 [page_header] GLOSSARIO. So not a section header. But maybe there is also a [section_header] with \"Glossario\" earlier? Let's search: At p1-6 no. Only page_header. So to catch that glossary we need zone_from_headers true or add a pattern for page_header? But zone_from_headers only triggers on running headers after removal of header lines. So if we set zone_from_headers true, then any page header matching section_patterns will open a zone.\n\nBut also there are other glossaries: maybe \"DEFINIZIONI\" appears as [section_header] somewhere else? In outline, at p1-6 no; but earlier maybe not. Let's search for \"DEFINIZIONI\" in outline: I see none except the section_patterns. So only glossary is GLOSSARIO.\n\nBut there might be other glossaries like \"DEFINIZIONI\" or \"Glossario\" as [section_header] later? Not seen.\n\nThus we need to catch that single glossary zone starting at page 7 header \"GLOSSARIO\". The zone should end at next heading of kind listed in end_markers. Which heading comes after the glossary? After p7 list of terms, the next heading is p8 [section_header] ATTI DI TERRORISMO. That is a new section; but it's not marked as 'section' or 'article'? It starts with \"ATTI\", so not matching any end_markers. But we need to close zone at next heading whose marker is in end_markers: \"section\" or \"article\". The next such heading after glossary might be p16 [section_header] 1. OBBLIGHI DEL CONTRAENTE/ASSICURATO? Wait that's not a section marker but numeric; maybe considered article? But our end_markers include 'article', which matches headings starting with \"Art.\" etc. Not present.\n\nThus zone may never close if we rely on end_markers. We might need to set end_patterns to match the first heading after glossary that indicates new section (like ATTI DI TERRORISMO). But maybe there is a heading like \"SEZIONE\" or \"CAPITOLO\"? The next heading after glossary is \"ATTI DI TERRORISMO\". That could be considered a new section but not matched by end_markers. So we need to add an end_pattern that matches headings starting with uppercase letters and no numbers? But many other headings also match that pattern; we only want to close at the first non-glossary heading after glossary. We can use end_patterns: ^[A-Z][^0-9]*$ maybe but too broad.\n\nAlternatively, we could rely on zone_from_headers true and set section_patterns to match \"GLOSSARIO\" page header. Then zone will open at that header. For closing, we might not need explicit end_markers if zone ends automatically when next heading matches a pattern? The description: zone opens at block whose first line matches one of section_patterns; closes at the next heading whose marker is in end_markers or at a block whose first line matches end_patterns. So we can set end_patterns to match headings that are not glossary terms but new sections. For example, any heading starting with uppercase letter and containing no numbers? But many other headings also start with uppercase letters; but they will be part of other zone",
+  "seconds": 26.4
+ }
+}

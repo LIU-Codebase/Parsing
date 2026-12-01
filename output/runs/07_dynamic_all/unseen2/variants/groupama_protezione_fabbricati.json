@@ -1,0 +1,317 @@
+{
+ "doc": "groupama_protezione_fabbricati",
+ "seconds": 7.1,
+ "overrides": {},
+ "chosen": 0,
+ "tried": [
+  {
+   "overrides": {},
+   "reason": "the rules as they are",
+   "rejected": null,
+   "gain": 0.0,
+   "text_kept": 0.9993,
+   "verbatim_rate": 0.9932,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 92,
+    "in_sequence": 77,
+    "out_of_sequence": 14,
+    "score": 49
+   },
+   "definitions": {
+    "definitions": 49,
+    "in_run": 45,
+    "out_of_run": 4,
+    "suspect": 3,
+    "score": 35
+   }
+  },
+  {
+   "overrides": {
+    "margin_patterns": [
+     "^INDICE\\\\b",
+     "^Groupama Protezione\\\\b",
+     "^SETTORE A - INCENDIO\\\\b",
+     "^Groupama Protezione Fabbricati\\\\b"
+    ]
+   },
+   "reason": "Remove recurring page‑header lines that are not part of the policy text (e.g. INDICE, Groupama Protezione, SETTORE A – INCENDIO).  These are caught by the margin band but were not removed because they do not match any existing pattern.",
+   "text_kept": 0.9993,
+   "verbatim_rate": 0.9932,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 92,
+    "in_sequence": 77,
+    "out_of_sequence": 14,
+    "score": 49
+   },
+   "definitions": {
+    "definitions": 49,
+    "in_run": 45,
+    "out_of_run": 4,
+    "suspect": 3,
+    "score": 35
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "heading_patterns": [
+     {
+      "marker": "section",
+      "regex": "^(?:LIMITI|OBBLIGHI|OPZIONI|TERMINI|SETTORI|TUTTI I|ONERI|ONORARI|ARTICOLI)\\\\b"
+     }
+    ]
+   },
+   "reason": "Add missing section headings that are not recognised by the current `heading_patterns`.  Lines such as \"LIMITI DI COPERTURA – ESTENSIONE TERRITORIALE\" or \"OBBLIGHI DEL CONTRAENTE…\" now become proper sections, improving the document outline.",
+   "text_kept": 0.9993,
+   "verbatim_rate": 0.9932,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 92,
+    "in_sequence": 77,
+    "out_of_sequence": 14,
+    "score": 49
+   },
+   "definitions": {
+    "definitions": 49,
+    "in_run": 45,
+    "out_of_run": 4,
+    "suspect": 3,
+    "score": 35
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "definitions": {
+     "entry_patterns": [
+      "^(?P<term>[A-Z][^:\\ ]{1,30})$"
+     ]
+    }
+   },
+   "reason": "Capture glossary entries that are single capitalised words without a separator.  This pattern turns lines like \"ARBITRATO\" or \"ASSICURATO\" into term/definition pairs, filling gaps in the glossary extraction.",
+   "text_kept": 0.9993,
+   "verbatim_rate": 0.9932,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 92,
+    "in_sequence": 77,
+    "out_of_sequence": 14,
+    "score": 49
+   },
+   "definitions": {
+    "definitions": 49,
+    "in_run": 45,
+    "out_of_run": 4,
+    "suspect": 3,
+    "score": 35
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "margin_patterns": [
+     "^INDICE\\\\b",
+     "^Groupama Protezione\\\\b",
+     "^SETTORE A - INCENDIO\\\\b",
+     "^Groupama Protezione Fabbricati\\\\b"
+    ],
+    "heading_patterns": [
+     {
+      "marker": "section",
+      "regex": "^(?:LIMITI|OBBLIGHI|OPZIONI|TERMINI|SETTORI|TUTTI I|ONERI|ONORARI|ARTICOLI)\\\\b"
+     }
+    ],
+    "definitions": {
+     "entry_patterns": [
+      "^(?P<term>[A-Z][^:\\ ]{1,30})$"
+     ]
+    }
+   },
+   "reason": "Comprehensive fix: removes unwanted margin lines, recognises all missing section headings, and expands glossary detection.  This version should maximise text retention while improving the structural parsing of the policy.",
+   "text_kept": 0.9993,
+   "verbatim_rate": 0.9932,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 92,
+    "in_sequence": 77,
+    "out_of_sequence": 14,
+    "score": 49
+   },
+   "definitions": {
+    "definitions": 49,
+    "in_run": 45,
+    "out_of_run": 4,
+    "suspect": 3,
+    "score": 35
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "heading_patterns": [
+     {
+      "marker": "section",
+      "regex": "^(?:LIMITI|OBBLIGHI|OPZIONI|TERMINI|SETTORI|TUTTI\\s+I|ONERI|ONORARI|ARTICOLI)\\\\b.*"
+     },
+     {
+      "marker": "article",
+      "regex": "^A\\\\.\\\\d+\\\\s*[\\\\) ]?"
+     },
+     {
+      "marker": "section",
+      "regex": "^(?:M\\\\.|m\\\\.)\\\\s*\\\\d+\\\\b"
+     },
+     {
+      "marker": "section",
+      "regex": "^I\\\\b.*"
+     }
+    ]
+   },
+   "reason": "Add patterns that capture the many headings that were not recognised by the default rules (e.g., \"LIMITI DI COPERTURA – ESTENSIONE TERRITORIALE\", sub‑article markers like \"A.1 \") and simple single‑word section titles such as \"OBBLIGHI\" or \"OPZIONI\".",
+   "text_kept": 0.9993,
+   "verbatim_rate": 0.9932,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 92,
+    "in_sequence": 77,
+    "out_of_sequence": 14,
+    "score": 49
+   },
+   "definitions": {
+    "definitions": 49,
+    "in_run": 45,
+    "out_of_run": 4,
+    "suspect": 3,
+    "score": 35
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "definitions": {
+     "enabled": true,
+     "zone_from_headers": true,
+     "entry_patterns": [
+      "^(?P<term>[A-ZÀ-ÖØ-Þ][^:\\n]*?)\\\\s*:\\\\s+(?=\\\\S)",
+      "^(?P<term>[A-ZÀ-ÖØ-Þ][^\\\\n]*?)\\\\s+[–—-]\\\\s+(?=\\\\S)",
+      "^(?P<term>[A-ZÀ-ÖØ-Þ][^\\\\n:]*?)\\\\s+(?=(?:indica|indicano|significa|significano)\\\\b)",
+      "^(?P<term>[A-ZÀ-ÖØ-Þ][^\\\\n]*)$"
+     ],
+     "layouts": [
+      "table",
+      "term_line",
+      "stacked",
+      "columns"
+     ]
+    }
+   },
+   "reason": "Enable glossary zones when a header like \"GLOSSARIO\" appears and add an entry pattern that matches single‑word terms without separators. This improves recognition of the long list of definitions in the glossary section.",
+   "text_kept": 0.9993,
+   "verbatim_rate": 0.9932,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 92,
+    "in_sequence": 77,
+    "out_of_sequence": 14,
+    "score": 49
+   },
+   "definitions": {
+    "definitions": 49,
+    "in_run": 45,
+    "out_of_run": 4,
+    "suspect": 3,
+    "score": 35
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  }
+ ],
+ "answers": [
+  {
+   "content": "{\"versions\":[\n  {\n    \"overrides_yaml\":\"- margin_patterns:\\\\n    - '^INDICE\\\\\\\\b'\\\\n    - '^Groupama Protezione\\\\\\\\b'\\\\n    - '^SETTORE A - INCENDIO\\\\\\\\b'\\\\n    - '^Groupama Protezione Fabbricati\\\\\\\\b'\",\n    \"reason\":\"Remove recurring page‑header lines that are not part of the policy text (e.g. INDICE, Groupama Protezione, SETTORE A – INCENDIO).  These are caught by the margin band but were not removed because they do not match any existing pattern.\"\n  },\n  {\n    \"overrides_yaml\":\"- heading_patterns:\\\\n    - {marker: section, regex: '^(?:LIMITI|OBBLIGHI|OPZIONI|TERMINI|SETTORI|TUTTI I|ONERI|ONORARI|ARTICOLI)\\\\\\\\b'}\",\n    \"reason\":\"Add missing section headings that are not recognised by the current `heading_patterns`.  Lines such as \\\"LIMITI DI COPERTURA – ESTENSIONE TERRITORIALE\\\" or \\\"OBBLIGHI DEL CONTRAENTE…\\\" now become proper sections, improving the document outline.\"\n  },\n  {\n    \"overrides_yaml\":\"- definitions:\\\\n    entry_patterns:\\\\n      - '^(?P<term>[A-Z][^:\\\\\\\\n]{1,30})$'\",\n    \"reason\":\"Capture glossary entries that are single capitalised words without a separator.  This pattern turns lines like \\\"ARBITRATO\\\" or \\\"ASSICURATO\\\" into term/definition pairs, filling gaps in the glossary extraction.\"\n  },\n  {\n    \"overrides_yaml\":\"- margin_patterns:\\\\n    - '^INDICE\\\\\\\\b'\\\\n    - '^Groupama Protezione\\\\\\\\b'\\\\n    - '^SETTORE A - INCENDIO\\\\\\\\b'\\\\n    - '^Groupama Protezione Fabbricati\\\\\\\\b'\\\\n- heading_patterns:\\\\n    - {marker: section, regex: '^(?:LIMITI|OBBLIGHI|OPZIONI|TERMINI|SETTORI|TUTTI I|ONERI|ONORARI|ARTICOLI)\\\\\\\\b'}\\\\n- definitions:\\\\n    entry_patterns:\\\\n      - '^(?P<term>[A-Z][^:\\\\\\\\n]{1,30})$'\",\n    \"reason\":\"Comprehensive fix: removes unwanted margin lines, recognises all missing section headings, and expands glossary detection.  This version should maximise text retention while improving the structural parsing of the policy.\"\n  }\n]}",
+   "thinking": "We need to propose up to 4 different overrides fragments that address issues: margin lines still present, titles not recognized (like LIMITI DI COPERTURA etc.), glossary detection maybe missing. We need to provide JSON array of objects with overrides_yaml and reason.\n\nWe should think what patterns could capture the margin lines: margins top/bottom are 0.08; but margin_patterns list includes page numbers patterns, but document has many lines like \"Groupama Protezione\" or \"INDICE Groupama Protezione\". Those may be considered margins but not matched by patterns. We might add patterns to remove these.\n\nAlso headings: we have heading_patterns for section, article, clause. But there are other headings like \"LIMITI DI COPERTURA – ESTENSIONE TERRITORIALE\", \"OBBLIGHI DEL CONTRAENTE NEI CONFRONTI DEGLI ASSICURATI\" etc., which are not captured as sections because they don't match the regex? They might be recognized as section if they start with a word and uppercase. But heading_patterns only detect markers: 'section' uses regex that matches SEZIONE, CAPITOLO, PARTE, etc. It does not match \"LIMITI\" or \"OBBLIGHI\". So we need to add patterns for these headings.\n\nAlso maybe we can use heading_style size_ratio etc. That might catch them if font size is larger? But safer to add regex patterns: e.g., '^(?:LIMITI|OBBLIGHI|OPZIONI|TERMINI|SETTORI|TUTTI I|ONERI|ONORARI|ARTICOLI)\\b' etc. But we need to be careful not to match other content.\n\nAlso glossary detection: section_patterns for glossary heading include 'DEFINIZIONI', 'GLOSSARIO'; but the headings are \"GLOSSARIO\" and maybe \"ARBITRATO\"? Wait, GLOSSARIO is a section header; then subsequent lines like \"ARBITRATO\", \"ASSICURATO\" etc. These might be glossary entries? But they may not match entry_patterns because term patterns require uppercase letters etc. They start with capital letter but no separator colon or dash. Maybe we need to add pattern that matches single word lines as terms, e.g., '^(?P<term>[A-Z][^:\\n]*?)$' for short words. But we must avoid matching other headings like \"ARTICOLI\" etc.\n\nAlso there are many margin lines: page 10 INDICE Groupama Protezione; page 14-17 group header GLOSSARIO; page 18 \"INDICE Groupama Protezione Fabbricati\". These may be considered margins or titles? They might be in the margin band. But margin_patterns only remove page numbers etc. We can add patterns to remove these.\n\nAlso pages with digits (#) like \"Art. # – Garanzia facoltativa E\" etc.; maybe the '#' placeholder indicates missing digits, but we don't need to match them.\n\nWe propose 4 overrides:\n\n1. Margin removal: Add margin_patterns for lines that are just page header titles: e.g., '^INDICE\\b', '^Groupama Protezione\\b', '^SETTORE A - INCENDIO\\b', '^Groupama Protezione Fabbricati$' etc. But we need to be careful not to remove actual section headings that appear in body. But these lines are likely page headers, which are repeated across pages; but they also appear as section_header maybe? Actually the outline shows [page",
+   "seconds": 24.9,
+   "prompt_chars": 23218,
+   "discarded": [
+    {
+     "version": {
+      "overrides_yaml": "- margin_patterns:\\n    - '^INDICE\\\\b'\\n    - '^Groupama Protezione\\\\b'\\n    - '^SETTORE A - INCENDIO\\\\b'\\n    - '^Groupama Protezione Fabbricati\\\\b'",
+      "reason": "Remove recurring page‑header lines that are not part of the policy text (e.g. INDICE, Groupama Protezione, SETTORE A – INCENDIO).  These are caught by the margin band but were not removed because they do not match any existing pattern."
+     },
+     "error": "not a mapping of settings"
+    },
+    {
+     "version": {
+      "overrides_yaml": "- heading_patterns:\\n    - {marker: section, regex: '^(?:LIMITI|OBBLIGHI|OPZIONI|TERMINI|SETTORI|TUTTI I|ONERI|ONORARI|ARTICOLI)\\\\b'}",
+      "reason": "Add missing section headings that are not recognised by the current `heading_patterns`.  Lines such as \"LIMITI DI COPERTURA – ESTENSIONE TERRITORIALE\" or \"OBBLIGHI DEL CONTRAENTE…\" now become proper sections, improving the document outline."
+     },
+     "error": "not YAML: mapping values are not allowed here\n  in \"<unicode string>\", line 1, column 51:\n     ... :\\n    - {marker: section, regex: '^(?:LIMITI|OBBLIGHI|OPZIONI|T ... \n                               "
+    },
+    {
+     "version": {
+      "overrides_yaml": "- definitions:\\n    entry_patterns:\\n      - '^(?P<term>[A-Z][^:\\\\n]{1,30})$'",
+      "reason": "Capture glossary entries that are single capitalised words without a separator.  This pattern turns lines like \"ARBITRATO\" or \"ASSICURATO\" into term/definition pairs, filling gaps in the glossary extraction."
+     },
+     "error": "not a mapping of settings"
+    },
+    {
+     "version": {
+      "overrides_yaml": "- margin_patterns:\\n    - '^INDICE\\\\b'\\n    - '^Groupama Protezione\\\\b'\\n    - '^SETTORE A - INCENDIO\\\\b'\\n    - '^Groupama Protezione Fabbricati\\\\b'\\n- heading_patterns:\\n    - {marker: section, regex: '^(?:LIMITI|OBBLIGHI|OPZIONI|TERMINI|SETTORI|TUTTI I|ONERI|ONORARI|ARTICOLI)\\\\b'}\\n- definitions:\\n    entry_patterns:\\n      - '^(?P<term>[A-Z][^:\\\\n]{1,30})$'",
+      "reason": "Comprehensive fix: removes unwanted margin lines, recognises all missing section headings, and expands glossary detection.  This version should maximise text retention while improving the structural parsing of the policy."
+     },
+     "error": "not YAML: mapping values are not allowed here\n  in \"<unicode string>\", line 1, column 202:\n     ... :\\n    - {marker: section, regex: '^(?:LIMITI|OBBLIGHI|OPZIONI|T ... \n                              "
+    }
+   ]
+  },
+  {
+   "content": "{\n  \"versions\": [\n    {\n      \"overrides_yaml\": \"\\nmargins:\\n  top: 0.12\\n  bottom: 0.12\\nmargin_patterns:\\n  - '^\\\\s*Groupama\\\\s+Protezione\\\\\\\\b'\\n  - '^\\\\s*INDICE\\\\s+Groupama\\\\s+Protezione\\\\\\\\b'\\n  - '^\\\\s*NORME\\\\s+CHE\\\\s+REGOLANO\\\\s+l'ASSICURAZIONE\\\\s+IN\\\\s+GENERA\\\\\\\\b'\\n  - '^\\\\s*ROMA\\\\s+\\\\d+$'\\n\",\n      \"reason\": \"Increase the top and bottom margin bands so that more of the marginal header/footer text is excluded. Add explicit patterns for the recurring header lines that remain in the extracted text (e.g., \\\"Groupama Protezione\\\", \\\"INDICE Groupama Protezione\\\", the long title about general insurance rules, and the footer line with a page number).\"\n    },\n    {\n      \"overrides_yaml\": \"\\nheading_patterns:\\n  # New patterns appended to the existing list\\n  - {marker: section, regex: '^(?:LIMITI|OBBLIGHI|OPZIONI|TERMINI|SETTORI|TUTTI\\\\s+I|ONERI|ONORARI|ARTICOLI)\\\\\\\\b.*'}\\n  - {marker: article, regex: '^A\\\\\\\\.\\\\\\\\d+\\\\\\\\s*[\\\\\\\\) ]?'}\\n  - {marker: section, regex: '^(?:M\\\\\\\\.|m\\\\\\\\.)\\\\\\\\s*\\\\\\\\d+\\\\\\\\b'}\\n  - {marker: section, regex: '^I\\\\\\\\b.*'}\\n\",\n      \"reason\": \"Add patterns that capture the many headings that were not recognised by the default rules (e.g., \\\"LIMITI DI COPERTURA – ESTENSIONE TERRITORIALE\\\", sub‑article markers like \\\"A.1 \\\") and simple single‑word section titles such as \\\"OBBLIGHI\\\" or \\\"OPZIONI\\\".\"\n    },\n    {\n      \"overrides_yaml\": \"\\ndefinitions:\\n  enabled: true\\n  zone_from_headers: true\\n  entry_patterns:\\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^:\\\\n]*?)\\\\\\\\s*:\\\\\\\\s+(?=\\\\\\\\S)'\\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^\\\\\\\\n]*?)\\\\\\\\s+[–—-]\\\\\\\\s+(?=\\\\\\\\S)'\\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^\\\\\\\\n:]*?)\\\\\\\\s+(?=(?:indica|indicano|significa|significano)\\\\\\\\b)'\\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^\\\\\\\\n]*)$'\\n  layouts: [table, term_line, stacked, columns]\\n\",\n      \"reason\": \"Enable glossary zones when a header like \\\"GLOSSARIO\\\" appears and add an entry pattern that matches single‑word terms without separators. This improves recognition of the long list of definitions in the glossary section.\"\n    },\n    {\n      \"overrides_yaml\": \"\\nmargins:\\n  top: 0.12\\n  bottom: 0.12\\nmargin_patterns:\\n  - '^\\\\s*Groupama\\\\s+Protezione\\\\\\\\b'\\n  - '^\\\\s*INDICE\\\\s+Groupama\\\\s+Protezione\\\\\\\\b'\\n  - '^\\\\s*NORME\\\\s+CHE\\\\s+REGOLANO\\\\s+l'ASSICURAZIONE\\\\s+IN\\\\s+GENERA\\\\\\\\b'\\n  - '^\\\\s*ROMA\\\\s+\\\\d+$'\\n\\nheading_patterns:\\n  - {marker: section, regex: '^(?:LIMITI|OBBLIGHI|OPZIONI|TERMINI|SETTORI|TUTTI\\\\\\\\s+I|ONERI|ONORARI|ARTICOLI)\\\\\\\\b.*'}\\n  - {marker: article, regex: '^A\\\\\\\\.\\\\\\\\d+\\\\\\\\s*[\\\\\\\\) ]?'}\\n  - {marker: section, regex: '^(?:M\\\\\\\\.|m\\\\\\\\.)\\\\\\\\s*\\\\\\\\d+\\\\\\\\b'}\\n  - {marker: section, regex: '^I\\\\\\\\b.*'}\\n\\ndefinitions:\\n  enabled: true\\n  zone_from_headers: true\\n  entry_patterns:\\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^:\\\\n]*?)\\\\\\\\s*:\\\\\\\\s+(?=\\\\\\\\S)'\\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^\\\\\\\\n]*?)\\\\\\\\s+[–—-]\\\\\\\\s+(?=\\\\\\\\S)'\\n    - '^(?P<term>[A-ZÀ-ÖØ-TS][^\\\\\\\\n:]*?)\\\\\\\\s+(?=(?:indica|indicano|significa|significano)\\\\\\\\b)'\\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^\\\\\\\\n]*)$'\\n  layouts: [table, term_line, stacked, columns]\\n\",\n      \"reason\": \"Combine all the improvements: larger margin bands to drop remaining header/footer lines, new heading patterns for the many unrecognised section titles and sub‑articles, and enhanced glossary detection (zone opening on headers and a pattern that captures single‑word terms). This version should maximise text retention while correctly identifying headings and definitions.\"\n    }\n  ]\n}",
+   "thinking": "We need to produce up to 4 different overrides fragments. Each must be a YAML snippet that modifies the general config.\n\nWe have issues:\n\n- Margin lines still present; pages 4,10, etc. The margin_patterns may not match all. We might need to adjust margins: maybe increase top/bottom or add patterns for \"INDICE Groupama Protezione\" etc. Also margin_lines like \"Groupama Protezione\" appear in header/footer but not removed.\n\n- Titles recognition: many headings not recognized as article/clause/section due to shape patterns. For example lines starting with 'LIMITI DI COPERTURA – ESTENSIONE TERRITORIALE' (shape LIMITI). They are likely section headers but not matched by heading_patterns because they don't match regex for section or article? The heading_patterns only cover SEZIONE, CAPITOLO, PARTE, etc. Also article patterns: ART\\. etc. So 'LIMITI DI COPERTURA – ESTENSIONE TERRITORIALE' is a section header but starts with \"LIMITI\". Not matched by heading_patterns. Need to add pattern for such headings.\n\nAlso lines like \"A.1 ) Eventi sociopolitici\" - these are sub-headings maybe part of article 17? They have shape 'A.#'. Might be clause or subsection. We could add a heading_pattern for A.\\d+ etc.\n\nOther shapes: 'OBBLIGHI', 'OPZIONI', 'TERMINI', 'M.#', 'I', 'SETTORI', 'TUTTI I', 'ONERI', 'ONORARI', 'ARTICOLI'. These are not captured. We can add a heading pattern for these words preceding maybe a dash or colon? Many of them appear as section headers.\n\nAlso \"ARTICOLI DEL CODICE CIVILE...\" etc. This is a header for article list; could be matched by heading_patterns if we include 'ARTICOLI' maybe.\n\nSo second override: add heading_patterns to capture these headings.\n\nThird, glossaries: The glossary zone from page 14-17 appears as section_header \"GLOSSARIO\" and many terms inside. But definitions may not be recognized because entry_patterns rely on term starting with uppercase letters and colon or dash etc. But in glossary there might be entries like \"ARBITRATO\", \"ASSICURATO\" etc. They are single words, maybe no colon but just the term as a heading? Actually each definition block is probably a separate block containing term and definition lines. The current entry_patterns may not capture these because they require colon or dash. But maybe in glossary they use \"Term – definition\" format. We need to check.\n\nAlso we might need to enable zone_from_headers: currently false; but the glossary appears as a section header on its own page, so definitions should open when encountering that heading. The config has zone_from_headers: false. Maybe set to true for this carrier? But maybe not necessary if we have proper end_markers and patterns.\n\nAlso maybe need to adjust table layouts or term_line_max_ratio etc.\n\nFourth, margin removal of \"INDICE Groupama Protezione\" lines; they appear in page 10 as header but also as a heading. They might be removed as margin because pattern '^\\s*INDICE\\b' is not matched by margin_patterns. We can add to margin_patterns: '^\\s*INDICE\\s+Groupama\\",
+   "seconds": 30.1,
+   "prompt_chars": 23218,
+   "discarded": [
+    {
+     "version": {
+      "overrides_yaml": "\nmargins:\n  top: 0.12\n  bottom: 0.12\nmargin_patterns:\n  - '^\\s*Groupama\\s+Protezione\\\\b'\n  - '^\\s*INDICE\\s+Groupama\\s+Protezione\\\\b'\n  - '^\\s*NORME\\s+CHE\\s+REGOLANO\\s+l'ASSICURAZIONE\\s+IN\\s+GENERA\\\\b'\n  - '^\\s*ROMA\\s+\\d+$'\n",
+      "reason": "Increase the top and bottom margin bands so that more of the marginal header/footer text is excluded. Add explicit patterns for the recurring header lines that remain in the extracted text (e.g., \"Groupama Protezione\", \"INDICE Groupama Protezione\", the long title about general insurance rules, and the footer line with a page number)."
+     },
+     "error": "not YAML: while parsing a block collection\n  in \"<unicode string>\", line 6, column 3:\n      - '^\\s*Groupama\\s+Protezione\\\\b'\n      ^\nexpected <block end>, but found '<scalar>'\n  in \"<unicode string>\","
+    },
+    {
+     "version": {
+      "overrides_yaml": "\nmargins:\n  top: 0.12\n  bottom: 0.12\nmargin_patterns:\n  - '^\\s*Groupama\\s+Protezione\\\\b'\n  - '^\\s*INDICE\\s+Groupama\\s+Protezione\\\\b'\n  - '^\\s*NORME\\s+CHE\\s+REGOLANO\\s+l'ASSICURAZIONE\\s+IN\\s+GENERA\\\\b'\n  - '^\\s*ROMA\\s+\\d+$'\n\nheading_patterns:\n  - {marker: section, regex: '^(?:LIMITI|OBBLIGHI|OPZIONI|TERMINI|SETTORI|TUTTI\\\\s+I|ONERI|ONORARI|ARTICOLI)\\\\b.*'}\n  - {marker: article, regex: '^A\\\\.\\\\d+\\\\s*[\\\\) ]?'}\n  - {marker: section, regex: '^(?:M\\\\.|m\\\\.)\\\\s*\\\\d+\\\\b'}\n  - {marker: section, regex: '^I\\\\b.*'}\n\ndefinitions:\n  enabled: true\n  zone_from_headers: true\n  entry_patterns:\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^:\\n]*?)\\\\s*:\\\\s+(?=\\\\S)'\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^\\\\n]*?)\\\\s+[–—-]\\\\s+(?=\\\\S)'\n    - '^(?P<term>[A-ZÀ-ÖØ-TS][^\\\\n:]*?)\\\\s+(?=(?:indica|indicano|significa|significano)\\\\b)'\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^\\\\n]*)$'\n  layouts: [table, term_line, stacked, columns]\n",
+      "reason": "Combine all the improvements: larger margin bands to drop remaining header/footer lines, new heading patterns for the many unrecognised section titles and sub‑articles, and enhanced glossary detection (zone opening on headers and a pattern that captures single‑word terms). This version should maximise text retention while correctly identifying headings and definitions."
+     },
+     "error": "not YAML: while parsing a block collection\n  in \"<unicode string>\", line 6, column 3:\n      - '^\\s*Groupama\\s+Protezione\\\\b'\n      ^\nexpected <block end>, but found '<scalar>'\n  in \"<unicode string>\","
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+{
+ "section_patterns": [
+  "^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b",
+  "^(?:ART\\.|Art\\.|ARTICOLO|Articolo)\\s*\\d+\\s*[-–.:]?\\s*(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b"
+ ],
+ "zone_from_headers": true
+}

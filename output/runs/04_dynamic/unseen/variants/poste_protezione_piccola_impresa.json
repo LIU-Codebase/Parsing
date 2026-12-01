@@ -1,0 +1,177 @@
+{
+ "doc": "poste_protezione_piccola_impresa",
+ "seconds": 31.9,
+ "overrides": {},
+ "base": {
+  "margins": {
+   "margin_lines_left": 0,
+   "score": 0
+  },
+  "headings": {
+   "titles": 69,
+   "in_sequence": 66,
+   "out_of_sequence": 0,
+   "score": 66
+  },
+  "definitions": {
+   "definitions": 40,
+   "in_run": 35,
+   "out_of_run": 5,
+   "suspect": 3,
+   "score": 24
+  }
+ },
+ "groups": {
+  "margins": {
+   "tried": [
+    {
+     "version": {},
+     "overrides": {},
+     "margin_lines_left": 0,
+     "score": 0,
+     "rejected": null
+    },
+    {
+     "version": {
+      "margin_patterns": [
+       "^\\s*INDICE\\s*$",
+       "^\\s*CONDIZIONI DI ASSICURAZIONE\\s*$",
+       "^\\s*PIANI DI COPERTURA\\s*$",
+       "^\\s*FURTO E PORTAVALORI\\s*$",
+       "^\\s*INCENDIO E ALTRI DANNI AI BENI\\s*$"
+      ]
+     },
+     "overrides": {
+      "margin_patterns": [
+       "^\\s*INDICE\\s*$",
+       "^\\s*CONDIZIONI DI ASSICURAZIONE\\s*$",
+       "^\\s*PIANI DI COPERTURA\\s*$",
+       "^\\s*FURTO E PORTAVALORI\\s*$",
+       "^\\s*INCENDIO E ALTRI DANNI AI BENI\\s*$"
+      ]
+     },
+     "margin_lines_left": 0,
+     "score": 0,
+     "rejected": null,
+     "text_kept": 0.9983,
+     "verbatim_rate": 0.9482
+    },
+    {
+     "version": {
+      "margin_patterns": [
+       "^\\s*INDICE\\s*$",
+       "^\\s*CONDIZIONI DI ASSICURAZIONE\\s*$"
+      ]
+     },
+     "overrides": {
+      "margin_patterns": [
+       "^\\s*INDICE\\s*$",
+       "^\\s*CONDIZIONI DI ASSICURAZIONE\\s*$"
+      ]
+     },
+     "margin_lines_left": 0,
+     "score": 0,
+     "rejected": null,
+     "text_kept": 0.9983,
+     "verbatim_rate": 0.9484
+    },
+    {
+     "version": {
+      "margin_patterns": [
+       "^\\s*(?:INDICE|CONDIZIONI DI ASSICURAZIONE|PIANI DI COPERTURA|INCENDIO E ALTRI DANNI AI BENI|FURTO E PORTAVALORI)\\s*$"
+      ],
+      "repeat_min_ratio": 0.3,
+      "repeat_min_run": 5
+     },
+     "overrides": {
+      "margin_patterns": [
+       "^\\s*(?:INDICE|CONDIZIONI DI ASSICURAZIONE|PIANI DI COPERTURA|INCENDIO E ALTRI DANNI AI BENI|FURTO E PORTAVALORI)\\s*$"
+      ],
+      "margins": {
+       "repeat_min_ratio": 0.3,
+       "repeat_min_run": 5
+      }
+     },
+     "margin_lines_left": 0,
+     "score": 0,
+     "rejected": null,
+     "text_kept": 0.9983,
+     "verbatim_rate": 0.9482
+    }
+   ],
+   "chosen": 0
+  },
+  "headings": {
+   "tried": [
+    {
+     "version": {},
+     "overrides": {},
+     "titles": 69,
+     "in_sequence": 66,
+     "out_of_sequence": 0,
+     "score": 66,
+     "rejected": null
+    },
+    {
+     "version": {
+      "heading_patterns": [
+       {
+        "marker": "section",
+        "regex": "^(INDICE|CONDIZIONI DI ASSICURAZIONE|PIANI DI COPERTURA|FURTO E PORTAVALORI|INCENDIO E ALTRI DANNI AI BENI)$"
+       }
+      ]
+     },
+     "overrides": {
+      "heading_patterns": [
+       {
+        "marker": "section",
+        "regex": "^(INDICE|CONDIZIONI DI ASSICURAZIONE|PIANI DI COPERTURA|FURTO E PORTAVALORI|INCENDIO E ALTRI DANNI AI BENI)$"
+       }
+      ]
+     },
+     "titles": 69,
+     "in_sequence": 66,
+     "out_of_sequence": 0,
+     "score": 66,
+     "rejected": null,
+     "text_kept": 0.9983,
+     "verbatim_rate": 0.9486
+    }
+   ],
+   "chosen": 0
+  },
+  "definitions": {
+   "tried": [
+    {
+     "version": {},
+     "overrides": {},
+     "definitions": 40,
+     "in_run": 35,
+     "out_of_run": 5,
+     "suspect": 3,
+     "score": 24,
+     "rejected": null
+    }
+   ],
+   "chosen": 0
+  }
+ },
+ "final": {
+  "overrides": {},
+  "rejected": null
+ },
+ "answers": [
+  {
+   "content": "{\n  \"margins\": [\n    {\n      \"margin_patterns\": [\n        \"^\\\\s*INDICE\\\\s*$\",\n        \"^\\\\s*CONDIZIONI DI ASSICURAZIONE\\\\s*$\",\n        \"^\\\\s*PIANI DI COPERTURA\\\\s*$\",\n        \"^\\\\s*FURTO E PORTAVALORI\\\\s*$\",\n        \"^\\\\s*INCENDIO E ALTRI DANNI AI BENI\\\\s*$\"\n      ],\n      \"repeat_min_ratio\": 0,\n      \"repeat_min_run\": 0,\n      \"reason\": \"Catch unnumbered section titles that appear as margin lines.\"\n    },\n    {\n      \"margin_patterns\": [\n        \"^\\\\s*INDICE\\\\s*$\",\n        \"^\\\\s*CONDIZIONI DI ASSICURAZIONE\\\\s*$\"\n      ],\n      \"repeat_min_ratio\": 0,\n      \"repeat_min_run\": 0,\n      \"reason\": \"Minimal set for most frequent margin headings.\"\n    }\n  ],\n  \"headings\": [\n    {\n      \"heading_patterns\": [\n        {\n          \"marker\": \"section\",\n          \"regex\": \"^(INDICE|CONDIZIONI DI ASSICURAZIONE|PIANI DI COPERTURA|FURTO E PORTAVALORI|INCENDIO E ALTRI DANNI AI BENI)$\"\n        }\n      ],\n      \"reason\": \"Recognise unnumbered but genuine section titles that are not currently matched.\"\n    }\n  ],\n  \"definitions\": []\n}",
+   "thinking": "We need propose new settings for each group, appended to current lists. Provide up to 4 proposals per group. For group1 margins: we need regex patterns that match margin lines not currently removed. List of margin lines from text: many titles like \"INDICE\", \"CONDIZIONI DI ASSICURAZIONE\", \"PIANI DI COPERTURA\", etc. They are headings but maybe not matched by current patterns (which look for page numbers). We can add patterns to match those headings.\n\nAlso repeat_min_ratio and run values: maybe adjust to catch repeated lines? But margin lines appear only on specific pages, not repeated across many pages. So we might leave repeat settings unchanged (0). So propose new pattern list appended.\n\nGroup2 heading patterns: need to identify numbering shapes that are missing: 'SEI', 'I', 'Mod.', 'PIANI'. But the instruction says only propose for a shape that is really a numbering of titles in this document, not list items. Let's examine each: 'SEI' lines: \"SEI GIÀ REGISTRATO SU POSTE.IT? Check-up\". That seems like header but maybe not numbered title; it's a question, so probably not heading. 'I': lines like \"I premi annui...\": That's likely part of article 1.4? Actually \"Art. 1.4 - Durata e proroga dell'assicurazione\" then next line might be \"I premi annui, comprensivi di imposte, sono quelli riportati nella polizza.\" That is a paragraph inside the article; not heading. So no pattern.\n\n'Mod. #': \"Mod. 18 Ed. Marzo 2019\": maybe header of document but not part of numbering. So ignore.\n\n'PIANI': \"PIANI DI COPERTURA\" appears as a section header, but it's already matched by existing patterns? The current patterns include \"(?:SEZIONE|Sezione|...)\" etc and \"^(\\\\d+\\\\.\\\\d+(?:\\\\.\\\\d+)*)\\\\.?\\\\s+\\\\S\". It doesn't match \"PIANI DI COPERTURA\" because no number. But maybe we want to treat it as a heading with marker 'section'? Actually it's a section header but not numbered, so maybe we can add pattern for that: start with uppercase word(s) and no digits? But many other headings like \"INDICE\", \"CONDIZIONI DI ASSICURAZIONE\" etc also are unnumbered. Those might be captured by current patterns? They match only SEZIONE... or ART..., so not matched. So we need to add pattern for these generic section titles: maybe something like \"^(?:INDICE|PIANI DI COPERTURA|GLOSSARIO)$\" but better general: lines that are all uppercase and no digits, length > 0? But risk catching non-headings.\n\nHowever the instruction says propose patterns only for shapes that are really numbering of titles. So maybe none to add? The missing headings are not numbered; they are just names. So we might leave group2 unchanged (empty list). But maybe there is a shape 'Mod.' but that's not numbering. So I'd propose empty list.\n\nGroup3 definitions: need to capture glossary zone starting at \"GLOSSARIO\" and ending at next heading or end of doc. Currently section_patterns include regex for GLOSSARIO, definizioni etc. That should open zone at p24 (GLOSSARIO). But we also have earlier \"DEFINIZIONI\"? Not in outline. So maybe",
+   "seconds": 17.7,
+   "prompt_chars": 12239
+  },
+  {
+   "content": "{\n  \"margins\": [\n    {\n      \"margin_patterns\": [\n        \"^\\\\s*(?:INDICE|CONDIZIONI DI ASSICURAZIONE|PIANI DI COPERTURA|INCENDIO E ALTRI DANNI AI BENI|FURTO E PORTAVALORI)\\\\s*$\"\n      ],\n      \"repeat_min_ratio\": 0.3,\n      \"repeat_min_run\": 5,\n      \"reason\": \"Add patterns to remove standalone heading lines that are not part of the main text.\"\n    }\n  ],\n  \"headings\": [\n    {\n      \"heading_patterns\": [\n        {\n          \"marker\": \"section\",\n          \"regex\": \"^\\\\s*SEI\\\\b.*$\"\n        },\n        {\n          \"marker\": \"section\",\n          \"regex\": \"^\\\\s*PIANI\\\\b.*$\"\n        }\n      ],\n      \"reason\": \"Capture headings that start with 'SEI' and the standalone 'PIANI DI COPERTURA' line.\"\n    }\n  ],\n  \"definitions\": []\n}",
+   "thinking": "We need propose new settings for each group, appended to current lists. For each group we can give multiple hypotheses (up to 4). If current is fine leave empty list.\n\nGroup1: margin patterns and repeat rules. We have many margin lines not removed: e.g., \"INDICE\", \"CONDIZIONI DI ASSICURAZIONE\", etc. These are section headers that appear as separate lines but should be treated as headings, not margins. But some might be page footers? Actually these appear in the text; maybe they are running header/footer lines incorrectly captured. We need to add patterns to remove them.\n\nWe can propose new regex patterns for margin_patterns: e.g., ^\\s*(INDICE|CONDIZIONI DI ASSICURAZIONE|PIANI DI COPERTURA|INCENDIO E ALTRI DANNI AI BENI|FURTO E PORTAVALORI|ART\\.?\\s*\\d+(?:[.\\-\\/]\\d+)*(?:\\s*(bis|ter|quater))?|\\d+\\.\\d+)\\b.*$ but careful. We just need to match lines that are headings but not part of content. The examples: \"INDICE\", \"CONDIZIONI DI ASSICURAZIONE\", \"PIANI DI COPERTURA\", etc. Also lines like \"Art. #.# - Oneri fiscali\" (but those appear as part of article titles). But these might be headings? Actually they are article titles but we want to keep them? They are part of text. But margin patterns remove lines that are just page numbers or header footers. The current patterns cover page numbers and digits. But \"INDICE\" etc are not numeric, so not matched.\n\nWe can add patterns for these specific words: ^\\s*(?:INDICE|CONDIZIONI DI ASSICURAZIONE|PIANI DI COPERTURA|INCENDIO E ALTRI DANNI AI BENI|FURTO E PORTAVALORI)\\s*$\n\nAlso \"Art. #.# - Oneri fiscali\" appears as part of article list; but maybe it's a heading? It's an article title, we want to keep it. So not margin.\n\nThus propose patterns accordingly.\n\nRepeat_min_ratio and run: current 0.3 ratio 5 pages. Some lines appear only once (like \"rate oppure enti posti nel raggio di # metri da esse\") etc. Not repeated enough. So maybe no need to adjust repeat. We might keep same.\n\nSo group1 list will contain new patterns but empty for repeats? Actually we can propose a version with new patterns and keep repeats unchanged 0.3/5. Provide as dictionary: {\"margin_patterns\": [...], \"repeat_min_ratio\": 0.3, \"repeat_min_run\": 5}. But we might want to adjust repeat to detect repeated lines like \"Art. #.# - Oneri fiscali\" appears only once? Not relevant.\n\nThus propose one version with new patterns.\n\nGroup2: headings. We need pattern for 'SEI' shape lines that are actually titles? Let's inspect example lines:\n\n- p2 \"SEI GIÀ REGISTRATO SU POSTE.IT? Check-up\"\n- p2 \"SEI TITOLARE DI UN CONTO BANCOPOSTA ABILITATO AD OPERARE ONLINE? da parte della \"\nThese appear to be section headers but not numbered. They might be headings of the \"area riservata\" sections. They are likely headings that should be recognized as titles, maybe with marker 'section' or 'clause'? They start with SEI (Italian word for six). But they are not numbering; they are just words.\n\nWe need to propose a pattern that matches lines starting with \"SEI\". The current pattern",
+   "seconds": 12.1,
+   "prompt_chars": 12239
+  }
+ ]
+}

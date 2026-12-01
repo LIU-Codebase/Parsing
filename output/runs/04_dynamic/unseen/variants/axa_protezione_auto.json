@@ -1,0 +1,149 @@
+{
+ "doc": "axa_protezione_auto",
+ "seconds": 30.4,
+ "overrides": {
+  "heading_patterns": [
+   {
+    "marker": "section",
+    "regex": "^([0-9]+)\\.\\s*(?:SEZIONE|Sezione|CAPITOLO|Capitolo|PARTE|Parte)\\b.*"
+   }
+  ]
+ },
+ "base": {
+  "margins": {
+   "margin_lines_left": 0,
+   "score": 0
+  },
+  "headings": {
+   "titles": 70,
+   "in_sequence": 60,
+   "out_of_sequence": 9,
+   "score": 42
+  },
+  "definitions": {
+   "definitions": 2,
+   "in_run": 0,
+   "out_of_run": 2,
+   "suspect": 1,
+   "score": -4
+  }
+ },
+ "groups": {
+  "margins": {
+   "tried": [
+    {
+     "version": {},
+     "overrides": {},
+     "margin_lines_left": 0,
+     "score": 0,
+     "rejected": null
+    }
+   ],
+   "chosen": 0
+  },
+  "headings": {
+   "tried": [
+    {
+     "version": {},
+     "overrides": {},
+     "titles": 70,
+     "in_sequence": 60,
+     "out_of_sequence": 9,
+     "score": 42,
+     "rejected": null
+    },
+    {
+     "version": {
+      "heading_patterns": [
+       {
+        "marker": "section",
+        "regex": "^(\\\\d+)\\.\\s+.+$"
+       }
+      ]
+     },
+     "overrides": {
+      "heading_patterns": [
+       {
+        "marker": "section",
+        "regex": "^(\\\\d+)\\.\\s+.+$"
+       }
+      ]
+     },
+     "titles": 70,
+     "in_sequence": 60,
+     "out_of_sequence": 9,
+     "score": 42,
+     "rejected": null,
+     "text_kept": 0.9984,
+     "verbatim_rate": 0.9956
+    },
+    {
+     "version": {
+      "heading_patterns": [
+       {
+        "marker": "section",
+        "regex": "^([0-9]+)\\.\\s*(?:SEZIONE|Sezione|CAPITOLO|Capitolo|PARTE|Parte)\\b.*"
+       }
+      ]
+     },
+     "overrides": {
+      "heading_patterns": [
+       {
+        "marker": "section",
+        "regex": "^([0-9]+)\\.\\s*(?:SEZIONE|Sezione|CAPITOLO|Capitolo|PARTE|Parte)\\b.*"
+       }
+      ]
+     },
+     "titles": 75,
+     "in_sequence": 63,
+     "out_of_sequence": 10,
+     "score": 43,
+     "rejected": null,
+     "text_kept": 0.9984,
+     "verbatim_rate": 0.9956
+    }
+   ],
+   "chosen": 2
+  },
+  "definitions": {
+   "tried": [
+    {
+     "version": {},
+     "overrides": {},
+     "definitions": 2,
+     "in_run": 0,
+     "out_of_run": 2,
+     "suspect": 1,
+     "score": -4,
+     "rejected": null
+    }
+   ],
+   "chosen": 0
+  }
+ },
+ "final": {
+  "overrides": {
+   "heading_patterns": [
+    {
+     "marker": "section",
+     "regex": "^([0-9]+)\\.\\s*(?:SEZIONE|Sezione|CAPITOLO|Capitolo|PARTE|Parte)\\b.*"
+    }
+   ]
+  },
+  "rejected": null
+ },
+ "answers": [
+  {
+   "content": "{\n  \"margins\": [],\n  \"headings\": [\n    {\n      \"heading_patterns\": [\n        {\n          \"marker\": \"section\",\n          \"regex\": \"^(\\\\\\\\d+)\\\\.\\\\s+.+$\"\n        }\n      ],\n      \"reason\": \"Captures numbered section titles such as \\\"1. SEZIONE GARANZIE PER I DANNI AL VEICOLO\\\" and \\\"4. COSA FARE IN CASO DI SINISTRO\\\", which were previously missed.\"\n    }\n  ],\n  \"definitions\": []\n}",
+   "thinking": "We need propose new settings for each group, appended to current lists.\n\nGroup1: margins removal. Current patterns remove page numbers etc. They say margin lines still in text (none). So maybe no changes? But we can propose additional patterns if any margin lines remain? None. So list empty.\n\nGroup2: headings. Need patterns for shapes that are numbering of titles. We have shape '#': 6 lines like \"1. SEZIONE GARANZIE PER I DANNI AL VEICOLO\". That's a heading starting with number and dot. Pattern could be r\"^(\\d+)\\.\\s+(?:SEZIONE|ART\\.?|ARTICOLI?)\\b.*\"? But we need capture number group 1. They already have pattern for article numbers like \"Art. 1.1 -\". For section headings: many start with \"1. SEZIONE GARANZIE...\". So pattern r\"^(\\d+)\\.\\s+(SEZIONE|ARTICOLI?)\\b.*\"? But group 1 must capture number. So regex: r\"^(\\d+)\\.\\s+\\S+\"? Actually we want to match lines that start with a number and dot then space, then title words. So pattern: r\"^(\\d+)\\.\\s+(?:SEZIONE|ARTICOLI?)\\b.*\". But maybe also \"2. SEZIONE GARANZIA ASSISTENZA IN VIAGGIO\". Good.\n\nAlso shape 'I' lines are letters; but those might be list items, not headings. So ignore.\n\nShape 'VEICOLI', etc. Not numbering. So propose one pattern for '#'.\n\nAlso maybe \"1. SEZIONE GARANZIE PER I DANNI AL VEICOLO\" and \"2. SEZIONE GARANZIA ASSISTENZA IN VIAGGIO\". Also there might be \"3. SEZIONE TUTELA LEGALE\" etc. So pattern should match any number dot space then word 'SEZIONE' or maybe other headings like \"4. COSA FARE IN CASO DI SINISTRO\"? That is heading but not numbered? It starts with 4. plus space then text. Might be considered a heading too. But shape '#' includes those lines: \"4. COSA FARE...\" etc. So pattern should match any number dot space, followed by word maybe 'SEZIONE' or other. So regex: r\"^(\\d+)\\.\\s+(?:SEZIONE|COSA|ART\\.?|...)?\". But we can just capture number and allow rest of line. So r\"^(\\d+)\\.\\s+.+\". That may also match other numeric lines that are not headings, like \"1. SEZIONE GARANZIE...\" etc. Might be okay.\n\nBut risk: there could be table row numbers or list items starting with number dot? But those likely inside paragraphs; but maybe they start on new line as bullet points. They might have '1.' at beginning of paragraph? Hard to know. But we can add pattern with word boundary after number and dot: r\"^(\\d+)\\.\\s+\\S+\" ensures next char non-space. That should match headings.\n\nAlso shape 'I' lines start with letter I; not numeric, so ignore.\n\nThus propose new heading pattern for '#' shape: {\"marker\":\"section\",\"regex\":\"^(\\\\d+)\\\\.\\\\s+.+$\"} maybe capture number group 1. But we need marker string? They said pattern is {\"marker\": \"section\"|\"article\"|\"clause\", \"regex\": ...}. So choose \"section\". Provide regex.\n\nAlso could add pattern for 'I' lines if they are headings like \"I Programmi assicurativi disponibili sono:\" maybe actually heading? In outline there are no such headings; those might be list items. But we can ignore.\n\nThus group2: one new pattern.\n\nGroup3: definitions zone. Current section_patt",
+   "seconds": 14.0,
+   "prompt_chars": 17346
+  },
+  {
+   "content": "{\"margins\":[],\"headings\":[{\"heading_patterns\":[{\"marker\":\"section\",\"regex\":\"^([0-9]+)\\\\.\\\\s*(?:SEZIONE|Sezione|CAPITOLO|Capitolo|PARTE|Parte)\\\\b.*\"}],\"reason\":\"Adds support for numbered headings that start with a numeric prefix followed by the section keyword, e.g. \\\"1. SEZIONE GARANZIE PER I DANNI AL VEICOLO\\\".\"}],\"definitions\":[] }",
+   "thinking": "We need to propose new settings for each group, as lists appended to current ones; if no changes needed leave empty list.\n\nGroup1: margins. We saw margin lines still in text? None indicated. So maybe keep as is. But we can propose alternative patterns or adjust repeat_min_ratio/run. Since none present, maybe no need. So output empty array for group 1.\n\nGroup2: headings. Need to add pattern(s) that match shapes not currently recognized but are actual numbered titles. The list of unrecognized shapes includes '#', 'I', 'VEICOLI', 'OPZIONI', 'LIMITI', 'entro #', 'Dopo #', 'Da #', 'ARTICOLI'. We need to decide which ones are actually headings.\n\nLook at examples: lines like \"1. SEZIONE GARANZIE PER I DANNI AL VEICOLO\" - that's a section heading, numbered with 1. So pattern for shape '#': we already have pattern for numbers but maybe missing the dot and word 'SEZIONE'. Current patterns include '^\\\\s*([IVXLC]+|\\\\d+|[A-Z])' etc? Actually first pattern: \"^(?:SEZIONE|Sezione|SEZ\\\\.|Sez\\\\.|CAPITOLO|Capitolo|PARTE|Parte)\\\\s+([IVXLC]+|\\\\d+|[A-Z])\\\\b\". That matches 'SEZIONE 1' but not '1. SEZIONE'. So we need pattern for numeric prefix then section word.\n\nAlso shape 'I' lines like \"I Programmi assicurativi disponibili sono:\" - that's a list item? Might be a heading? In outline, there is section header \"PROGRAMMA\" etc. But those might be subheadings of sections but not numbered titles. They may be bullet-like. We need to decide if they are headings: The pattern 'I' indicates Roman numeral with space then text; could be a list item or a heading. In the document, there is section header \"1. SEZIONE GARANZIE PER I DANNI AL VEICOLO\" etc. So maybe we only add pattern for numeric prefix like '1.' preceding a heading word.\n\nAlso shape 'VEICOLI' lines: e.g., \"VEICOLI acquistati “Nuovi” TUTTI gli ALTRI VEICOLI\". That's not heading; it's part of text. So ignore.\n\nOPZIONI, LIMITI: these are headings but maybe already matched by first pattern? They include 'OPZIONI CON PREMIO AGGIUNTIVO' etc. Those start with word OPZIONI - not numeric. But they may be considered a heading; currently patterns don't match them because they look for SEZIONE, CAPITOLO, PARTE. So we might need to add pattern for OPZIONI and LIMITI as markers.\n\nAlso 'entro #', 'Dopo #', 'Da #' are likely part of text, not headings.\n\n'ARTICOLI' line \"ARTICOLI DI LEGGE\" - that's a heading but maybe matched by first pattern? It starts with ARTICOLI; current patterns include '^(?:ART\\\\.|Art\\\\.|ARTICOLO|Articolo)\\\\s*(\\\\d+... )'. That matches Art. 1 etc, not ARTICOLI (plural). So we need a pattern for 'ARTICOLI' heading.\n\nSo propose new patterns:\n\n- Numeric prefix with section word: \"^(?:\\\\d+)\\\\.\\\\s*(?:SEZIONE|CAPITOLO|PARTE)\\\\b.*\" capturing number? group 1 numeric part. regex: r\"^(\\d+)\\.\\s*(?:SEZIONE|Capitolo|PARTE)\". But we need to capture the number in group 1. So pattern: \"^(\\\\d+)\\\\.\\\\s*(?:SEZIONE|Sezione|CAPITOLO|Capitolo|PARTE|Parte)\\\\b.*\" and marker 'section'.\n\n- For OPZIONI heading: pattern: \"^OPZIONI\\\\s+CON\\\\",
+   "seconds": 12.8,
+   "prompt_chars": 17346
+  }
+ ]
+}

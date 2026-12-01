@@ -20,9 +20,11 @@ pymupdf:
 
 docling:
   ocr: true              # OCR when Docling reads a PDF (a carrier whose PDFs have a text layer can turn it off)
-  text_from_layer: failing  # keep Docling's blocks but take their text from the PDF's text layer: failing = only on
-                         # pages where PyMuPDF's font extraction fails (text drawn as images over an invisible layer,
-                         # see pymupdf.min_text_share); all = every page; off
+  text_from_layer: bbox  # keep Docling's blocks but take their text from the PDF's text layer: bbox = every page,
+                         # word by word in each block's box (exact text; the parser's text stays where the words differ),
+                         # and line alignment on the pages where PyMuPDF's font extraction fails (text drawn as images
+                         # over an invisible layer, see pymupdf.min_text_share); failing = only those pages;
+                         # all = every page, line by line; off
 
 reading_order:
   apply_to: [pymupdf, docling]  # parsers whose order we rebuild
@@ -45,9 +47,11 @@ definitions:             # glossary ("Definizioni") entries -> blocks of type "d
   section_patterns:      # heading that opens a glossary; it closes at the next section/article heading
     - '^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\b'
     - '^(?:ART\.|Art\.|ARTICOLO|Articolo)\s*\d+\s*[-–.:]?\s*(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\b'
+    - '^(?:\d+(?:\.\d+)*|[A-Z])\s*[-–.:)]\s*(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\b'   # "1 - Glossario", "A) Definizioni"
   section_max_chars: 80  # the opening heading is a short block
   end_markers: [section, article]  # heading_patterns markers that close the glossary (a carrier can add: clause)
   end_patterns: []       # blocks (first line) that also close it, for glossaries followed by something that is no heading
+  zone_from_headers: false  # also open a zone on the pages whose running header (removed with the margins) is a glossary title
   entry_patterns:        # "Term: definition" / "Term – definition" at block start; group "term" = the term
     - '^(?P<term>[A-ZÀ-ÖØ-Þ][^:\n]*?)\s*:\s+(?=\S)'
     - '^(?P<term>[A-ZÀ-ÖØ-Þ][^\n]*?)\s+[–—-]\s+(?=\S)'

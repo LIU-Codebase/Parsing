@@ -1,0 +1,246 @@
+{
+ "doc": "zurich_professioni_sanitarie",
+ "seconds": 12.9,
+ "overrides": {},
+ "base": {
+  "margins": {
+   "margin_lines_left": 0,
+   "score": 0
+  },
+  "headings": {
+   "titles": 88,
+   "in_sequence": 84,
+   "out_of_sequence": 2,
+   "score": 80
+  },
+  "definitions": {
+   "definitions": 60,
+   "in_run": 53,
+   "out_of_run": 7,
+   "suspect": 0,
+   "score": 46
+  }
+ },
+ "groups": {
+  "margins": {
+   "tried": [
+    {
+     "version": {},
+     "overrides": {},
+     "margin_lines_left": 0,
+     "score": 0,
+     "rejected": null
+    },
+    {
+     "version": {
+      "margin_patterns": [
+       "^\\s*Sezione\\s+\\d+$",
+       "^\\s*indirizzo email e numero di telefono del Contraente o dell'Assicurato\\.?$",
+       "^[ZR]$",
+       "^\\s*Assicurazione per le professioni sanitarie\\s*$"
+      ],
+      "repeat_min_ratio": 0.4,
+      "repeat_min_run": 3
+     },
+     "overrides": {
+      "margin_patterns": [
+       "^\\s*Sezione\\s+\\d+$",
+       "^\\s*indirizzo email e numero di telefono del Contraente o dell'Assicurato\\.?$",
+       "^[ZR]$",
+       "^\\s*Assicurazione per le professioni sanitarie\\s*$"
+      ],
+      "margins": {
+       "repeat_min_ratio": 0.4,
+       "repeat_min_run": 3
+      }
+     },
+     "margin_lines_left": 0,
+     "score": 0,
+     "rejected": null,
+     "text_kept": 0.9996,
+     "verbatim_rate": 0.9925
+    },
+    {
+     "version": {
+      "margin_patterns": [
+       "^\\s*(?:SEZIONE|Sezione)\\s+\\d+\\s*$",
+       "^[A-Z]$",
+       "^\\s*Assicurazione per le professioni sanitarie\\s*$"
+      ]
+     },
+     "overrides": {
+      "margin_patterns": [
+       "^\\s*(?:SEZIONE|Sezione)\\s+\\d+\\s*$",
+       "^[A-Z]$",
+       "^\\s*Assicurazione per le professioni sanitarie\\s*$"
+      ]
+     },
+     "margin_lines_left": 0,
+     "score": 0,
+     "rejected": null,
+     "text_kept": 0.9996,
+     "verbatim_rate": 0.9925
+    },
+    {
+     "version": {
+      "margin_patterns": [
+       "^\\s*(?:SEZIONE|Sezione)\\s+\\d+\\s*$",
+       "^[A-Z]$"
+      ]
+     },
+     "overrides": {
+      "margin_patterns": [
+       "^\\s*(?:SEZIONE|Sezione)\\s+\\d+\\s*$",
+       "^[A-Z]$"
+      ]
+     },
+     "margin_lines_left": 0,
+     "score": 0,
+     "rejected": null,
+     "text_kept": 0.9996,
+     "verbatim_rate": 0.9925
+    },
+    {
+     "version": {
+      "margin_patterns": [
+       "^\\s*indirizzo email e numero di telefono del Contraente o dell'Assicurato\\.\\s*$"
+      ]
+     },
+     "overrides": {
+      "margin_patterns": [
+       "^\\s*indirizzo email e numero di telefono del Contraente o dell'Assicurato\\.\\s*$"
+      ]
+     },
+     "margin_lines_left": 0,
+     "score": 0,
+     "rejected": null,
+     "text_kept": 0.9996,
+     "verbatim_rate": 0.9925
+    },
+    {
+     "version": {
+      "margin_patterns": [
+       "^\\s*Assicurazione per le professioni sanitarie\\s*$"
+      ]
+     },
+     "overrides": {
+      "margin_patterns": [
+       "^\\s*Assicurazione per le professioni sanitarie\\s*$"
+      ]
+     },
+     "margin_lines_left": 0,
+     "score": 0,
+     "rejected": null,
+     "text_kept": 0.9996,
+     "verbatim_rate": 0.9925
+    }
+   ],
+   "chosen": 0
+  },
+  "headings": {
+   "tried": [
+    {
+     "version": {},
+     "overrides": {},
+     "titles": 88,
+     "in_sequence": 84,
+     "out_of_sequence": 2,
+     "score": 80,
+     "rejected": null
+    }
+   ],
+   "chosen": 0
+  },
+  "definitions": {
+   "tried": [
+    {
+     "version": {},
+     "overrides": {},
+     "definitions": 60,
+     "in_run": 53,
+     "out_of_run": 7,
+     "suspect": 0,
+     "score": 46,
+     "rejected": null
+    },
+    {
+     "version": {
+      "section_patterns": [
+       "^\\s*Glossario e Condizioni di Assicurazione$"
+      ],
+      "zone_from_headers": true
+     },
+     "overrides": {
+      "definitions": {
+       "section_patterns": [
+        "^\\s*Glossario e Condizioni di Assicurazione$"
+       ],
+       "zone_from_headers": true
+      }
+     },
+     "definitions": 60,
+     "in_run": 53,
+     "out_of_run": 7,
+     "suspect": 0,
+     "score": 46,
+     "rejected": null,
+     "text_kept": 0.9996,
+     "verbatim_rate": 0.9925
+    },
+    {
+     "version": {
+      "section_patterns": [
+       "^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b",
+       "^(?:ART\\.|Art\\.|ARTICOLO|Articolo)\\s*\\d+\\s*[-–.:]?\\s*(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b"
+      ],
+      "end_markers": [
+       "section",
+       "article"
+      ],
+      "zone_from_headers": true
+     },
+     "overrides": {
+      "definitions": {
+       "section_patterns": [
+        "^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b",
+        "^(?:ART\\.|Art\\.|ARTICOLO|Articolo)\\s*\\d+\\s*[-–.:]?\\s*(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b"
+       ],
+       "end_markers": [
+        "section",
+        "article"
+       ],
+       "zone_from_headers": true
+      }
+     },
+     "definitions": 60,
+     "in_run": 53,
+     "out_of_run": 7,
+     "suspect": 0,
+     "score": 46,
+     "rejected": null,
+     "text_kept": 0.9996,
+     "verbatim_rate": 0.9925
+    }
+   ],
+   "chosen": 0
+  }
+ },
+ "final": {
+  "overrides": {},
+  "rejected": null
+ },
+ "answers": [
+  {
+   "content": "{\n  \"margins\": [\n    {\n      \"margin_patterns\": [\n        \"^\\\\s*Sezione\\\\s+\\\\d+$\",\n        \"^\\\\s*indirizzo email e numero di telefono del Contraente o dell'Assicurato\\\\.?$\",\n        \"^[ZR]$\",\n        \"^\\\\s*Assicurazione per le professioni sanitarie\\\\s*$\"\n      ],\n      \"repeat_min_ratio\": 0.4,\n      \"repeat_min_run\": 3,\n      \"reason\": \"Remove recurring footer/header lines that were not caught by the existing patterns.\"\n    }\n  ],\n  \"headings\": [\n    {\n      \"heading_patterns\": [],\n      \"reason\": \"Current heading rules already capture all numbered titles; no new patterns needed.\"\n    }\n  ],\n  \"definitions\": [\n    {\n      \"section_patterns\": [\n        \"^\\\\s*Glossario e Condizioni di Assicurazione$\"\n      ],\n      \"end_markers\": [],\n      \"end_patterns\": [],\n      \"zone_from_headers\": true,\n      \"reason\": \"Open glossary zones on the page header that contains 'Glossario e Condizioni di Assicurazione' and keep zone_from_headers to capture any glossary entries that appear only as headers.\"\n    }\n  ]\n}",
+   "thinking": "We need to propose new settings for each group, appended to current lists (i.e., add new patterns). For GROUP1: margins. We have margin_patterns list currently; we want additional regexes or adjust repeat_min_ratio etc.\n\nGiven the margin lines still present: many titles like \"Sezione #\", \"indirizzo email e numero di telefono...\" etc. These are not typical page numbers but header/footer content that appears on some pages. The current patterns remove page numbers, but not these. We need to add regexes that match those strings. Eg: lines containing only \"Sezione #\" or \"Sezione \\d+\"? Actually we have \"Sezione #\" with # placeholder for digits, e.g., \"Sezione 2\" etc. Also \"indirizzo email e numero di telefono del Contraente o dell'Assicurato.\" appears on pages 34-39 (multiple). That is a footer content that repeats across many pages. So we can add pattern to match lines containing \"indirizzo email e numero di telefono\". Also page 1: \"Z\" and page 2: \"R\", etc. Those are single letters? Probably header/footer. Patterns could be ^[ZR]$ maybe. Also page 4: \"Assicurazione per le professioni sanitarie\" appears as a footer on many pages? It repeats across multiple pages (maybe each section). We can add pattern for that.\n\nAlso lines with \"#.# Durata dell'Assicurazione\" etc. Those are heading numbers but appear in body; maybe not margin. But they might be page numbers? No, those are part of text. So we don't want to remove them.\n\nThus propose new patterns:\n\n- \"^\\\\s*Sezione\\\\s+\\\\d+$\"\n- \"^\\\\s*indirizzo email e numero di telefono del Contraente o dell'Assicurato\\\\.?$\" (ignore case)\n- \"^[ZR]$\" maybe but only page 1 and 2. But we might not want to remove letter lines that are part of text? Probably safe.\n\nAlso pattern for \"Assicurazione per le professioni sanitarie\" as footer repeating across pages: \"^\\\\s*Assicurazione per le professioni sanitarie\\\\s*$\"\n\nAlso maybe \"Guida a Zurich Professioni Sanitarie\" appears on page 10, but that's part of text. But could be header/footer? It's also repeated. Might add pattern.\n\nWe can also adjust repeat_min_ratio to catch lines that appear many pages; e.g., set ratio 0.5 and run_min 3 maybe. But we don't want to modify existing values unless needed. We can propose new settings: for example, add {\"repeat_min_ratio\":0.4,\"repeat_min_run\":3} but only if we think it's needed. But the request says \"Your values are ADDED to the current ones (lists are appended). Leave a group's list empty when the current settings are fine.\" So we should append new patterns or new repeat settings.\n\nThus for GROUP1: add margin_patterns list of regex strings; optionally adjust repeat_min_ratio and run. We can propose one new setting: {\"repeat_min_ratio\":0.4,\"repeat_min_run\":3} to catch lines that appear on many pages but not all.\n\nBut we need to append to current dict? The group has \"margin_patterns\" list, \"repeat_min_ratio\", \"repeat_min_run\". We should provide a JSON array of objects for each group. But the instruction: \"Your values are ADDED to the curre",
+   "seconds": 22.6,
+   "prompt_chars": 19011
+  },
+  {
+   "content": "{\"margins\":[{\"margin_patterns\":[\"^\\\\s*(?:SEZIONE|Sezione)\\\\s+\\\\d+\\\\s*$\",\"^[A-Z]$\",\"^\\\\s*Assicurazione per le professioni sanitarie\\\\s*$\"],\"repeat_min_ratio\":0,\"repeat_min_run\":0,\"reason\":\"Remove section numbers, single‑letter headers and repeated policy title\"},{\"margin_patterns\":[\"^\\\\s*(?:SEZIONE|Sezione)\\\\s+\\\\d+\\\\s*$\",\"^[A-Z]$\"],\"repeat_min_ratio\":0,\"repeat_min_run\":0,\"reason\":\"Target only obvious header patterns that appear on many pages\"},{\"margin_patterns\":[\"^\\\\s*indirizzo email e numero di telefono del Contraente o dell'Assicurato\\\\.\\\\s*$\"],\"repeat_min_ratio\":0,\"repeat_min_run\":0,\"reason\":\"Remove the long footer line with contact info\"},{\"margin_patterns\":[\"^\\\\s*Assicurazione per le professioni sanitarie\\\\s*$\"],\"repeat_min_ratio\":0,\"repeat_min_run\":0,\"reason\":\"Eliminate repeated policy title that appears in running headers\"}],\"headings\":[],\"definitions\":[{\"section_patterns\":[\"^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b\",\"^(?:ART\\\\.|Art\\\\.|ARTICOLO|Articolo)\\\\s*\\\\d+\\\\s*[-–.:]?\\\\s*(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b\"],\"end_markers\":[\"section\",\"article\"],\"end_patterns\":[],\"zone_from_headers\":true,\"reason\":\"Open glossary zones when the running header contains Glossario/Definizioni\"}]}",
+   "thinking": "We need to propose new settings for groups. We must output JSON with lists of proposals, appended to current ones; if fine leave empty list.\n\nGroup1: margins. Current margin_patterns remove page numbers etc. But still margin lines remain: e.g., \"Sezione #\" lines at pages 21-37, \"indirizzo email...\" etc. Also header/footer lines like Z, R, etc. We can propose new patterns to match those. For example pattern for \"Sezione #\": \"^\\\\s*SEZIONE\\\\s+#\\\\s*$\" but digits ignored? They said digits ignored in repeat logic; margin_patterns are regexes that when matched remove line. So we need a pattern matching \"Sezione #\" exactly with placeholder '#', meaning any number? Actually the lines show \"#\", meaning digit(s). So we want to match \"Sezione #\". Pattern: \"^\\\\s*SEZIONE\\\\s+\\\\d+\\\\s*$\" but they already have ^\\s*-?\\s*\\d{1,3}\\s*-?\\s*$ which matches just numbers. But not \"Sezione 2\". So add new pattern: \"^\\\\s*(?:SEZIONE|Sezione)\\\\s+\\\\d+\\\\s*$\".\n\nAlso \"indirizzo email e numero di telefono del Contraente o dell'Assicurato.\" appears at pages 34-39, likely header/footer. Pattern: maybe \"^[A-Za-z ]{1,60}e[ A-Za-z]{1,20}$\"? Too broad. Maybe we can use specific phrase: \"^\\\\s*indirizzo email e numero di telefono del Contraente o dell'Assicurato\\\\.\\\\s*$\". That will match exactly.\n\nAlso page 1 header \"Z\" and page2 \"R\" etc. We could add pattern for single letters? But many other lines may have single letter like \"TUTTE LE SEZIONI\"? That's not single letter. Maybe we can add pattern that matches a single uppercase letter: \"^[A-Z]$\". That might remove stray header/footer lines like Z, R. But risk of removing legitimate content if there are single letters in text. But maybe safe.\n\nAlso page 4 \"Assicurazione per le professioni sanitarie\" appears as header? Might be repeated. Pattern for that phrase: \"^\\\\s*Assicurazione per le professioni sanitarie\\\\s*$\".\n\nAlso page 5 \"Che cosa NON è assicurato?\" etc. But these are actual content, not margin lines.\n\nAlso page 6 \"Per la risoluzione delle controversie transfrontaliere...\" maybe header? Could add pattern for that phrase: \"^\\\\s*Per la risoluzione delle controversie transfrontaliere è possibile presentare il Reclamo all'IVASS o$\" but too long. Perhaps ignore.\n\nAlso page 9 \"Tali Informazioni non fanno parte del contratto, ma servono esclusivamente a chiarirne il contenuto.\" Might be header? Could add pattern.\n\nBut we propose up to 4 versions. We can propose new margin_patterns list appended: e.g., new patterns for Sezione numbers, email line, single letter, Assicurazione phrase, maybe \"Tali Informazioni...\" etc.\n\nAlso repeat_min_ratio and run adjustments: current ratio 0.3, run5. Some lines repeated across many pages? For example \"Sezione #\" appears 2 times only; not enough to use repeat. Maybe we can set repeat_min_ratio lower for those? But they already appear only twice; no need.\n\nBut maybe header/footer lines like Z, R appear once each page? They are single letter lines on page1 and page2 only; not repeated across many pages. So rep",
+   "seconds": 16.7,
+   "prompt_chars": 19011
+  }
+ ]
+}

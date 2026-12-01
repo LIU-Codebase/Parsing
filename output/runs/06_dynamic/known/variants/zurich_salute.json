@@ -1,0 +1,284 @@
+{
+ "doc": "zurich_salute",
+ "seconds": 16.1,
+ "overrides": {},
+ "base": {
+  "margins": {
+   "margin_lines_left": 0,
+   "score": 0
+  },
+  "headings": {
+   "titles": 81,
+   "in_sequence": 79,
+   "out_of_sequence": 0,
+   "score": 79
+  },
+  "definitions": {
+   "definitions": 69,
+   "in_run": 66,
+   "out_of_run": 3,
+   "suspect": 0,
+   "score": 63
+  }
+ },
+ "groups": {
+  "margins": {
+   "tried": [
+    {
+     "version": {},
+     "overrides": {},
+     "margin_lines_left": 0,
+     "score": 0,
+     "rejected": null
+    },
+    {
+     "version": {
+      "margin_patterns": [
+       "^(?!(?:SEZIONE|Sezione|CAPITOLO|Capitolo|PARTE|Parte|ARTICOLO|Articolo|Allegato|Fase)).{0,80}$"
+      ]
+     },
+     "overrides": {
+      "margin_patterns": [
+       "^(?!(?:SEZIONE|Sezione|CAPITOLO|Capitolo|PARTE|Parte|ARTICOLO|Articolo|Allegato|Fase)).{0,80}$"
+      ]
+     },
+     "margin_lines_left": 0,
+     "score": 0,
+     "rejected": null,
+     "text_kept": 1.0,
+     "verbatim_rate": 0.9978
+    },
+    {
+     "version": {
+      "margin_patterns": [
+       "(?i)^(?:app\\s+zurich one|Zurich Salute|p\\d+\\s+\\d+)"
+      ]
+     },
+     "overrides": {
+      "margin_patterns": [
+       "(?i)^(?:app\\s+zurich one|Zurich Salute|p\\d+\\s+\\d+)"
+      ]
+     },
+     "margin_lines_left": 0,
+     "score": 0,
+     "rejected": null,
+     "text_kept": 0.9999,
+     "verbatim_rate": 0.9979
+    },
+    {
+     "version": {
+      "repeat_min_ratio": 0.1,
+      "repeat_min_run": 2
+     },
+     "overrides": {
+      "margins": {
+       "repeat_min_ratio": 0.1,
+       "repeat_min_run": 2
+      }
+     },
+     "margin_lines_left": 0,
+     "score": 0,
+     "rejected": null,
+     "text_kept": 0.9999,
+     "verbatim_rate": 0.9979
+    },
+    {
+     "version": {
+      "margin_patterns": [
+       "^\\s*Fase\\s+\\d+:.*$",
+       "^\\s*Allegato\\s+\\d+\\b.*$",
+       "^\\s*app\\s+Zurich\\s+One\\b.*$"
+      ]
+     },
+     "overrides": {
+      "margin_patterns": [
+       "^\\s*Fase\\s+\\d+:.*$",
+       "^\\s*Allegato\\s+\\d+\\b.*$",
+       "^\\s*app\\s+Zurich\\s+One\\b.*$"
+      ]
+     },
+     "margin_lines_left": 0,
+     "score": 0,
+     "rejected": null,
+     "text_kept": 0.9999,
+     "verbatim_rate": 0.9979
+    }
+   ],
+   "chosen": 0
+  },
+  "headings": {
+   "tried": [
+    {
+     "version": {},
+     "overrides": {},
+     "titles": 81,
+     "in_sequence": 79,
+     "out_of_sequence": 0,
+     "score": 79,
+     "rejected": null
+    },
+    {
+     "version": {
+      "heading_patterns": [
+       {
+        "marker": "section",
+        "regex": "^(?:Fase)\\s+(\\d+):"
+       }
+      ]
+     },
+     "overrides": {
+      "heading_patterns": [
+       {
+        "marker": "section",
+        "regex": "^(?:Fase)\\s+(\\d+):"
+       }
+      ]
+     },
+     "titles": 84,
+     "in_sequence": 81,
+     "out_of_sequence": 1,
+     "score": 79,
+     "rejected": null,
+     "text_kept": 0.9999,
+     "verbatim_rate": 0.9979
+    },
+    {
+     "version": {
+      "heading_patterns": [
+       {
+        "marker": "section",
+        "regex": "^Allegato\\s+(\\d+)"
+       }
+      ]
+     },
+     "overrides": {
+      "heading_patterns": [
+       {
+        "marker": "section",
+        "regex": "^Allegato\\s+(\\d+)"
+       }
+      ]
+     },
+     "titles": 83,
+     "in_sequence": 80,
+     "out_of_sequence": 1,
+     "score": 78,
+     "rejected": null,
+     "text_kept": 0.9999,
+     "verbatim_rate": 0.9979
+    },
+    {
+     "version": {
+      "heading_patterns": [
+       {
+        "marker": "section",
+        "regex": "^Allegato\\s+(\\d+)\\b"
+       }
+      ]
+     },
+     "overrides": {
+      "heading_patterns": [
+       {
+        "marker": "section",
+        "regex": "^Allegato\\s+(\\d+)\\b"
+       }
+      ]
+     },
+     "titles": 83,
+     "in_sequence": 80,
+     "out_of_sequence": 1,
+     "score": 78,
+     "rejected": null,
+     "text_kept": 0.9999,
+     "verbatim_rate": 0.9979
+    }
+   ],
+   "chosen": 0
+  },
+  "definitions": {
+   "tried": [
+    {
+     "version": {},
+     "overrides": {},
+     "definitions": 69,
+     "in_run": 66,
+     "out_of_run": 3,
+     "suspect": 0,
+     "score": 63,
+     "rejected": null
+    },
+    {
+     "version": {
+      "zone_from_headers": true
+     },
+     "overrides": {
+      "definitions": {
+       "zone_from_headers": true
+      }
+     },
+     "definitions": 69,
+     "in_run": 66,
+     "out_of_run": 3,
+     "suspect": 0,
+     "score": 63,
+     "rejected": null,
+     "text_kept": 0.9999,
+     "verbatim_rate": 0.9979
+    },
+    {
+     "version": {
+      "section_patterns": [
+       "^Glossario e Condizioni di Assicurazione\\b"
+      ],
+      "end_markers": [
+       "section",
+       "article",
+       "clause"
+      ],
+      "zone_from_headers": true
+     },
+     "overrides": {
+      "definitions": {
+       "section_patterns": [
+        "^Glossario e Condizioni di Assicurazione\\b"
+       ],
+       "end_markers": [
+        "section",
+        "article",
+        "clause"
+       ],
+       "zone_from_headers": true
+      }
+     },
+     "definitions": 69,
+     "in_run": 66,
+     "out_of_run": 3,
+     "suspect": 0,
+     "score": 63,
+     "rejected": null,
+     "text_kept": 0.9999,
+     "verbatim_rate": 0.9979
+    }
+   ],
+   "chosen": 0
+  }
+ },
+ "final": {
+  "overrides": {},
+  "rejected": null
+ },
+ "answers": [
+  {
+   "content": "{\"margins\":[\n  {\"margin_patterns\":[\"^(?!(?:SEZIONE|Sezione|CAPITOLO|Capitolo|PARTE|Parte|ARTICOLO|Articolo|Allegato|Fase)).{0,80}$\"],\"repeat_min_ratio\":0,\"repeat_min_run\":0,\"reason\":\"Catch short, digit‑free lines that are not typical heading prefixes.\"},\n  {\"margin_patterns\":[\"(?i)^(?:app\\\\s+zurich one|Zurich Salute|p\\\\d+\\\\s+\\\\d+)\"],\"repeat_min_ratio\":0,\"repeat_min_run\":0,\"reason\":\"Remove explicit footer strings such as \\\"app Zurich One\\\", \\\"Zurich Salute\\\" and page‑number lines.\"},\n  {\"margin_patterns\":[],\"repeat_min_ratio\":0.1,\"repeat_min_run\":2,\"reason\":\"Lower ratio/run to flag any line that repeats on at least 10% of pages or appears twice consecutively, catching recurring margin patterns not yet covered by regexes.\"}\n],\n\"headings\":[\n  {\"heading_patterns\":[{\"marker\":\"section\",\"regex\":\"^(?:Fase)\\\\s+(\\\\d+):\"}],\"reason\":\"Recognise \\\"Fase N:\\\" section titles that were previously missed.\"},\n  {\"heading_patterns\":[{\"marker\":\"section\",\"regex\":\"^Allegato\\\\s+(\\\\d+)\"}],\"reason\":\"Catch \\\"Allegato N\\\" headings as numbered sections.\"}\n],\n\"definitions\":[\n  {\"section_patterns\":[], \"end_markers\":[],\"end_patterns\":[],\"zone_from_headers\":true,\"reason\":\"Open glossary zones on page headers that contain Glossario/Definizioni titles, ensuring all glossary blocks are captured even when the title appears only in the header.\"}\n]}",
+   "thinking": "We need to propose up to 4 versions per group, but can leave empty list if current is fine. For each group we provide a list of new settings (appended). We must consider the issues described.\n\nGroup1: margin lines still present. Need patterns for those lines. They include various texts like \"Malattie da gravidanza o puerperio...\" etc. These are not numbers; they look like headings? They might be page footer text, e.g., \"app Zurich One\". Many appear to be headers/footers with different content. We need regexes matching these patterns.\n\nWe can propose new margin_patterns: maybe match lines that start with certain words or contain 'app', 'Zurich', 'p', etc. But we should keep them general but not too broad.\n\nAlso consider repeat_min_ratio and repeat_min_run to catch repeated patterns across pages. The current ratio 0.3, run 5. Some margin lines appear on many pages? Let's see: \"Malattie da gravidanza...\" only page2; \"Non è prevista invece la possibilità per le parti di recedere in caso di Sinistro.\" page3; etc. Not repeated heavily. So maybe we need to adjust repeat_min_ratio lower, e.g., 0.1 and run 2 to catch lines that appear in at least 10% of pages or two consecutive pages.\n\nBut many margin lines are unique per page. They might be part of text not header/footer? Actually they look like content fragments; maybe the parser incorrectly includes them as separate paragraphs because of line breaks. But we can try to match patterns with digits (#) etc. For example \"app Zurich One\" is a footer likely, but appears only once.\n\nWe could propose new margin_patterns that detect lines containing 'app' or 'Zurich' etc. Use regex: `(?i)^.*\\b(app|zurich)\\b.*$`. But risk capturing real content with those words. Might be okay.\n\nAlso match lines starting with capital letter and ending with period? Many of these are short sentences; but we need to avoid removing actual section titles like \"1.1 Validità territoriale\". Those already captured by headings, not margin. So margin patterns should exclude lines that start with digits or contain numbers? But many margin lines include no numbers, while heading lines have numbers. So pattern can match lines without digits.\n\nThus propose: `^(?!\\d).{0,100}$` but too broad.\n\nMaybe better to use negative lookahead for digits: `^(?!.*\\d).*` matches any line with no digit. But many actual headings like \"Sezione 1\" have a digit; so okay. But some real content may also not contain digits and could be removed incorrectly. Might be risky.\n\nAlternatively we can rely on repeat_min_ratio/run to catch repeated lines across pages, but margin lines are unique, not repeated. So maybe the issue is that parser didn't detect them as margins because they were considered part of text due to no page numbers? We might need to adjust `repeat_min_run` to 1? But current logic: if line repeated on share of pages or consecutive pages. Setting to 0 keeps current. We could set a low ratio and run to catch lines that appear only once? That wouldn't help.\n\nM",
+   "seconds": 27.0,
+   "prompt_chars": 19255
+  },
+  {
+   "content": "{\n  \"margins\": [\n    {\n      \"margin_patterns\": [\n        \"^\\\\s*Fase\\\\s+\\\\d+:.*$\",\n        \"^\\\\s*Allegato\\\\s+\\\\d+\\\\b.*$\",\n        \"^\\\\s*app\\\\s+Zurich\\\\s+One\\\\b.*$\"\n      ],\n      \"repeat_min_ratio\": 0,\n      \"repeat_min_run\": 0,\n      \"reason\": \"Remove remaining footer/header lines that contain section numbers, 'Fase', or 'Allegato' headings.\"\n    }\n  ],\n  \"headings\": [\n    {\n      \"heading_patterns\": [\n        {\"marker\":\"section\",\"regex\":\"^Allegato\\\\s+(\\\\d+)\\\\b\"}\n      ],\n      \"reason\":\"Capture the ‘Allegato #’ lines that are not currently recognized as section titles.\"\n    }\n  ],\n  \"definitions\": [\n    {\n      \"section_patterns\": [\n        \"^Glossario e Condizioni di Assicurazione\\\\b\"\n      ],\n      \"end_markers\": [\"section\", \"article\", \"clause\"],\n      \"end_patterns\": [],\n      \"zone_from_headers\": true,\n      \"reason\":\"Open glossary zones when the running page header contains ‘Glossario e Condizioni di Assicurazione’ and also treat these pages as glossary start points.\"\n    }\n  ]\n}",
+   "thinking": "We need propose new settings for each group, appended to current lists. For Group1: margins lines still present. We need patterns or repeat_min_ratio/run adjustments.\n\nCurrent margin_patterns includes typical page numbers etc. But remaining lines include many content lines that were not matched because they don't look like page numbers but contain digits. They are probably headings with digits? Actually they appear to be content lines that have digits inside text, e.g., \"Malattie da gravidanza o puerperio, se la gravidanza stessa ha avuto inizio anteriormente alla stipu\". Not digits. Wait the list includes many lines with digits: page 15 \"# giorni, le variazioni di residenza intervenute...\" etc. Those contain # placeholder for digits. They are likely not margin lines but part of content. But maybe they were misidentified as margins due to pattern matching? The patterns might match too loosely.\n\nWe need new patterns that will remove lines that look like page numbers: e.g., \"1 di 2 P.1947.DIP - ed. 07.2024 Ultimo aggiornamento: luglio 2024\" etc. Those are header/footer style. Also \"Fase 2:\" etc. So we can add patterns for those.\n\nAdd pattern: \"^\\\\s*\\\\d+\\\\s+di\\\\s+\\\\d+.*$\" maybe. But current patterns already have similar? They had '^\\\\s*\\\\d+\\\\s*(di|/)\\\\s*\\\\d+'. That matches \"1 di 2\". But still not removed? Maybe because digits are part of text lines? Actually those are header/footer lines that appear on same page but not at top/bottom? The parser might treat them as margin lines if they match pattern. They didn't get removed. So maybe we need to increase repeat_min_ratio or run to catch repeated across pages.\n\nrepeat_min_ratio 0.3 means line must appear in at least 30% of pages. But \"1 di 2\" appears only on a few pages? Actually may appear on multiple pages: page 2 and 3 etc. But maybe not enough. We can set repeat_min_run to 5? Already 5. Maybe need higher ratio.\n\nWe can add patterns for \"Fase \\\\d+:\" and \"Allegato \\\\d+\" to remove those.\n\nAlso pattern for \"app Zurich One\" lines: maybe '^\\\\s*app\\\\s+Zurich\\\\s+One\\\\b'.\n\nSo propose new margin_patterns list with these regexes. And maybe adjust repeat_min_ratio to 0.2? But we can leave at 0.\n\nGroup2: headings patterns. Need pattern for shape '#': lines like \"1 di 2 P.1947.DIP - ed. 07.2024 Ultimo aggiornamento: luglio 2024\". That's not a heading but header/footer. So maybe ignore. The shape 'Fase #': e.g., \"Fase 2: DAS autorizzerà l'eventuale azione in giudizio:\" This is a subheading? It might be considered clause heading? It contains number and colon. We could add pattern for marker 'section' or 'article'? But it's not numeric title. Might skip.\n\nWe need propose patterns only for numbering of titles that are actually headings. The list shows many numbered titles recognized: 1.1, etc. Also \"Sezione 1 Norme comuni...\" recognized. But maybe some missing like \"2.1\" etc? Already recognized by clause pattern? Clause pattern covers numeric with dot.\n\nBut there might be headings starting with 'Capitolo' or 'PARTE",
+   "seconds": 10.7,
+   "prompt_chars": 19255
+  }
+ ]
+}

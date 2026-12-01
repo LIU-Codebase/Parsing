@@ -1,0 +1,8 @@
+{
+ "section_patterns": [
+  "^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b"
+ ],
+ "end_patterns": [
+  "^(?:PREMESSA|Avvertenze|Legenda|Contatti|1\\.SEzione Danni al veicolo|2\\.Sezione Assistenza in viaggio|3\\.Sezione Tutela legale|4\\.Cosa fare in caso di sinistro|5\\. Sezione Telematica|6\\. Norme che regolano il contratto in generale|Articoli di legge|Informativa privacy|Informativa)$"
+ ]
+}

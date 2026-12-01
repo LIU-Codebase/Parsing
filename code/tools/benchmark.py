@@ -6,7 +6,7 @@
     .venv/bin/python code/tools/benchmark.py --no-run --out output/<run>                # rebuild the report only
 
 Sets: `known` = the 5 PDFs of the silver standard in data/inputs, with their carrier files (accuracy + quality);
-`unseen` = the PDFs in data/inputs/unseen, no carrier file and no gold (quality only).
+any other name = the PDFs in data/inputs/<name> (unseen, unseen2 ...), no carrier file and no gold (quality only).
 
 The rules run on saved Docling conversions: --docling-json picks the folder (default <out>/docling/json), so a run
 that only changes the rules reuses the conversions of the baseline (about 1 minute). With --convert, Docling converts
@@ -23,6 +23,7 @@ Only Docling runs as a parser (WP2 choice); PyMuPDF works inside its pipeline (t
 check). The PyMuPDF + rules baseline is in output/wp2. A new parser is one more entry in SYSTEMS (and one cost file).
 """
 import argparse
+import copy
 import csv
 import json
 import subprocess
@@ -34,7 +35,7 @@ ROOT = Path(__file__).resolve().parent.parent            # code/
 from parser_cost import measure  # noqa: E402
 from silver_tools import D, PDF  # noqa: E402
 
-from navisio_parsing.config import load_config  # noqa: E402
+from navisio_parsing.config import _merge, load_config  # noqa: E402
 from navisio_parsing.evaluate import evaluate  # noqa: E402
 from navisio_parsing.parsers import page_images, page_texts  # noqa: E402
 from navisio_parsing.paths import DATA, RUN  # noqa: E402
@@ -43,7 +44,7 @@ from navisio_parsing.quality import quality  # noqa: E402
 
 CARRIER = {"allianz_periodical4life": "allianz", "generali_immagina_adesso": "generali",
            "italiana_risparmio": "italiana", "zurich_impresa": "zurich", "zurich_salute": "zurich"}
-UNSEEN = DATA / "inputs" / "unseen"
+INPUTS = DATA / "inputs"
 # (label, slug, parser, cost file, config overrides)
 SYSTEMS = [
     ("Docling + regole", "docling", "docling", "docling", None),
@@ -67,7 +68,10 @@ def documents(name: str) -> list[tuple]:
     if name == "known":
         return [(doc, Path(D + PDF[doc]), carrier, DATA / "silver" / "gold" / f"{doc}.json")
                 for doc, carrier in CARRIER.items()]
-    return [(p.stem, p, None, None) for p in sorted(UNSEEN.glob("*.pdf"))]
+    folder = INPUTS / name
+    if not folder.is_dir():
+        raise SystemExit(f"no folder {folder}")
+    return [(p.stem, p, None, None) for p in sorted(folder.glob("*.pdf"))]
 
 
 def mean(xs):
@@ -97,12 +101,14 @@ def git(*args) -> str:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--set", choices=["known", "unseen"], default="known",
-                    help="known = 5 PDFs with silver and carrier files; unseen = data/inputs/unseen")
+    ap.add_argument("--set", default="known",
+                    help="known = 5 PDFs with silver and carrier files; any other name = data/inputs/<name>")
     ap.add_argument("--out", type=Path, default=RUN, help="folder of the run (default output/wp3)")
     ap.add_argument("--docling-json", type=Path, help="saved Docling conversions (default <out>/docling/json)")
     ap.add_argument("--convert", action="store_true", help="convert the PDFs with Docling first (and measure the cost)")
     ap.add_argument("--no-run", action="store_true", help="use the outputs already in <out>/bench/")
+    ap.add_argument("--rules-dir", type=Path, help="per-document overrides, a carrier-file fragment "
+                                                   "(<doc>.json, written by dynamic_rules.py)")
     a = ap.parse_args()
     docs = documents(a.set)
     conv_dir = a.out / "docling" / "json" if a.convert else (a.docling_json or a.out / "docling" / "json")
@@ -126,7 +132,14 @@ def main():
                     print(f"skip {slug}/{doc}: no {src}")
                     continue
                 out.parent.mkdir(parents=True, exist_ok=True)
-                out.write_text(json.dumps(run(src, parser, carrier, pdf=str(pdf), cfg_overrides=overrides).to_dict(),
+                ov = overrides
+                rf = a.rules_dir / f"{doc}.json" if a.rules_dir else None
+                if rf and rf.exists() and (chosen := json.loads(rf.read_text())):
+                    # a carrier-file fragment; the first runs of dynamic_rules.py wrote the definitions group alone
+                    if set(chosen) & {"section_patterns", "end_markers", "end_patterns", "zone_from_headers"}:
+                        chosen = {"definitions": chosen}
+                    ov = _merge(copy.deepcopy(overrides or {}), chosen)
+                out.write_text(json.dumps(run(src, parser, carrier, pdf=str(pdf), cfg_overrides=ov).to_dict(),
                                            ensure_ascii=False))
             if not out.exists():
                 continue
@@ -158,7 +171,8 @@ def main():
     commit, dirty = git("rev-parse", "--short", "HEAD"), bool(git("status", "--porcelain", "--untracked-files=no"))
     (bdir / "run.json").write_text(json.dumps({
         "date": datetime.now().isoformat(timespec="minutes"), "commit": commit, "local_changes": dirty,
-        "set": a.set, "n_docs": len(rows), "docling_json": str(conv_dir), "convert": a.convert}, indent=1))
+        "set": a.set, "n_docs": len(rows), "docling_json": str(conv_dir), "convert": a.convert,
+        "rules_dir": str(a.rules_dir) if a.rules_dir else None}, indent=1))
     labels = [s[0] for s in SYSTEMS if any(r["system"] == s[0] for r in rows)]
     by = lambda s, d=None: [r for r in rows if r["system"] == s and (d is None or r["doc"] == d)]
     names = [d for d, *_ in docs if any(r["doc"] == d for r in rows)]

@@ -1,0 +1,13 @@
+{
+ "definitions": {
+  "end_markers!": [
+   "section",
+   "article",
+   "clause"
+  ],
+  "zone_from_headers": true,
+  "entry_patterns": [
+   "^(?P<term>[A-ZÀ-ÖØ-Þ][^:\\n]*?)\\s*-\\s+(?=\\S)"
+  ]
+ }
+}

@@ -1,0 +1,291 @@
+{
+ "doc": "reale_casamia",
+ "seconds": 11.9,
+ "overrides": {
+  "heading_patterns": [
+   {
+    "marker": "clause",
+    "regex": "^(\\d+)\\.\\s+.*"
+   }
+  ],
+  "definitions": {
+   "section_patterns": [
+    "^\\s*GLOSSARIO\\b"
+   ],
+   "end_markers": [
+    "section",
+    "article",
+    "clause"
+   ],
+   "zone_from_headers": true
+  }
+ },
+ "base": {
+  "margins": {
+   "margin_lines_left": 0,
+   "score": 0
+  },
+  "headings": {
+   "titles": 142,
+   "in_sequence": 141,
+   "out_of_sequence": 0,
+   "score": 141
+  },
+  "definitions": {
+   "definitions": 0,
+   "in_run": 0,
+   "out_of_run": 0,
+   "suspect": 0,
+   "score": 0
+  }
+ },
+ "groups": {
+  "margins": {
+   "tried": [
+    {
+     "version": {},
+     "overrides": {},
+     "margin_lines_left": 0,
+     "score": 0,
+     "rejected": null
+    },
+    {
+     "version": {
+      "margin_patterns": [
+       "^\\s*[A-Z][A-Z\\s]*[A-Z]\\s*$"
+      ]
+     },
+     "overrides": {
+      "margin_patterns": [
+       "^\\s*[A-Z][A-Z\\s]*[A-Z]\\s*$"
+      ]
+     },
+     "margin_lines_left": 0,
+     "score": 0,
+     "rejected": null,
+     "text_kept": 0.9986,
+     "verbatim_rate": 0.9973
+    },
+    {
+     "version": {
+      "margin_patterns": [
+       "^\\s*[A-Z][A-Z\\s]{2,}\\s*$"
+      ]
+     },
+     "overrides": {
+      "margin_patterns": [
+       "^\\s*[A-Z][A-Z\\s]{2,}\\s*$"
+      ]
+     },
+     "margin_lines_left": 0,
+     "score": 0,
+     "rejected": null,
+     "text_kept": 0.9986,
+     "verbatim_rate": 0.9973
+    },
+    {
+     "version": {
+      "margin_patterns": [
+       "^\\s*[^\\n]{1,30}$"
+      ]
+     },
+     "overrides": {
+      "margin_patterns": [
+       "^\\s*[^\\n]{1,30}$"
+      ]
+     },
+     "margin_lines_left": 0,
+     "score": 0,
+     "rejected": null,
+     "text_kept": 0.998,
+     "verbatim_rate": 0.9973
+    }
+   ],
+   "chosen": 0
+  },
+  "headings": {
+   "tried": [
+    {
+     "version": {},
+     "overrides": {},
+     "titles": 142,
+     "in_sequence": 141,
+     "out_of_sequence": 0,
+     "score": 141,
+     "rejected": null
+    },
+    {
+     "version": {
+      "heading_patterns": [
+       {
+        "marker": "clause",
+        "regex": "^(\\d+)\\.\\s+.*"
+       }
+      ]
+     },
+     "overrides": {
+      "heading_patterns": [
+       {
+        "marker": "clause",
+        "regex": "^(\\d+)\\.\\s+.*"
+       }
+      ]
+     },
+     "titles": 182,
+     "in_sequence": 181,
+     "out_of_sequence": 0,
+     "score": 181,
+     "rejected": null,
+     "text_kept": 0.998,
+     "verbatim_rate": 0.9973
+    },
+    {
+     "version": {
+      "heading_patterns": [
+       {
+        "marker": "section",
+        "regex": "^(\\d+)\\.\\s+(.+)$"
+       }
+      ]
+     },
+     "overrides": {
+      "heading_patterns": [
+       {
+        "marker": "section",
+        "regex": "^(\\d+)\\.\\s+(.+)$"
+       }
+      ]
+     },
+     "titles": 182,
+     "in_sequence": 180,
+     "out_of_sequence": 0,
+     "score": 180,
+     "rejected": null,
+     "text_kept": 0.998,
+     "verbatim_rate": 0.9973
+    }
+   ],
+   "chosen": 1
+  },
+  "definitions": {
+   "tried": [
+    {
+     "version": {},
+     "overrides": {},
+     "definitions": 0,
+     "in_run": 0,
+     "out_of_run": 0,
+     "suspect": 0,
+     "score": 0,
+     "rejected": null
+    },
+    {
+     "version": {
+      "section_patterns": [
+       "^\\s*GLOSSARIO\\b"
+      ],
+      "end_markers": [
+       "section",
+       "article",
+       "clause"
+      ],
+      "zone_from_headers": true
+     },
+     "overrides": {
+      "definitions": {
+       "section_patterns": [
+        "^\\s*GLOSSARIO\\b"
+       ],
+       "end_markers": [
+        "section",
+        "article",
+        "clause"
+       ],
+       "zone_from_headers": true
+      }
+     },
+     "definitions": 8,
+     "in_run": 8,
+     "out_of_run": 0,
+     "suspect": 0,
+     "score": 8,
+     "rejected": null,
+     "text_kept": 0.998,
+     "verbatim_rate": 0.9973
+    },
+    {
+     "version": {
+      "zone_from_headers": true
+     },
+     "overrides": {
+      "definitions": {
+       "zone_from_headers": true
+      }
+     },
+     "definitions": 8,
+     "in_run": 8,
+     "out_of_run": 0,
+     "suspect": 0,
+     "score": 8,
+     "rejected": null,
+     "text_kept": 0.998,
+     "verbatim_rate": 0.9973
+    }
+   ],
+   "chosen": 1
+  }
+ },
+ "final": {
+  "overrides": {
+   "heading_patterns": [
+    {
+     "marker": "clause",
+     "regex": "^(\\d+)\\.\\s+.*"
+    }
+   ],
+   "definitions": {
+    "section_patterns": [
+     "^\\s*GLOSSARIO\\b"
+    ],
+    "end_markers": [
+     "section",
+     "article",
+     "clause"
+    ],
+    "zone_from_headers": true
+   }
+  },
+  "rejected": null,
+  "margins": {
+   "margin_lines_left": 0,
+   "score": 0
+  },
+  "headings": {
+   "titles": 182,
+   "in_sequence": 181,
+   "out_of_sequence": 0,
+   "score": 181
+  },
+  "definitions": {
+   "definitions": 8,
+   "in_run": 8,
+   "out_of_run": 0,
+   "suspect": 0,
+   "score": 8
+  }
+ },
+ "answers": [
+  {
+   "content": "{\"margins\":[{\"margin_patterns\":[\"^\\\\s*[A-Z][A-Z\\\\s]*[A-Z]\\\\s*$\"],\"repeat_min_ratio\":0,\"repeat_min_run\":0,\"reason\":\"Remove lines that are all‑caps headings such as \\\"ATTI DI TERRORISMO\\\" or \\\"CONTENUTO\\\" which currently escape the regexes.\"}],\"headings\":[{\"heading_patterns\":[{\"marker\":\"clause\",\"regex\":\"^(\\\\d+)\\\\.\\\\s+.*\"}],\"reason\":\"Capture single integer numbered titles like \\\"1. OBBLIGHI DEL CONTRAENTE/ASSICURATO\\\" that are not matched by existing patterns.\"}],\"definitions\":[{\"section_patterns\":[\"^\\\\s*GLOSSARIO\\\\b\"],\"end_markers\":[\"section\",\"article\",\"clause\"],\"end_patterns\":[],\"zone_from_headers\":true,\"reason\":\"Open glossary zone when a page header or block starts with \\\"GLOSSARIO\\\" and close it at the next heading (including single‑number clauses).\"}]}",
+   "thinking": "We need to propose new settings for each group, appended to current ones (lists appended). If current is fine leave empty list.\n\nGroup1: margins. We see many margin lines not matched by patterns. Patterns currently match page numbers etc. But we have lines like \"ATTI DI TERRORISMO\" etc which are headings but appear as margin lines? Actually they appear in text; maybe they are heading lines inside content but incorrectly treated as margin? The margin removal should remove those. We need new patterns for those lines: e.g., uppercase words with no digits, maybe 2-4 words, all caps. Also pattern to match \"ATTI DI TERRORISMO\" etc. Provide regex that matches lines fully uppercase letters and spaces, maybe length >1 word. Also we might adjust repeat_min_ratio or run? Many margin lines appear only once; so not repeated. So patterns enough.\n\nWe also have numeric references like \"#.#.\" etc in text. Should not match. Pattern: ^[A-Z\\s]+$ matches all caps but may inadvertently match other headings that are part of content, which we want to remove if they are margins? But margin lines often appear as header lines at top of page; maybe these are same as section titles but repeated across pages? Not sure.\n\nWe can propose pattern for lines fully uppercase with optional digits? Eg. ^[A-Z\\s]+$ but exclude lines starting with digits? Actually we want to remove lines that look like headings in margins: e.g., \"ATTI DI TERRORISMO\" etc. They are all caps, no digits. So regex: ^\\s*[A-Z][A-Z\\s]*[A-Z]\\s*$ maybe.\n\nAlso pattern for lines that contain only words with capital first letter? But not needed.\n\nAdd new patterns list.\n\nGroup2: headings. We need to propose new heading pattern for shape '#': numbers like \"1.\", \"2.\" etc but currently not recognized because regex expects digits+dot? Actually existing pattern 3 matches numeric dotted like 1.1, 1.2 etc. But lines that look like numbered titles but not recognized: shape '#' includes e.g., \"1. OBBLIGHI DEL CONTRAENTE/ASSICURATO\". That is number dot space then title. Pattern currently third pattern expects ^(\\d+\\.\\d+(?:\\.\\d+)*)\\.?\\s+\\S which matches 1.1 etc but not 1. So we need a new pattern for single integer followed by period and space: \"^(\\\\d+\\\\.?)\\\\s+(.+)\". But we only capture number; group1 must capture number. So regex: ^(\\d+(?:\\.\\d+)?)(?=\\.)\\s+\\S maybe simpler: ^(\\d+)\\.\\s+.+. Actually to match 1. OBBLIGHI... we need digits then period and space. Pattern: ^(\\d+)\\.\\s+(.+) but group1 is number; group2 not needed. But we specify regex with capturing group for number only? We can capture whole line but group1 must be the number. So pattern: \"^(\\\\d+)\\\\.\\\\s+(.*)\" group1=digits. Should match.\n\nAlso shape 'I' lines like \"I termini\" etc—they are uppercase letter I; not numbers. Not headings we want to ignore.\n\nShape 'BENI', 'CONTATTI', etc—they are headings but maybe not numbered titles; they might be glossary terms? They appear in outline as section headers but not numbered. We don't want them as headings for numbering? But ",
+   "seconds": 12.1,
+   "prompt_chars": 16762
+  },
+  {
+   "content": "{\n  \"margins\": [\n    {\n      \"margin_patterns\": [\"^\\\\s*[A-Z][A-Z\\\\s]{2,}\\\\s*$\"],\n      \"repeat_min_ratio\": 0,\n      \"repeat_min_run\": 0,\n      \"reason\": \"Catches all‑caps short lines such as \\\"ATTI DI TERRORISMO\\\" or \\\"FENOMENO ELETTRICO\\\" that are still in the text.\"\n    },\n    {\n      \"margin_patterns\": [\"^\\\\s*[^\\\\n]{1,30}$\"],\n      \"repeat_min_ratio\": 0,\n      \"repeat_min_run\": 0,\n      \"reason\": \"Catches any short line (≤30 chars) that is likely a header or margin text.\"\n    }\n  ],\n  \"headings\": [\n    {\n      \"heading_patterns\": [\n        {\n          \"marker\": \"section\",\n          \"regex\": \"^(\\\\d+)\\\\.\\\\s+(.+)$\"\n        }\n      ],\n      \"reason\": \"Recognises single‑level numeric titles like \\\"1. OBBLIGHI DEL CONTRAENTE/ASSICURATO\\\" which are not matched by the existing patterns.\"\n    }\n  ],\n  \"definitions\": [\n    {\n      \"section_patterns\": [],\n      \"end_markers\": [],\n      \"end_patterns\": [],\n      \"zone_from_headers\": true,\n      \"reason\": \"Opens a glossary zone on pages whose running header matches \\\"GLOSSARIO\\\" or \\\"DEFINIZIONI\\\", ensuring all term/definition pairs are captured.\"\n    }\n  ]\n}",
+   "thinking": "We need propose new settings for each group, appended to current lists. For group1 margins: need regex patterns to remove margin lines that remain. Identify shapes of margin lines: many are content lines but they appear as separate lines maybe due to OCR? They include phrases like \"L'accesso è gratuito previa la registrazione.\" etc. Those are not typical headers; we might need pattern matching for lines with no punctuation? But they are full sentences, so regex may be tough.\n\nMaybe use repeat_min_ratio or run to remove lines that appear only once? But these lines are unique content, not repeated. So maybe adjust margin_patterns to detect lines starting with capital letter and length < 80? Hard.\n\nAlternatively we could rely on page numbers: many margin lines have no digits; but they are sentences. Maybe we can set repeat_min_ratio high to remove lines that appear only once. But those margin lines are unique, so they'd remain. So maybe pattern for lines that look like a heading but actually not: e.g., \"L'accesso è gratuito previa la registrazione.\" starts with capital letter and ends with period; could be considered heading? Not typical.\n\nMaybe we can use pattern to match lines that start with a word and are less than 5 words? But many headings have short length. For example, \"ATTI DI TERRORISMO\" is a heading but also appears as content maybe? It's in margin lines list: page8 ATTI DI TERRORISMO - that's actually a heading inside main text. But we need to remove it from margins because it's already captured by headings group.\n\nSo for group1, propose patterns that match those heading-like lines and remove them. For example:\n\n- ^[A-Z][A-Z\\s]{2,}$ (all caps). That would capture ATTI DI TERRORISMO etc.\n\nAlso \"L'accesso è gratuito previa la registrazione.\" is not all caps but starts with L' and ends period; maybe we skip.\n\nBut we can propose pattern: lines that are short (< 30 chars) and contain no digits, all caps or capitalized first letter. Use regex like ^\\s*(?:[A-Z][^\\n]{0,30})$? But need to be safe.\n\nMaybe better: use repeat_min_ratio 0 and run 1 to remove any lines that appear only once but also match pattern of heading: e.g., all caps or capitalized first letter with no lowercase after first word? Hard.\n\nGiven complexity, maybe we propose not new patterns; leave group empty. But the question says \"propose up to 4 versions per group\". We can provide empty list for groups where current fine. For group1 maybe still need improvement: margin lines still present, so we should add patterns.\n\nLet's craft:\n\n- pattern1: ^\\s*[A-Z][A-Z\\s]{2,}\\s*$ - all caps words only, length at least 3 words? This will match ATTI DI TERRORISMO etc. Also \"CONTENUTO\", \"FENOMENO ELETTRICO\" etc.\n\n- pattern2: ^\\s*L'\\w.*\\.$ maybe not.\n\nBut we can propose patterns that are more general: lines with only uppercase letters and spaces, or line length <= 30 characters. Use regex: ^\\s*(?:[A-Z][A-Z\\s]{0,29})$.\n\nAlso for \"VALORE COMMERCIALE\" etc.\n\nLet's propose two patterns.\n\nSet repeat_m",
+   "seconds": 20.2,
+   "prompt_chars": 16762
+  }
+ ]
+}

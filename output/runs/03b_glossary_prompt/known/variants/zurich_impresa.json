@@ -1,0 +1,71 @@
+{
+ "doc": "zurich_impresa",
+ "seconds": 40.4,
+ "chosen": 0,
+ "results": [
+  {
+   "overrides": {},
+   "definitions": 143,
+   "in_run": 124,
+   "out_of_run": 19,
+   "suspect": 0,
+   "score": 105,
+   "text_kept": 0.9949,
+   "verbatim_rate": 0.9998,
+   "rejected": null
+  },
+  {
+   "overrides": {
+    "zone_from_headers": true
+   },
+   "definitions": 143,
+   "in_run": 124,
+   "out_of_run": 19,
+   "suspect": 0,
+   "score": 105,
+   "text_kept": 0.9949,
+   "verbatim_rate": 0.9998,
+   "rejected": null
+  },
+  {
+   "overrides": {
+    "section_patterns": [
+     "^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b\\s*:?"
+    ]
+   },
+   "definitions": 143,
+   "in_run": 124,
+   "out_of_run": 19,
+   "suspect": 0,
+   "score": 105,
+   "text_kept": 0.9949,
+   "verbatim_rate": 0.9998,
+   "rejected": null
+  },
+  {
+   "overrides": {
+    "end_patterns": [
+     "^Glossario$",
+     "^Definizioni$"
+    ],
+    "zone_from_headers": true
+   },
+   "definitions": 143,
+   "in_run": 124,
+   "out_of_run": 19,
+   "suspect": 0,
+   "score": 105,
+   "text_kept": 0.9949,
+   "verbatim_rate": 0.9998,
+   "rejected": null
+  }
+ ],
+ "model": {
+  "model": "gpt-oss:20b",
+  "think": "medium",
+  "prompt_chars": 15574,
+  "content": "{\n  \"variants\": [\n    {\n      \"section_patterns\": [],\n      \"end_markers\": [],\n      \"end_patterns\": [],\n      \"zone_from_headers\": false,\n      \"reason\": \"Base configuration – opens zones only on explicit section headers.\"\n    },\n    {\n      \"section_patterns\": [],\n      \"end_markers\": [],\n      \"end_patterns\": [],\n      \"zone_from_headers\": true,\n      \"reason\": \"Catches glossaries that appear solely as running page headers.\"\n    },\n    {\n      \"section_patterns\": [\n        \"^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b\\\\s*:?\"\n      ],\n      \"end_markers\": [],\n      \"end_patterns\": [],\n      \"zone_from_headers\": false,\n      \"reason\": \"Adds optional trailing colon/whitespace to match variations like \\\"Definizioni:\\\".\"\n    },\n    {\n      \"section_patterns\": [],\n      \"end_markers\": [],\n      \"end_patterns\": [\n        \"^Glossario$\",\n        \"^Definizioni$\"\n      ],\n      \"zone_from_headers\": true,\n      \"reason\": \"Closes a glossary zone when the next heading is itself a glossary title, useful if a glossary ends before another section.\"\n    }\n  ]\n}",
+  "thinking": "We need propose up to 4 different versions of zone settings that would catch every glossary of this document and nothing else. The document has many sections, each with [section_header] lines like \"Definizioni\", \"Glossario\" etc. Also some headings are in Italian: \"DEFINIZIONI\", \"GLOSSARIO\". We need to open zones when a block starts with those patterns. Also end markers: next heading of kind section/article/clause.\n\nWe have many glossary titles: \"DEFINIZIONI\", \"Definizioni\", \"GLOSSARIO\", \"Glossario\" appear as [section_header] lines. Also there might be headings like \"ART.\" etc but not relevant.\n\nAlso running headers: some pages may have header \"Glossario\" or \"Definizioni\". The note says: A glossary title that appears only as [page_header] (often on a run of pages, e.g. \"p13-18 [page_header] Glossario\") is removed with the headers, so no zone can open on it unless `zone_from_headers` is true.\n\nThus we need at least one version with zone_from_headers true to catch those that appear only as page header. But maybe there are none? Let's check outline: I see many [section_header] lines; but also some [page_header] lines earlier like \"p1 [section_header] Zurich Impresa\". Wait that's section_header, not page_header. The outline shows [section_header] for all lines. It doesn't show any [page_header]. But the note says that glossary title may appear only as [page_header], e.g., \"p13-18 [page_header] Glossario\" removed with headers. So maybe in this document there are such runs? Not shown, but we should account.\n\nThus propose 4 versions:\n\n1) Basic: section_patterns same; zone_from_headers false (current). This will catch all glossary titles that appear as section_header. But may miss ones only page_header.\n\n2) Add zone_from_headers true and add header patterns to match \"Glossario\" or \"Definizioni\" in headers. Use header regex pattern? Actually we can set `section_patterns` to include header patterns? Wait zone_from_headers uses running page header (removed as header). So if a glossary title appears only as header, it will open zone. But we need to ensure that the pattern matches the header. The section_patterns are used for block first line; but zone_from_headers uses header patterns? Actually description: \"With `zone_from_headers` true, a zone also opens on the pages whose running page header (removed as header) matches `section_patterns`.\" So same regexes apply to headers. So we just set zone_from_headers true.\n\nThus version 2: same section_patterns but zone_from_headers true.\n\n3) Another variant: Use end_markers maybe need to include \"article\" or \"clause\"? Already there. But maybe some glossary ends at next heading that is not a section, article, clause? The outline shows many headings like \"p13 [section_header] GARANZIE SEMPRE OPERANTI (VALIDE UNICAMENTE PER LE IMPRESE EDILI)\" etc. Those are sections; so end markers fine.\n\nBut we might need to add `end_patterns` for some patterns that match e.g., \"Glossario\" or \"Definizioni\" but not needed.\n\n4) Another variant: Use more specific section_patterns with case-insensitive and optional whitespace: maybe include \"DEFINIZIONI\\s*$\", etc. But already covers.\n\nMaybe we need to catch glossary titles that appear as [title] (not shown). Could add pattern for \"[title]\"? Not necessary.\n\nThus propose 4 versions:\n\n- v1: current config (zone_from_headers false)\n- v2: same but zone_from_headers true\n- v3: Add `end_patterns` to close at next heading that starts with \"Glossario\" or \"Definizioni\"? But that's not needed.\n- v4: Use more restrictive section_patterns to avoid opening on other headings like \"GARANZIE SEMPRE OPERANTI\" etc. But those don't match.\n\nMaybe we can propose a version that uses `section_patterns` only for uppercase and lowercase forms but also include optional trailing colon? Not necessary.\n\nBut the requirement: \"Propose up to 4 DIFFERENT versions of the zone settings that would catch every glossary of THIS document and nothing else.\" So each version must be distinct. Provide JSON with f",
+  "seconds": 15.7
+ }
+}

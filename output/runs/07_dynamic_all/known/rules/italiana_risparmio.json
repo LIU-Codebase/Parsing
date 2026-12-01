@@ -1,0 +1,11 @@
+{
+ "margins": {
+  "repeat_min_ratio": 0.05
+ },
+ "margin_patterns": [
+  "^(?:Abbiamo classifica.*)$",
+  "^Come presentare reclami$",
+  "^In caso di uscita dopo .* anni.*$",
+  "^Composizione dei costi$"
+ ]
+}

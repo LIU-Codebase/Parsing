@@ -1,0 +1,182 @@
+{
+ "doc": "zurich_impresa",
+ "seconds": 66.5,
+ "overrides": {},
+ "base": {
+  "margins": {
+   "margin_lines_left": 0,
+   "score": 0
+  },
+  "headings": {
+   "titles": 346,
+   "in_sequence": 337,
+   "out_of_sequence": 5,
+   "score": 327
+  },
+  "definitions": {
+   "definitions": 143,
+   "in_run": 124,
+   "out_of_run": 19,
+   "suspect": 0,
+   "score": 105
+  }
+ },
+ "groups": {
+  "margins": {
+   "tried": [
+    {
+     "version": {},
+     "overrides": {},
+     "margin_lines_left": 0,
+     "score": 0,
+     "rejected": null
+    },
+    {
+     "version": {
+      "margin_patterns": [
+       "^\\s*page\\s*\\d+:.*$",
+       "^.*\\?$",
+       "^Firma\\s*(leggibile)?\\s*del\\s*Contraente$"
+      ]
+     },
+     "overrides": {
+      "margin_patterns": [
+       "^\\s*page\\s*\\d+:.*$",
+       "^.*\\?$",
+       "^Firma\\s*(leggibile)?\\s*del\\s*Contraente$"
+      ]
+     },
+     "margin_lines_left": 0,
+     "score": 0,
+     "rejected": null,
+     "text_kept": 0.9949,
+     "verbatim_rate": 0.9998
+    },
+    {
+     "version": {
+      "margin_patterns": [
+       "^\\s*(?:Che obblighi ho|Sono esclusi i danni|Zurich risarcisce i danni fino ad un importo massimo stabilito in polizza \\(c\\.d\\. massimale\\)|ALTRE GARANZIE SEMPRE OPERANTI).*?$"
+      ]
+     },
+     "overrides": {
+      "margin_patterns": [
+       "^\\s*(?:Che obblighi ho|Sono esclusi i danni|Zurich risarcisce i danni fino ad un importo massimo stabilito in polizza \\(c\\.d\\. massimale\\)|ALTRE GARANZIE SEMPRE OPERANTI).*?$"
+      ]
+     },
+     "margin_lines_left": 0,
+     "score": 0,
+     "rejected": null,
+     "text_kept": 0.9951,
+     "verbatim_rate": 0.9998
+    }
+   ],
+   "chosen": 0
+  },
+  "headings": {
+   "tried": [
+    {
+     "version": {},
+     "overrides": {},
+     "titles": 346,
+     "in_sequence": 337,
+     "out_of_sequence": 5,
+     "score": 327,
+     "rejected": null
+    },
+    {
+     "version": {
+      "heading_patterns": [
+       {
+        "marker": "section",
+        "regex": "^([IVXLC]+)\\b"
+       },
+       {
+        "marker": "article",
+        "regex": "^Caso\\s+(\\d+)\\s*:"
+       },
+       {
+        "marker": "clause",
+        "regex": "^([0-9]+)\\.\\s+.*$"
+       }
+      ]
+     },
+     "overrides": {
+      "heading_patterns": [
+       {
+        "marker": "section",
+        "regex": "^([IVXLC]+)\\b"
+       },
+       {
+        "marker": "article",
+        "regex": "^Caso\\s+(\\d+)\\s*:"
+       },
+       {
+        "marker": "clause",
+        "regex": "^([0-9]+)\\.\\s+.*$"
+       }
+      ]
+     },
+     "titles": 485,
+     "in_sequence": 352,
+     "out_of_sequence": 128,
+     "score": 96,
+     "rejected": null,
+     "text_kept": 0.9949,
+     "verbatim_rate": 0.9998
+    }
+   ],
+   "chosen": 0
+  },
+  "definitions": {
+   "tried": [
+    {
+     "version": {},
+     "overrides": {},
+     "definitions": 143,
+     "in_run": 124,
+     "out_of_run": 19,
+     "suspect": 0,
+     "score": 105,
+     "rejected": null
+    },
+    {
+     "version": {
+      "zone_from_headers": true
+     },
+     "overrides": {
+      "definitions": {
+       "zone_from_headers": true
+      }
+     },
+     "definitions": 143,
+     "in_run": 124,
+     "out_of_run": 19,
+     "suspect": 0,
+     "score": 105,
+     "rejected": null,
+     "text_kept": 0.9949,
+     "verbatim_rate": 0.9998
+    }
+   ],
+   "chosen": 0
+  }
+ },
+ "final": {
+  "overrides": {},
+  "rejected": null
+ },
+ "answers": [
+  {
+   "content": "{\n  \"margins\": [\n    {\n      \"margin_patterns\": [\n        \"^\\\\s*page\\\\s*\\\\d+:.*$\",\n        \"^.*\\\\?$\",\n        \"^Firma\\\\s*(leggibile)?\\\\s*del\\\\s*Contraente$\"\n      ],\n      \"repeat_min_ratio\": 0,\n      \"repeat_min_run\": 0,\n      \"reason\": \"Catch page‑header style lines, question marks and the footer signature line.\"\n    },\n    {\n      \"margin_patterns\": [\n        \"^\\\\s*(?:Che obblighi ho|Sono esclusi i danni|Zurich risarcisce i danni fino ad un importo massimo stabilito in polizza \\\\(c\\\\.d\\\\. massimale\\\\)|ALTRE GARANZIE SEMPRE OPERANTI).*?$\"\n      ],\n      \"repeat_min_ratio\": 0,\n      \"repeat_min_run\": 0,\n      \"reason\": \"Catch other common heading/footer lines that were not matched by the original patterns.\"\n    }\n  ],\n\n  \"headings\": [\n    {\n      \"heading_patterns\": [\n        {\n          \"marker\": \"section\",\n          \"regex\": \"^([IVXLC]+)\\\\b\"\n        },\n        {\n          \"marker\": \"article\",\n          \"regex\": \"^Caso\\\\s+(\\\\d+)\\\\s*:\"\n        },\n        {\n          \"marker\": \"clause\",\n          \"regex\": \"^([0-9]+)\\\\.\\\\s+.*$\"\n        }\n      ],\n      \"reason\": \"Add Roman‑numeral sections, 'Caso N:' headings and simple numbered titles that were missed.\"\n    }\n  ],\n\n  \"definitions\": [\n    {\n      \"section_patterns\": [],\n      \"end_markers\": [],\n      \"end_patterns\": [],\n      \"zone_from_headers\": true,\n      \"reason\": \"Open glossary zones on pages whose running header matches a glossary title, ensuring all glossaries are captured.\"\n    }\n  ]\n}",
+   "thinking": "We need propose new settings for each group, added to current lists. For Group1 margins: we need regex patterns that match margin lines not yet matched. Observed margin lines include many headings like \"Che obblighi ho?\" etc. Those are likely page headers or footers? They appear as separate lines. We can add pattern matching these common header titles e.g., \"^\\\\s*(?:Che obblighi ho\\\\?|Sono esclusi i danni|Firma (leggibile) del Contraente|Data e luogo Firma (leggibile) del Contraente|Zurich risarcisce i danni fino ad un importo massimo stabilito in polizza \\\\(c\\\\.d\\\\. massimale\\\\)|Ci sono limiti di copertura\\\\?|Con riferimento alla garanzia \\\"Incendio e Danni ai beni\\\" sono esclusi, tra gli altri, i danni|Garanzia \\\"Salvareddito\\\": mondo intero\\\\.|ALTRE GARANZIE SEMPRE OPERANTI|L'assicurazione vale anche per:|Celle frigorifere e loro componenti|l'assicurazione comprende i danni da mancato freddo sino al limite del #% del massimale di polizza\\\\.?)\\\\s*$\", but that's too many. Maybe simpler: header lines often have no digits and are short; we can use pattern that matches a line with less than 10 words, all capitalized? But many headings are mixed case.\n\nWe could add pattern for lines containing \"Firma (leggibile) del Contraente\" etc. Also page numbers like \"page 2:\" but those not margin lines maybe header? Actually the list shows \"page 2: Zurich risarcisce i danni...\" So we may want to match lines that start with \"page \\d+:\" and then some text; pattern \"^\\\\s*page\\\\s*\\\\d+:.*$\". Also lines like \"p80\" etc but that's from outline.\n\nAlso patterns for lines containing \"Che obblighi ho?\" etc. We can add a generic pattern: \"^(?:[^\\\\n]+?\\\\?)$\" maybe too broad.\n\nMaybe we propose two new regexes: one for page header lines with question marks, e.g., \"^.*\\\\?$\". Another for lines that start with \"Firma (leggibile) del Contraente\" etc. Also one for \"page \\\\d+: .*\".\n\nAlso adjust repeat_min_ratio or run to catch repeated margin lines across many pages; but they are only 2 pages each so ratio maybe 0.02? But we can keep.\n\nThus propose new patterns list: add these regexes.\n\nGroup2 headings: need pattern for shapes that represent numbered titles, not lists etc. We have shape '#': 30 lines like \"1907 Codice civile...\" but that's a reference, not heading; shape 'I': 9 lines of \"I reclami devono essere...\" maybe a section letter? Could be heading \"I\" as Roman numeral? Might be a heading for sub-section; we can add pattern for single capital letter followed by space. But need to capture number: group1 must capture the number, so pattern could be \"^([IVXLC]+)\\\\b\". That would match 'I', 'II', etc. Also shape 'Caso #': lines like \"Caso 1:\" maybe a heading; pattern \"^Caso\\\\s+(\\\\d+):\". OPZIONI: two lines with \"OPZIONI CON RIDUZIONE DEL PREMIO\" which is not numbered, skip.\n\nShape '#.#': one line \"200.000 Euro per...\" that's amount, skip.\n\nDANNI: one line \"DANNI INDIRETTI MARGINE DI CONTRIBUZIONE\" maybe heading? It's a title but no number; we might ignore.\n\nAllegato #: \"Allegato 1",
+   "seconds": 15.1,
+   "prompt_chars": 18666
+  },
+  {
+   "content": "{\"margins\":[],\n \"headings\":[],\n \"definitions\":[]}",
+   "thinking": "We need propose new settings for each group. For group1 margins: we need regex patterns that match margin lines not captured currently. Look at list of margin lines: many are short sentences like \"Che obblighi ho?\" etc. They are not numeric page numbers, but maybe they appear as separate line in text. We can add patterns to remove such lines. Also repeat_min_ratio and run. Could adjust thresholds? But likely need new regexes.\n\nGroup2 headings: identify numbering shapes that weren't recognized: '#', 'I', 'Caso #', 'OPZIONI', '#.#', 'DANNI', 'Allegato #' etc. But we only propose patterns for those that are real numbering of titles. Which ones? \"I\" lines likely list items not section headings. \"Caso #\" maybe subheadings but could be considered headings? It seems like \"Caso 1:\" is a heading of a clause maybe. But they might be part of content, not headings. We need to decide which are real numbering of titles. The ones that look like numbered titles: '#', 'I', 'Caso #', 'OPZIONI'? Actually OPZIONI lines are \"OPZIONI CON RIDUZIONE DEL PREMIO\" etc - these are section titles but not numbered. They should be matched by heading patterns anyway? But current patterns don't match them because no number. We could add pattern for markers like \"OPZIONI\". But group2 requires marker and regex with capturing number. For non-numbered headings, maybe we can treat as section without number? But spec says group 2: titles get a marker and a number. So if heading has no number, it's not considered title? Might be okay to ignore.\n\nBut shapes '#', 'I' etc are likely numbering of titles but maybe they are list items or bullet points. We need decide which should be recognized as headings. Let's inspect examples:\n\n- shape '#': 30 lines like \"p80 \\\"1907 Codice civile, vi è insufficienza di assicurazione. Resta convenuto che:\\\", p97 \\\"1. Fabbricato\\\"\". The first line has a year number, maybe part of content not heading. Second line \"1. Fabbricato\" looks like a numbered clause but maybe it's a subheading? Could be heading for a clause within a section. So we might want to match pattern like '^\\d+\\.\\s+.*' but current third pattern matches '^(\\\\d+\\\\.\\\\d+(?:\\\\.\\\\d+)*)\\\\.?\\\\s+\\\\S', which matches multi-level numbering like 1.1, not single number 1. So add pattern for single-digit heading: '^(\\\\d+)\\\\.?\\\\s+.*'. But we must ensure it doesn't capture list items inside text. Might be okay.\n\n- shape 'I': 9 lines \"p55 \\\"I reclami devono essere inoltrati per iscritto a:\\\"\". That's likely a heading like \"I reclami...\" maybe part of section. So pattern for Roman numerals? Could match '^([IVXLCDM]+)\\\\s+.*' but careful.\n\n- shape 'Caso #': 8 lines: \"p100 \\\"Caso 1: Scoperto applicabile inferiore al minimo\\\"\". That's a heading with \"Caso\" and number. Pattern '^Caso\\\\s+(\\\\d+)\\\\s*:.*'.\n\n- shape 'OPZIONI': 2 lines: \"OPZIONI CON RIDUZIONE DEL PREMIO\", etc. These are headings but no number, maybe treat as section marker? Could add pattern with marker 'section' and regex '^OPZIONI\\\\b.*'. But we need cap",
+   "seconds": 23.2,
+   "prompt_chars": 18666
+  }
+ ]
+}

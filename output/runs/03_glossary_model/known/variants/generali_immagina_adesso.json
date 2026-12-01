@@ -1,0 +1,104 @@
+{
+ "doc": "generali_immagina_adesso",
+ "seconds": 13.0,
+ "chosen": 1,
+ "results": [
+  {
+   "overrides": {},
+   "definitions": 90,
+   "in_run": 75,
+   "out_of_run": 15,
+   "suspect": 5,
+   "score": 50,
+   "text_kept": 0.9987,
+   "verbatim_rate": 0.9947,
+   "rejected": null
+  },
+  {
+   "overrides": {
+    "section_patterns": [
+     "^.*\\b(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b.*$"
+    ],
+    "end_markers": [
+     "section",
+     "article"
+    ]
+   },
+   "definitions": 89,
+   "in_run": 75,
+   "out_of_run": 14,
+   "suspect": 4,
+   "score": 53,
+   "text_kept": 0.9987,
+   "verbatim_rate": 0.9947,
+   "rejected": null
+  },
+  {
+   "overrides": {
+    "section_patterns": [
+     "^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b.*$",
+     "^.*\\b(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b.*$"
+    ],
+    "end_markers": [
+     "section",
+     "article"
+    ]
+   },
+   "definitions": 89,
+   "in_run": 75,
+   "out_of_run": 14,
+   "suspect": 4,
+   "score": 53,
+   "text_kept": 0.9987,
+   "verbatim_rate": 0.9947,
+   "rejected": null
+  },
+  {
+   "overrides": {
+    "section_patterns": [
+     "^.*(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario).*$"
+    ],
+    "end_markers": [
+     "section",
+     "article"
+    ]
+   },
+   "definitions": 89,
+   "in_run": 75,
+   "out_of_run": 14,
+   "suspect": 4,
+   "score": 53,
+   "text_kept": 0.9987,
+   "verbatim_rate": 0.9947,
+   "rejected": null
+  },
+  {
+   "overrides": {
+    "section_patterns": [
+     "^.*\\b(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b.*$"
+    ],
+    "end_markers": [
+     "section",
+     "article"
+    ],
+    "zone_from_headers": true
+   },
+   "definitions": 89,
+   "in_run": 75,
+   "out_of_run": 14,
+   "suspect": 4,
+   "score": 53,
+   "text_kept": 0.9987,
+   "verbatim_rate": 0.9947,
+   "rejected": null
+  }
+ ],
+ "model": {
+  "model": "gpt-oss:20b",
+  "think": "medium",
+  "prompt_chars": 15061,
+  "content": "{\n  \"variants\": [\n    {\n      \"section_patterns\": [\n        \"^.*\\\\b(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b.*$\"\n      ],\n      \"end_markers\": [\"section\", \"article\"],\n      \"end_patterns\": [],\n      \"zone_from_headers\": false,\n      \"reason\": \"Matches any heading that contains the glossary keywords anywhere in the line.\"\n    },\n    {\n      \"section_patterns\": [\n        \"^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b.*$\",\n        \"^.*\\\\b(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b.*$\"\n      ],\n      \"end_markers\": [\"section\", \"article\"],\n      \"end_patterns\": [],\n      \"zone_from_headers\": false,\n      \"reason\": \"Covers headings that start with the glossary keywords as well as those where the keywords appear later in the line.\"\n    },\n    {\n      \"section_patterns\": [\n        \"^.*(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario).*$\"\n      ],\n      \"end_markers\": [\"section\", \"article\"],\n      \"end_patterns\": [],\n      \"zone_from_headers\": false,\n      \"reason\": \"A single pattern that matches any heading containing the glossary keywords, regardless of position.\"\n    },\n    {\n      \"section_patterns\": [\n        \"^.*\\\\b(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b.*$\"\n      ],\n      \"end_markers\": [\"section\", \"article\"],\n      \"end_patterns\": [],\n      \"zone_from_headers\": true,\n      \"reason\": \"Same heading pattern as variant 1 but also opens zones on page headers that match the pattern (none in this document).\"\n    }\n  ]\n}",
+  "thinking": "We need to propose up to 4 different versions of zone settings that would catch every glossary of this document and nothing else. Glossaries are sections titled \"DEFINIZIONI\", \"Glossario\", maybe \"DEFINIZIONI COMUNI\" etc. Also there are \"DEFINIZIONI SPECIFICHE Prevenzione e Assistenza CASA\". So we need to open zone when a block first line matches section_patterns that match these titles. Currently patterns include ^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b and second pattern for Art.* with following. But there are also \"DEFINIZIONI COMUNI\" etc. That is not matched by current patterns because it has extra words after DEFINIZIONI. So we need to adjust section_patterns to include optional trailing words.\n\nAlso, end_markers: currently [\"section\",\"article\"]. We want zone to close at next heading whose marker in end_markers or first line matches end_patterns. In this document, glossary sections are followed by other headings like \"DEFINIZIONI SPECIFICHE Prevenzione e Assistenza CASA\" then later \"Art. 1.1 ...\" etc. The next heading after a glossary might be another glossary? Actually after \"DEFINIZIONI COMUNI\" we have page 27-30 header, but no new section until maybe \"DEFINIZIONI SPECIFICHE Prevenzione e Assistenza CASA\". That is also a glossary title; we want to close previous zone at that heading. So end_markers should include \"section\" (since it's a new section). But the next heading might be \"Art.\" which is article marker, but that's not a glossary. We don't want to capture definitions inside articles? Actually there are no definitions in articles. So closing at article is fine.\n\nBut we also have headings like \"CONDIZIONI SPECIFICHE - DEFINIZIONI\" etc. That includes \"DEFINIZIONI\" within longer title. Should that be considered a glossary zone? The outline shows p26 [section_header] CONDIZIONI SPECIFICHE - DEFINIZIONI, and then next heading is \"DEFINIZIONI COMUNI\". So we might want to treat the first as a glossary too. But maybe it's just a subsection header not a glossary. Might be part of definitions? Hard.\n\nWe need to catch every glossary: which ones are there?\n\nList from outline:\n\n- p26 [section_header] CONDIZIONI SPECIFICHE - DEFINIZIONI\n- p26 [section_header] DEFINIZIONI COMUNI\n- p30 [section_header] DEFINIZIONI SPECIFICHE Prevenzione e Assistenza CASA\n- p31 [section_header] DEFINIZIONI SPECIFICHE IN SOLIDITÀ\n- p32 [section_header] DEFINIZIONI SPECIFICHE IN GUARDIA\n\nAlso maybe earlier there is \"DEFINIZIONI\" alone? Not in outline. But we have \"DEFINIZIONI COMUNI\" etc.\n\nSo section_patterns should match any line that contains \"DEFINIZIONI\" possibly preceded by other words and followed by optional text. Also \"GLOSSARIO\". So patterns:\n\n1) ^(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)(?:\\s.*)?$ maybe.\n\nBut we also want to match \"CONDIZIONI SPECIFICHE - DEFINIZIONI\" which has preceding words and hyphen. That line contains \"DEFINIZIONI\" at end. So pattern should allow any text before \"DEFINIZIONI\". Could use \\bDEFINIZIONI\\b anywhere in the line.\n\nSimpler: ^.*\\b(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\b.*$ but we need to anchor start? Not necessary. But we can just match any line containing those words. However, we might inadvertently match other headings that contain \"DEFINIZIONE\" inside longer text like \"Art. 1.1 Invio di un idraulico per interventi di emergenza\" which does not contain DEFINIZIONI. So fine.\n\nBut we also have heading \"CONDIZIONI SPECIFICHE - DEFINIZIONI\". That will match.\n\nAlso headings with \"DEFINIZIONI COMUNI\" etc.\n\nWe need to avoid matching other sections that include the word \"DEFINIZIONI\" but are not glossaries? Probably none.\n\nThus section_patterns: [\"^.*\\\\b(?:DEFINIZIONI|Definizioni|GLOSSARIO|Glossario)\\\\b.*$\"] maybe.\n\nBut we also want to match lines like \"Art. 1.1 Invio di un idraulico per interventi di emergenza\" which do not contain DEFINIZIONI, so fine.\n\nAlso we might need second pattern for Art.* with following definitions? Not needed because we already capture all.\n\nAlternatively keep th",
+  "seconds": 15.5
+ }
+}

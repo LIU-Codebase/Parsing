@@ -1,0 +1,327 @@
+{
+ "doc": "reale_casamia",
+ "seconds": 10.6,
+ "overrides": {
+  "definitions": {
+   "zone_from_headers": true
+  }
+ },
+ "chosen": 6,
+ "tried": [
+  {
+   "overrides": {},
+   "reason": "the rules as they are",
+   "rejected": null,
+   "gain": 0.0,
+   "text_kept": 0.998,
+   "verbatim_rate": 0.9973,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 142,
+    "in_sequence": 141,
+    "out_of_sequence": 0,
+    "score": 141
+   },
+   "definitions": {
+    "definitions": 0,
+    "in_run": 0,
+    "out_of_run": 0,
+    "suspect": 0,
+    "score": 0
+   }
+  },
+  {
+   "overrides": {
+    "margins": {
+     "top": 0.12,
+     "bottom": 0.1
+    }
+   },
+   "reason": "Increase the header/footer margin bands to capture remaining margin lines that were not removed by the existing patterns.",
+   "text_kept": 0.998,
+   "verbatim_rate": 0.9973,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 142,
+    "in_sequence": 141,
+    "out_of_sequence": 0,
+    "score": 141
+   },
+   "definitions": {
+    "definitions": 0,
+    "in_run": 0,
+    "out_of_run": 0,
+    "suspect": 0,
+    "score": 0
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "heading_patterns": [
+     {
+      "marker": "clause",
+      "regex": "^(?:\\d+(?:[\\.\\/\\-]\\d+)*\\.?\\s+[A-Z])",
+      "max_chars": 120
+     },
+     {
+      "marker": "section",
+      "regex": "^([IVXLCDM]+)\\b.*",
+      "max_chars": 160
+     }
+    ]
+   },
+   "reason": "Add patterns to recognise single‑number and Roman numeral headings (e.g. \"1. OBBLIGHI…\" or \"I termini …\") that are currently missed.",
+   "text_kept": 0.998,
+   "verbatim_rate": 0.9973,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 237,
+    "in_sequence": 141,
+    "out_of_sequence": 94,
+    "score": -47
+   },
+   "definitions": {
+    "definitions": 0,
+    "in_run": 0,
+    "out_of_run": 0,
+    "suspect": 0,
+    "score": 0
+   },
+   "gain": -1.333,
+   "rejected": "worse on headings"
+  },
+  {
+   "overrides": {
+    "margins": {
+     "top": 0.12,
+     "bottom": 0.1
+    },
+    "heading_patterns": [
+     {
+      "marker": "clause",
+      "regex": "^(?:\\d+(?:[\\.\\/\\-]\\d+)*\\.?\\s+[A-Z])",
+      "max_chars": 120
+     },
+     {
+      "marker": "section",
+      "regex": "^([IVXLCDM]+)\\b.*",
+      "max_chars": 160
+     }
+    ]
+   },
+   "reason": "Combine the margin band adjustment with new heading patterns to address both residual margin text and unrecognised numbered/roman numeral headings.",
+   "text_kept": 0.998,
+   "verbatim_rate": 0.9973,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 237,
+    "in_sequence": 141,
+    "out_of_sequence": 94,
+    "score": -47
+   },
+   "definitions": {
+    "definitions": 0,
+    "in_run": 0,
+    "out_of_run": 0,
+    "suspect": 0,
+    "score": 0
+   },
+   "gain": -1.333,
+   "rejected": "worse on headings"
+  },
+  {
+   "overrides": {
+    "margins": {
+     "top": 0.12,
+     "bottom": 0.12
+    },
+    "margin_patterns": [
+     "^[A-ZÀ-ÖØ-Þ]+(?:\\s+[A-ZÀ-ÖØ-Þ]+)*$"
+    ]
+   },
+   "reason": "The document contains many margin lines that are short, all‑caps words (e.g., \"ATTI DI TERRORISMO\", \"BENI\", \"BOX AUTO\") which are not removed by the current 8 % top/bottom bands. Increasing the band size and adding a pattern that matches any line composed only of uppercase letters (optionally with spaces) removes these residual headers/footers while preserving body text.",
+   "text_kept": 0.9985,
+   "verbatim_rate": 0.9973,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 142,
+    "in_sequence": 141,
+    "out_of_sequence": 0,
+    "score": 141
+   },
+   "definitions": {
+    "definitions": 0,
+    "in_run": 0,
+    "out_of_run": 0,
+    "suspect": 0,
+    "score": 0
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "heading_patterns": [
+     {
+      "marker": "clause",
+      "regex": "^\\d+\\.\\s+[A-ZÀ-ÖØ-Þ][^:\\n]*",
+      "max_chars": 120
+     },
+     {
+      "marker": "article",
+      "regex": "^[IVXLC]+\\b.*"
+     },
+     {
+      "marker": "section",
+      "regex": "^(?:BENI|Mod\\.|CONTATTI|OBBLIGHI|ALBERI|ANIMALI|ATTI|BOX|DANNI|FISSI)\\b",
+      "max_chars": 80
+     }
+    ]
+   },
+   "reason": "The document contains many headings that are not matched by the existing clause regex, such as \"1. OBBLIGHI DEL CONTRAENTE/ASSICURATO\" (single‑level numeric), Roman‑numeral sections like \"I termini…\", and short all‑caps titles like \"BENI\" or \"BOX AUTO\". Adding these patterns increases heading coverage without affecting the existing ones.",
+   "text_kept": 0.998,
+   "verbatim_rate": 0.9973,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 142,
+    "in_sequence": 141,
+    "out_of_sequence": 0,
+    "score": 141
+   },
+   "definitions": {
+    "definitions": 0,
+    "in_run": 0,
+    "out_of_run": 0,
+    "suspect": 0,
+    "score": 0
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "definitions": {
+     "zone_from_headers": true
+    }
+   },
+   "reason": "Glossaries in the PDF start with a running header \"GLOSSARIO\". The current configuration only opens a glossary when a heading block explicitly matches one of the section_patterns. By enabling `zone_from_headers`, any page whose removed header is a glossary title will automatically open a glossary zone, improving term extraction.",
+   "text_kept": 0.998,
+   "verbatim_rate": 0.9973,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 142,
+    "in_sequence": 141,
+    "out_of_sequence": 0,
+    "score": 141
+   },
+   "definitions": {
+    "definitions": 8,
+    "in_run": 8,
+    "out_of_run": 0,
+    "suspect": 0,
+    "score": 8
+   },
+   "gain": 0.8,
+   "rejected": null
+  },
+  {
+   "overrides": {
+    "margins": {
+     "top": 0.12,
+     "bottom": 0.12
+    },
+    "margin_patterns": [
+     "^[A-ZÀ-ÖØ-Þ]+(?:\\s+[A-ZÀ-ÖØ-Þ]+)*$"
+    ],
+    "heading_patterns": [
+     {
+      "marker": "clause",
+      "regex": "^\\d+\\.\\s+[A-ZÀ-ÖØ-Þ][^:\\n]*",
+      "max_chars": 120
+     },
+     {
+      "marker": "article",
+      "regex": "^[IVXLC]+\\b.*"
+     },
+     {
+      "marker": "section",
+      "regex": "^(?:BENI|Mod\\.|CONTATTI|OBBLIGHI|ALBERI|ANIMALI|ATTI|BOX|DANNI|FISSI)\\b",
+      "max_chars": 80
+     }
+    ],
+    "definitions": {
+     "zone_from_headers": true
+    }
+   },
+   "reason": "Combining margin, heading, and glossary improvements tests whether the cumulative changes resolve all residual issues (margin lines, missed headings, and incomplete glossaries) without degrading any other metrics.",
+   "text_kept": 0.9985,
+   "verbatim_rate": 0.9973,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 142,
+    "in_sequence": 141,
+    "out_of_sequence": 0,
+    "score": 141
+   },
+   "definitions": {
+    "definitions": 6,
+    "in_run": 6,
+    "out_of_run": 0,
+    "suspect": 0,
+    "score": 6
+   },
+   "gain": 0.6,
+   "rejected": null
+  }
+ ],
+ "answers": [
+  {
+   "content": "{\n  \"versions\": [\n    {\n      \"overrides_yaml\": \"margins:\\n  top: 0.12\\n  bottom: 0.10\",\n      \"reason\": \"Increase the header/footer margin bands to capture remaining margin lines that were not removed by the existing patterns.\"\n    },\n    {\n      \"overrides_yaml\": \"heading_patterns:\\n  - {marker: clause, regex: '^(?:\\\\d+(?:[\\\\.\\\\/\\\\-]\\\\d+)*\\\\.?\\\\s+[A-Z])', max_chars: 120}\\n  - {marker: section, regex: '^([IVXLCDM]+)\\\\b.*', max_chars: 160}\",\n      \"reason\": \"Add patterns to recognise single‑number and Roman numeral headings (e.g. \\\"1. OBBLIGHI…\\\" or \\\"I termini …\\\") that are currently missed.\"\n    },\n    {\n      \"overrides_yaml\": \"definitions:\\n  zone_from_headers: true\\n  end_markers!:[section]\\n  entry_patterns:\\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^\\\\n]*?)$'\\nstacked_max_gap: 30\",\n      \"reason\": \"Treat the glossary header as a zone opener, allow single‑term lines to become entries, and increase the vertical gap tolerance for stacked layouts so that term/definition pairs are correctly recognised.\"\n    },\n    {\n      \"overrides_yaml\": \"margins:\\n  top: 0.12\\n  bottom: 0.10\\nheading_patterns:\\n  - {marker: clause, regex: '^(?:\\\\d+(?:[\\\\.\\\\/\\\\-]\\\\d+)*\\\\.?\\\\s+[A-Z])', max_chars: 120}\\n  - {marker: section, regex: '^([IVXLCDM]+)\\\\b.*', max_chars: 160}\",\n      \"reason\": \"Combine the margin band adjustment with new heading patterns to address both residual margin text and unrecognised numbered/roman numeral headings.\"\n    }\n  ]\n}",
+   "thinking": "We need to propose up to 4 different versions of overrides. Each version should be a YAML fragment overriding some settings from common.yaml. We must consider the issues described: margin lines still in text, titles not recognized for numbered headings (# shape), glossary entries etc.\n\nAlso we can modify margins or heading patterns, definition patterns, etc.\n\nWe need to produce JSON array with each element having \"overrides_yaml\" and \"reason\".\n\nLet's think of four hypotheses:\n\n1. Margins: The margin_patterns list is removing lines that match those regexes; but many margin lines are not removed because they don't match patterns (like \"L’accesso è gratuito previa la registrazione.\" etc). So we need to adjust margin_patterns to catch more cases, maybe adding a pattern for lines that start with uppercase letters and have no colon or dash? But too broad. The margin lines list includes many digits; but the ones left are not numeric. Eg page 2: \"L’accesso è gratuito previa la registrazione.\" That is likely in header/footer area? It might be part of running header or footer that was not recognized as margin. We can add a pattern for lines that start with uppercase letter and end with period maybe. But risk removing legitimate content.\n\nAlternatively, we could adjust margins.top/bottom sizes to capture more area: increase top band from 0.08 to 0.12? That may remove more header/footer text but might also cut off body text near page edges. Maybe safe.\n\nAlso margin_patterns include digits patterns; maybe add pattern for lines that are short (<10 chars) or have only capital letters and no punctuation? Eg \"ATTI DI TERRORISMO\" etc. But those are actually section headers, not margins. They appear as headings but also in margin area? Actually they appear as section_header (not margin). So we don't want to remove them.\n\nThus better to adjust margins.top/bottom to capture more of header/footer lines that remain. Eg increase top to 0.12 and bottom to 0.1 maybe.\n\nAlso we can set repeat_min_pages, ratio etc but not needed.\n\n2. Heading patterns: The heading_patterns regex for clause currently matches numbers like '^\\d+\\.\\d+(?:\\.\\d+)*\\.?\\s+\\S' with max_chars 120. But lines that look like numbered titles but not recognized: shape '#': e.g., \"1. OBBLIGHI DEL CONTRAENTE/ASSICURATO\". That should match clause pattern? It starts with '1.' then space, so regex '^(\\d+\\.\\d+(?:\\.\\d+)*)\\.?\\s+\\S' expects at least two numbers separated by dot: \\d+\\.\\d+. But \"1.\" only one number. So we need to adjust clause pattern to allow single-number headings like '^\\d+\\.?\\s+[A-Z]' etc. Also shape 'I': lines starting with 'I termini...' maybe roman numerals? We could add a separate heading pattern for roman numeral headings: e.g., '^I\\s+(?:termini|...)?' But generic: '^([IVXLCDM]+)\\b.*'. But we might risk capturing other text. But we can restrict to uppercase roman numerals followed by space and then capital letter.\n\nAlso shape 'BENI', 'MOD.', etc. These are section headers but not recognized bec",
+   "seconds": 39.4,
+   "prompt_chars": 24428,
+   "discarded": [
+    {
+     "version": {
+      "overrides_yaml": "definitions:\n  zone_from_headers: true\n  end_markers!:[section]\n  entry_patterns:\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^\\n]*?)$'\nstacked_max_gap: 30",
+      "reason": "Treat the glossary header as a zone opener, allow single‑term lines to become entries, and increase the vertical gap tolerance for stacked layouts so that term/definition pairs are correctly recognised."
+     },
+     "error": "not YAML: while scanning a simple key\n  in \"<unicode string>\", line 3, column 3:\n      end_markers!:[section]\n      ^\ncould not find expected ':'\n  in \"<unicode string>\", line 4, column 3:\n      entry"
+    }
+   ]
+  },
+  {
+   "content": "{\n  \"versions\": [\n    {\n      \"overrides_yaml\": \"#\\n# Version A – improve margin handling\\n# Increase the top/bottom bands so that more header/footer text is captured.\\n# Add a pattern that removes short, all‑caps lines that are clearly not body text (e.g. \\\"ATTI DI TERRORISMO\\\", \\\"BENI\\\", etc.).\\n# The new pattern will be appended to the existing list.\\n\\nmargins:\\n  top: 0.12\\n  bottom: 0.12\\nmargin_patterns:\\n  - '^[A-ZÀ-ÖØ-Þ]+(?:\\\\s+[A-ZÀ-ÖØ-Þ]+)*$'\\n\",\n      \"reason\": \"The document contains many margin lines that are short, all‑caps words (e.g., \\\"ATTI DI TERRORISMO\\\", \\\"BENI\\\", \\\"BOX AUTO\\\") which are not removed by the current 8 % top/bottom bands. Increasing the band size and adding a pattern that matches any line composed only of uppercase letters (optionally with spaces) removes these residual headers/footers while preserving body text.\"\n    },\n    {\n      \"overrides_yaml\": \"#\\n# Version B – extend heading recognition\\n# Add patterns for single‑level numeric headings, Roman‑numeral headings and short all‑caps abbreviations that are currently missed.\\n# These will be appended to the existing list of heading_patterns.\\n\\nheading_patterns:\\n  - {marker: clause, regex: '^\\\\d+\\\\.\\\\s+[A-ZÀ-ÖØ-Þ][^:\\\\n]*', max_chars: 120}\\n  - {marker: article, regex: '^[IVXLC]+\\\\b.*'}\\n  - {marker: section, regex: '^(?:BENI|Mod\\\\.|CONTATTI|OBBLIGHI|ALBERI|ANIMALI|ATTI|BOX|DANNI|FISSI)\\\\b', max_chars: 80}\\n\",\n      \"reason\": \"The document contains many headings that are not matched by the existing clause regex, such as \\\"1. OBBLIGHI DEL CONTRAENTE/ASSICURATO\\\" (single‑level numeric), Roman‑numeral sections like \\\"I termini…\\\", and short all‑caps titles like \\\"BENI\\\" or \\\"BOX AUTO\\\". Adding these patterns increases heading coverage without affecting the existing ones.\"\n    },\n    {\n      \"overrides_yaml\": \"#\\n# Version C – enable glossary zones from running headers\\n# The GLOSSARIO header appears as a page_header, so opening a glossary zone based on that header ensures all terms are captured.\\n# No other changes are required for this hypothesis.\\n\\ndefinitions:\\n  zone_from_headers: true\\n\",\n      \"reason\": \"Glossaries in the PDF start with a running header \\\"GLOSSARIO\\\". The current configuration only opens a glossary when a heading block explicitly matches one of the section_patterns. By enabling `zone_from_headers`, any page whose removed header is a glossary title will automatically open a glossary zone, improving term extraction.\"\n    },\n    {\n      \"overrides_yaml\": \"#\\n# Version D – combined adjustments\\n# Merge all changes from A, B and C to test the full impact together.\\n\\nmargins:\\n  top: 0.12\\n  bottom: 0.12\\nmargin_patterns:\\n  - '^[A-ZÀ-ÖØ-Þ]+(?:\\\\s+[A-ZÀ-ÖØ-Þ]+)*$'\\nheading_patterns:\\n  - {marker: clause, regex: '^\\\\d+\\\\.\\\\s+[A-ZÀ-ÖØ-Þ][^:\\\\n]*', max_chars: 120}\\n  - {marker: article, regex: '^[IVXLC]+\\\\b.*'}\\n  - {marker: section, regex: '^(?:BENI|Mod\\\\.|CONTATTI|OBBLIGHI|ALBERI|ANIMALI|ATTI|BOX|DANNI|FISSI)\\\\b', max_chars: 80}\\ndefinitions:\\n  zone_from_headers: true\\n\",\n      \"reason\": \"Combining margin, heading, and glossary improvements tests whether the cumulative changes resolve all residual issues (margin lines, missed headings, and incomplete glossaries) without degrading any other metrics.\"\n    }\n  ]\n}",
+   "thinking": "We need to propose up to 4 different versions of overrides yaml. We must consider the issues:\n\n- Margin lines still in text: many margin lines appear, e.g., page 2: 'L’accesso è gratuito previa la registrazione.' etc. These are probably header or footer remnants not removed by margins. The margins settings may need adjustment.\n\nMargins top/bottom bands: currently 0.08 fraction of page height. Maybe too small to capture all headers/footers. Increase to 0.12? Also margin_patterns might miss some patterns. We can add patterns for these lines. For example pattern '^\\s*L’accesso è gratuito previa la registrazione\\.$' but that's specific. Better to add a generic pattern: any line that starts with capital letter and ends with period? But risk removing normal text.\n\nBut we see many margin lines like \"ATTI DI TERRORISMO\", etc. They appear as section headers too, but also in margins. The margin_patterns currently include page numbers patterns. We might need to add a pattern for short all-caps words: '^[A-ZÀ-ÖØ-Þ]+$' maybe? But many legitimate headings are all caps too; but those are already recognized as headings. If they appear in margin, we want to remove them from margins. So maybe set margin_patterns includes regex that matches any line with only uppercase letters and spaces, length less than 30? That would catch 'ATTI DI TERRORISMO', etc.\n\nBut risk: some legitimate text lines may be all caps like \"FENOMENO ELETTRICO\" which is a heading. But those are already headings; margin removal might remove them from the document but they will still appear as section headers, so fine.\n\nAlso margin_patterns currently only page numbers. Add more patterns for these header/footer lines.\n\nSecond issue: Titles recognized: many clause titles recognized, but some numbered titles not recognized (shape '#', 'I', etc). These are probably headings that are not matched by heading_patterns. We could adjust heading_patterns to include regex for numeric headings with optional periods and spaces after digits. Eg pattern '^(\\d+\\.?\\s*)+'? But we already have clause pattern: '^(\\d+\\.\\d+(?:\\.\\d+)*)\\.?\\s+\\S' which matches '1.1 DICHIARAZIONI...' but not '1. OBBLIGHI DEL CONTRAENTE/ASSICURATO' (notice space after digit and period). The clause pattern requires digits dot digits, at least two levels: e.g., 1.1. But we have headings like \"1. OBBLIGHI...\" which is a single-level numeric heading with a period and space. So need to add new heading pattern for single-level numeric headings.\n\nAlso 'I' shape lines: maybe these are section titles starting with letter I, e.g., \"I termini...\". These might be part of glossary? They look like headings but not recognized. Add pattern '^([IVXLC]+)\\b.*' maybe? But we risk matching many other sections like \"I\" as roman numeral heading. We can add pattern for single Roman numeral followed by space and rest.\n\nAlso shape 'BENI', 'Mod.', etc: they are headings that are short all-caps or abbreviations. Already recognized? Not sure. They might be matched by he",
+   "seconds": 20.7,
+   "prompt_chars": 24428,
+   "discarded": []
+  }
+ ]
+}

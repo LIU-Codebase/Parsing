@@ -1,0 +1,8 @@
+{
+ "definitions": {
+  "zone_from_headers": true,
+  "entry_patterns": [
+   "^(?P<term>[A-ZÀ-ÖØ-Þ][^\\\\n]*?)$"
+  ]
+ }
+}

@@ -1,0 +1,333 @@
+{
+ "doc_id": "ca_protezione_piccola_impresa",
+ "parser": "docling",
+ "mode": "rules",
+ "carrier": null,
+ "metrics": {
+  "schema_valid": 1.0,
+  "text_kept": 0.9968,
+  "verbatim_rate": 0.9949,
+  "ocr_only_share": 0.0003,
+  "clause_sequence_ok": 0.9976,
+  "headings_uncertain_share": 0.0166,
+  "definitions_suspect_share": 0.1765,
+  "margin_residue_share": 0.0,
+  "table_empty_cell_share": 0.003,
+  "sec_per_page": 0.006
+ },
+ "status": {
+  "schema_valid": "ok",
+  "text_kept": "ok",
+  "verbatim_rate": "warn",
+  "clause_sequence_ok": "ok",
+  "headings_uncertain_share": "ok",
+  "definitions_suspect_share": "warn",
+  "margin_residue_share": "ok",
+  "table_empty_cell_share": "ok"
+ },
+ "details": {
+  "schema_valid": {},
+  "text_kept": {
+   "pages_below_threshold": [
+    28,
+    30,
+    45,
+    51,
+    55
+   ]
+  },
+  "verbatim_rate": {
+   "not_found": [
+    {
+     "id": "b210",
+     "pages": [
+      11
+     ],
+     "text": "B - 1. Quadro generale pag. 16",
+     "part": "B - 1. Quadro generale pag. 16"
+    },
+    {
+     "id": "b212",
+     "pages": [
+      11
+     ],
+     "text": "C - 2. Sezione Danni al Fabbricato pag. 21",
+     "part": "C - 2. Sezione Danni al Fabbricato pag. 21"
+    },
+    {
+     "id": "b213",
+     "pages": [
+      11
+     ],
+     "text": "3. Sezione Danni Impianti, Macchinari e Attrezzature industriali e commerciali p",
+     "part": "3. Sezione Danni Impianti, Macchinari e Attrezzature industriali e commerciali pag. 36"
+    },
+    {
+     "id": "b216",
+     "pages": [
+      11
+     ],
+     "text": "6. Sezione Catastrofi Naturali Fabbricato (Terremoto, Inondazioni, Alluvioni ed ",
+     "part": "6. Sezione Catastrofi Naturali Fabbricato (Terremoto, Inondazioni, Alluvioni ed Esondazioni e Frana) pag. 73"
+    },
+    {
+     "id": "b217",
+     "pages": [
+      11
+     ],
+     "text": "7. Sezione Catastrofi Naturali Impianti Macchinari e Attrezzature industriali e ",
+     "part": "7. Sezione Catastrofi Naturali Impianti Macchinari e Attrezzature industriali e commerciali (Terremoto, Inondazioni, Alluvioni ed Esondazioni e Frana) pag. 77"
+    },
+    {
+     "id": "b218",
+     "pages": [
+      11
+     ],
+     "text": "8. Sezione Catastrofi Naturali Merci (Terremoto, Inondazioni, Alluvioni ed Esond",
+     "part": "8. Sezione Catastrofi Naturali Merci (Terremoto, Inondazioni, Alluvioni ed Esondazioni e Frana) pag. 82"
+    },
+    {
+     "id": "b223",
+     "pages": [
+      11
+     ],
+     "text": "13. Sezione Responsabilità civile per danni a cose di Terzi (c.d. Ricorso Terzi ",
+     "part": "13. Sezione Responsabilità civile per danni a cose di Terzi (c.d. Ricorso Terzi da Incendio) pag. 113"
+    },
+    {
+     "id": "b224",
+     "pages": [
+      11
+     ],
+     "text": "14 Responsabilità Civile verso Terzi derivante dalla proprietà del Fabbricato (c",
+     "part": "14 Responsabilità Civile verso Terzi derivante dalla proprietà del Fabbricato (c.d. RC Fabbricato) pag. 115"
+    },
+    {
+     "id": "b226",
+     "pages": [
+      11
+     ],
+     "text": "D - Dichiarazioni del Cliente e dell'Assicurato pag. 118",
+     "part": "D - Dichiarazioni del Cliente e dell'Assicurato pag. 118"
+    },
+    {
+     "id": "b227",
+     "pages": [
+      11
+     ],
+     "text": "15. 16. Modalità di conclusione del Contratto, decorrenza e pagamento del Premio",
+     "part": "15. 16. Modalità di conclusione del Contratto, decorrenza e pagamento del Premio pag. 118"
+    },
+    {
+     "id": "b232",
+     "pages": [
+      11
+     ],
+     "text": "assicuratori 22. Antiterrorismo e sanzioni internazionali pag. 120",
+     "part": "assicuratori 22. Antiterrorismo e sanzioni internazionali pag. 120"
+    },
+    {
+     "id": "b233",
+     "pages": [
+      11
+     ],
+     "text": "21. Assicurazione presso più pag. 121",
+     "part": "21. Assicurazione presso più pag. 121"
+    },
+    {
+     "id": "b234",
+     "pages": [
+      11
+     ],
+     "text": "23. Imposte e tasse 24. Legge applicabile pag. pag. 121 121",
+     "part": "23. Imposte e tasse 24. Legge applicabile pag. pag. 121 121"
+    },
+    {
+     "id": "b280",
+     "pages": [
+      14
+     ],
+     "text": "Fabbricato e Terreno Contraente\nImpianti, Macchinari e Attrezzature commerciali ",
+     "part": "Contraente\nImpianti, Macchinari e Attrezzature commerciali e industriali\nMerci presenti nell'ubicazione indicata in Polizza I Beni Assicurati possono essere anche di proprietà altrui."
+    },
+    {
+     "id": "b930",
+     "pages": [
+      43
+     ],
+     "text": "Esempio 1 - Danno diretto al Fabbricato\nG\nSomma assicurata: 200.000€\nDanno accer",
+     "part": "Esempio 1 - Danno diretto al Fabbricato\nG\nSomma assicurata: 200.000€\nDanno accertato: 100.000€\nFranchigia: 250€\nPagamento: 100.000€ - 250€ = 99.750€"
+    }
+   ],
+   "n_not_found": 15,
+   "ocr_only": [
+    {
+     "id": "b3071",
+     "pages": [
+      190
+     ],
+     "text": "www.ca-assicurazioni.it"
+    }
+   ],
+   "n_ocr_only": 1,
+   "ocr_only_share": 0.0003
+  },
+  "clause_sequence_ok": {
+   "n_clauses": 420,
+   "out_of_sequence": [
+    {
+     "page": 91,
+     "id": "b1990",
+     "after": "8.1",
+     "found": "8.1.2",
+     "after_id": "b1986"
+    }
+   ],
+   "n_out_of_sequence": 1,
+   "document_gaps": [
+    {
+     "page": 32,
+     "id": "b702",
+     "after": "2.2.4.5",
+     "found": "2.4.4.6",
+     "after_id": "b698"
+    },
+    {
+     "page": 32,
+     "id": "b704",
+     "after": "2.4.4.6",
+     "found": "2.2.4.7",
+     "after_id": "b702"
+    },
+    {
+     "page": 37,
+     "id": "b845",
+     "after": "2.10",
+     "found": "2.10",
+     "after_id": "b844"
+    },
+    {
+     "page": 37,
+     "id": "b847",
+     "after": "2.10",
+     "found": "2.10.2",
+     "after_id": "b845"
+    },
+    {
+     "page": 40,
+     "id": "b903",
+     "after": "2.14",
+     "found": "2.12",
+     "after_id": "b902"
+    },
+    {
+     "page": 73,
+     "id": "b1619",
+     "after": "5.10.1",
+     "found": "5.10.1.2",
+     "after_id": "b1613"
+    },
+    {
+     "page": 82,
+     "id": "b1775",
+     "after": "6.1",
+     "found": "6.1.2",
+     "after_id": "b1769"
+    },
+    {
+     "page": 86,
+     "id": "b1880",
+     "after": "7.1",
+     "found": "7.1.2",
+     "after_id": "b1876"
+    },
+    {
+     "page": 128,
+     "id": "b2719",
+     "after": "17.2",
+     "found": "20.1",
+     "after_id": "b2705"
+    },
+    {
+     "page": 130,
+     "id": "b2747",
+     "after": "20.2",
+     "found": "27.1",
+     "after_id": "b2722"
+    }
+   ],
+   "n_document_gaps": 10
+  },
+  "headings_uncertain_share": {
+   "n_headings": 662,
+   "n_style_only": 11
+  },
+  "definitions_suspect_share": {
+   "n_definitions": 34,
+   "n_suspect": 6,
+   "suspect": [
+    {
+     "id": "b239",
+     "page": 13,
+     "term": "A",
+     "why": "no words in the definition"
+    },
+    {
+     "id": "b291",
+     "page": 15,
+     "term": "Cristalli",
+     "why": "no words in the definition"
+    },
+    {
+     "id": "b297",
+     "page": 15,
+     "term": "D",
+     "why": "no words in the definition"
+    },
+    {
+     "id": "b336",
+     "page": 17,
+     "term": "Fase giudiziale",
+     "why": "no words in the definition"
+    },
+    {
+     "id": "b404",
+     "page": 20,
+     "term": "Premio",
+     "why": "no words in the definition"
+    },
+    {
+     "id": "b429",
+     "page": 21,
+     "term": "Serramenti",
+     "why": "no words in the definition"
+    }
+   ],
+   "definitions_per_page": {
+    "13": 5,
+    "14": 4,
+    "15": 4,
+    "16": 1,
+    "17": 5,
+    "18": 2,
+    "19": 2,
+    "20": 4,
+    "21": 2,
+    "22": 5
+   }
+  },
+  "margin_residue_share": {
+   "n_margin_kept": 86,
+   "n_repeated": 0,
+   "repeated_patterns": []
+  },
+  "table_empty_cell_share": {
+   "n_tables": 84,
+   "mostly_empty_tables": []
+  }
+ },
+ "warnings": [
+  "verbatim_rate",
+  "definitions_suspect_share"
+ ]
+}

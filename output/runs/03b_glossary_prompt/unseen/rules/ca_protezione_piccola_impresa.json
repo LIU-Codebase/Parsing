@@ -1,0 +1,11 @@
+{
+ "section_patterns": [
+  "^Glossario\\b",
+  "^[A-Z]\\s*-\\s*Glossario\\b"
+ ],
+ "end_patterns": [
+  "^\\d+",
+  "^Sezione\\b",
+  "^[A-Z]\\s*-\\s*(?:Presentazione|Allegato)\\b"
+ ]
+}

@@ -1,0 +1,258 @@
+{
+ "doc": "unisalute_pmi_bronzo",
+ "seconds": 6.2,
+ "overrides": {
+  "definitions": {
+   "term_max_chars": 80,
+   "table_min_term_rows": 0.5,
+   "end_markers!": [
+    "section",
+    "article",
+    "clause"
+   ],
+   "entry_patterns": [
+    "^(?P<term>[A-ZÀ-ÖØ-Þ][^:\\n]*?)\\s*:\\s+(?=\\\\S)"
+   ]
+  }
+ },
+ "chosen": 5,
+ "tried": [
+  {
+   "overrides": {},
+   "reason": "the rules as they are",
+   "rejected": null,
+   "gain": 0.0,
+   "text_kept": 0.9998,
+   "verbatim_rate": 0.9989,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 8,
+    "in_sequence": 7,
+    "out_of_sequence": 0,
+    "score": 7
+   },
+   "definitions": {
+    "definitions": 55,
+    "in_run": 52,
+    "out_of_run": 3,
+    "suspect": 1,
+    "score": 47
+   }
+  },
+  {
+   "overrides": {
+    "heading_patterns": [
+     {
+      "marker": "clause",
+      "regex": "^(=\\d+(?:\\.\\d+)*)\\.?\\s+\\S",
+      "max_chars": 120
+     }
+    ]
+   },
+   "reason": "Many numbered headings (e.g. \"39. PRESCRIZIONE…\", \"41. OBBLIGO…\") are not detected because the existing clause pattern only matches two‑level numbers. The new regex accepts a single number or any depth of dotted numbering, allowing those blocks to be recognised as clauses.",
+   "text_kept": 0.9998,
+   "verbatim_rate": 0.9989,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 8,
+    "in_sequence": 7,
+    "out_of_sequence": 0,
+    "score": 7
+   },
+   "definitions": {
+    "definitions": 55,
+    "in_run": 52,
+    "out_of_run": 3,
+    "suspect": 1,
+    "score": 47
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "definitions": {
+     "entry_patterns": [
+      "^(?P<term>[A-ZÀ-ÖØ-Þ][^\\n]*?)$"
+     ]
+    }
+   },
+   "reason": "Glossary entries are single‑word or two‑word terms followed by a separate definition block. The original patterns require a colon, dash or verb; the added pattern matches a term‑only block so that stacked layouts can be recognised and all glossary terms are extracted.",
+   "text_kept": 0.9998,
+   "verbatim_rate": 0.9989,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 8,
+    "in_sequence": 7,
+    "out_of_sequence": 0,
+    "score": 7
+   },
+   "definitions": {
+    "definitions": 55,
+    "in_run": 52,
+    "out_of_run": 3,
+    "suspect": 1,
+    "score": 47
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "heading_patterns": [
+     {
+      "marker": "clause",
+      "regex": "^\\\\(\\\\d+\\\\)\\\\.\\\\s+\\\\S",
+      "max_chars": 120
+     }
+    ]
+   },
+   "reason": "Introduce a clause heading pattern that matches single‑level numbered headings such as \"39.\" or \"41.\", which are currently missed by the original clause regex that requires at least two numeric parts.",
+   "text_kept": 0.9998,
+   "verbatim_rate": 0.9989,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 8,
+    "in_sequence": 7,
+    "out_of_sequence": 0,
+    "score": 7
+   },
+   "definitions": {
+    "definitions": 55,
+    "in_run": 52,
+    "out_of_run": 3,
+    "suspect": 1,
+    "score": 47
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "heading_patterns": [
+     {
+      "marker": "clause",
+      "regex": "^(?:[IVXLCDM]+)\\\\.\\\\s+\\\\S",
+      "max_chars": 120
+     },
+     {
+      "marker": "section",
+      "regex": "^QUALI\\b",
+      "max_chars": 120
+     }
+    ]
+   },
+   "reason": "Add patterns for Roman‑numeral headings (e.g., \"I\", \"II\") and for the specific word \"QUALI\" that appear as section titles but are not captured by the existing rules.",
+   "text_kept": 0.9998,
+   "verbatim_rate": 0.9989,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 8,
+    "in_sequence": 7,
+    "out_of_sequence": 0,
+    "score": 7
+   },
+   "definitions": {
+    "definitions": 55,
+    "in_run": 52,
+    "out_of_run": 3,
+    "suspect": 1,
+    "score": 47
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "definitions": {
+     "term_max_chars": 80,
+     "table_min_term_rows": 0.5,
+     "end_markers!": [
+      "section",
+      "article",
+      "clause"
+     ],
+     "entry_patterns": [
+      "^(?P<term>[A-ZÀ-ÖØ-Þ][^:\\n]*?)\\s*:\\s+(?=\\\\S)"
+     ]
+    }
+   },
+   "reason": "Allow longer glossary terms (up to 80 chars) and accept tables with as few as half the rows being proper term rows. Closing a glossary on a clause heading prevents accidental over‑extension. The new entry pattern tolerates a colon that may appear without preceding space, improving term/definition extraction.",
+   "text_kept": 0.9998,
+   "verbatim_rate": 0.9989,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 8,
+    "in_sequence": 7,
+    "out_of_sequence": 0,
+    "score": 7
+   },
+   "definitions": {
+    "definitions": 53,
+    "in_run": 52,
+    "out_of_run": 1,
+    "suspect": 0,
+    "score": 51
+   },
+   "gain": 0.085,
+   "rejected": null
+  }
+ ],
+ "answers": [
+  {
+   "content": "{\"versions\":[\n  {\n    \"overrides_yaml\":\"margin_patterns:\\n  - '^Assicurazione Spese Sanitarie$'\\n  - '^SPECIALISTI NELL\\\\'ASSICURAZIONE SALUTE$'\\n  - '^(?:UniSalute|UNISALUTE|UNISALUTE PMI - BRONZO)$'\\n  - '^Condizioni di Assicurazione - Contratto di assicurazione sanitaria(?: UNISALUTE PMI - BRONZO)?$'\",\n    \"reason\":\"The document still shows page‑header lines such as \\\"Assicurazione Spese Sanitarie\\\", \\\"SPECIALISTI NELL'ASSICURAZIONE SALUTE\\\" and the repeated \\\"UniSalute / UNISALUTE\\\" titles. Adding these patterns removes them from the margins band so that no margin residue remains.\"\n  },\n  {\n    \"overrides_yaml\":\"heading_patterns:\\n  - {marker: clause, regex: '^(\\u003d\\\\d+(?:\\\\.\\\\d+)*)\\\\.?\\\\s+\\\\S', max_chars: 120}\",\n    \"reason\":\"Many numbered headings (e.g. \\\"39. PRESCRIZIONE…\\\", \\\"41. OBBLIGO…\\\") are not detected because the existing clause pattern only matches two‑level numbers. The new regex accepts a single number or any depth of dotted numbering, allowing those blocks to be recognised as clauses.\"\n  },\n  {\n    \"overrides_yaml\":\"definitions:\\n  entry_patterns:\\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^\\\\n]*?)$'\",\n    \"reason\":\"Glossary entries are single‑word or two‑word terms followed by a separate definition block. The original patterns require a colon, dash or verb; the added pattern matches a term‑only block so that stacked layouts can be recognised and all glossary terms are extracted.\"\n  },\n  {\n    \"overrides_yaml\":\"margin_patterns:\\n  - '^Assicurazione Spese Sanitarie$'\\n  - '^SPECIALISTI NELL\\\\'ASSICURAZIONE SALUTE$'\\n  - '^(?:UniSalute|UNISALUTE|UNISALUTE PMI - BRONZO)$'\\n  - '^Condizioni di Assicurazione - Contratto di assicurazione sanitaria(?: UNISALUTE PMI - BRONZO)?$'\\n\\nheading_patterns:\\n  - {marker: clause, regex: '^(\\u003d\\\\d+(?:\\\\.\\\\d+)*)\\\\.?\\\\s+\\\\S', max_chars: 120}\\n\\ndefinitions:\\n  entry_patterns:\\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^\\\\n]*?)$'\",\n    \"reason\":\"Combines the three improvements in one run: removes all persistent margin headers, recognises single‑number numbered headings, and extracts glossary terms that appear as isolated blocks.  This version should eliminate margin residue, recognise all clause titles, and produce a complete glossary.\"\n  }\n]}",
+   "thinking": "We need to produce up to 4 different versions of overrides_yaml fragments that adjust settings for this specific Italian insurance PDF. We must propose changes based on observed issues:\n\n- Margin lines still present: some margin lines in header/footer not removed because margins patterns maybe too strict or margins not recognized due to page numbers etc. Eg pages 10-40 show \"UniSalute\" repeated; also page1 has other headers. The margin_patterns include regex for page numbers but not for titles like \"Assicurazione Spese Sanitarie\". Maybe need to add pattern to remove those header lines.\n\nAlso margins top/bottom maybe too small? But margin patterns may need to match 'Assicurazione Spese Sanitarie' and 'UNI SALUTE' etc. So we can add new margin_patterns for these titles, and also set repeat_min_pages to 1? Actually the margin removal requires repeated at least some pages; but header \"UniSalute\" repeats on many pages. So adding pattern should remove them.\n\n- Titles: heading_patterns currently detect section, article, clause. But many numbered headings are not recognized because they start with digits and maybe no dot or hyphen? Eg '39. PRESCRIZIONE...' etc. The heading regex for clause uses '^(\\d+\\.\\d+(?:\\.\\d+)*)\\.?\\s+\\S' which matches two-level numbers like 20.1 but not single number like 39. So we need to add a pattern for single-number headings that are numeric and maybe followed by dot or no dot? Eg '^\\d{2}\\.'? Actually examples show '39. PRESCRIZIONE...' with digits 39. There's also '41.' etc. So add heading_patterns marker 'article' or 'clause'? Might use 'article' pattern: '^(?:ART\\.|Art\\.|ARTICOLO|Articolo)\\s*(\\d+(?:[.\\-/]\\d+)*(?:\\s*(?:bis|ter|quater))?)'. Not match. So we add a new heading marker maybe 'numbered_heading', but easier to modify existing clause pattern: change regex to allow single number or multiple numbers separated by dot? Eg '^(\\d+(?:\\.\\d+)*)\\.?\\s+\\S' This would match 39., 20.1, etc. But also we might need to ignore headings that are not numbered but like 'SERVIZI', 'QUALI', 'I'. Those should be excluded maybe via stoplist? We could add pre_note_patterns or heading_style restrictions.\n\n- Glossaries: section header \"GLOSSARIO\" appears; definitions enabled true. The glossary entries appear as many single-word capitalized terms followed by definition lines. But the current entry_patterns may not match because they expect colon, dash, or verb. In this document, term and definition are on separate blocks? Eg 'Accertamento diagnostico' then next block maybe definition. So need layout stacked or columns. The glossary section has many single-word headings; each block is a heading of the term, but no definition in same block. Need to treat as stacked: term block followed by definition block. But the current definitions.section_patterns includes 'GLOSSARIO', so it will open glossary zone. Then entry_patterns may not match because there's no colon/dash etc. So we can add new entry_pattern for single-term blocks that are capitalized an",
+   "seconds": 22.0,
+   "prompt_chars": 22308,
+   "discarded": [
+    {
+     "version": {
+      "overrides_yaml": "margin_patterns:\n  - '^Assicurazione Spese Sanitarie$'\n  - '^SPECIALISTI NELL\\'ASSICURAZIONE SALUTE$'\n  - '^(?:UniSalute|UNISALUTE|UNISALUTE PMI - BRONZO)$'\n  - '^Condizioni di Assicurazione - Contratto di assicurazione sanitaria(?: UNISALUTE PMI - BRONZO)?$'",
+      "reason": "The document still shows page‑header lines such as \"Assicurazione Spese Sanitarie\", \"SPECIALISTI NELL'ASSICURAZIONE SALUTE\" and the repeated \"UniSalute / UNISALUTE\" titles. Adding these patterns removes them from the margins band so that no margin residue remains."
+     },
+     "error": "not YAML: while parsing a block collection\n  in \"<unicode string>\", line 2, column 3:\n      - '^Assicurazione Spese Sanitarie$'\n      ^\nexpected <block end>, but found '<scalar>'\n  in \"<unicode string"
+    },
+    {
+     "version": {
+      "overrides_yaml": "margin_patterns:\n  - '^Assicurazione Spese Sanitarie$'\n  - '^SPECIALISTI NELL\\'ASSICURAZIONE SALUTE$'\n  - '^(?:UniSalute|UNISALUTE|UNISALUTE PMI - BRONZO)$'\n  - '^Condizioni di Assicurazione - Contratto di assicurazione sanitaria(?: UNISALUTE PMI - BRONZO)?$'\n\nheading_patterns:\n  - {marker: clause, regex: '^(=\\d+(?:\\.\\d+)*)\\.?\\s+\\S', max_chars: 120}\n\ndefinitions:\n  entry_patterns:\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^\\n]*?)$'",
+      "reason": "Combines the three improvements in one run: removes all persistent margin headers, recognises single‑number numbered headings, and extracts glossary terms that appear as isolated blocks.  This version should eliminate margin residue, recognise all clause titles, and produce a complete glossary."
+     },
+     "error": "not YAML: while parsing a block collection\n  in \"<unicode string>\", line 2, column 3:\n      - '^Assicurazione Spese Sanitarie$'\n      ^\nexpected <block end>, but found '<scalar>'\n  in \"<unicode string"
+    }
+   ]
+  },
+  {
+   "content": "{\n  \"versions\": [\n    {\n      \"overrides_yaml\": \"\\nmargin_patterns:\\n  - '^\\\\\\\\s*UniSalute\\\\\\\\s*$'\\n  - '^\\\\\\\\s*Assicurazione Spese Sanitarie\\\\\\\\s*$'\\n  - '^\\\\\\\\s*SPECIALISTI NELL\\\\'ASSICURAZIONE SALUTE\\\\\\\\s*$'\",\n      \"reason\": \"Add new margin patterns to strip out header/footer lines that are still present in the text (e.g. \\\"UniSalute\\\", \\\"Assicurazione Spese Sanitarie\\\" and the long carrier‑specific title). These lines were not removed by the existing numeric page‑number patterns.\"\n    },\n    {\n      \"overrides_yaml\": \"\\nheading_patterns:\\n  - {marker: clause, regex: '^\\\\\\\\(\\\\\\\\d+\\\\\\\\)\\\\\\\\.\\\\\\\\s+\\\\\\\\S', max_chars: 120}\",\n      \"reason\": \"Introduce a clause heading pattern that matches single‑level numbered headings such as \\\"39.\\\" or \\\"41.\\\", which are currently missed by the original clause regex that requires at least two numeric parts.\"\n    },\n    {\n      \"overrides_yaml\": \"\\nheading_patterns:\\n  - {marker: clause, regex: '^(?:[IVXLCDM]+)\\\\\\\\.\\\\\\\\s+\\\\\\\\S', max_chars: 120}\\n  - {marker: section, regex: '^QUALI\\\\b', max_chars: 120}\",\n      \"reason\": \"Add patterns for Roman‑numeral headings (e.g., \\\"I\\\", \\\"II\\\") and for the specific word \\\"QUALI\\\" that appear as section titles but are not captured by the existing rules.\"\n    },\n    {\n      \"overrides_yaml\": \"\\ndefinitions:\\n  term_max_chars: 80\\n  table_min_term_rows: 0.5\\n  end_markers!: [section, article, clause]\\n  entry_patterns:\\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^:\\\\n]*?)\\\\s*:\\\\s+(?=\\\\\\\\S)'\",\n      \"reason\": \"Allow longer glossary terms (up to 80 chars) and accept tables with as few as half the rows being proper term rows. Closing a glossary on a clause heading prevents accidental over‑extension. The new entry pattern tolerates a colon that may appear without preceding space, improving term/definition extraction.\"\n    }\n  ]\n}",
+   "thinking": "We need to propose up to 4 different versions of overrides_yaml. Each version should test a hypothesis about the current document issues.\n\nDocument issues:\n\n- Margin lines still in the text, digits shown as #. They appear on various pages: 10-40 (UniSalute), page 1: Assicurazione Spese Sanitarie, etc. So margin patterns may need adjustment to remove these lines. The general margin_patterns list includes regexes for page numbers and such. But these margin lines are not typical page numbers; they might be header or footer text like \"UniSalute\" repeated on many pages.\n\nWe should consider adding a new margin pattern that matches \"UniSalute\" (maybe with variations). Also maybe \"Assicurazione Spese Sanitarie\", \"SPECIALISTI NELL'ASSICURAZIONE SALUTE\". So we can add patterns: '^\\s*UniSalute\\s*$' or similar.\n\nAlso, margins top and bottom thresholds may need to be adjusted? The margin band is 8% of page height; maybe the header/footer lines are within that band. But some margin lines appear at page 1, 2, 3 etc. They might not be in the margin band if they are inside body text? Hard to know.\n\nWe can propose adding a new `margin_patterns` entry: '^\\s*UniSalute\\s*$' and maybe others like '^Assicurazione Spese Sanitarie$'.\n\nAlso we could adjust margins top/bottom values to be smaller or larger. But let's keep simple.\n\n- Titles recognized: clause titles (like 20.1 etc). Lines that look like numbered titles but not recognized: shape '#': lines with numbers and letters and maybe dots; shape 'QUALI', shape 'SERVIZI', shape 'I'. These are likely headings but the heading_patterns currently only match certain patterns: section, article, clause regex. The clause pattern matches '^(\\d+\\.\\d+(?:\\.\\d+)*)\\.?\\s+\\S' with max_chars 120. But lines like \"39. PRESCRIZIONE E DECADENZA...\" start with number and space then uppercase words; maybe they match? Let's test: '39.' is digits dot, then space, then uppercase word. The regex '^(\\d+\\.\\d+(?:\\.\\d+)*)\\.?\\s+\\S' expects something like \"20.1\" or \"20.2\". But \"39.\" has only one number and a dot; the pattern requires at least two numbers separated by dot? Actually \\d+\\.\\d+ matches e.g., 20.1, but '39.' doesn't match because after dot there is no digit. So clause pattern fails. Also article pattern matches 'ART' etc.\n\nSo we need to extend clause heading pattern to include single-level numbered headings like \"39.\" or maybe \"41.\". But also lines starting with 'QUALI', 'SERVIZI', 'I'. These may be section titles but not numeric. They might be part of a list? Actually they appear as separate headings: e.g., p53 \"QUALI DATI RACCOGLIAMO.\", p54 \"QUALI SONO l TUOI DIRITTI\". Those are maybe headings too. Maybe heading_patterns should include patterns for single word uppercase headings, or maybe pattern '^[A-Z][^\\n]{3,50}\\.$' to capture such.\n\nAlso lines like 'SERVIZI DI CONSULENZA E ASSISTENZA' appear as section_header; but not recognized? Wait the outline shows [section_header] SERVIZI DI CONSULENZA E ASSISTENZA. That means heading detection a",
+   "seconds": 26.9,
+   "prompt_chars": 22308,
+   "discarded": [
+    {
+     "version": {
+      "overrides_yaml": "\nmargin_patterns:\n  - '^\\\\s*UniSalute\\\\s*$'\n  - '^\\\\s*Assicurazione Spese Sanitarie\\\\s*$'\n  - '^\\\\s*SPECIALISTI NELL\\'ASSICURAZIONE SALUTE\\\\s*$'",
+      "reason": "Add new margin patterns to strip out header/footer lines that are still present in the text (e.g. \"UniSalute\", \"Assicurazione Spese Sanitarie\" and the long carrier‑specific title). These lines were not removed by the existing numeric page‑number patterns."
+     },
+     "error": "not YAML: while parsing a block collection\n  in \"<unicode string>\", line 3, column 3:\n      - '^\\\\s*UniSalute\\\\s*$'\n      ^\nexpected <block end>, but found '<scalar>'\n  in \"<unicode string>\", line 5, "
+    }
+   ]
+  }
+ ]
+}

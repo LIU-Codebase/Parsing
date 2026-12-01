@@ -1,0 +1,271 @@
+{
+ "doc_id": "verti_multisettore",
+ "parser": "docling",
+ "mode": "rules",
+ "carrier": null,
+ "metrics": {
+  "schema_valid": 1.0,
+  "text_kept": 0.9979,
+  "verbatim_rate": 0.9904,
+  "ocr_only_share": 0.0032,
+  "clause_sequence_ok": 0.7778,
+  "headings_uncertain_share": 0.0207,
+  "definitions_suspect_share": 0.3182,
+  "margin_residue_share": 0.0,
+  "table_empty_cell_share": 0.0435,
+  "sec_per_page": 0.015
+ },
+ "status": {
+  "schema_valid": "ok",
+  "text_kept": "ok",
+  "verbatim_rate": "warn",
+  "clause_sequence_ok": "warn",
+  "headings_uncertain_share": "ok",
+  "definitions_suspect_share": "warn",
+  "margin_residue_share": "ok",
+  "table_empty_cell_share": "ok"
+ },
+ "details": {
+  "schema_valid": {},
+  "text_kept": {
+   "pages_below_threshold": []
+  },
+  "verbatim_rate": {
+   "not_found": [
+    {
+     "id": "b69",
+     "pages": [
+      4
+     ],
+     "text": "Xverti",
+     "part": "Xverti"
+    },
+    {
+     "id": "b119",
+     "pages": [
+      6
+     ],
+     "text": "» DIP (Documento Informativo Precontrattuale) che spiega in modo sintetico cosa ",
+     "part": "» DIP (Documento Informativo Precontrattuale) che spiega in modo sintetico cosa è assicurato e cosa non lo è, la validità della copertura, e le modalità di"
+    },
+    {
+     "id": "b123",
+     "pages": [
+      6
+     ],
+     "text": "che contengono l’insieme delle norme che regolano questo Prodotto » Condizioni d",
+     "part": "che contengono l’insieme delle norme che regolano questo Prodotto » Condizioni di Assicurazione comprensive del Glossario"
+    },
+    {
+     "id": "b150",
+     "pages": [
+      7
+     ],
+     "text": "1.9. 1.10. Dichiarazioni inesatte e reticenze scoperte successivamente al Sinist",
+     "part": "1.9. 1.10. Dichiarazioni inesatte e reticenze scoperte successivamente al Sinistro Aggravamento di Rischio .......................................................................................................................................... ................................................................ 8 8"
+    },
+    {
+     "id": "b183",
+     "pages": [
+      7
+     ],
+     "text": "2.7. 2.8. Norme per la liquidazione dei danni ..................................",
+     "part": "2.7. 2.8. Norme per la liquidazione dei danni ................................................................................................................. Facoltà del Contraente di rimborsare l'importo liquidato per un Sinistro R.C. Auto 15 ........................................... 16"
+    },
+    {
+     "id": "b318",
+     "pages": [
+      11
+     ],
+     "text": "Le clausole delle condizioni che indicano decadenze, nullità o limitazioni delle",
+     "part": "indicano decadenze, nullità o limitazioni delle garanzie quindi oneri a carico del Contraente o dell’Assicurato sono riportate mediante caratteri di particolare evidenza (art. 166 C.A.P.).\nf) servizio di piazza per trasporto di Cose per conto Terzi.\nLa trasmissione della Carta Verde avverrà su richiesta del Contraente."
+    },
+    {
+     "id": "b478",
+     "pages": [
+      15
+     ],
+     "text": "» la Polizza non è mai stata sospesa; la sospensione 1.19. Trasferimento di prop",
+     "part": "la Polizza non è mai stata sospesa; la sospensione 1.19. Trasferimento di proprietà del Veicolo può essere richiesta una sola volta durante la validità assicurato della Polizza.\n» la Polizza non è mai stata sospesa; la sospensione può essere richiesta una sola volta durante la validità della Polizza."
+    },
+    {
+     "id": "b493",
+     "pages": [
+      15
+     ],
+     "text": "1.19. Trasferimento di proprietà del Veicolo assicurato",
+     "part": "1.19. Trasferimento di proprietà del Veicolo assicurato"
+    },
+    {
+     "id": "b623",
+     "pages": [
+      20
+     ],
+     "text": "dell’istruttore. Sono considerati Terzi: » Autoveicoli adibiti a scuola guida L’",
+     "part": "dell’istruttore. Sono considerati Terzi: » Autoveicoli adibiti a scuola guida L’Assicurazione copre anche la responsabilità"
+    }
+   ],
+   "n_not_found": 9,
+   "ocr_only": [
+    {
+     "id": "b614",
+     "pages": [
+      19
+     ],
+     "text": "vediamole in dettaglio.\n» Parziale rinuncia alla Rivalsa in caso di ebbrezza A p"
+    },
+    {
+     "id": "b694",
+     "pages": [
+      22
+     ],
+     "text": "ruet"
+    },
+    {
+     "id": "b750",
+     "pages": [
+      26
+     ],
+     "text": "Xvet"
+    }
+   ],
+   "n_ocr_only": 3,
+   "ocr_only_share": 0.0032
+  },
+  "clause_sequence_ok": {
+   "n_clauses": 29,
+   "out_of_sequence": [
+    {
+     "page": 12,
+     "id": "b367",
+     "after": "1.1",
+     "found": "1.3",
+     "after_id": "b319"
+    },
+    {
+     "page": 13,
+     "id": "b411",
+     "after": "1.7",
+     "found": "1.9",
+     "after_id": "b400"
+    },
+    {
+     "page": 14,
+     "id": "b453",
+     "after": "1.12",
+     "found": "1.15",
+     "after_id": "b435"
+    },
+    {
+     "page": 17,
+     "id": "b562",
+     "after": "1.24",
+     "found": "1.28",
+     "after_id": "b547"
+    },
+    {
+     "page": 18,
+     "id": "b578",
+     "after": "1.30",
+     "found": "1.32",
+     "after_id": "b573"
+    },
+    {
+     "page": 20,
+     "id": "b660",
+     "after": "2.2",
+     "found": "2.6",
+     "after_id": "b611"
+    }
+   ],
+   "n_out_of_sequence": 6,
+   "document_gaps": [
+    {
+     "page": 15,
+     "id": "b493",
+     "after": "1.17",
+     "found": "1.19",
+     "after_id": "b474"
+    }
+   ],
+   "n_document_gaps": 1
+  },
+  "headings_uncertain_share": {
+   "n_headings": 193,
+   "n_style_only": 4
+  },
+  "definitions_suspect_share": {
+   "n_definitions": 22,
+   "n_suspect": 7,
+   "suspect": [
+    {
+     "id": "b213",
+     "page": 8,
+     "term": "» Banca dati degli attestati di Rischio (ATRC)",
+     "why": "no words in the definition"
+    },
+    {
+     "id": "b248",
+     "page": 9,
+     "term": "» Indennizzo",
+     "why": "no words in the definition"
+    },
+    {
+     "id": "b293",
+     "page": 9,
+     "term": "» Proprietario",
+     "why": "no words in the definition"
+    },
+    {
+     "id": "b598",
+     "page": 19,
+     "term": "Ammontare del Danno",
+     "why": "repeated term"
+    },
+    {
+     "id": "b599",
+     "page": 19,
+     "term": "Franchigia",
+     "why": "repeated term"
+    },
+    {
+     "id": "b600",
+     "page": 19,
+     "term": "Ammontare del Danno",
+     "why": "repeated term"
+    },
+    {
+     "id": "b601",
+     "page": 19,
+     "term": "Franchigia",
+     "why": "repeated term"
+    }
+   ],
+   "definitions_per_page": {
+    "8": 2,
+    "9": 4,
+    "11": 3,
+    "14": 1,
+    "15": 1,
+    "17": 2,
+    "19": 6,
+    "21": 1,
+    "22": 2
+   }
+  },
+  "margin_residue_share": {
+   "n_margin_kept": 5,
+   "n_repeated": 0,
+   "repeated_patterns": []
+  },
+  "table_empty_cell_share": {
+   "n_tables": 12,
+   "mostly_empty_tables": []
+  }
+ },
+ "warnings": [
+  "verbatim_rate",
+  "clause_sequence_ok",
+  "definitions_suspect_share"
+ ]
+}

@@ -1,0 +1,178 @@
+{
+ "doc_id": "reale_casamia",
+ "parser": "docling",
+ "mode": "rules",
+ "carrier": null,
+ "metrics": {
+  "schema_valid": 1.0,
+  "text_kept": 0.998,
+  "verbatim_rate": 0.9973,
+  "ocr_only_share": 0.0037,
+  "clause_sequence_ok": 0.9862,
+  "headings_uncertain_share": 0.003,
+  "definitions_suspect_share": 0.0,
+  "margin_residue_share": 0.0,
+  "table_empty_cell_share": 0.0041,
+  "sec_per_page": 0.006
+ },
+ "status": {
+  "schema_valid": "ok",
+  "text_kept": "ok",
+  "verbatim_rate": "ok",
+  "clause_sequence_ok": "warn",
+  "headings_uncertain_share": "ok",
+  "definitions_suspect_share": "ok",
+  "margin_residue_share": "ok",
+  "table_empty_cell_share": "ok"
+ },
+ "details": {
+  "schema_valid": {},
+  "text_kept": {
+   "pages_below_threshold": []
+  },
+  "verbatim_rate": {
+   "not_found": [
+    {
+     "id": "b11",
+     "pages": [
+      2
+     ],
+     "text": "RREALE",
+     "part": "RREALE"
+    },
+    {
+     "id": "b60",
+     "pages": [
+      4
+     ],
+     "text": "17 COME E CON QUALI CONDIZIONI OPERATIVE MI ASSICURO. . . . . . . . . . . . . . ",
+     "part": "17 COME E CON QUALI CONDIZIONI OPERATIVE MI ASSICURO. . . . . . . . . . . . . . . . . . . . . . . .54 Oo"
+    },
+    {
+     "id": "b63",
+     "pages": [
+      4
+     ],
+     "text": "20 CHE COSA FARE IN CASO DI SINISTRO. . . . . . . . . . . . . . . . . . . . . . ",
+     "part": "20 CHE COSA FARE IN CASO DI SINISTRO. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .55 自"
+    },
+    {
+     "id": "b77",
+     "pages": [
+      5
+     ],
+     "text": "30 CHE COSA FARE IN CASO DI SINISTRO. . . . . . . . . . . . . . . . . . . . . . ",
+     "part": "30 CHE COSA FARE IN CASO DI SINISTRO. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .80 自"
+    },
+    {
+     "id": "b1999",
+     "pages": [
+      98
+     ],
+     "text": "Il presente documento è stampato su carta certificata FSC® Il marchio FSC® ident",
+     "part": "Il presente documento è stampato su carta certificata FSC® Il marchio FSC® identifica i prodotti contenenti legno proveniente da foreste gestite in maniera corretta e responsabile secondo rigorosi standard ambientali, sociali ed economici."
+    }
+   ],
+   "n_not_found": 5,
+   "ocr_only": [
+    {
+     "id": "b673",
+     "pages": [
+      30
+     ],
+     "text": "X"
+    },
+    {
+     "id": "b986",
+     "pages": [
+      47
+     ],
+     "text": "X"
+    },
+    {
+     "id": "b1110",
+     "pages": [
+      56
+     ],
+     "text": "X"
+    },
+    {
+     "id": "b1386",
+     "pages": [
+      68
+     ],
+     "text": "X"
+    },
+    {
+     "id": "b1728",
+     "pages": [
+      85
+     ],
+     "text": "X"
+    },
+    {
+     "id": "b1950",
+     "pages": [
+      94
+     ],
+     "text": "Oo"
+    },
+    {
+     "id": "b1955",
+     "pages": [
+      94
+     ],
+     "text": "X"
+    }
+   ],
+   "n_ocr_only": 7,
+   "ocr_only_share": 0.0037
+  },
+  "clause_sequence_ok": {
+   "n_clauses": 146,
+   "out_of_sequence": [
+    {
+     "page": 60,
+     "id": "b1180",
+     "after": "20.8",
+     "found": "21.5",
+     "after_id": "b1173"
+    },
+    {
+     "page": 60,
+     "id": "b1188",
+     "after": "21.8",
+     "found": "21.1",
+     "after_id": "b1183"
+    }
+   ],
+   "n_out_of_sequence": 2,
+   "document_gaps": [],
+   "n_document_gaps": 0
+  },
+  "headings_uncertain_share": {
+   "n_headings": 338,
+   "n_style_only": 1
+  },
+  "definitions_suspect_share": {
+   "n_definitions": 8,
+   "n_suspect": 0,
+   "suspect": [],
+   "definitions_per_page": {
+    "7": 8
+   }
+  },
+  "margin_residue_share": {
+   "n_margin_kept": 29,
+   "n_repeated": 0,
+   "repeated_patterns": []
+  },
+  "table_empty_cell_share": {
+   "n_tables": 16,
+   "mostly_empty_tables": []
+  }
+ },
+ "warnings": [
+  "clause_sequence_ok"
+ ]
+}

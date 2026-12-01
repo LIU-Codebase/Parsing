@@ -1,0 +1,87 @@
+{
+ "doc_id": "helvetia_infortuni_cumulativa",
+ "parser": "docling",
+ "mode": "rules",
+ "carrier": null,
+ "metrics": {
+  "schema_valid": 1.0,
+  "text_kept": 1.0,
+  "verbatim_rate": 0.9966,
+  "ocr_only_share": 0.0,
+  "clause_sequence_ok": null,
+  "headings_uncertain_share": 0.0,
+  "definitions_suspect_share": 0.0455,
+  "margin_residue_share": 0.0,
+  "table_empty_cell_share": null,
+  "sec_per_page": 0.022
+ },
+ "status": {
+  "schema_valid": "ok",
+  "text_kept": "ok",
+  "verbatim_rate": "ok",
+  "clause_sequence_ok": "n/a",
+  "headings_uncertain_share": "ok",
+  "definitions_suspect_share": "ok",
+  "margin_residue_share": "ok",
+  "table_empty_cell_share": "n/a"
+ },
+ "details": {
+  "schema_valid": {},
+  "text_kept": {
+   "pages_below_threshold": []
+  },
+  "verbatim_rate": {
+   "not_found": [
+    {
+     "id": "b22",
+     "pages": [
+      4
+     ],
+     "text": "c) telefono n. 02 5351.1, fax n. 02 5351.829, sito internet www.helvetiaitalia.i",
+     "part": "c) telefono n. 02 5351.1, fax n. 02 5351.829, sito internet www.helvetiaitalia.it, posta elettronica infoclienti@helvetiaitalia.it; PEC helvetiaitalia@pec.helvetia.it"
+    }
+   ],
+   "n_not_found": 1,
+   "ocr_only": [],
+   "n_ocr_only": 0,
+   "ocr_only_share": 0.0
+  },
+  "clause_sequence_ok": {
+   "n_clauses": 0,
+   "out_of_sequence": [],
+   "n_out_of_sequence": 0,
+   "document_gaps": [],
+   "n_document_gaps": 0
+  },
+  "headings_uncertain_share": {
+   "n_headings": 65,
+   "n_style_only": 0
+  },
+  "definitions_suspect_share": {
+   "n_definitions": 22,
+   "n_suspect": 1,
+   "suspect": [
+    {
+     "id": "b125",
+     "page": 8,
+     "term": "CUMULATIVO PROFESSIONALE DIRIGENTI Mod.35CCUIDIRPR3S",
+     "why": "no words in the definition"
+    }
+   ],
+   "definitions_per_page": {
+    "7": 21,
+    "8": 1
+   }
+  },
+  "margin_residue_share": {
+   "n_margin_kept": 7,
+   "n_repeated": 0,
+   "repeated_patterns": []
+  },
+  "table_empty_cell_share": {
+   "n_tables": 0,
+   "mostly_empty_tables": []
+  }
+ },
+ "warnings": []
+}

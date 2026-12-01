@@ -13,6 +13,8 @@ import re
 from collections import Counter
 from pathlib import Path
 
+from rapidfuzz import fuzz
+
 from .models import Block, Document, Prov
 
 _DOCLING_LABELS = {
@@ -363,7 +365,7 @@ def _cut_terms(line: str, shorts: list[str]) -> list[tuple[str, str | None]]:
 
 
 def text_from_layer(doc: Document, pdf_path: str | Path, min_text_share: float,
-                    all_pages: bool = False) -> tuple[Document, int]:
+                    all_pages: bool = False, words: bool = False) -> tuple[Document, int]:
     """Keep the blocks, types and order of a layout parser and take their text from the PDF's text layer: on the
     pages where the font-aware extraction keeps less than min_text_share of the plain text (Docling with OCR on
     text drawn as images), or on every page with all_pages (for a parser whose text is not always verbatim).
@@ -371,7 +373,11 @@ def text_from_layer(doc: Document, pdf_path: str | Path, min_text_share: float,
     term glued to the first word of its definition) is cut there first; then the lines are aligned to the blocks
     (_align). Lines inside a table are left to the table. A text block that gets no line is dropped (its text has
     nothing behind it in the PDF); a figure that gets lines becomes text (a title drawn big enough to be taken for
-    a picture). Returns the document and the number of blocks whose text now comes from the layer."""
+    a picture). Returns the document and the number of blocks whose text now comes from the layer.
+    With words (and all_pages), the pages with reliable positions work word by word: each word of the layer goes to
+    the block whose box holds its centre (the smallest, if boxes overlap), so a block's text is exactly the PDF's
+    words in its box, in reading order; a word in no box is left to recover_missing_text, and a block with no word
+    keeps the parser's text (OCR of an image: nothing behind it in the layer)."""
     import pymupdf
     n_fused = 0
     inside = lambda r, b: b.bbox[0] - 2 <= (r[0] + r[2]) / 2 <= b.bbox[2] + 2 and b.bbox[1] - 2 <= (r[1] + r[3]) / 2 <= b.bbox[3] + 2
@@ -398,6 +404,28 @@ def text_from_layer(doc: Document, pdf_path: str | Path, min_text_share: float,
                     lines += [(p, rects[:1] if k == 0 else [], banned) for k, (p, banned) in enumerate(pieces)]
                 for (line, _, _), j in zip(lines, _align(lines, pb) if lines else []):
                     got[pb[j].id].append(line)
+            elif words:     # exact word boxes: each word goes to the smallest block holding its centre
+                area = lambda b: (b.bbox[2] - b.bbox[0]) * (b.bbox[3] - b.bbox[1])
+                lines_of = {k: {} for k in got}           # block -> PDF line -> words, in the layer's own order
+                for x0, y0, x1, y1, w, bno, lno, wno in page.get_text("words"):
+                    r = (x0, y0, x1, y1)
+                    if any(inside(r, t) for t in tables):
+                        continue
+                    hits = [b for b in pb if b.type != "figure" and inside(r, b)]
+                    if hits:
+                        lines_of[min(hits, key=area).id].setdefault((bno, lno), []).append((wno, w))
+                for b in pb:
+                    if b.type == "figure" or not lines_of[b.id]:
+                        continue
+                    # lines joined by a space, as Docling joins them: the rules read a Docling block as one line
+                    text = " ".join(" ".join(w for _, w in sorted(ws)) for _, ws in sorted(lines_of[b.id].items()))
+                    # the layer's words replace the parser's only when they are the same words (a box drawn too
+                    # narrow, or over a neighbour, would lose or add text): else the parser's text stays
+                    same = fuzz.token_set_ratio(text, b.text) >= 90 and 0.8 <= len(text) / max(len(b.text), 1) <= 1.25
+                    if same:
+                        got[b.id] = [text]
+                    else:
+                        del got[b.id]           # not counted as taken from the layer
             else:           # exact line boxes: each line goes to the smallest block that contains it
                 area = lambda b: (b.bbox[2] - b.bbox[0]) * (b.bbox[3] - b.bbox[1])
                 loose = []
@@ -418,7 +446,7 @@ def text_from_layer(doc: Document, pdf_path: str | Path, min_text_share: float,
                     nb = Block(f"L{pno}_{len(doc.blocks)}", "text", text, [Prov(pno, list(r))], flags=["text_from_layer"])
                     doc.blocks.append(nb)
             # failing pages: layer lines break anywhere; elsewhere they are the visual lines
-            sep = " " if failing else "\n"
+            sep = " " if failing or words else "\n"
             keep = []
             for b in doc.blocks:
                 if b.page != pno or b.id not in got:
@@ -430,7 +458,7 @@ def text_from_layer(doc: Document, pdf_path: str | Path, min_text_share: float,
                     b.flags.append("text_from_layer")
                     keep.append(b)
                     n_fused += 1
-                elif b.type == "figure":
+                elif b.type == "figure" or (words and not failing):     # no word in the box: the parser's text
                     keep.append(b)
             doc.blocks = keep
     return doc, n_fused

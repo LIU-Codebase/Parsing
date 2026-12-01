@@ -1,0 +1,12 @@
+{
+ "heading_patterns": [
+  {
+   "marker": "clause",
+   "regex": "^([IVXLC]+)\\.\\s+(.+)$"
+  },
+  {
+   "marker": "clause",
+   "regex": "^(\\d+)\\.\\s+(?!\\d)(.+)$"
+  }
+ ]
+}
