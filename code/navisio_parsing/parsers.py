@@ -202,6 +202,13 @@ def page_texts(pdf_path: str | Path) -> dict[int, str]:
         return {p.number + 1: p.get_text("text") for p in doc}
 
 
+def page_images(pdf_path: str | Path) -> dict[int, list[list[float]]]:
+    """Boxes of the raster images of every page (scans, pictures of text): text there only OCR can read."""
+    import pymupdf
+    with pymupdf.open(pdf_path) as doc:
+        return {p.number + 1: [list(i["bbox"]) for i in p.get_image_info()] for p in doc}
+
+
 # Docling
 
 def _load_docling(source: str | Path, ocr: bool = True):

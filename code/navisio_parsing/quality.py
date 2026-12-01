@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json
 import re
+import unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -39,6 +40,41 @@ def _norm(s: str) -> str:
     return re.sub(r"[\W_]+", "", (s or "").lower())
 
 
+# a list marker at the start of a line ("a.", "1)", "•") and a line holding only a bullet glyph (symbol fonts
+# put "l", "n" or "q" in the text layer): neither is content, and parsers keep or drop them at will
+_MARKER = re.compile(r"^\s*(?:[•·▪◦‣*\-–—]|\(?[a-zA-Z]\)|[a-zA-Z][.)]|\d{1,2}[.)]|[ivxIVX]{1,4}[.)])\s+")
+_BULLET_LINE = re.compile(r"\s*[•·▪◦‣*\-–—lnqüØ§]?\s*")
+# an amount ("50.000 €", "2.000,00 euro") is never a clause number
+_AMOUNT = re.compile(r"^\s*\d{1,3}(?:\.\d{3})+(?:,\d+)?\s*(?:€|(?:euro|eur)\b)", re.I)
+_CLAUSE_START = re.compile(r"^\s*(\d+(?:\.\d+)+)\.?(?!\d)")
+
+
+def _vnorm(s: str, markers: bool = True) -> str:
+    """_norm for the verbatim check: ligatures unfolded (NFKC: "ﬀ" -> "ff") and soft hyphens dropped; with
+    markers, also list markers at line start and bullet-only lines."""
+    s = unicodedata.normalize("NFKC", s or "").replace("\xad", "")
+    if not markers:
+        return _norm(s)
+    return _norm("\n".join(_MARKER.sub("", l) for l in s.splitlines() if not _BULLET_LINE.fullmatch(l)))
+
+
+def _ocr_only(text: str, doc_raw: str) -> bool:
+    """Short text that shares nothing with the text layer of the whole document: an icon or a logo read by OCR
+    ("X", "youCARe"). It cannot be checked against the layer. Text found on another page is not OCR-only (a
+    block on the wrong page), and text in another script stays an error (OCR garbage)."""
+    t = _vnorm(text)
+    if not text.isascii() or len(t) > 40:
+        return False
+    return len(t) <= 2 or not any(t[i:i + 5] in doc_raw for i in range(max(1, len(t) - 4)))
+
+
+def _in_image(b: dict, images: dict) -> bool:
+    """The block's centre lies on a raster image of its page (a scan or a picture of text)."""
+    p = b["prov"][0]
+    cx, cy = (p["bbox"][0] + p["bbox"][2]) / 2, (p["bbox"][1] + p["bbox"][3]) / 2
+    return any(x0 <= cx <= x1 and y0 <= cy <= y1 for x0, y0, x1, y1 in images.get(p["page"], []))
+
+
 def _text(b: dict) -> str:
     return ((b.get("term") or "") + " " + (b.get("text") or "")).strip()
 
@@ -59,26 +95,47 @@ def _schema_valid(doc: dict):
         return 0.0, {"error": e.message[:200], "path": list(e.absolute_path)[:6]}
 
 
-def _verbatim(blocks: list[dict], raw_pages: dict[int, str], limit: int):
-    """Share of blocks whose text (letters and digits only) is found in the raw text of its pages."""
-    raw = {p: _norm(t) for p, t in raw_pages.items()}
-    total, bad = 0, []
+def _verbatim(blocks: list[dict], raw_pages: dict[int, str], limit: int, images: dict | None = None):
+    """Share of blocks whose text (letters and digits only) is found in the raw text of its pages.
+    Text that only OCR can read is counted apart (ocr_only), not as an error: blocks on a page with no text
+    layer (a scan), on a raster image, or short text with nothing in common with the layer (icons, logos)."""
+    # with and without list markers: a parser may keep a marker the layer has at line start, or drop it
+    raw = {p: _vnorm(t) for p, t in raw_pages.items()}
+    raw_m = {p: _vnorm(t, markers=False) for p, t in raw_pages.items()}
+    doc_raw = "".join(raw.values())
+    no_layer = {p for p, t in raw_pages.items() if len(t.strip()) < 50}
+    total, bad, ocr = 0, [], []
     for b in blocks:
         if b["type"] == "table":
             continue
         # a definition is checked as term and text apart: in a two-column glossary they are not adjacent
-        for t in ([_norm(b.get("term")), _norm(b.get("text"))] if b["type"] == "definition" else [_norm(_text(b))]):
+        parts = [b.get("term"), b.get("text")] if b["type"] == "definition" else [_text(b)]
+        for part, t in ((x, _vnorm(x)) for x in parts):
             if not t:
                 continue
-            total += 1
             pages = [p["page"] for p in b["prov"]]
-            pool = "".join(raw.get(q, "") for q in dict.fromkeys(pages))
+            if pages[0] in no_layer:
+                ocr.append({"id": b["id"], "pages": pages, "text": (part or "")[:80]})
+                continue
+            total += 1
             # a block merged from several parts (columns, page break) has headers/footers between them in
             # the raw text: its 40-character pieces must be found, except one per junction (it straddles it)
-            pieces = [t[i:i + 40] for i in range(0, len(t), 40)] if len(b["prov"]) > 1 else [t]
-            if sum(x not in pool for x in pieces) > len(b["prov"]) - 1:
-                bad.append({"id": b["id"], "pages": pages, "text": _text(b)[:80]})
-    return _share(total - len(bad), total), {"not_found": bad[:limit], "n_not_found": len(bad)}
+            def found(t, pages_raw):
+                pool = "".join(pages_raw.get(q, "") for q in dict.fromkeys(pages))
+                pieces = [t[i:i + 40] for i in range(0, len(t), 40)] if len(b["prov"]) > 1 else [t]
+                return sum(x not in pool for x in pieces) <= len(b["prov"]) - 1
+            if not (found(t, raw) or found(_vnorm(part, markers=False), raw_m)):
+                # text drawn as an image over an invisible layer (Allianz) is found in the layer: only text
+                # that is not found and sits on an image, or looks like an icon or a logo, is OCR-only
+                if (images and _in_image(b, images)) or _ocr_only(part, doc_raw):
+                    total -= 1
+                    ocr.append({"id": b["id"], "pages": pages, "text": part[:80]})
+                else:
+                    bad.append({"id": b["id"], "pages": pages, "text": _text(b)[:80], "part": part})
+    n_all = total + len(ocr)
+    return _share(total - len(bad), total), {"not_found": bad[:limit], "n_not_found": len(bad),
+                                             "ocr_only": ocr[:limit], "n_ocr_only": len(ocr),
+                                             "ocr_only_share": _share(len(ocr), n_all)}
 
 
 def _next_clause(prev: tuple, cur: tuple) -> bool:
@@ -91,16 +148,31 @@ def _next_clause(prev: tuple, cur: tuple) -> bool:
     return cur[:len(prev)] == prev and all(x == 1 for x in cur[len(prev):]) and len(cur) > len(prev)
 
 
-def _clause_sequence(blocks: list[dict], limit: int):
+def _clause_sequence(blocks: list[dict], limit: int, raw_pages: dict[int, str] | None = None):
+    """Clause headings must follow each other. With the PDF's text, a jump that the document makes too (the
+    same two numbers one after the other at the start of lines: 7.1 -> 7.1.2, or a typo like 9.61 -> 9.6.2)
+    is not an error of the output: it goes to document_gaps. An amount read as a clause number always counts."""
     seq = []
     for b in blocks:
         h = b.get("heading_hint") or {}
         if b["type"] == "heading" and h.get("marker") == "clause" and re.fullmatch(r"\d+(\.\d+)*", h.get("number") or ""):
-            seq.append((tuple(int(x) for x in h["number"].split(".")), b["prov"][0]["page"], b["id"]))
-    bad = [{"page": c[1], "id": c[2], "after": ".".join(map(str, a[0])), "found": ".".join(map(str, c[0]))}
-           for a, c in zip(seq, seq[1:]) if not _next_clause(a[0], c[0])]
-    return _share(len(seq) - 1 - len(bad), len(seq) - 1) if len(seq) > 1 else None, \
-        {"n_clauses": len(seq), "out_of_sequence": bad[:limit], "n_out_of_sequence": len(bad)}
+            seq.append((tuple(int(x) for x in h["number"].split(".")), b["prov"][0]["page"], b["id"], h["number"],
+                        b.get("text") or ""))
+    starts = [m.group(1) for _, t in sorted((raw_pages or {}).items()) for l in t.splitlines()
+              if (m := _CLAUSE_START.match(l))]
+    pairs = set(zip(starts, starts[1:]))
+    bad, gaps = [], []
+    for a, c in zip(seq, seq[1:]):
+        if _next_clause(a[0], c[0]):
+            continue
+        # numbers as written in the text ("50.000", not the parsed 50.0)
+        item = {"page": c[1], "id": c[2], "after": a[3], "found": c[3], "after_id": a[2]}
+        amount = _AMOUNT.match(a[4]) or _AMOUNT.match(c[4])
+        (gaps if not amount and (a[3], c[3]) in pairs else bad).append(item)
+    n = len(seq) - 1 - len(gaps)
+    return _share(n - len(bad), n) if n > 0 else None, \
+        {"n_clauses": len(seq), "out_of_sequence": bad[:limit], "n_out_of_sequence": len(bad),
+         "document_gaps": gaps[:limit], "n_document_gaps": len(gaps)}
 
 
 def _uncertain_headings(blocks: list[dict]):
@@ -110,13 +182,15 @@ def _uncertain_headings(blocks: list[dict]):
 
 
 def _suspect_definitions(blocks: list[dict], limit: int):
-    """A glossary that leaked into worked examples shows repeated terms and numeric "definitions"."""
+    """A glossary that leaked into worked examples shows repeated terms and numeric "definitions".
+    A term repeated in different glossaries of the document is normal (Allianz, Sara): only a repeat inside the
+    same glossary counts."""
     defs = [b for b in blocks if b["type"] == "definition"]
-    seen = Counter(_norm(b["term"]) for b in defs if b.get("term"))
+    seen = Counter((b.get("glossary"), _norm(b["term"])) for b in defs if b.get("term"))
     sus = []
     for b in defs:
         words = re.findall(r"[^\W\d_]{3,}", b.get("text") or "")
-        why = ("repeated term" if seen[_norm(b.get("term") or "")] > 1 else
+        why = ("repeated term" if seen[(b.get("glossary"), _norm(b.get("term") or ""))] > 1 else
                "no words in the definition" if len(words) < 2 else None)
         if why:
             sus.append({"id": b["id"], "page": b["prov"][0]["page"], "term": b.get("term"), "why": why})
@@ -158,8 +232,11 @@ def _tables(blocks: list[dict], limit: int):
 
 
 # --------------------------------------------------------------------------- #
-def quality(doc: dict, raw_pages: dict[int, str] | None = None, qc: dict | None = None) -> dict:
-    """Scorecard of one output. `raw_pages` (page -> raw text) enables the verbatim check."""
+def quality(doc: dict, raw_pages: dict[int, str] | None = None, qc: dict | None = None,
+            images: dict | None = None) -> dict:
+    """Scorecard of one output. `raw_pages` (page -> raw text) enables the verbatim check and tells a
+    numbering gap of the document from an error; `images` (page -> raster image boxes, parsers.page_images)
+    marks the text that only OCR can read."""
     qc = qc or {}
     limit = qc.get("details_limit", 20)
     blocks, rep = doc["blocks"], doc.get("report", {})
@@ -169,17 +246,18 @@ def quality(doc: dict, raw_pages: dict[int, str] | None = None, qc: dict | None 
     pc = rep.get("page_check") or {}
     m["text_kept"], det["text_kept"] = pc.get("text_kept"), {"pages_below_threshold": pc.get("pages_below_threshold", [])}
     if raw_pages:
-        m["verbatim_rate"], det["verbatim_rate"] = _verbatim(blocks, raw_pages, limit)
+        m["verbatim_rate"], det["verbatim_rate"] = _verbatim(blocks, raw_pages, limit, images)
+        m["ocr_only_share"] = det["verbatim_rate"]["ocr_only_share"]
     else:
         m["verbatim_rate"], det["verbatim_rate"] = None, {"note": "needs the PDF"}
-    m["clause_sequence_ok"], det["clause_sequence_ok"] = _clause_sequence(blocks, limit)
+    m["clause_sequence_ok"], det["clause_sequence_ok"] = _clause_sequence(blocks, limit, raw_pages)
     m["headings_uncertain_share"], det["headings_uncertain_share"] = _uncertain_headings(blocks)
     m["definitions_suspect_share"], det["definitions_suspect_share"] = _suspect_definitions(blocks, limit)
     m["margin_residue_share"], det["margin_residue_share"] = _margin_residue(
         blocks, qc.get("margin_residue_min_repeat", 3), limit)
     m["table_empty_cell_share"], det["table_empty_cell_share"] = _tables(blocks, limit)
 
-    # cost (informative: no limit)
+    # information (no limit): cost, and above the share of text only OCR could read
     m["sec_per_page"] = rep.get("seconds_per_page")
 
     status = {}

@@ -18,7 +18,7 @@ from pathlib import Path
 from .carrier_check import check_carrier
 from .config import CONFIG_DIR, load_config
 from .evaluate import evaluate, evaluate_files
-from .parsers import page_texts
+from .parsers import page_images, page_texts
 from .pipeline import run
 from .quality import LIMITS, agreement, format_scorecard, quality, votes
 
@@ -84,7 +84,7 @@ def cmd_eval(a):
 def cmd_quality(a):
     doc = json.loads(Path(a.output_json).read_text(encoding="utf-8"))
     qc = load_config(doc.get("carrier"), a.config_dir).get("quality", {})
-    q = quality(doc, page_texts(a.pdf) if a.pdf else None, qc)
+    q = quality(doc, page_texts(a.pdf) if a.pdf else None, qc, page_images(a.pdf) if a.pdf else None)
     print(format_scorecard(q))
     result = {"quality": q}
     if q["warnings"]:
@@ -114,7 +114,7 @@ def cmd_check_carrier(a):
         sys.exit(1)
     for pdf in a.pdf or []:                # smoke test: rules only, scorecard without gold
         doc = run(pdf, a.parser, a.carrier, config_dir=a.config_dir).to_dict()
-        q = quality(doc, page_texts(pdf), load_config(a.carrier, cdir).get("quality", {}))
+        q = quality(doc, page_texts(pdf), load_config(a.carrier, cdir).get("quality", {}), page_images(pdf))
         print(f"\n{Path(pdf).name}")
         print(format_scorecard(q))
         if q["warnings"]:
@@ -149,7 +149,7 @@ def cmd_bench(a):
                    "pages_low_coverage": len(rep.get("page_check", {}).get("pages_below_threshold", [])),
                    "carrier_config_lines": rep["carrier_config_lines"]}
             qc = load_config(a.carrier, a.config_dir).get("quality", {})
-            q = quality(d, raw_pages, qc)
+            q = quality(d, raw_pages, qc, page_images(pdf))
             row.update({k: v for k, v in q["metrics"].items() if k in LIMITS and k != "text_kept"})
             row["quality_warnings"] = len(q["warnings"])
             if gold:

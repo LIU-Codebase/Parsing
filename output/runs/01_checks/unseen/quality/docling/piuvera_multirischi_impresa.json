@@ -1,0 +1,266 @@
+{
+ "doc_id": "piuvera_multirischi_impresa",
+ "parser": "docling",
+ "mode": "rules",
+ "carrier": null,
+ "metrics": {
+  "schema_valid": 1.0,
+  "text_kept": 0.9837,
+  "verbatim_rate": 0.945,
+  "ocr_only_share": 0.0014,
+  "clause_sequence_ok": null,
+  "headings_uncertain_share": 0.0276,
+  "definitions_suspect_share": null,
+  "margin_residue_share": 0.0,
+  "table_empty_cell_share": 0.0167,
+  "sec_per_page": 0.015
+ },
+ "status": {
+  "schema_valid": "ok",
+  "text_kept": "warn",
+  "verbatim_rate": "warn",
+  "clause_sequence_ok": "n/a",
+  "headings_uncertain_share": "ok",
+  "definitions_suspect_share": "n/a",
+  "margin_residue_share": "ok",
+  "table_empty_cell_share": "ok"
+ },
+ "details": {
+  "schema_valid": {},
+  "text_kept": {
+   "pages_below_threshold": [
+    10,
+    14,
+    16,
+    17
+   ]
+  },
+  "verbatim_rate": {
+   "not_found": [
+    {
+     "id": "b29",
+     "pages": [
+      2
+     ],
+     "text": "Sezione 8 Merci trasportate Indennizzo, nei limiti subiti dalle merci durante il",
+     "part": "Sezione 8 Merci trasportate Indennizzo, nei limiti subiti dalle merci durante il trasporto su veicoli."
+    },
+    {
+     "id": "b30",
+     "pages": [
+      2
+     ],
+     "text": "della Somma assicurata, dei Danni materiali e diretti L'assicurazione è prestata",
+     "part": "della Somma assicurata, dei Danni materiali e diretti L'assicurazione è prestata nella forma a primo rischio assoluto."
+    },
+    {
+     "id": "b212",
+     "pages": [
+      12
+     ],
+     "text": "ESEMPIO DI BOX ILLUSTRATIVO \"NOTA BENE\"\nLa Struttura Organizzativa non si sostit",
+     "part": "ESEMPIO DI BOX ILLUSTRATIVO \"NOTA BENE\"\nLa Struttura Organizzativa non si sostituisce né al servizio di guardia medica né al servizio nazionale di emergenza gestito tramite il numero unico 112 (ex-118 per le emergenze sanitarie).\nLa prestazione non si sostituisce ad una visita medica specialistica e non fornisce diagnosi e/o prescrizioni."
+    },
+    {
+     "id": "b243",
+     "pages": [
+      13
+     ],
+     "text": "Art. 1.9.4 RCT - Lavoratori a vario titolo o stagionali Art. 1.9.5 RCT - Appalto",
+     "part": "Art. 1.9.4 RCT - Lavoratori a vario titolo o stagionali Art. 1.9.5 RCT - Appalto, Subappalto e Cottimisti 30 30"
+    },
+    {
+     "id": "b255",
+     "pages": [
+      13
+     ],
+     "text": "Art. 1.13 RCO - BASE Art. 1.14 RCO - Esclusioni specifiche per 35 35",
+     "part": "Art. 1.13 RCO - BASE Art. 1.14 RCO - Esclusioni specifiche per 35 35"
+    },
+    {
+     "id": "b261",
+     "pages": [
+      13
+     ],
+     "text": "Art. 2.3 Estensione territoriale Art. 2.4 Opzione Mutuatario 38 38",
+     "part": "Art. 2.3 Estensione territoriale Art. 2.4 Opzione Mutuatario 38 38"
+    },
+    {
+     "id": "b262",
+     "pages": [
+      13
+     ],
+     "text": "Art. 2.5 BASE 38",
+     "part": "Art. 2.5 BASE 38"
+    },
+    {
+     "id": "b263",
+     "pages": [
+      13
+     ],
+     "text": "Art. 2.5.1 BASE - Commercio elettronico (e-commerce) 39",
+     "part": "Art. 2.5.1 BASE - Commercio elettronico (e-commerce) 39"
+    },
+    {
+     "id": "b264",
+     "pages": [
+      13
+     ],
+     "text": "Art. 2.5.2 BASE - Spese in seguito a Sinistro 39",
+     "part": "Art. 2.5.2 BASE - Spese in seguito a Sinistro 39"
+    },
+    {
+     "id": "b265",
+     "pages": [
+      13
+     ],
+     "text": "Art. 2.5.3 BASE - Spese per periti e consulenti 39",
+     "part": "Art. 2.5.3 BASE - Spese per periti e consulenti 39"
+    },
+    {
+     "id": "b266",
+     "pages": [
+      13
+     ],
+     "text": "Art. 2.5.4 BASE - Anticipo Indennizzo in caso di Sinistro 39",
+     "part": "Art. 2.5.4 BASE - Anticipo Indennizzo in caso di Sinistro 39"
+    },
+    {
+     "id": "b267",
+     "pages": [
+      13
+     ],
+     "text": "Art. 2.6 Garanzia Aggiuntiva - Ricorso Terzi 40",
+     "part": "Art. 2.6 Garanzia Aggiuntiva - Ricorso Terzi 40"
+    },
+    {
+     "id": "b268",
+     "pages": [
+      13
+     ],
+     "text": "Art. 2.7 TOP 40",
+     "part": "Art. 2.7 TOP 40"
+    },
+    {
+     "id": "b269",
+     "pages": [
+      13
+     ],
+     "text": "Art. 2.7.1 TOP - Fenomeno elettrico 40",
+     "part": "Art. 2.7.1 TOP - Fenomeno elettrico 40"
+    },
+    {
+     "id": "b270",
+     "pages": [
+      13
+     ],
+     "text": "Art. 2.7.2 TOP - Eventi atmosferici 41",
+     "part": "Art. 2.7.2 TOP - Eventi atmosferici 41"
+    },
+    {
+     "id": "b271",
+     "pages": [
+      13
+     ],
+     "text": "Art. 2.7.3 TOP - Danni da acqua 42",
+     "part": "Art. 2.7.3 TOP - Danni da acqua 42"
+    },
+    {
+     "id": "b272",
+     "pages": [
+      13
+     ],
+     "text": "Art. 2.7.4 TOP - Atti vandalici e dolosi, Terrorismo 43",
+     "part": "Art. 2.7.4 TOP - Atti vandalici e dolosi, Terrorismo 43"
+    },
+    {
+     "id": "b273",
+     "pages": [
+      13
+     ],
+     "text": "Art. 2.7.5 TOP - Beni assicurati fuori dall'Ubicazione 43",
+     "part": "Art. 2.7.5 TOP - Beni assicurati fuori dall'Ubicazione 43"
+    },
+    {
+     "id": "b274",
+     "pages": [
+      13
+     ],
+     "text": "Art. 2.7.6 TOP - Danni a Merci e Attrezzature all'aperto o poste in fabbricati a",
+     "part": "Art. 2.7.6 TOP - Danni a Merci e Attrezzature all'aperto o poste in fabbricati aperti da uno o più lati 44"
+    },
+    {
+     "id": "b275",
+     "pages": [
+      13
+     ],
+     "text": "Art. 2.7.7 TOP - Spese in seguito al Sinistro 44",
+     "part": "Art. 2.7.7 TOP - Spese in seguito al Sinistro 44"
+    }
+   ],
+   "n_not_found": 162,
+   "ocr_only": [
+    {
+     "id": "b1",
+     "pages": [
+      1
+     ],
+     "text": "Più Solidità Impresa"
+    },
+    {
+     "id": "b2",
+     "pages": [
+      1
+     ],
+     "text": "一"
+    },
+    {
+     "id": "b312",
+     "pages": [
+      13
+     ],
+     "text": "57"
+    },
+    {
+     "id": "b452",
+     "pages": [
+      15
+     ],
+     "text": "99"
+    }
+   ],
+   "n_ocr_only": 4,
+   "ocr_only_share": 0.0014
+  },
+  "clause_sequence_ok": {
+   "n_clauses": 0,
+   "out_of_sequence": [],
+   "n_out_of_sequence": 0,
+   "document_gaps": [],
+   "n_document_gaps": 0
+  },
+  "headings_uncertain_share": {
+   "n_headings": 579,
+   "n_style_only": 16
+  },
+  "definitions_suspect_share": {
+   "n_definitions": 0,
+   "n_suspect": 0,
+   "suspect": [],
+   "definitions_per_page": {}
+  },
+  "margin_residue_share": {
+   "n_margin_kept": 39,
+   "n_repeated": 0,
+   "repeated_patterns": []
+  },
+  "table_empty_cell_share": {
+   "n_tables": 32,
+   "mostly_empty_tables": []
+  }
+ },
+ "warnings": [
+  "text_kept",
+  "verbatim_rate"
+ ]
+}

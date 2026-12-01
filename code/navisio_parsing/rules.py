@@ -18,6 +18,7 @@ from datetime import date
 
 from rapidfuzz import fuzz
 
+from .checks import _tokens
 from .models import Block, Document, Prov
 
 
@@ -102,14 +103,18 @@ class RuleNormalizer:
                            for h in cfg.get("heading_patterns", [])]
         self.pre_note_rx = [re.compile(p) for p in cfg.get("pre_note_patterns", [])]
         self.removed_margin_keys: set[str] = set()
+        self.removed_margin_tokens: dict[int, Counter] = defaultdict(Counter)   # page -> words removed there
         self.zone_titles: dict[tuple, str] = {}       # glossary zone start -> title of its opening block
 
     # ---------------- helpers ----------------
-    def note_removed(self, text: str):
+    def note_removed(self, text: str, page: int | None = None):
         """Remember a removed header/footer, whole and line by line: the page checker compares raw text lines,
-        and a footer of two lines must not count as lost text."""
+        and a footer of two lines must not count as lost text. Its words are kept per page too, for the raw
+        layers that split it into other lines ("Pagina 22 di" / "122")."""
         self.removed_margin_keys.add(_key(text))
         self.removed_margin_keys.update(_key(l) for l in text.splitlines() if l.strip())
+        if page is not None:
+            self.removed_margin_tokens[page] += _tokens(text)
 
     def _in_margin(self, b: Block, pages) -> bool:
         h = pages[b.page][1] or 1
@@ -208,7 +213,7 @@ class RuleNormalizer:
             text = b.text or ""
             if b.type in ("page_header", "page_footer"):
                 self.report["margin_removed_parser_label"] += 1
-                self.note_removed(text)
+                self.note_removed(text, b.page)
                 continue
             if self.boiler_rx and any(rx.search(text) for rx in self.boiler_rx):
                 self.report["boilerplate_removed"] += 1
@@ -217,11 +222,11 @@ class RuleNormalizer:
                 k = _key(text)
                 if k in repeated:
                     self.report["margin_removed_repeated"] += 1
-                    self.note_removed(text)
+                    self.note_removed(text, b.page)
                     continue
                 if any(rx.search(text.strip()) for rx in self.margin_rx):
                     self.report["margin_removed_pattern"] += 1
-                    self.note_removed(text)
+                    self.note_removed(text, b.page)
                     continue
                 if len(text) < 120:          # short, in the margin, not repeated
                     b.flags.append("margin_candidate")

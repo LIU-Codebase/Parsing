@@ -36,7 +36,7 @@ from silver_tools import D, PDF  # noqa: E402
 
 from navisio_parsing.config import load_config  # noqa: E402
 from navisio_parsing.evaluate import evaluate  # noqa: E402
-from navisio_parsing.parsers import page_texts  # noqa: E402
+from navisio_parsing.parsers import page_images, page_texts  # noqa: E402
 from navisio_parsing.paths import DATA, RUN  # noqa: E402
 from navisio_parsing.pipeline import run  # noqa: E402
 from navisio_parsing.quality import quality  # noqa: E402
@@ -56,7 +56,8 @@ STRUCT = [("key_value_f1", "key_value F1"), ("key_accuracy", "Chiavi"), ("toc_en
           ("formula_f1", "formula F1"), ("children_recall", "Figli (richiamo)")]
 QUAL = [("text_kept", "Testo conservato"), ("verbatim_rate", "Verbatim"), ("margin_residue_share", "Margini residui"),
         ("definitions_suspect_share", "Definizioni sospette")]
-QUAL_MORE = [("clause_sequence_ok", "Numerazione"), ("headings_uncertain_share", "Titoli incerti")]
+QUAL_MORE = [("clause_sequence_ok", "Numerazione"), ("headings_uncertain_share", "Titoli incerti"),
+             ("ocr_only_share", "Solo OCR")]
 COUNTS = [("blocks", "Blocchi"), ("headings", "Titoli"), ("definitions", "Definizioni"), ("tables", "Tabelle"),
           ("n_warnings", "Avvisi")]
 
@@ -131,7 +132,7 @@ def main():
                 continue
             pred = json.loads(out.read_text(encoding="utf-8"))
             ev = evaluate(pred, json.loads(gold.read_text(encoding="utf-8"))) if gold else {}
-            scorecard = quality(pred, page_texts(pdf), load_config(carrier).get("quality", {}))
+            scorecard = quality(pred, page_texts(pdf), load_config(carrier).get("quality", {}), page_images(pdf))
             q = scorecard["metrics"]
             qf = a.out / "quality" / slug / f"{doc}.json"      # full scorecard (metrics + warnings)
             qf.parent.mkdir(parents=True, exist_ok=True)

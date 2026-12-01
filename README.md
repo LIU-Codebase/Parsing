@@ -311,13 +311,19 @@ not whether a type is right. A metric past its limit is `warn`; limits are in th
 | Metric | Meaning | Limit |
 |---|---|---|
 | `schema_valid` | output validates against the schema | = 1 |
-| `text_kept` | share of the PDF's words still in the output | ≥ 0.99 |
-| `verbatim_rate` | blocks whose text is found as is in the PDF | ≥ 0.995 |
-| `clause_sequence_ok` | clause numbers that follow each other (`1.22 → 2.1` ok, `6.5.18 → 6.5.20` not) | ≥ 0.99 |
+| `text_kept` | share of the PDF's words still in the output (removed headers/footers and soft hyphens accounted for; pages with fewer than 15 words never flagged) | ≥ 0.99 |
+| `verbatim_rate` | blocks whose text is found as is in the PDF (ligatures and list markers ignored); text only OCR can read (scanned pages, images, icons and logos) is left out and counted in `ocr_only_share` | ≥ 0.995 |
+| `clause_sequence_ok` | clause numbers that follow each other (`1.22 → 2.1` ok, `6.5.18 → 6.5.20` not); a jump the PDF makes too is a `document_gap`, not an error; an amount read as a clause number always counts | ≥ 0.99 |
 | `headings_uncertain_share` | headings found only by font or bold | ≤ 0.25 |
-| `definitions_suspect_share` | definitions with a repeated term or no words (a glossary that leaked) | ≤ 0.05 |
+| `definitions_suspect_share` | definitions with a term repeated in the same glossary, or no words (a glossary that leaked) | ≤ 0.05 |
 | `margin_residue_share` | kept margin blocks that repeat once digits are ignored | ≤ 0.01 |
 | `table_empty_cell_share` | empty cells in tables | ≤ 0.30 |
+
+Information only: `ocr_only_share`, `sec_per_page`.
+
+How often the checks are right is measured on a sample of alarms judged by hand (`data/alarms/`):
+`code/tools/alarm_sheet.py build` writes the sheet, `score` gives the false-alarm share per check, `recheck` tells
+which judged alarms a new run still raises (the true ones must all stay).
 
 `--compare` adds the agreement with another output of the same PDF: block overlap, type, heading, definition and
 order agreement, plus the blocks that differ (the best ones to label by hand).

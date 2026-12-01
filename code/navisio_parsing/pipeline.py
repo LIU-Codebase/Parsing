@@ -73,7 +73,8 @@ def run(source: str | Path, parser: str = "docling", carrier: str | None = None,
     if pdf:
         margin_rx = [re.compile(p, re.I) for p in cfg.get("margin_patterns", [])]
         report["page_check"] = page_coverage(blocks, page_texts(pdf), rules.removed_margin_keys,
-                                             margin_rx, cfg["page_check"]["min_coverage"])
+                                             margin_rx, cfg["page_check"]["min_coverage"],
+                                             rules.removed_margin_tokens)
 
     return Document(doc_id=doc.doc_id, parser=doc.parser, pages=doc.pages, blocks=blocks,
                     carrier=carrier, mode="rules", report=report)

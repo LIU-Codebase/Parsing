@@ -252,6 +252,44 @@ def test_quality_clause_sequence():
     assert q["details"]["clause_sequence_ok"]["out_of_sequence"][0]["found"] == "3.4"
 
 
+def test_quality_does_not_blame_the_output_for_the_document():
+    hint = lambda n: {"marker": "clause", "number": n}
+    heads = lambda ns: [_qb(i, "heading", t, heading_hint=hint(n)) for i, (n, t) in enumerate(ns)]
+    # 7.1 -> 7.1.2 with no 7.1.1 in the PDF, and a typo ("9.61"): gaps of the document, not errors
+    raw = {1: "7.1 Coperture\n7.1.2 Limiti\n9.6 Sinistri\n9.61 Contatti\n9.6.2 Denuncia\n"}
+    q = quality({"blocks": heads([("7.1", "7.1 Coperture"), ("7.1.2", "7.1.2 Limiti"), ("9.6", "9.6 Sinistri"),
+                                  ("9.61", "9.61 Contatti"), ("9.6.2", "9.6.2 Denuncia")])}, raw, {})
+    assert q["details"]["clause_sequence_ok"]["n_out_of_sequence"] == 0, q["details"]["clause_sequence_ok"]
+    assert q["details"]["clause_sequence_ok"]["n_document_gaps"] == 4      # 7.1.2 -> 9.6 is a gap of the text too
+    # a missing title that is in the PDF, and an amount read as a clause, stay errors
+    raw = {1: "31.2 Termine\n31.3 Interessi\n31.4 Pagamento\n50.000 € per danni\n2.000 € per periti\n"}
+    q = quality({"blocks": heads([("31.2", "31.2 Termine"), ("31.4", "31.4 Pagamento"),
+                                  ("50.000", "50.000 € per danni"), ("2.000", "2.000 € per periti")])}, raw, {})
+    assert q["details"]["clause_sequence_ok"]["n_out_of_sequence"] == 3, q["details"]["clause_sequence_ok"]
+    # the same term in two glossaries is not suspect; twice in one glossary it is
+    defs = [_qb(1, "definition", "parte del danno a carico", term="Franchigia", glossary="GLOSSARIO"),
+            _qb(2, "definition", "importo che resta a carico", term="Franchigia", glossary="Glossario cyber"),
+            _qb(3, "definition", "somma massima indennizzata", term="Massimale", glossary="GLOSSARIO"),
+            _qb(4, "definition", "altra somma massima indennizzata", term="Massimale", glossary="GLOSSARIO")]
+    assert quality({"blocks": defs}, None, {})["details"]["definitions_suspect_share"]["n_suspect"] == 2
+    # verbatim: a ligature and a list marker are not errors; an icon read by OCR is counted apart, garbage is not
+    raw = {1: "L’assicurazione ha eﬀetto dalle ore 24\na. Il premio è annuale\n" + "testo della pagina " * 5}
+    blocks = [_qb(1, "text", "L'assicurazione ha effetto dalle ore 24"), _qb(2, "text", "Il premio è annuale"),
+              _qb(3, "text", "X"), _qb(4, "text", "自")]
+    q = quality({"blocks": blocks}, raw, {})
+    v = q["details"]["verbatim_rate"]
+    assert v["n_not_found"] == 1 and v["n_ocr_only"] == 1 and v["not_found"][0]["id"] == "q4", v
+
+
+def test_page_check_ignores_soft_hyphens_removed_footers_and_empty_pages():
+    from collections import Counter
+    from navisio_parsing.checks import page_coverage
+    blk = Block("b1", "text", "Il danno indirettamente causato al terzo " * 3, [Prov(1, [0, 0, 10, 10])])
+    raw = {1: ("Il danno indiret\xad\ntamente causato al terzo " * 3) + "\nPagina 22 di\n122\n", 2: "NOTES\n"}
+    pc = page_coverage([blk], raw, set(), [], 0.95, {1: Counter({"pagina": 1, "22": 1, "di": 1, "122": 1})})
+    assert pc["per_page"][1] == 1.0 and pc["pages_below_threshold"] == [], pc
+
+
 def test_quality_margin_residue_definitions_and_tables():
     foot = [_qb(i, "text", f"{i} di 52 modello X - ed. 03.2023", flags=["margin_candidate"]) for i in range(4)]
     legit = [_qb(10 + i, "text", "Firma del contraente", flags=["margin_candidate"]) for i in range(4)]

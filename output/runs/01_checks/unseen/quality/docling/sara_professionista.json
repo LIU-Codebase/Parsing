@@ -1,0 +1,652 @@
+{
+ "doc_id": "sara_professionista",
+ "parser": "docling",
+ "mode": "rules",
+ "carrier": null,
+ "metrics": {
+  "schema_valid": 1.0,
+  "text_kept": 0.9977,
+  "verbatim_rate": 0.9487,
+  "ocr_only_share": 0.0044,
+  "clause_sequence_ok": 0.0,
+  "headings_uncertain_share": 0.0025,
+  "definitions_suspect_share": 0.1805,
+  "margin_residue_share": 0.02,
+  "table_empty_cell_share": 0.0358,
+  "sec_per_page": 0.129
+ },
+ "status": {
+  "schema_valid": "ok",
+  "text_kept": "ok",
+  "verbatim_rate": "warn",
+  "clause_sequence_ok": "warn",
+  "headings_uncertain_share": "ok",
+  "definitions_suspect_share": "warn",
+  "margin_residue_share": "warn",
+  "table_empty_cell_share": "ok"
+ },
+ "details": {
+  "schema_valid": {},
+  "text_kept": {
+   "pages_below_threshold": []
+  },
+  "verbatim_rate": {
+   "not_found": [
+    {
+     "id": "b1244",
+     "pages": [
+      42
+     ],
+     "text": "GLOSSARIO 9 9 9 9",
+     "part": "GLOSSARIO 9 9 9 9"
+    },
+    {
+     "id": "b1245",
+     "pages": [
+      42
+     ],
+     "text": "GLOSSARIO (sezione Data & Privacy Protection) 17 17 17 17",
+     "part": "GLOSSARIO (sezione Data & Privacy Protection) 17 17 17 17"
+    },
+    {
+     "id": "b1246",
+     "pages": [
+      42
+     ],
+     "text": "NORME CHE REGOLANO L'ASSICURAZIONE IN GENERALE 20 20 20 20",
+     "part": "NORME CHE REGOLANO L'ASSICURAZIONE IN GENERALE 20 20 20 20"
+    },
+    {
+     "id": "b1247",
+     "pages": [
+      42
+     ],
+     "text": "Premessa 20 20 20 20",
+     "part": "Premessa 20 20 20 20"
+    },
+    {
+     "id": "b1248",
+     "pages": [
+      42
+     ],
+     "text": "NC. 1 - Dichiarazioni relative alle circostanze del rischio 20 20 20 20",
+     "part": "NC. 1 - Dichiarazioni relative alle circostanze del rischio 20 20 20 20"
+    },
+    {
+     "id": "b1249",
+     "pages": [
+      42
+     ],
+     "text": "NC. 2 - Altre assicurazioni 20 20 20 20",
+     "part": "NC. 2 - Altre assicurazioni 20 20 20 20"
+    },
+    {
+     "id": "b1250",
+     "pages": [
+      42
+     ],
+     "text": "NC. 3 - Aggravamento del rischio 21 21 21 21",
+     "part": "NC. 3 - Aggravamento del rischio 21 21 21 21"
+    },
+    {
+     "id": "b1251",
+     "pages": [
+      42
+     ],
+     "text": "NC. 4 - Diminuzione del rischio 21 21 21 21",
+     "part": "NC. 4 - Diminuzione del rischio 21 21 21 21"
+    },
+    {
+     "id": "b1252",
+     "pages": [
+      42
+     ],
+     "text": "NC. 5 - Pagamento del premio e decorrenza della garanzia 21 21 21 21",
+     "part": "NC. 5 - Pagamento del premio e decorrenza della garanzia 21 21 21 21"
+    },
+    {
+     "id": "b1254",
+     "pages": [
+      42
+     ],
+     "text": "21 NC. 7 - Regolazione del premio (valida solo per la garanzia di responsabilità",
+     "part": "21 NC. 7 - Regolazione del premio (valida solo per la garanzia di responsabilità civile professioni liberali, professioni forensi, 21 NC. 7 - Regolazione del premio (valida solo per la garanzia di responsabilità civile professioni liberali, professioni forensi, 21 NC. 7 - Regolazione del premio (valida solo per la garanzia di responsabilità civile professioni liberali, professioni forensi, 21 NC. 7 - Regolazione del premio (valida solo per la garanzia di responsabilità civile professioni liberali, professioni forensi, 21 NC. 7 - Regolazione del premio (valida solo per la garanzia di responsabilità civile professioni liberali, professioni forensi,"
+    },
+    {
+     "id": "b1257",
+     "pages": [
+      42
+     ],
+     "text": "NC. 9 - Ripensamento dopo la stipulazione 23 23 23 23 23 23 23 23",
+     "part": "NC. 9 - Ripensamento dopo la stipulazione 23 23 23 23 23 23 23 23"
+    },
+    {
+     "id": "b1258",
+     "pages": [
+      42
+     ],
+     "text": "NC. 10 - Recesso in caso di sinistro obbligatoria",
+     "part": "NC. 10 - Recesso in caso di sinistro obbligatoria"
+    },
+    {
+     "id": "b1259",
+     "pages": [
+      42
+     ],
+     "text": "NC. 11 - Mediazione 23 23 23 23",
+     "part": "NC. 11 - Mediazione 23 23 23 23"
+    },
+    {
+     "id": "b1260",
+     "pages": [
+      42
+     ],
+     "text": "NC. 12 - Reclami 23 23 23 23",
+     "part": "NC. 12 - Reclami 23 23 23 23"
+    },
+    {
+     "id": "b1261",
+     "pages": [
+      42
+     ],
+     "text": "NC. 13 - Modifiche dell'assicurazione NC. 14 - Oneri fiscali 24 24 24 24",
+     "part": "NC. 13 - Modifiche dell'assicurazione NC. 14 - Oneri fiscali 24 24 24 24"
+    },
+    {
+     "id": "b1263",
+     "pages": [
+      42
+     ],
+     "text": "NC. 16 - Difesa dall'inflazione - Indicizzazione (la cui presenza è indicata sul",
+     "part": "NC. 16 - Difesa dall'inflazione - Indicizzazione (la cui presenza è indicata sulla Scheda di copertura) 24 24 24 24"
+    },
+    {
+     "id": "b1264",
+     "pages": [
+      42
+     ],
+     "text": "RCL - SEZIONE RESPONSABILITÀ CIVILE PROFESSIONI LIBERALI 25 25 25 25 25 25 25 25",
+     "part": "RCL - SEZIONE RESPONSABILITÀ CIVILE PROFESSIONI LIBERALI 25 25 25 25 25 25 25 25"
+    },
+    {
+     "id": "b1266",
+     "pages": [
+      42
+     ],
+     "text": "RCL. 1 - Che cosa si assicura 25 25 25 25",
+     "part": "RCL. 1 - Che cosa si assicura 25 25 25 25"
+    },
+    {
+     "id": "b1267",
+     "pages": [
+      42
+     ],
+     "text": "Contro quali danni posso assicurarmi 25 25 25 25",
+     "part": "Contro quali danni posso assicurarmi 25 25 25 25"
+    },
+    {
+     "id": "b1268",
+     "pages": [
+      42
+     ],
+     "text": "RCL. 2 - Rischi assicurati 25 25 25 25",
+     "part": "RCL. 2 - Rischi assicurati 25 25 25 25"
+    }
+   ],
+   "n_not_found": 243,
+   "ocr_only": [
+    {
+     "id": "b17",
+     "pages": [
+      2
+     ],
+     "text": "Pagina lasciata intenzionalmente in bianco"
+    },
+    {
+     "id": "b32",
+     "pages": [
+      4
+     ],
+     "text": "Pagina lasciata intenzionalmente in bianco"
+    },
+    {
+     "id": "b1255",
+     "pages": [
+      42
+     ],
+     "text": "22 22 22 22"
+    },
+    {
+     "id": "b1256",
+     "pages": [
+      42
+     ],
+     "text": "22 22 22 22"
+    },
+    {
+     "id": "b1262",
+     "pages": [
+      42
+     ],
+     "text": "24 24 24 24 24 24 24 24"
+    },
+    {
+     "id": "b1277",
+     "pages": [
+      42
+     ],
+     "text": "27 27 27 27"
+    },
+    {
+     "id": "b1285",
+     "pages": [
+      42
+     ],
+     "text": "30 30 30 30"
+    },
+    {
+     "id": "b1290",
+     "pages": [
+      42
+     ],
+     "text": "31 31 31 31"
+    },
+    {
+     "id": "b1294",
+     "pages": [
+      42
+     ],
+     "text": "31 31 31 31"
+    },
+    {
+     "id": "b1295",
+     "pages": [
+      42
+     ],
+     "text": "32 32 32 32"
+    },
+    {
+     "id": "b1303",
+     "pages": [
+      42
+     ],
+     "text": "33 33 33 33"
+    },
+    {
+     "id": "b1311",
+     "pages": [
+      42
+     ],
+     "text": "36 36 36 36"
+    },
+    {
+     "id": "b1312",
+     "pages": [
+      42
+     ],
+     "text": "35 35 35 35"
+    },
+    {
+     "id": "b1317",
+     "pages": [
+      42
+     ],
+     "text": "28 28 28 28"
+    },
+    {
+     "id": "b1326",
+     "pages": [
+      42
+     ],
+     "text": "29 29 29 29"
+    },
+    {
+     "id": "b1594",
+     "pages": [
+      46
+     ],
+     "text": "101 101"
+    },
+    {
+     "id": "b1622",
+     "pages": [
+      46
+     ],
+     "text": "106 106"
+    },
+    {
+     "id": "b1642",
+     "pages": [
+      46
+     ],
+     "text": "109 109 109 109"
+    },
+    {
+     "id": "b1646",
+     "pages": [
+      46
+     ],
+     "text": "108 108"
+    },
+    {
+     "id": "b1648",
+     "pages": [
+      46
+     ],
+     "text": "108 108 108 108"
+    }
+   ],
+   "n_ocr_only": 21,
+   "ocr_only_share": 0.0044
+  },
+  "clause_sequence_ok": {
+   "n_clauses": 7,
+   "out_of_sequence": [
+    {
+     "page": 104,
+     "id": "b3051",
+     "after": "5.000",
+     "found": "2.000",
+     "after_id": "b2786"
+    },
+    {
+     "page": 126,
+     "id": "b3588",
+     "after": "2.000",
+     "found": "6.800",
+     "after_id": "b3051"
+    },
+    {
+     "page": 127,
+     "id": "b3644",
+     "after": "6.800",
+     "found": "4.500",
+     "after_id": "b3588"
+    },
+    {
+     "page": 127,
+     "id": "b3645",
+     "after": "4.500",
+     "found": "7.500",
+     "after_id": "b3644"
+    },
+    {
+     "page": 146,
+     "id": "b4103",
+     "after": "7.500",
+     "found": "50.000",
+     "after_id": "b3645"
+    },
+    {
+     "page": 146,
+     "id": "b4104",
+     "after": "50.000",
+     "found": "50.000",
+     "after_id": "b4103"
+    }
+   ],
+   "n_out_of_sequence": 6,
+   "document_gaps": [],
+   "n_document_gaps": 0
+  },
+  "headings_uncertain_share": {
+   "n_headings": 405,
+   "n_style_only": 1
+  },
+  "definitions_suspect_share": {
+   "n_definitions": 565,
+   "n_suspect": 102,
+   "suspect": [
+    {
+     "id": "b1940",
+     "page": 60,
+     "term": "NC. 4",
+     "why": "repeated term"
+    },
+    {
+     "id": "b1952",
+     "page": 60,
+     "term": "NC.4",
+     "why": "repeated term"
+    },
+    {
+     "id": "b1978",
+     "page": 61,
+     "term": "Sede legale",
+     "why": "repeated term"
+    },
+    {
+     "id": "b2006",
+     "page": 62,
+     "term": "NC. 12",
+     "why": "no words in the definition"
+    },
+    {
+     "id": "b2073",
+     "page": 64,
+     "term": "Sede legale",
+     "why": "repeated term"
+    },
+    {
+     "id": "b2074",
+     "page": 64,
+     "term": "(da conservare insieme al Set Informativo)",
+     "why": "repeated term"
+    },
+    {
+     "id": "b2095",
+     "page": 65,
+     "term": "(da conservare insieme al Set Informativo)",
+     "why": "repeated term"
+    },
+    {
+     "id": "b2121",
+     "page": 66,
+     "term": "(da conservare insieme al Set Informativo)",
+     "why": "repeated term"
+    },
+    {
+     "id": "b2159",
+     "page": 67,
+     "term": "Sede legale",
+     "why": "repeated term"
+    },
+    {
+     "id": "b2160",
+     "page": 67,
+     "term": "(da conservare insieme al Set Informativo)",
+     "why": "repeated term"
+    },
+    {
+     "id": "b2174",
+     "page": 69,
+     "term": "RCL. 9",
+     "why": "no words in the definition"
+    },
+    {
+     "id": "b2177",
+     "page": 69,
+     "term": "In questo caso, l'assicuratore paga 5.000 euro",
+     "why": "repeated term"
+    },
+    {
+     "id": "b2178",
+     "page": 69,
+     "term": "In questo caso, l'assicuratore paga 80.000 euro",
+     "why": "repeated term"
+    },
+    {
+     "id": "b2179",
+     "page": 69,
+     "term": "In questo caso, l'assicuratore paga 120.000 euro",
+     "why": "repeated term"
+    },
+    {
+     "id": "b2238",
+     "page": 71,
+     "term": "(da conservare insieme al Set Informativo)",
+     "why": "repeated term"
+    },
+    {
+     "id": "b2267",
+     "page": 72,
+     "term": "Sede legale",
+     "why": "repeated term"
+    },
+    {
+     "id": "b2295",
+     "page": 74,
+     "term": "RCF. 9",
+     "why": "no words in the definition"
+    },
+    {
+     "id": "b2298",
+     "page": 74,
+     "term": "In questo caso, l'assicuratore paga 5.000 euro",
+     "why": "repeated term"
+    },
+    {
+     "id": "b2299",
+     "page": 74,
+     "term": "In questo caso, l'assicuratore paga 80.000 euro",
+     "why": "repeated term"
+    },
+    {
+     "id": "b2300",
+     "page": 74,
+     "term": "In questo caso, l'assicuratore paga 120.000 euro",
+     "why": "repeated term"
+    }
+   ],
+   "definitions_per_page": {
+    "48": 14,
+    "49": 23,
+    "50": 19,
+    "51": 15,
+    "52": 21,
+    "53": 21,
+    "54": 23,
+    "55": 11,
+    "56": 18,
+    "57": 16,
+    "58": 6,
+    "59": 2,
+    "60": 5,
+    "61": 3,
+    "62": 4,
+    "63": 5,
+    "64": 6,
+    "65": 1,
+    "66": 2,
+    "67": 4,
+    "68": 1,
+    "69": 4,
+    "70": 4,
+    "71": 2,
+    "72": 4,
+    "73": 2,
+    "74": 6,
+    "75": 8,
+    "76": 3,
+    "77": 2,
+    "78": 1,
+    "79": 4,
+    "80": 6,
+    "81": 3,
+    "82": 1,
+    "83": 1,
+    "84": 6,
+    "85": 4,
+    "86": 4,
+    "87": 5,
+    "89": 6,
+    "90": 3,
+    "91": 4,
+    "92": 3,
+    "93": 5,
+    "94": 2,
+    "95": 3,
+    "96": 3,
+    "97": 5,
+    "99": 2,
+    "100": 5,
+    "101": 3,
+    "102": 7,
+    "104": 4,
+    "105": 5,
+    "106": 5,
+    "107": 4,
+    "108": 8,
+    "109": 4,
+    "111": 6,
+    "112": 1,
+    "113": 5,
+    "114": 5,
+    "115": 8,
+    "116": 1,
+    "118": 9,
+    "119": 9,
+    "120": 6,
+    "121": 5,
+    "122": 4,
+    "123": 3,
+    "125": 5,
+    "126": 5,
+    "127": 6,
+    "128": 5,
+    "129": 3,
+    "130": 2,
+    "131": 3,
+    "134": 6,
+    "135": 6,
+    "137": 4,
+    "138": 3,
+    "140": 7,
+    "141": 5,
+    "142": 8,
+    "143": 8,
+    "144": 6,
+    "145": 6,
+    "146": 7,
+    "147": 8,
+    "148": 9,
+    "149": 6,
+    "150": 2,
+    "151": 2,
+    "152": 5,
+    "153": 5
+   }
+  },
+  "margin_residue_share": {
+   "n_margin_kept": 146,
+   "n_repeated": 86,
+   "repeated_patterns": [
+    {
+     "pattern": "registro imprese roma e c.f.# rea roma n.# p.iva #",
+     "count": 41,
+     "example_page": 42
+    },
+    {
+     "pattern": "iscritta al n.#.# nell'albo delle imprese assicurative. capogruppo",
+     "count": 25,
+     "example_page": 42
+    },
+    {
+     "pattern": "via po,# - # roma capitale sociale euro #.#.# (i.v.)",
+     "count": 20,
+     "example_page": 61
+    }
+   ]
+  },
+  "table_empty_cell_share": {
+   "n_tables": 31,
+   "mostly_empty_tables": []
+  }
+ },
+ "warnings": [
+  "verbatim_rate",
+  "clause_sequence_ok",
+  "definitions_suspect_share",
+  "margin_residue_share"
+ ]
+}

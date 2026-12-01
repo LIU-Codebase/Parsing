@@ -1,0 +1,266 @@
+{
+ "doc_id": "generali_immagina_adesso",
+ "parser": "docling",
+ "mode": "rules",
+ "carrier": "generali",
+ "metrics": {
+  "schema_valid": 1.0,
+  "text_kept": 0.9987,
+  "verbatim_rate": 0.9947,
+  "ocr_only_share": 0.0003,
+  "clause_sequence_ok": null,
+  "headings_uncertain_share": 0.0128,
+  "definitions_suspect_share": 0.0556,
+  "margin_residue_share": 0.0,
+  "table_empty_cell_share": 0.1409,
+  "sec_per_page": 0.013
+ },
+ "status": {
+  "schema_valid": "ok",
+  "text_kept": "ok",
+  "verbatim_rate": "warn",
+  "clause_sequence_ok": "n/a",
+  "headings_uncertain_share": "ok",
+  "definitions_suspect_share": "warn",
+  "margin_residue_share": "ok",
+  "table_empty_cell_share": "ok"
+ },
+ "details": {
+  "schema_valid": {},
+  "text_kept": {
+   "pages_below_threshold": []
+  },
+  "verbatim_rate": {
+   "not_found": [
+    {
+     "id": "b241",
+     "pages": [
+      10
+     ],
+     "text": "Che obblighi 21",
+     "part": "Che obblighi 21"
+    },
+    {
+     "id": "b276",
+     "pages": [
+      11
+     ],
+     "text": "Che obblighi ho? 28",
+     "part": "Che obblighi ho? 28"
+    },
+    {
+     "id": "b307",
+     "pages": [
+      11
+     ],
+     "text": "Che obblighi ho? 34",
+     "part": "Che obblighi ho? 34"
+    },
+    {
+     "id": "b370",
+     "pages": [
+      13
+     ],
+     "text": "Ci sono limiti di copertura? TABELLA RIASSUNTIVA FRANCHIGIE, SCOPERTI E LIMITI D",
+     "part": "Ci sono limiti di copertura? TABELLA RIASSUNTIVA FRANCHIGIE, SCOPERTI E LIMITI DI INDENNIZZO 50"
+    },
+    {
+     "id": "b462",
+     "pages": [
+      15
+     ],
+     "text": "Che obblighi ho? 75",
+     "part": "Che obblighi ho? 75"
+    },
+    {
+     "id": "b503",
+     "pages": [
+      16
+     ],
+     "text": "Che cosa è assicurato? Garanzie base Art. 2.1 Rischi assicurati 88",
+     "part": "Che cosa è assicurato? Garanzie base Art. 2.1 Rischi assicurati 88"
+    },
+    {
+     "id": "b508",
+     "pages": [
+      16
+     ],
+     "text": "Ci sono limiti di copertura? TABELLA RIASSUNTIVA FRANCHIGIE, SCOPERTI E LIMITI D",
+     "part": "Ci sono limiti di copertura? TABELLA RIASSUNTIVA FRANCHIGIE, SCOPERTI E LIMITI DI INDENNIZZO 90"
+    },
+    {
+     "id": "b531",
+     "pages": [
+      16
+     ],
+     "text": "Art. 1.1 Cose assicurate Art. 1.2 Caratteristiche delle 100",
+     "part": "Art. 1.1 Cose assicurate Art. 1.2 Caratteristiche delle 100"
+    },
+    {
+     "id": "b545",
+     "pages": [
+      17
+     ],
+     "text": "Che cosa è assicurato? Garanzie base Art. 2.1 Rischi assicurati 105",
+     "part": "Che cosa è assicurato? Garanzie base Art. 2.1 Rischi assicurati 105"
+    },
+    {
+     "id": "b569",
+     "pages": [
+      17
+     ],
+     "text": "Art. 3.10 Speciale clienti Responsabilità civile auto: speciale autovettura 113 ",
+     "part": "Art. 3.10 Speciale clienti Responsabilità civile auto: speciale autovettura 113 113"
+    },
+    {
+     "id": "b587",
+     "pages": [
+      18
+     ],
+     "text": "Che obblighi ho? 117",
+     "part": "Che obblighi ho? 117"
+    },
+    {
+     "id": "b609",
+     "pages": [
+      18
+     ],
+     "text": "Che obblighi ho? 122",
+     "part": "Che obblighi ho? 122"
+    },
+    {
+     "id": "b695",
+     "pages": [
+      26
+     ],
+     "text": "Appartamento su piano intermedio Abitazione:\n- che fa parte di fabbricato abitat",
+     "part": "Appartamento su piano intermedio"
+    },
+    {
+     "id": "b695",
+     "pages": [
+      26
+     ],
+     "text": "Appartamento su piano intermedio Abitazione:\n- che fa parte di fabbricato abitat",
+     "part": "Abitazione:\n- che fa parte di fabbricato abitato da più famiglie con accesso solo da vani interni del fabbricato e con ingresso comune dall'esterno;\n- che ha altri appartamenti sottostanti e sovrastanti ;"
+    },
+    {
+     "id": "b696",
+     "pages": [
+      26
+     ],
+     "text": "Appartamento su piano non intermedio - con aperture, oltre a quelle di ingresso ",
+     "part": "- con aperture, oltre a quelle di ingresso dell'appartamento stesso, a oltre 4 metri dal suolo, dall'acqua o da ripiani ai quali si può accedere dall'esterno senza impiego di agilità personale o per mezzo di attrezzi. Abitazione che si trova su piano diverso da intermedio in fabbricato abitato da più famiglie con accesso solo da vani interni del fabbricato e con ingresso comune dall'esterno."
+    },
+    {
+     "id": "b699",
+     "pages": [
+      26
+     ],
+     "text": "Danni diretti · Veicoli soggetti a immatricolazione ed eventuale attrezzatura og",
+     "part": "· Veicoli soggetti a immatricolazione ed eventuale attrezzatura oggetto di contratto di leasing. Danni dovuti all'azione diretta di un evento garantito in Polizza."
+    },
+    {
+     "id": "b716",
+     "pages": [
+      27
+     ],
+     "text": "Furto Indennizzo liquidato: euro 29.500,00 Impossessarsi di cose mobili altrui, ",
+     "part": "Indennizzo liquidato: euro 29.500,00 Impossessarsi di cose mobili altrui, sottraendole a chi le detiene, per trarne profitto per sé o per altri"
+    },
+    {
+     "id": "b2227",
+     "pages": [
+      84
+     ],
+     "text": "avere alcun voto deliberativo. avvenuto il Sinistro.",
+     "part": "avere alcun voto deliberativo. avvenuto il Sinistro."
+    }
+   ],
+   "n_not_found": 18,
+   "ocr_only": [
+    {
+     "id": "b16",
+     "pages": [
+      2
+     ],
+     "text": "PAGINA LASCIATA INTENZIONALMENTE BIANCA"
+    }
+   ],
+   "n_ocr_only": 1,
+   "ocr_only_share": 0.0003
+  },
+  "clause_sequence_ok": {
+   "n_clauses": 1,
+   "out_of_sequence": [],
+   "n_out_of_sequence": 0,
+   "document_gaps": [],
+   "n_document_gaps": 0
+  },
+  "headings_uncertain_share": {
+   "n_headings": 940,
+   "n_style_only": 12
+  },
+  "definitions_suspect_share": {
+   "n_definitions": 90,
+   "n_suspect": 5,
+   "suspect": [
+    {
+     "id": "b634",
+     "page": 19,
+     "term": "In solidità",
+     "why": "repeated term"
+    },
+    {
+     "id": "b635",
+     "page": 19,
+     "term": "In guardia",
+     "why": "no words in the definition"
+    },
+    {
+     "id": "b637",
+     "page": 19,
+     "term": "In solidità",
+     "why": "repeated term"
+    },
+    {
+     "id": "b638",
+     "page": 19,
+     "term": "Modulo ARMONIA",
+     "why": "no words in the definition"
+    },
+    {
+     "id": "b688",
+     "page": 26,
+     "term": "CONDIZIONI SPECIFICHE",
+     "why": "no words in the definition"
+    }
+   ],
+   "definitions_per_page": {
+    "19": 10,
+    "25": 4,
+    "26": 12,
+    "27": 8,
+    "29": 8,
+    "30": 8,
+    "31": 12,
+    "32": 13,
+    "33": 10,
+    "34": 5
+   }
+  },
+  "margin_residue_share": {
+   "n_margin_kept": 8,
+   "n_repeated": 0,
+   "repeated_patterns": []
+  },
+  "table_empty_cell_share": {
+   "n_tables": 48,
+   "mostly_empty_tables": []
+  }
+ },
+ "warnings": [
+  "verbatim_rate",
+  "definitions_suspect_share"
+ ]
+}
