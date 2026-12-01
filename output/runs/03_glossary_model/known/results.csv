@@ -1,6 +1,0 @@
-system,doc,block_f1,type_accuracy,heading_f1,definition_f1,term_accuracy,order_kendall_tau,text_similarity,table_cell_accuracy,text_kept,verbatim_rate,margin_residue_share,definitions_suspect_share,key_value_f1,key_accuracy,toc_entry_f1,form_field_f1,notice_f1,example_f1,formula_f1,children_recall,clause_sequence_ok,headings_uncertain_share,ocr_only_share,blocks,headings,definitions,tables,n_warnings,warnings
-Docling + regole,allianz_periodical4life,0.8,0.9,0.7385,0.9756,0.95,0.9326,0.8383,,0.9811,0.9412,0.0,0.0611,0.8571,1.0,0.9286,0.6731,1.0,,,,0.2778,0.0058,0.0127,1917,346,131,30,4,text_kept verbatim_rate clause_sequence_ok definitions_suspect_share
-Docling + regole,generali_immagina_adesso,0.8921,0.9116,0.8197,1.0,1.0,0.9978,0.9779,,0.9987,0.9947,0.0,0.0449,0.0,,,,0.4,1.0,1.0,0.6667,,0.0128,0.0003,3650,940,89,48,1,verbatim_rate
-Docling + regole,italiana_risparmio,0.8557,0.9036,0.8387,1.0,1.0,0.9692,0.9383,0.8095,0.9994,1.0,0.0037,0.0,0.6667,0.6667,,,0.3333,,,,1.0,0.0,0.0006,1607,253,109,53,0,
-Docling + regole,zurich_impresa,0.9611,0.9555,0.8571,0.9697,1.0,0.9817,0.9785,,0.9949,0.9998,0.0,0.0,0.8333,1.0,,,,,,,0.985,0.0032,0.0,4791,624,143,23,1,clause_sequence_ok
-Docling + regole,zurich_salute,0.8889,0.9611,0.8788,0.9211,0.9429,0.9995,0.9271,0.4792,0.9993,0.9979,0.0,0.027,,,,,,,,,1.0,0.008,0.0,1399,249,74,10,0,

@@ -1,9 +1,0 @@
-{
- "section_patterns": [
-  "GLOSSARIO"
- ],
- "end_patterns": [
-  "^MALATTIA$"
- ],
- "zone_from_headers": true
-}

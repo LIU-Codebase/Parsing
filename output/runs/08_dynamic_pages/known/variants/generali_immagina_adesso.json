@@ -1,0 +1,166 @@
+{
+ "doc": "generali_immagina_adesso",
+ "seconds": 60.0,
+ "overrides": {
+  "definitions": {
+   "table_min_term_rows": 0.4,
+   "entry_patterns": [
+    "^(?P<term>Art\\. \\d+(?:\\.\\d+)*)"
+   ]
+  }
+ },
+ "chosen": 2,
+ "tried": [
+  {
+   "overrides": {},
+   "reason": "the rules as they are",
+   "rejected": null,
+   "gain": 0.0,
+   "text_kept": 0.9987,
+   "verbatim_rate": 0.9947,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 229,
+    "in_sequence": 211,
+    "out_of_sequence": 17,
+    "score": 177
+   },
+   "definitions": {
+    "definitions": 75,
+    "in_run": 75,
+    "out_of_run": 0,
+    "suspect": 0,
+    "score": 75
+   }
+  },
+  {
+   "overrides": {
+    "margins": {
+     "repeat_min_ratio": 0.05
+    },
+    "margin_patterns": [
+     "^SEZIONE.*$",
+     "^CASA\\s*-\\s*IN\\s*GUARDIA$",
+     "^NORME CHE OPERANO IN CASO DI SINISTRO$"
+    ]
+   },
+   "reason": "The footer and running‑header lines that still appear in the body are not matched by any margin pattern. Adding explicit patterns for \"SEZIONE…\", the recurring \"CASA – IN GUARDIA\" footer, and the \"NORME CHE OPERANO …\" header removes these residues while keeping the low repeat_min_ratio already set.",
+   "text_kept": 0.9987,
+   "verbatim_rate": 0.9947,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 229,
+    "in_sequence": 211,
+    "out_of_sequence": 17,
+    "score": 177
+   },
+   "definitions": {
+    "definitions": 75,
+    "in_run": 75,
+    "out_of_run": 0,
+    "suspect": 0,
+    "score": 75
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "definitions": {
+     "table_min_term_rows": 0.4,
+     "entry_patterns": [
+      "^(?P<term>Art\\. \\d+(?:\\.\\d+)*)"
+     ]
+    }
+   },
+   "reason": "Glossary entries are two‑column tables where the term is an article number (e.g. \"Art. 1.2 …\"). The existing entry patterns look for a colon or dash, so these terms are missed. Adding a pattern that captures an article number as the term and lowering table_min_term_rows allows more rows to be recognised as glossary entries.",
+   "text_kept": 0.9969,
+   "verbatim_rate": 0.9944,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 229,
+    "in_sequence": 211,
+    "out_of_sequence": 17,
+    "score": 177
+   },
+   "definitions": {
+    "definitions": 83,
+    "in_run": 83,
+    "out_of_run": 0,
+    "suspect": 0,
+    "score": 83
+   },
+   "gain": 0.107,
+   "rejected": null
+  }
+ ],
+ "answers": [
+  {
+   "content": "{\"versions\":[\n  {\n    \"overrides_yaml\":\"margins:\\n  repeat_min_ratio: 0.05\\nmargin_patterns:\\n  - '^SEZIONE.*$'\\n  - '^CASA\\\\s*-\\\\s*IN\\\\s*GUARDIA$'\\n  - '^NORME CHE OPERANO IN CASO DI SINISTRO$'\",\n    \"reason\":\"The footer and running‑header lines that still appear in the body are not matched by any margin pattern. Adding explicit patterns for \\\"SEZIONE…\\\", the recurring \\\"CASA – IN GUARDIA\\\" footer, and the \\\"NORME CHE OPERANO …\\\" header removes these residues while keeping the low repeat_min_ratio already set.\"\n  },\n  {\n    \"overrides_yaml\":\"heading_patterns:\\n  - {marker: clause, regex: '^(?:[IVXLC]+)\\\\s+.*', max_chars: 120}\\n  - {marker: clause, regex: '^(?:LOCALI|EVENTI|SEZIONI|OPZIONI|SISTEMI|IMMAGINA VIVI)\\\\b', max_chars: 120}\",\n    \"reason\":\"Several headings are written with Roman numerals or short uppercase words (e.g. \\\"I costi…\\\", \\\"LOCALI\\\", \\\"EVENTI\\\"). The default patterns miss them, so they stay in the text as normal paragraphs. Adding these regexes lets the parser recognise those lines as clause‑style headings without affecting other content.\"\n  },\n  {\n    \"overrides_yaml\":\"definitions:\\n  table_min_term_rows: 0.4\\n  entry_patterns:\\n    - '^(?P<term>Art\\\\. \\\\d+(?:\\\\.\\\\d+)*)'\",\n    \"reason\":\"Glossary entries are two‑column tables where the term is an article number (e.g. \\\"Art. 1.2 …\\\"). The existing entry patterns look for a colon or dash, so these terms are missed. Adding a pattern that captures an article number as the term and lowering table_min_term_rows allows more rows to be recognised as glossary entries.\"\n  },\n  {\n    \"overrides_yaml\":\"margins:\\n  repeat_min_ratio: 0.05\\nmargin_patterns:\\n  - '^SEZIONE.*$'\\n  - '^CASA\\\\s*-\\\\s*IN\\\\s*GUARDIA$'\\n  - '^NORME CHE OPERANO IN CASO DI SINISTRO$\\nheading_patterns:\\n  - {marker: clause, regex: '^(?:[IVXLC]+)\\\\s+.*', max_chars: 120}\\n  - {marker: clause, regex: '^(?:LOCALI|EVENTI|SEZIONI|OPZIONI|SISTEMI|IMMAGINA VIVI)\\\\b', max_chars: 120}\\ndefinitions:\\n  table_min_term_rows: 0.4\\n  entry_patterns:\\n    - '^(?P<term>Art\\\\. \\\\d+(?:\\\\.\\\\d+)*)'\",\n    \"reason\":\"Combines the three improvements: removal of footer/header residues, recognition of Roman‑numeral and short uppercase headings, and better glossary extraction for article‑number terms. This version should give the most comprehensive improvement while still respecting the rule that a new version is kept only if it does not worsen any metric.\"\n  }\n]}",
+   "thinking": "We need to propose up to 4 different versions of overrides.yaml fragments to improve parsing. We should consider issues:\n\n- Margins: margin lines still in text, e.g., page headers not removed due to margins patterns or repeat_min_ratio too high? In carrier file, repeat_min_ratio set to 0.05 (very low). But margins top/bottom default 0.08 each. The footer carries section name; maybe the header/footer lines are in margin but not repeated enough? They appear on many pages: page 4 SEZIONE IN GUARDIA - FURTO, etc. Also page 136 CASA - IN GUARDIA. So need to adjust margin_patterns for these headers and footers. The carrier file added margin_patterns for Edizione line. But we may need to add patterns for \"SEZIONE.*\" and \"CASA - IN GUARDIA\" etc. Also maybe reduce repeat_min_ratio or increase? They set 0.05, but still not removed. Maybe because margins top/bottom are too narrow? The footer header lines appear at bottom of page; margin bottom default 0.08 (8% of height). Might be insufficient for those lines that may be lower. But we can add patterns to capture them.\n\n- Title recognition: Some lines like \"I costi dei materiali...\" etc. These have shape 'I' but not recognized as heading because the heading_patterns only detect specific regexes. They are likely headings with number and text, e.g., \"1. ...\"? Actually those lines begin with letter I or LOCALI etc. They might be section titles like \"I costi dei materiali necessari...\" which is a paragraph start? But they should not be considered headings; but they are incorrectly recognized as headings? Wait the issue says: Lines that look like numbered titles but are NOT recognised (shape = letters kept, digits as #). That means these lines were not recognized as headings, so they remain in text as normal paragraphs. But maybe they should be headings? The description says \"Lines that look like numbered titles but are NOT recognised\". They might be headings missing patterns. For example, \"I costi dei materiali necessari...\" appears on page 36; maybe it's a heading of article or clause? It starts with \"I\" as roman numeral? Actually could be part of the article text: \"1. I costi dei materiali...\". But they are not recognized because pattern expects digits or specific formats.\n\nWe might need to add heading_patterns for \"^[IVXLC]+\\.?\\s+\" etc. The current heading_patterns include clause regex '^(\\d+\\.\\d+(?:\\.\\d+)*)\\.?\\s+\\S', max_chars 120. That would match \"1.2 ...\" but not \"I\" roman numeral or letter headings like \"A)\". But maybe the document uses roman numerals for section titles? The list includes 'I costi...' etc. So we may need heading_patterns for roman numerals.\n\nAlso \"LOCALI\" and \"EVENTI\" lines are likely subheadings of a clause: They might be part of the article text, not headings. But they appear as separate blocks; maybe they should be recognized as headings? The pattern didn't catch them because they don't match any regex. We could add heading_patterns for '^((?:[A-Z][a-z]+)\\s*)$' but that's too generic.",
+   "seconds": 24.5,
+   "prompt_chars": 34394,
+   "discarded": [
+    {
+     "version": {
+      "overrides_yaml": "heading_patterns:\n  - {marker: clause, regex: '^(?:[IVXLC]+)\\s+.*', max_chars: 120}\n  - {marker: clause, regex: '^(?:LOCALI|EVENTI|SEZIONI|OPZIONI|SISTEMI|IMMAGINA VIVI)\\b', max_chars: 120}",
+      "reason": "Several headings are written with Roman numerals or short uppercase words (e.g. \"I costi…\", \"LOCALI\", \"EVENTI\"). The default patterns miss them, so they stay in the text as normal paragraphs. Adding these regexes lets the parser recognise those lines as clause‑style headings without affecting other content."
+     },
+     "error": "heading_patterns[0]: needs a group that captures the number; heading_patterns[1]: needs a group that captures the number"
+    },
+    {
+     "version": {
+      "overrides_yaml": "margins:\n  repeat_min_ratio: 0.05\nmargin_patterns:\n  - '^SEZIONE.*$'\n  - '^CASA\\s*-\\s*IN\\s*GUARDIA$'\n  - '^NORME CHE OPERANO IN CASO DI SINISTRO$\nheading_patterns:\n  - {marker: clause, regex: '^(?:[IVXLC]+)\\s+.*', max_chars: 120}\n  - {marker: clause, regex: '^(?:LOCALI|EVENTI|SEZIONI|OPZIONI|SISTEMI|IMMAGINA VIVI)\\b', max_chars: 120}\ndefinitions:\n  table_min_term_rows: 0.4\n  entry_patterns:\n    - '^(?P<term>Art\\. \\d+(?:\\.\\d+)*)'",
+      "reason": "Combines the three improvements: removal of footer/header residues, recognition of Roman‑numeral and short uppercase headings, and better glossary extraction for article‑number terms. This version should give the most comprehensive improvement while still respecting the rule that a new version is kept only if it does not worsen any metric."
+     },
+     "error": "not YAML: while parsing a block collection\n  in \"<unicode string>\", line 4, column 3:\n      - '^SEZIONE.*$'\n      ^\nexpected <block end>, but found '<scalar>'\n  in \"<unicode string>\", line 8, column 3"
+    }
+   ]
+  },
+  {
+   "content": "{\n  \"versions\": [\n    {\n      \"overrides_yaml\": \"- margin_patterns:\\n-  - '^(?:CASA|NORME CHE OPERANO IN CASO DI SINISTRO)\\\\b.*$'\\n-  - '^(?:SEZIONI|SEZIONE)\\\\s+.+$'\",\n      \"reason\": \"Add patterns that match the header lines which are still present in the text (e.g. \\\"CASA – IN GUARDIA\\\", \\\"NORME CHE OPERANO …\\\" and plural section titles). These lines fall inside the top/bottom margin bands, so by extending `margin_patterns` they will be removed from the extracted content without affecting other rules.\"\n    },\n    {\n      \"overrides_yaml\": \"- heading_patterns:\\n-  - {marker: section, regex: '^(?:SEZIONI|SEZIONE)\\\\s+.+$'}\",\n      \"reason\": \"The default `section` pattern only matches singular \\\"SEZIONE\\\". Many real headings use the plural form (e.g. \\\"SEZIONI IN GUARDIA – FURTO\\\"). Adding this extra pattern lets Docling correctly identify those lines as section headings, preventing them from being treated as ordinary paragraphs.\"\n    },\n    {\n      \"overrides_yaml\": \"- definitions:\\n-  zone_from_headers: true\",\n      \"reason\": \"Glossary titles appear only in the running header on some pages. Setting `zone_from_headers` to true forces Docling to create a glossary zone for any page whose removed header matches one of the `section_patterns`, ensuring that all two‑column definition entries are captured even when the title is not present in the body text.\"\n    },\n    {\n      \"overrides_yaml\": \"- margin_patterns:\\n-  - '^(?:CASA|NORME CHE OPERANO IN CASO DI SINISTRO)\\\\b.*$'\\n-  - '^(?:SEZIONI|SEZIONE)\\\\s+.+$'\\n-\\n- heading_patterns:\\n-  - {marker: section, regex: '^(?:SEZIONI|SEZIONE)\\\\s+.+$'}\\n-\\n- definitions:\\n-  zone_from_headers: true\",\n      \"reason\": \"Combines all the above adjustments. Removing header lines from margins, correctly recognizing plural section headings, and opening glossary zones on pages with running‑header titles together provide a consistent structure across the entire document while keeping other default rules unchanged.\"\n    }\n  ]\n}",
+   "thinking": "We need to propose up to 4 different versions of overrides. Each version includes a fragment of YAML keys that override the defaults for this document. We must consider:\n\n- Margins: The PDF shows margin lines still in text, including page header lines like \"CASA - IN GUARDIA\", etc. They are being removed by margins config but not fully. The margins rule has top and bottom bands 0.08 each; repeat_min_ratio is 0.05 changed from default 0.3. But we may need to adjust margin_patterns? There is a pattern for page headers: 'Edizione\\s+\\d{2}\\.\\d{2}\\.\\d{4}\\s+Pagina\\s+\\d+\\s+di\\s+\\d+\\s*$'. That covers the Edizione lines but not the header lines like \"CASA - IN GUARDIA\" or \"NORME CHE OPERANO IN CASO DI SINISTRO\". We might need to add patterns for these. Also margin_patterns currently only includes that one pattern; we can extend it.\n\n- Titles: The heading_patterns include section, article, clause regexes. But some headings are not recognized: shape 'I', 'LOCALI', '#', 'EVENTS', etc. These may be due to the fact that heading patterns rely on numeric prefixes or certain markers. For example \"I\" lines might be part of a list numbering but not recognized as section because they don't match pattern. We might need to add new heading_patterns for these shapes: maybe a pattern for headings that start with capital letter and no numbers? But we must avoid false positives.\n\n- Glossaries: The document has glossary in two columns, term left definition right. definitions.enabled is true. The section_patterns include 'DEFINIZIONI', etc. That seems fine. But the glossary entries might not be recognized because of misalignment or missing term patterns. We may need to add entry_patterns for \"Term – definition\" with an em dash or hyphen. There are lines like \"EVENTI STRAORDINARI\", but those are not part of glossary; they might be headings inside glossary? Actually in the glossary, there are sections like \"EVENTI STRAORDINARI\". Those are subheadings maybe within glossary. But we may need to treat them as section headers? The definitions rules close at next section or article heading. So \"EVENTI\" lines not matched by section_patterns will not end glossary. But they might be considered part of glossary entries? They might cause misclassification.\n\n- The margin patterns: The margins are removed but still appear in text. We need to adjust margin_patterns to include \"CASA - IN GUARDIA\", \"NORME CHE OPERANO IN CASO DI SINISTRO\", \"SEZIONE IN GUARDIA – FURTO\" etc. But some of these are also headings; we might want them removed as margins but not recognized as headings? The margin_patterns remove lines in margin bands, even if they match heading patterns. So we need to add patterns for those header texts.\n\n- Another issue: \"SEZIONE IN GUARDIA - FURTO\" appears both as margin and heading. We may want to treat it as heading but also remove the duplicate from text. The margin_patterns will remove them; headings will still be recognized? But if we match heading pattern 'section', then they a",
+   "seconds": 24.7,
+   "prompt_chars": 34394,
+   "discarded": [
+    {
+     "version": {
+      "overrides_yaml": "- margin_patterns:\n-  - '^(?:CASA|NORME CHE OPERANO IN CASO DI SINISTRO)\\b.*$'\n-  - '^(?:SEZIONI|SEZIONE)\\s+.+$'",
+      "reason": "Add patterns that match the header lines which are still present in the text (e.g. \"CASA – IN GUARDIA\", \"NORME CHE OPERANO …\" and plural section titles). These lines fall inside the top/bottom margin bands, so by extending `margin_patterns` they will be removed from the extracted content without affecting other rules."
+     },
+     "error": "not a mapping of settings"
+    },
+    {
+     "version": {
+      "overrides_yaml": "- heading_patterns:\n-  - {marker: section, regex: '^(?:SEZIONI|SEZIONE)\\s+.+$'}",
+      "reason": "The default `section` pattern only matches singular \"SEZIONE\". Many real headings use the plural form (e.g. \"SEZIONI IN GUARDIA – FURTO\"). Adding this extra pattern lets Docling correctly identify those lines as section headings, preventing them from being treated as ordinary paragraphs."
+     },
+     "error": "not a mapping of settings"
+    },
+    {
+     "version": {
+      "overrides_yaml": "- definitions:\n-  zone_from_headers: true",
+      "reason": "Glossary titles appear only in the running header on some pages. Setting `zone_from_headers` to true forces Docling to create a glossary zone for any page whose removed header matches one of the `section_patterns`, ensuring that all two‑column definition entries are captured even when the title is not present in the body text."
+     },
+     "error": "unknown key 'zone_from_headers' (not in common.yaml: typo?)"
+    },
+    {
+     "version": {
+      "overrides_yaml": "- margin_patterns:\n-  - '^(?:CASA|NORME CHE OPERANO IN CASO DI SINISTRO)\\b.*$'\n-  - '^(?:SEZIONI|SEZIONE)\\s+.+$'\n-\n- heading_patterns:\n-  - {marker: section, regex: '^(?:SEZIONI|SEZIONE)\\s+.+$'}\n-\n- definitions:\n-  zone_from_headers: true",
+      "reason": "Combines all the above adjustments. Removing header lines from margins, correctly recognizing plural section headings, and opening glossary zones on pages with running‑header titles together provide a consistent structure across the entire document while keeping other default rules unchanged."
+     },
+     "error": "not a mapping of settings"
+    }
+   ]
+  }
+ ]
+}

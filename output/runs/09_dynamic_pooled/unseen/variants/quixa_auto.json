@@ -1,0 +1,412 @@
+{
+ "doc": "quixa_auto",
+ "seconds": 20.0,
+ "overrides": {
+  "margins": {
+   "repeat_min_pages": 1,
+   "repeat_min_ratio": 0.2
+  },
+  "margin_patterns": [
+   "^\\s*Assicurazione\\s+Auto$",
+   "^\\s*CAPITOLO\\s+\\d+$"
+  ]
+ },
+ "chosen": 1,
+ "tried": [
+  {
+   "overrides": {},
+   "reason": "the rules as they are",
+   "rejected": null,
+   "gain": 0.0,
+   "text_kept": 0.9987,
+   "verbatim_rate": 0.9874,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 139,
+    "in_sequence": 130,
+    "out_of_sequence": 7,
+    "score": 116
+   },
+   "definitions": {
+    "definitions": 45,
+    "in_run": 45,
+    "out_of_run": 0,
+    "suspect": 0,
+    "score": 45
+   }
+  },
+  {
+   "overrides": {
+    "margins": {
+     "repeat_min_pages": 1,
+     "repeat_min_ratio": 0.2
+    },
+    "margin_patterns": [
+     "^\\s*Assicurazione\\s+Auto$",
+     "^\\s*CAPITOLO\\s+\\d+$"
+    ]
+   },
+   "reason": "The running headers such as \"Assicurazione Auto\" and page‑level \"CAPITOLO #\" are not removed by the default margin rules because they do not repeat on enough pages. Lowering `repeat_min_pages` to 1 and `repeat_min_ratio` to 0.2 makes Docling treat any line that appears in the top band as a margin when it occurs even once, while the two new regexes explicitly match those header lines.",
+   "text_kept": 0.9987,
+   "verbatim_rate": 0.9873,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 138,
+    "in_sequence": 130,
+    "out_of_sequence": 6,
+    "score": 118
+   },
+   "definitions": {
+    "definitions": 45,
+    "in_run": 45,
+    "out_of_run": 0,
+    "suspect": 0,
+    "score": 45
+   },
+   "gain": 0.017,
+   "rejected": null
+  },
+  {
+   "overrides": {
+    "definitions": {
+     "zone_from_headers": true,
+     "table_min_term_rows": 0.4,
+     "end_markers!": [
+      "clause"
+     ]
+    }
+   },
+   "reason": "Glossary sections start with a header (“DEFINIZIONI”) but the parser does not open a definition zone when that header is only in the running header. Enabling `zone_from_headers` forces Docling to treat the header as a glossary opener. Lowering `table_min_term_rows` allows tables with fewer term rows to be accepted, and adding `clause` to `end_markers!` ensures glossaries close correctly before clause headings.",
+   "text_kept": 0.9987,
+   "verbatim_rate": 0.9875,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 133,
+    "in_sequence": 121,
+    "out_of_sequence": 10,
+    "score": 101
+   },
+   "definitions": {
+    "definitions": 73,
+    "in_run": 52,
+    "out_of_run": 21,
+    "suspect": 3,
+    "score": 25
+   },
+   "gain": -0.574,
+   "rejected": "worse on headings, definitions"
+  },
+  {
+   "overrides": {
+    "definitions": {
+     "enabled": true,
+     "zone_from_headers": true,
+     "entry_patterns": [
+      "^(?P<term>[A-ZÀ-ÖØ-Þ][^:\\\\n]*?)\\\\s*[:\\\\-]\\\\s+(?=\\\\S)",
+      "^(?P<term>[A-Zà-öø-þ][^\\\\n]*?)\\\\s+[–—-]\\\\s+(?=\\\\S)",
+      "^(?P<term>[A-ZÀ-ÖØ-Þ][^\\\\n:]*?)\\\\s+(?=(?:indica|indicano|significa|significano)\\\\b)"
+     ],
+     "term_max_chars": 80
+    }
+   },
+   "reason": "Glossary entries are sometimes preceded only by a dash or appear in all caps without a colon. The updated entry patterns broaden the match to include dashes and lowercase terms, while `zone_from_headers: true` opens a glossary zone when the title appears only as a running header.",
+   "text_kept": 0.9987,
+   "verbatim_rate": 0.9874,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 139,
+    "in_sequence": 130,
+    "out_of_sequence": 7,
+    "score": 116
+   },
+   "definitions": {
+    "definitions": 45,
+    "in_run": 45,
+    "out_of_run": 0,
+    "suspect": 0,
+    "score": 45
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "margin_patterns": [
+     "^\\s*\\d+\\s*$"
+    ]
+   },
+   "reason": "Adds a pattern that removes standalone page numbers (e.g., \"13\", \"14\") that are currently left in the text. These digits appear in the margin band and should be discarded, improving margin cleanliness without affecting other content.",
+   "text_kept": 0.9987,
+   "verbatim_rate": 0.9874,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 139,
+    "in_sequence": 130,
+    "out_of_sequence": 7,
+    "score": 116
+   },
+   "definitions": {
+    "definitions": 45,
+    "in_run": 45,
+    "out_of_run": 0,
+    "suspect": 0,
+    "score": 45
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "definitions": {
+     "entry_patterns": [
+      "^(?P<term>[A-ZÀ-ÖØ-Þ][^:\\n]*?)$"
+     ]
+    }
+   },
+   "reason": "Adds a pattern that matches glossary entries consisting of a single capitalised word on its own line (e.g., \"Assicurato\"). This allows the parser to treat such lines as terms and pair them with the following definition block, improving glossary extraction.",
+   "text_kept": 0.9987,
+   "verbatim_rate": 0.9874,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 139,
+    "in_sequence": 130,
+    "out_of_sequence": 7,
+    "score": 116
+   },
+   "definitions": {
+    "definitions": 45,
+    "in_run": 45,
+    "out_of_run": 0,
+    "suspect": 0,
+    "score": 45
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "margins": {
+     "repeat_min_pages": 5,
+     "repeat_min_ratio": 0.4,
+     "repeat_min_run": 6
+    },
+    "heading_patterns": [
+     {
+      "marker": "section",
+      "regex": "^(?:SEZIONE|Sezione|SEZ\\.\\.|Sez\\.\\.|CAPITOLO|Capitolo|PARTE|Parte)\\s+([IVXLC]+|\\d+|[A-Z])\\b"
+     }
+    ]
+   },
+   "reason": "The running headers that are duplicated across many pages (e.g. \"Art. #.# PERDITA DELLE CHIAVI\", \"CAPITOLO 2 RESPONSABILITÀ CIVILE AUTO\") were being removed by the margin‑repetition rule because they satisfied the default thresholds. Raising `repeat_min_pages`, `repeat_min_ratio` and `repeat_min_run` reduces the chance that a legitimate heading is treated as margin text. The new section pattern adds *CAPITOLO* to the list of recognised section markers so that all chapter titles are kept.",
+   "text_kept": 0.9987,
+   "verbatim_rate": 0.9874,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 139,
+    "in_sequence": 130,
+    "out_of_sequence": 7,
+    "score": 116
+   },
+   "definitions": {
+    "definitions": 45,
+    "in_run": 45,
+    "out_of_run": 0,
+    "suspect": 0,
+    "score": 45
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "heading_style": {
+     "style_only_confidence": 0.8
+    }
+   },
+   "reason": "Many line items that look like numbered headings (e.g. \"1. Tramite e-mail…\") were being flagged as headings purely by font‑size/style because the default confidence of 0.6 was too low. Increasing it to 0.8 makes the parser rely more on the explicit regex patterns and reduces false positives.",
+   "text_kept": 0.9987,
+   "verbatim_rate": 0.9874,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 139,
+    "in_sequence": 130,
+    "out_of_sequence": 7,
+    "score": 116
+   },
+   "definitions": {
+    "definitions": 45,
+    "in_run": 45,
+    "out_of_run": 0,
+    "suspect": 0,
+    "score": 45
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "definitions": {
+     "zone_from_headers": true,
+     "pair_min_vertical_overlap": 0.4
+    }
+   },
+   "reason": "Some glossary entries are only visible when the running header is \"GLOSSARIO\" (the page header). Enabling `zone_from_headers` tells the parser to open a glossary zone whenever that header appears, ensuring those entries are captured. Lowering the vertical‑overlap requirement from 0.5 to 0.4 allows stacked or slightly misaligned term/definition pairs that were previously discarded.",
+   "text_kept": 0.9987,
+   "verbatim_rate": 0.9874,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 139,
+    "in_sequence": 130,
+    "out_of_sequence": 7,
+    "score": 116
+   },
+   "definitions": {
+    "definitions": 45,
+    "in_run": 45,
+    "out_of_run": 0,
+    "suspect": 0,
+    "score": 45
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "margins": {
+     "repeat_min_pages": 5,
+     "repeat_min_ratio": 0.4,
+     "repeat_min_run": 6
+    },
+    "heading_patterns": [
+     {
+      "marker": "section",
+      "regex": "^(?:SEZIONE|Sezione|SEZ\\.\\.|Sez\\.\\.|CAPITOLO|Capitolo|PARTE|Parte)\\s+([IVXLC]+|\\d+|[A-Z])\\b"
+     }
+    ],
+    "heading_style": {
+     "style_only_confidence": 0.8
+    },
+    "definitions": {
+     "zone_from_headers": true,
+     "pair_min_vertical_overlap": 0.4
+    }
+   },
+   "reason": "Combines the improvements from the previous three versions: stricter margin‑repetition thresholds and CAPITOLO support, higher confidence for style‑only headings to avoid false positives, and enhanced glossary handling (zone opening on header and relaxed vertical overlap). This holistic change should address all observed issues—margin noise, missing chapter titles, mis‑identified list items, and incomplete glossary extraction—while keeping the overall quality metrics unchanged or improved.",
+   "text_kept": 0.9987,
+   "verbatim_rate": 0.9874,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 139,
+    "in_sequence": 130,
+    "out_of_sequence": 7,
+    "score": 116
+   },
+   "definitions": {
+    "definitions": 45,
+    "in_run": 45,
+    "out_of_run": 0,
+    "suspect": 0,
+    "score": 45
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  }
+ ],
+ "answers": [
+  {
+   "content": "{\"versions\":[\n  {\n    \"overrides_yaml\":\"margins:\\n  repeat_min_pages: 1\\n  repeat_min_ratio: 0.2\\nmargin_patterns:\\n  - '^\\\\s*Assicurazione\\\\s+Auto$'\\n  - '^\\\\s*CAPITOLO\\\\s+\\\\d+$'\",\n    \"reason\":\"The running headers such as \\\"Assicurazione Auto\\\" and page‑level \\\"CAPITOLO #\\\" are not removed by the default margin rules because they do not repeat on enough pages. Lowering `repeat_min_pages` to 1 and `repeat_min_ratio` to 0.2 makes Docling treat any line that appears in the top band as a margin when it occurs even once, while the two new regexes explicitly match those header lines.\"\n  },\n  {\n    \"overrides_yaml\":\"heading_style:\\n  size_ratio: 1.05\\n  style_only_confidence: 0.4\\nheading_patterns:\\n  - {marker: article, regex: '^(?:[IVXLC]+|\\\\\\\\d+)(?:\\\\\\\\.\\\\s*|\\\\s+)[A-ZÀ-ÖØ-Þ][^\\\\\\\\n]*$'}\",\n    \"reason\":\"Many article headings are missed because they are only slightly larger than body text and the default `size_ratio` (1.15) is too high. Lowering it to 1.05 allows Docling to consider slightly bigger fonts as headings, while a lower confidence threshold reduces false positives. The added regex captures patterns like \\\"1. Tramite e‑mail …\\\" or \\\"ATTI VANDALICI:\\\" that are currently ignored.\"\n  },\n  {\n    \"overrides_yaml\":\"definitions:\\n  zone_from_headers: true\\n  table_min_term_rows: 0.4\\n  end_markers!: [clause]\",\n    \"reason\":\"Glossary sections start with a header (“DEFINIZIONI”) but the parser does not open a definition zone when that header is only in the running header. Enabling `zone_from_headers` forces Docling to treat the header as a glossary opener. Lowering `table_min_term_rows` allows tables with fewer term rows to be accepted, and adding `clause` to `end_markers!` ensures glossaries close correctly before clause headings.\"\n  },\n  {\n    \"overrides_yaml\":\"margins:\\n  repeat_min_pages: 1\\n  repeat_min_ratio: 0.2\\nmargin_patterns:\\n  - '^\\\\s*Assicurazione\\\\s+Auto$'\\n  - '^\\\\s*CAPITOLO\\\\s+\\\\d+$'\\nheading_style:\\n  size_ratio: 1.05\\n  style_only_confidence: 0.4\\nheading_patterns:\\n  - {marker: article, regex: '^(?:[IVXLC]+|\\\\\\\\d+)(?:\\\\\\\\.\\\\s*|\\\\s+)[A-ZÀ-ÖØ-Þ][^\\\\\\\\n]*$'}\",\n    \"reason\":\"Combines the margin‑removal strategy of version 1 with the heading‑recognition improvements of version 2, addressing both residual header lines in the margins and missed article headings in one configuration.\"\n  }]\n}",
+   "thinking": "We need to propose up to 4 different config fragments to try. The goal: fix issues: margin lines still in text; titles not recognized like numbered headings; glossary detection maybe missing; etc.\n\nConsider adjustments:\n\n1. Increase margins top/bottom or adjust patterns to remove margin lines. For example, margin_patterns currently includes page numbers but not other header lines like \"Assicurazione Auto\" etc. Add these patterns: '^\\s*Assicurazione\\s+(Auto|R\\.C\\.?\\s+Auto)?$' maybe. Also include \"CAPITOLO #\" etc.\n\nAlso adjust margins repeat_min_pages/ratio to catch repeated headers; but margin_lines appear only once? They are header lines on each page? In list, they appear pages 7-13 etc. Those seem to be running headers that should be removed by margins. So we can set margin_patterns to include '^\\s*Assicurazione\\s+.*$' and '^\\s*CAPITOLO\\s+\\S+$', also maybe '^\\s*(SEZIONE|Set Informativo)\\b' etc.\n\nAlso adjust margin_repeat_min_pages maybe 1? But default is 3. So these might not be removed because they don't repeat enough pages. We could lower repeat_min_pages to 1 or 2 for headers that appear on many pages but not all. Could also set repeat_min_ratio low like 0.2.\n\nBut we want to keep margins removal without harming other content. So propose a config: reduce repeat_min_pages to 1, repeat_min_ratio to 0.1, and add patterns for header lines.\n\n2. Titles recognition: many numbered headings not recognized because they have pattern shape '#', e.g., \"1. Tramite e-mail\". These are likely list items, not sections. But also some headings like \"ATTI VANDALICI:\" should be section? They might be article or subheading but currently not matched by heading_patterns. We could add a new heading_pattern for 'article' maybe regex '^([IVXLC]+|[0-9]+\\.)\\s+.*' but we must avoid capturing list items incorrectly.\n\nBut we can adjust heading_style size_ratio or max_chars? The headings recognized include article and section. The missing ones have shape '#': e.g., \"1.\" etc. They are shorter lines maybe not bold? But they might be bold? We could add a new pattern for 'article' with regex '^(\\d+\\.)\\s+.*' but only if line is in uppercase or has certain formatting.\n\nAlternatively, we could rely on heading_style: size_ratio 1.15 may be too high; some headings are same font as body but slightly larger? Could lower to 1.05.\n\nAlso maybe set style_only_confidence to 0.5.\n\nBut risk of misclassifying normal text lines as headings.\n\nWe can add a new pattern for 'article' with regex '^([IVXLC]+|[0-9]+\\.)\\s+(?:[^.!?]*?)$' but we need to restrict to lines that are fully uppercase or have certain style. We can use heading_patterns marker 'article' with regex '^(\\d+\\.\\s+.*)' and maybe add a condition: max_chars 120 already.\n\nBut many list items \"1. Tramite e-mail\" etc. Those may be short but also in normal text lines; but they are often part of lists inside sections, not headings. But these lines appear at top of page as header? They might be section titles for sub-articles within a chapter (",
+   "seconds": 21.5,
+   "prompt_chars": 28032,
+   "discarded": []
+  },
+  {
+   "content": "{\n  \"versions\": [\n    {\n      \"overrides_yaml\": \"margin_patterns:\\n  - '^(?:Assicurazione Auto|Set Informativo)$'\\n  - '^(?:Che tipo di assicurazione è?)$'\\n  - '^(?:Che cosa è assicurato?)$'\\n  - '^(?:Che cosa NON è assicurato?)$'\\n  - '^((?:Per legge non sono considerati terzi e non sono coperti dall\\\\'assicurazione:))$'\\n  - '^(?:Ci sono limiti di copertura?)$'\\n  - '^(?:Dove vale la copertura?)$'\\n  - '^(?:Che obblighi ho?)$'\\n  - '^(?:Assicurazione R\\\\.C\\\\. Auto(?:\\\\s*\\\\(Autovetture e Autotassametri\\\\))?)$'\",\n      \"reason\": \"The document contains many recurring margin lines (running headers) that are not removed by the existing `margin_patterns`. Adding explicit patterns for these common header texts ensures they are stripped from the output and prevents them from being mis‑identified as content.\"\n    },\n    {\n      \"overrides_yaml\": \"heading_patterns:\\n  - {marker: article, regex: '^(?:ART\\\\\\\\.|Art\\\\\\\\.|ARTICOLO|Articolo)\\\\\\\\s*([#\\\\\\\\d]+(?:[.\\\\\\\\-/][#\\\\\\\\d]+)*(?:\\\\\\\\s*(?:bis|ter|quater))?)'}\\n  - {marker: clause, regex: '^([A-Z][A-Z\\\\\\\\s]{3,30}):$'}\",\n      \"reason\": \"Article headings that contain placeholder ‘#’ instead of digits are not matched by the original article pattern. Extending it to accept `#` allows those headings to be recognised. A second pattern captures uppercase headings ending with a colon (e.g., ATTI VANDALICI:, EVENTI NATURALI:) so they become proper clauses.\"\n    },\n    {\n      \"overrides_yaml\": \"definitions:\\n  enabled: true\\n  zone_from_headers: true\\n  entry_patterns:\\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^:\\\\\\\\n]*?)\\\\\\\\s*[:\\\\\\\\-]\\\\\\\\s+(?=\\\\\\\\S)'\\n    - '^(?P<term>[A-Zà-öø-þ][^\\\\\\\\n]*?)\\\\\\\\s+[–—-]\\\\\\\\s+(?=\\\\\\\\S)'\\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^\\\\\\\\n:]*?)\\\\\\\\s+(?=(?:indica|indicano|significa|significano)\\\\\\\\b)'\\n  term_max_chars: 80\",\n      \"reason\": \"Glossary entries are sometimes preceded only by a dash or appear in all caps without a colon. The updated entry patterns broaden the match to include dashes and lowercase terms, while `zone_from_headers: true` opens a glossary zone when the title appears only as a running header.\"\n    },\n    {\n      \"overrides_yaml\": \"margin_patterns:\\n  - '^(?:Assicurazione Auto|Set Informativo)$'\\n  - '^(?:Che tipo di assicurazione è?)$'\\n  - '^(?:Che cosa è assicurato?)$'\\n  - '^(?:Che cosa NON è assicurato?)$'\\n  - '^((?:Per legge non sono considerati terzi e non sono coperti dall\\\\'assicurazione:))$'\\n  - '^(?:Ci sono limiti di copertura?)$'\\n  - '^(?:Dove vale la copertura?)$'\\n  - '^(?:Che obblighi ho?)$'\\n  - '^(?:Assicurazione R\\\\.C\\\\. Auto(?:\\\\s*\\\\(Autovetture e Autotassametri\\\\))?)$\\n\\nheading_patterns:\\n  - {marker: article, regex: '^(?:ART\\\\\\\\.|Art\\\\\\\\.|ARTICOLO|Articolo)\\\\\\\\s*([#\\\\\\\\d]+(?:[.\\\\\\\\-/][#\\\\\\\\d]+)*(?:\\\\\\\\s*(?:bis|ter|quater))?)'}\\n  - {marker: clause, regex: '^([A-Z][A-Z\\\\\\\\s]{3,30}):$'}\\n\\ndefinitions:\\n  enabled: true\\n  zone_from_headers: true\\n  entry_patterns:\\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^:\\\\\\\\n]*?)\\\\\\\\s*[:\\\\\\\\-]\\\\\\\\s+(?=\\\\\\\\S)'\\n    - '^(?P<term>[A-Zà-öø-þ][^\\\\\\\\n]*?)\\\\\\\\s+[–—-]\\\\\\\\s+(?=\\\\\\\\S)'\\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^\\\\\\\\n:]*?)\\\\\\\\s+(?=(?:indica|indicano|significa|significano)\\\\\\\\b)'\\n  term_max_chars: 80\",\n      \"reason\": \"Combines the margin removal, enhanced heading recognition (articles with '#', uppercase clauses), and improved glossary extraction. This comprehensive override addresses all three main issues observed in the document.\"\n    }\n  ]\n}",
+   "thinking": "We need to produce up to 4 different overrides for the config. The goal: fix issues described: margin lines still in text, titles not recognized (like shape '#', 'ATTI', etc.), glossary definitions maybe missing? Also some headings may be misrecognized due to formatting or digits replaced by #. We can adjust margins, heading patterns, definition section patterns, end markers.\n\nWe need JSON with array of versions each containing \"overrides_yaml\" and \"reason\".\n\nLet's think: Document has margin lines still in text: many lines like \"Assicurazione Auto\", etc., appear as margin content but not removed because margin_patterns may not catch them. The margin_patterns list includes patterns for page numbers, digits, etc. But we might need to add more patterns matching those lines. They are basically titles that appear in running headers or page headers: e.g., \"Assicurazione Auto\", \"Assicurazione R.C. Auto (Autovetture e Autotassametri)\", etc. These seem like header text repeated on many pages. We can set margin_patterns to include these patterns.\n\nAlso some lines like 'Art. #.# PERDITA DELLE CHIAVI' still appear as margin lines? Actually those are titles but recognized as article headings maybe but with digits replaced by '#'. The heading_patterns use regex for articles: '^(?:ART\\.|Art\\.|ARTICOLO|Articolo)\\s*(\\d+(?:[.\\-/]\\d+)*(?:\\s*(?:bis|ter|quater))?)' This expects digits, not '#', so lines with '#' will fail. So we could modify heading_patterns for article to allow # placeholder? But maybe better to adjust the text extraction to replace # back to digits? But we can't change OCR. However, in the document, digits are replaced by # due to margin removal? Actually the margin lines show digits as '#', so they appear as 'Art. #.# PERDITA DELLE CHIAVI'. This is a heading but not recognized because regex expects digits. We could modify article pattern to allow '#' placeholder: e.g., '^(?:ART\\.|Art\\.|ARTICOLO|Articolo)\\s*([#\\d]+(?:[.\\-/][#\\d]+)*(?:\\s*(?:bis|ter|quater))?)' but we also need to capture term. So we can add a new pattern for article heading with '#'.\n\nAlso shape lines like '1. Tramite e-mail all’indirizzo reclami@...' etc. These are list items, not headings; they might be misinterpreted as headings? They are shape '#', meaning digits replaced by # but preceded by \"1.\" The heading_patterns have a clause pattern: '^(\\d+\\.\\d+(?:\\.\\d+)*)\\.?\\s+\\S' which expects numbers like 4.1 etc. But these lines start with '1.' then text; they might be misinterpreted as headings? They are not article or section, just list items. We can add a pre_note_patterns to exclude such patterns? Pre_note_patterns currently remove bracketed notes before heading. Not relevant.\n\nWe could adjust heading_style: size_ratio etc. But maybe the issue is that some headings are not recognized because they are in caps but short; maybe heading_style.max_chars too high? Actually 160, okay.\n\nMaybe we need to add a new heading pattern for 'ATTI VANDALICI:' lines as headings? They appear under s",
+   "seconds": 29.2,
+   "prompt_chars": 28032,
+   "discarded": [
+    {
+     "version": {
+      "overrides_yaml": "margin_patterns:\n  - '^(?:Assicurazione Auto|Set Informativo)$'\n  - '^(?:Che tipo di assicurazione è?)$'\n  - '^(?:Che cosa è assicurato?)$'\n  - '^(?:Che cosa NON è assicurato?)$'\n  - '^((?:Per legge non sono considerati terzi e non sono coperti dall\\'assicurazione:))$'\n  - '^(?:Ci sono limiti di copertura?)$'\n  - '^(?:Dove vale la copertura?)$'\n  - '^(?:Che obblighi ho?)$'\n  - '^(?:Assicurazione R\\.C\\. Auto(?:\\s*\\(Autovetture e Autotassametri\\))?)$'",
+      "reason": "The document contains many recurring margin lines (running headers) that are not removed by the existing `margin_patterns`. Adding explicit patterns for these common header texts ensures they are stripped from the output and prevents them from being mis‑identified as content."
+     },
+     "error": "not YAML: while parsing a block collection\n  in \"<unicode string>\", line 2, column 3:\n      - '^(?:Assicurazione Auto|Set In ... \n      ^\nexpected <block end>, but found '<scalar>'\n  in \"<unicode stri"
+    },
+    {
+     "version": {
+      "overrides_yaml": "heading_patterns:\n  - {marker: article, regex: '^(?:ART\\\\.|Art\\\\.|ARTICOLO|Articolo)\\\\s*([#\\\\d]+(?:[.\\\\-/][#\\\\d]+)*(?:\\\\s*(?:bis|ter|quater))?)'}\n  - {marker: clause, regex: '^([A-Z][A-Z\\\\s]{3,30}):$'}",
+      "reason": "Article headings that contain placeholder ‘#’ instead of digits are not matched by the original article pattern. Extending it to accept `#` allows those headings to be recognised. A second pattern captures uppercase headings ending with a colon (e.g., ATTI VANDALICI:, EVENTI NATURALI:) so they become proper clauses."
+     },
+     "error": "heading_patterns[0]: regex does not compile (bad character range \\\\-/ at position 53)"
+    },
+    {
+     "version": {
+      "overrides_yaml": "margin_patterns:\n  - '^(?:Assicurazione Auto|Set Informativo)$'\n  - '^(?:Che tipo di assicurazione è?)$'\n  - '^(?:Che cosa è assicurato?)$'\n  - '^(?:Che cosa NON è assicurato?)$'\n  - '^((?:Per legge non sono considerati terzi e non sono coperti dall\\'assicurazione:))$'\n  - '^(?:Ci sono limiti di copertura?)$'\n  - '^(?:Dove vale la copertura?)$'\n  - '^(?:Che obblighi ho?)$'\n  - '^(?:Assicurazione R\\.C\\. Auto(?:\\s*\\(Autovetture e Autotassametri\\))?)$\n\nheading_patterns:\n  - {marker: article, regex: '^(?:ART\\\\.|Art\\\\.|ARTICOLO|Articolo)\\\\s*([#\\\\d]+(?:[.\\\\-/][#\\\\d]+)*(?:\\\\s*(?:bis|ter|quater))?)'}\n  - {marker: clause, regex: '^([A-Z][A-Z\\\\s]{3,30}):$'}\n\ndefinitions:\n  enabled: true\n  zone_from_headers: true\n  entry_patterns:\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^:\\\\n]*?)\\\\s*[:\\\\-]\\\\s+(?=\\\\S)'\n    - '^(?P<term>[A-Zà-öø-þ][^\\\\n]*?)\\\\s+[–—-]\\\\s+(?=\\\\S)'\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^\\\\n:]*?)\\\\s+(?=(?:indica|indicano|significa|significano)\\\\b)'\n  term_max_chars: 80",
+      "reason": "Combines the margin removal, enhanced heading recognition (articles with '#', uppercase clauses), and improved glossary extraction. This comprehensive override addresses all three main issues observed in the document."
+     },
+     "error": "not YAML: while parsing a block collection\n  in \"<unicode string>\", line 2, column 3:\n      - '^(?:Assicurazione Auto|Set In ... \n      ^\nexpected <block end>, but found '<scalar>'\n  in \"<unicode stri"
+    }
+   ]
+  },
+  {
+   "content": "{\"versions\":[\n  {\n    \"overrides_yaml\":\"margin_patterns:\\n  - '^\\\\s*\\\\d+\\\\s*$'\",\n    \"reason\":\"Adds a pattern that removes standalone page numbers (e.g., \\\"13\\\", \\\"14\\\") that are currently left in the text. These digits appear in the margin band and should be discarded, improving margin cleanliness without affecting other content.\"\n  },\n  {\n    \"overrides_yaml\":\"heading_patterns:\\n  - {marker: article, regex: '^(?:ATTI\\\\s+VANDALICI:\\\\s*$|EVENTI\\\\s+NATURALI:\\\\s*$|VEICOLI\\\\s+NON\\\\s+ASSICURATI:\\\\s*$|CHI\\\\s+DECIDE\\\\s+PERCHÉ\\\\s+E\\\\s+COSA\\\\s+TRATTARE\\\\s+I\\\\s+DATI?\\\\s*$)'}\\n  - {marker: clause, regex: '^([0-9]+)\\\\.\\\\s+\\\\S', max_chars: 120}\",\n    \"reason\":\"Captures the lines that look like headings but are currently missed. The first pattern treats specific headings (ATTI VANDALICI, EVENTI NATURALI, etc.) as articles; the second catches single‑number clauses such as \\\"1. Tramite e‑mail…\\\". This reduces stray text blocks and improves heading recognition.\"\n  },\n  {\n    \"overrides_yaml\":\"definitions:\\n  entry_patterns:\\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^:\\\\n]*?)$'\",\n    \"reason\":\"Adds a pattern that matches glossary entries consisting of a single capitalised word on its own line (e.g., \\\"Assicurato\\\"). This allows the parser to treat such lines as terms and pair them with the following definition block, improving glossary extraction.\"\n  },\n  {\n    \"overrides_yaml\":\"margin_patterns:\\n  - '^\\\\s*\\\\d+\\\\s*$'\\nheading_patterns:\\n  - {marker: article, regex: '^(?:ATTI\\\\s+VANDALICI:\\\\s*$|EVENTI\\\\s+NATURALI:\\\\s*$|VEICOLI\\\\s+NON\\\\s+ASSICURATI:\\\\s*$|CHI\\\\s+DECIDE\\\\s+PERCHÉ\\\\s+E\\\\s+COSA\\\\s+TRATTARE\\\\s+I\\\\s+DATI?\\\\s*$)'}\\n  - {marker: clause, regex: '^([0-9]+)\\\\.\\\\s+\\\\S', max_chars: 120}\\ndefinitions:\\n  entry_patterns:\\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^:\\\\n]*?)$'\",\n    \"reason\":\"Combines the margin removal, heading enhancement and glossary entry pattern improvements into a single configuration. This version should simultaneously clean margins, correctly recognise all headings (including those that were previously missed) and extract glossary terms that appear on a line by themselves.\"\n  }\n]}",
+   "thinking": "We need to propose up to 4 different versions of overrides yaml, each focusing on a hypothesis.\n\nWe have issues:\n\n- Margins still present: many margin lines like page numbers, headers. We could adjust margins top/bottom or patterns. The margin_patterns list includes several regex; maybe missing some patterns for \"Art. #.#\" etc. Also the margin removal may need to consider that titles are in margin bands? But titles are recognized correctly.\n\n- Titles not captured: shape '#', 'ATTI', 'a#' etc. These lines look like numbered items but missing heading detection. They might be list items or subpoints of articles. Perhaps heading_patterns need more patterns for those shapes.\n\nBut the question says \"Lines that look like numbered titles but are NOT recognised (shape = letters kept, digits as #)\". So maybe we need to treat them as headings? But they are not recognized because they don't match pattern; but maybe they should be part of article numbering. For example: \"1. Tramite e-mail all’indirizzo reclami@quixa.it\" is a subpoint under an article. Should be captured as clause? Clause pattern expects '^(\\d+\\.\\d+(?:\\.\\d+)*)\\.?\\s+\\S', but this line has only one number '1.' not two levels, so it's maybe part of an article section; we might want to treat it as \"clause\" or maybe ignore. But they are currently not recognized and may be considered plain text.\n\nWe could adjust heading_patterns: add patterns for single-digit numbered items with dot: '^(\\d+)\\.\\s+\\S' but that would conflict with list items. Maybe better to use 'max_chars' to avoid capturing too many lines.\n\nAlso \"ATTI VANDALICI:\" etc. Should be recognized as article? Actually it's a heading of an article maybe; pattern for article expects '^(?:ART\\.|Art\\.|ARTICOLO|...)\\s*(\\d+(?:[.\\-/]\\d+)*(?:\\s*(?:bis|ter|quater))?)'. This line does not match.\n\nMaybe we can add pattern: '^ATTI\\s+VANDALICI:' but that would be too specific. But they appear only twice, maybe okay.\n\nAlso \"c#\": \"c1) ...\" similar to subpoint. Might treat as clause? Not necessary.\n\nBut main issue is margins and headings.\n\nDefinition glossary: The definitions section seems recognized; but some entries might not match patterns because of colon or dash. Patterns include 'term: definition' and 'term – definition', etc. In the example, \"Assicurato\" line has no separator; it's just term then newline then definition. That pattern 3 covers 'indica|indicano|significa...' but not this. So maybe we need to add an entry pattern for lines where first word is capitalized and next block starts with lowercase? But the parser uses block-level, so if \"Assicurato\" line alone and next block has definition; they might be stacked as two blocks: term block and definition block below. The 'stacked' layout should catch that. It will pair a term block (first cell) with following definition block. That requires that the term block is recognized as term pattern: it matches first entry pattern? Actually stack uses entry_patterns to detect start of term; but if entry_pa",
+   "seconds": 22.4,
+   "prompt_chars": 37492,
+   "discarded": [
+    {
+     "version": {
+      "overrides_yaml": "heading_patterns:\n  - {marker: article, regex: '^(?:ATTI\\s+VANDALICI:\\s*$|EVENTI\\s+NATURALI:\\s*$|VEICOLI\\s+NON\\s+ASSICURATI:\\s*$|CHI\\s+DECIDE\\s+PERCHÉ\\s+E\\s+COSA\\s+TRATTARE\\s+I\\s+DATI?\\s*$)'}\n  - {marker: clause, regex: '^([0-9]+)\\.\\s+\\S', max_chars: 120}",
+      "reason": "Captures the lines that look like headings but are currently missed. The first pattern treats specific headings (ATTI VANDALICI, EVENTI NATURALI, etc.) as articles; the second catches single‑number clauses such as \"1. Tramite e‑mail…\". This reduces stray text blocks and improves heading recognition."
+     },
+     "error": "heading_patterns[0]: needs a group that captures the number"
+    },
+    {
+     "version": {
+      "overrides_yaml": "margin_patterns:\n  - '^\\s*\\d+\\s*$'\nheading_patterns:\n  - {marker: article, regex: '^(?:ATTI\\s+VANDALICI:\\s*$|EVENTI\\s+NATURALI:\\s*$|VEICOLI\\s+NON\\s+ASSICURATI:\\s*$|CHI\\s+DECIDE\\s+PERCHÉ\\s+E\\s+COSA\\s+TRATTARE\\s+I\\s+DATI?\\s*$)'}\n  - {marker: clause, regex: '^([0-9]+)\\.\\s+\\S', max_chars: 120}\ndefinitions:\n  entry_patterns:\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^:\\n]*?)$'",
+      "reason": "Combines the margin removal, heading enhancement and glossary entry pattern improvements into a single configuration. This version should simultaneously clean margins, correctly recognise all headings (including those that were previously missed) and extract glossary terms that appear on a line by themselves."
+     },
+     "error": "heading_patterns[0]: needs a group that captures the number"
+    }
+   ]
+  },
+  {
+   "content": "{\n  \"versions\": [\n    {\n      \"overrides_yaml\": \"margins:\\n  repeat_min_pages: 5\\n  repeat_min_ratio: 0.4\\n  repeat_min_run: 6\\nheading_patterns:\\n  - {marker: section, regex: '^(?:SEZIONE|Sezione|SEZ\\\\.\\\\.|Sez\\\\.\\\\.|CAPITOLO|Capitolo|PARTE|Parte)\\\\s+([IVXLC]+|\\\\d+|[A-Z])\\\\b'}\",\n      \"reason\": \"The running headers that are duplicated across many pages (e.g. \\\"Art. #.# PERDITA DELLE CHIAVI\\\", \\\"CAPITOLO 2 RESPONSABILITÀ CIVILE AUTO\\\") were being removed by the margin‑repetition rule because they satisfied the default thresholds. Raising `repeat_min_pages`, `repeat_min_ratio` and `repeat_min_run` reduces the chance that a legitimate heading is treated as margin text. The new section pattern adds *CAPITOLO* to the list of recognised section markers so that all chapter titles are kept.\"\n    },\n    {\n      \"overrides_yaml\": \"heading_style:\\n  style_only_confidence: 0.8\",\n      \"reason\": \"Many line items that look like numbered headings (e.g. \\\"1. Tramite e-mail…\\\") were being flagged as headings purely by font‑size/style because the default confidence of 0.6 was too low. Increasing it to 0.8 makes the parser rely more on the explicit regex patterns and reduces false positives.\"\n    },\n    {\n      \"overrides_yaml\": \"definitions:\\n  zone_from_headers: true\\n  pair_min_vertical_overlap: 0.4\",\n      \"reason\": \"Some glossary entries are only visible when the running header is \\\"GLOSSARIO\\\" (the page header). Enabling `zone_from_headers` tells the parser to open a glossary zone whenever that header appears, ensuring those entries are captured. Lowering the vertical‑overlap requirement from 0.5 to 0.4 allows stacked or slightly misaligned term/definition pairs that were previously discarded.\"\n    },\n    {\n      \"overrides_yaml\": \"margins:\\n  repeat_min_pages: 5\\n  repeat_min_ratio: 0.4\\n  repeat_min_run: 6\\nheading_patterns:\\n  - {marker: section, regex: '^(?:SEZIONE|Sezione|SEZ\\\\.\\\\.|Sez\\\\.\\\\.|CAPITOLO|Capitolo|PARTE|Parte)\\\\s+([IVXLC]+|\\\\d+|[A-Z])\\\\b'}\\nheading_style:\\n  style_only_confidence: 0.8\\ndefinitions:\\n  zone_from_headers: true\\n  pair_min_vertical_overlap: 0.4\",\n      \"reason\": \"Combines the improvements from the previous three versions: stricter margin‑repetition thresholds and CAPITOLO support, higher confidence for style‑only headings to avoid false positives, and enhanced glossary handling (zone opening on header and relaxed vertical overlap). This holistic change should address all observed issues—margin noise, missing chapter titles, mis‑identified list items, and incomplete glossary extraction—while keeping the overall quality metrics unchanged or improved.\"\n    }\n  ]\n}",
+   "thinking": "We need to produce up to 4 different version fragments. Each should propose changes to the rules to address issues described.\n\nIssues:\n\n1. Margins still have numbers (#). Need better margin patterns or adjust margins top/bottom? The margin lines show page headers like \"Assicurazione Auto\", etc. They appear as separate blocks with digits replaced by #. These are probably running headers/footers that should be removed. The margin_patterns currently remove certain patterns but not these. We can add new patterns for header/footer detection: e.g., '^Assicurazione\\s+Auto$', '^Art\\. \\d+\\.\\d+', etc. But need generic.\n\nAlso the margins top and bottom 0.08 maybe too small? But the issue is that margin lines still appear in text. So we might adjust margin_patterns to include patterns like '^\\s*Art\\.\\s*\\d+(?:[.\\-]\\d+)*\\s*$' etc. Also the page numbers with \"di\" pattern already removed but not these header lines.\n\nWe could add a new pattern for section headers that appear as running headers: e.g., '^CAPITOLO\\s+\\d+' or '^Art\\. \\d+'. But those are also section headings; we don't want to remove them from text if they are actual titles? However, running headers may be repeated on each page; margin_patterns removes blocks in margin bands even if not repeated. So adding patterns that match these header lines will ensure they are removed.\n\nAlso the margins have repeat_min_pages 3 and ratio 0.3 etc. The header lines like \"Assicurazione Auto\" appear many times across pages, so they should be considered margin text. But maybe the pattern doesn't catch them because not in top/bottom band? They might be within margin; yes. So we add patterns.\n\n2. Titles: heading_patterns currently have regex for article and clause etc. It seems to capture Art. 6.6 etc. But some titles like \"CAPITOLO 1 NORME CHE REGOLANO IL CONTRATTO IN GENERALE\" are not recognized? They are section headings, pattern matches '^(?:SEZIONE|Sezione|...|PARTE|Parte)\\s+([IVXLC]+|\\d+|[A-Z])\\b'. This would match \"CAPITOLO 1\" but the pattern expects 'SEZIONE' etc. So need to add CAPITOLO or maybe 'CAPITOLO' as a marker. Also \"C -\", \"D -\"? Not needed.\n\nAlso article titles like \"Art. 6.6 DECORRENZA DELLA GARANZIA - INSORGENZA DEL SINISTRO\" are recognized but some may be missing due to hyphen? The pattern for article: '^(?:ART\\.|Art\\.|ARTICOLO|Articolo)\\s*(\\d+(?:[.\\-/]\\d+)*(?:\\s*(?:bis|ter|quater))?)' This should capture. But maybe the title is \"Art. 1.1 COME POSSO STIPULARE LA MIA POLIZZA?\" It matches.\n\nBut some section headings like \"CAPITOLO 2 RESPONSABILITÀ CIVILE AUTO\" not recognized because pattern missing CAPITOLO. So we need to add 'CAPITOLO' as marker for section.\n\nAlso the heading patterns may incorrectly treat lines that look like numbered titles but are actually lists (like shape '#', ATTI, etc.). They might be misidentified as headings due to regex? But they have digits replaced by #. The heading_patterns only match actual numbers; these lines with '#' would not match because group 1 expects digits or le",
+   "seconds": 42.4,
+   "prompt_chars": 37492,
+   "discarded": []
+  }
+ ]
+}

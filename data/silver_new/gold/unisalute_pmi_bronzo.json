@@ -1,0 +1,673 @@
+{
+ "doc_id": "unisalute_pmi_bronzo",
+ "annotator": "claude-opus-5-5 (silver standard, from page images and text layer); not reviewed by a human yet",
+ "note": "Headers, footers and page numbers excluded. bbox not annotated (evaluation uses pages only).",
+ "blocks": [
+  {
+   "type": "heading",
+   "text": "COSA ASSICURA",
+   "prov": [
+    {
+     "page": 33,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "heading",
+   "text": "IN CASO DI MALATTIA O INFORTUNIO IN ASSENZA DI RICOVERO",
+   "prov": [
+    {
+     "page": 33,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "heading",
+   "text": "21. OGGETTO DELL’ASSICURAZIONE",
+   "prov": [
+    {
+     "page": 33,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "article",
+    "number": "21"
+   }
+  },
+  {
+   "type": "text",
+   "text": "L’Assicurazione opera in caso di Malattia e di Infortunio avvenuti durante l’operatività della Polizza per le spese extraricovero sostenute dall’Assicurato per:",
+   "prov": [
+    {
+     "page": 33,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "● Prestazioni di alta specializzazione;",
+   "prov": [
+    {
+     "page": 33,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "● Accertamenti Diagnostici;",
+   "prov": [
+    {
+     "page": 33,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "● Tickets per Accertamenti diagnostici e Visite Specialistiche;",
+   "prov": [
+    {
+     "page": 33,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "● Prestazioni diagnostiche particolari – Prevenzione;",
+   "prov": [
+    {
+     "page": 33,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "● Prestazioni odontoiatriche particolari – Prevenzione odontoiatrica;",
+   "prov": [
+    {
+     "page": 33,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "● Interventi chirurgici odontoiatrici extraricovero;",
+   "prov": [
+    {
+     "page": 33,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "● Second opinion.",
+   "prov": [
+    {
+     "page": 33,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "Per ottenere le prestazioni di cui necessita l’Assicurato può rivolgersi a UniSalute",
+   "prov": [
+    {
+     "page": 33,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "Le modalità di utilizzo vengono specificate nei successivi punti di definizione delle singole garanzie.",
+   "prov": [
+    {
+     "page": 33,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "22. ALTA SPECIALIZZAZIONE",
+   "prov": [
+    {
+     "page": 33,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "article",
+    "number": "22"
+   }
+  },
+  {
+   "type": "text",
+   "text": "UniSalute paga le spese per le seguenti prestazioni extraricovero e conseguenti a Malattia o Infortunio avvenuti durante l’operatività della Polizza:",
+   "prov": [
+    {
+     "page": 33,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Alta diagnostica radiologica (esami stratigrafici e contrastografici) “anche digitale”",
+   "prov": [
+    {
+     "page": 33,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "list_item",
+   "text": "• Angiografia",
+   "prov": [
+    {
+     "page": 33,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "• Artrografia",
+   "prov": [
+    {
+     "page": 33,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "• Broncografia",
+   "prov": [
+    {
+     "page": 33,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "• Cisternografia",
+   "prov": [
+    {
+     "page": 33,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "• Cistografia",
+   "prov": [
+    {
+     "page": 33,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "• Cistouretrografia",
+   "prov": [
+    {
+     "page": 33,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "• Clisma opaco",
+   "prov": [
+    {
+     "page": 33,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "INFORMATIVA PRIVACY",
+   "prov": [
+    {
+     "page": 53,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "heading",
+   "text": "Informativa sul trattamento dati personali",
+   "prov": [
+    {
+     "page": 53,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "(di seguito, l’“Informativa Privacy”)",
+   "prov": [
+    {
+     "page": 53,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "UNS_Info_Cont_06 – Ed. 08.08.2023",
+   "prov": [
+    {
+     "page": 53,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "Gentile Cliente, ai sensi dell’articolo 13 del Regolamento (UE) 2016/679 – Regolamento generale sulla protezione dei dati (di seguito, anche, il “Regolamento”), La informiamo che, per fornirLe i nostri prodotti e/o servizi assicurativi, di cui possono eventualmente beneficiare anche i Suoi familiari assicurati, UniSalute S.p.A. (di seguito, “UniSalute”) ha la necessità di utilizzare alcuni dati riferibili a Lei e/o ai Suoi familiari e conviventi, per le finalità e nei termini di seguito indicati. Le informazioni riportate di seguito dovranno essere fornite, a cura del contraente, agli eventuali altri soggetti cui si riferiscono i dati personali oggetto del trattamento (ad es., gli altri soggetti assicurati).",
+   "prov": [
+    {
+     "page": 53,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "Titolare del trattamento dei dati personali è UniSalute S.p.A. (www.unisalute.it) con sede in Via Larga, n. 8 - 40138 Bologna (BO).",
+   "prov": [
+    {
+     "page": 53,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "QUALI DATI RACCOGLIAMO.",
+   "prov": [
+    {
+     "page": 53,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "heading",
+   "text": "1. Per finalità assicurative.",
+   "prov": [
+    {
+     "page": 53,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "Si tratta di dati personali (come, ad esempio, nome, cognome, data di nascita, codice fiscale, indirizzo di residenza, recapito telefonico e di posta elettronica, IBAN: di seguito, anche, i “Dati” o i “Dati personali”), che Lei stesso o altri soggetti2 ci fornite, indispensabili per erogare in Suo favore i servizi e/o i prodotti assicurativi.",
+   "prov": [
+    {
+     "page": 53,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "In particolare, il trattamento dei Dati avviene al fine di consentire il perfezionamento e la gestione del contratto assicurativo3. La base giuridica del trattamento consiste nella necessità di dare esecuzione ad un contratto di cui Lei è parte e, per quanto concerne i Dati riferibili a terzi (familiari e/o conviventi), nel legittimo interesse a dare esecuzione ad un contratto con terzi (in specie, il contraente della polizza). Il trattamento dei Dati avviene, altresì, al fine e sulla base di obblighi normativi (fra gli altri, stabiliti da leggi, regolamenti, normativa europea o da disposizioni impartite da soggetti pubblici quali l’Autorità Giudiziaria o le Autorità di vigilanza4).",
+   "prov": [
+    {
+     "page": 53,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "Saranno altresì oggetto di trattamento alcune categorie particolari di dati personali5 (in specie, dati relativi alla salute: ad esempio, i dati riportati in prescrizioni, referti, fatture di specialisti, inviatici in formato cartaceo o caricati in formato digitale nell’Area Riservata) per dar seguito alle prestazioni previste dalla Sua polizza e per fornirLe i servizi richiesti. La base giuridica per il trattamento di queste categorie di dati consiste nel Suo (e/o degli eventuali altri familiari assicurati) libero consenso. Il conferimento di questi dati è necessario per poterLe fornire le prestazioni assicurative, ma potranno essere oggetto di trattamento soltanto previo rilascio di esplicito consenso Suo e/o degli altri eventuali interessati6.",
+   "prov": [
+    {
+     "page": 53,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "I Dati potranno essere trattati per finalità antifrode (ad esempio, per verificare l’autenticità dei dati, per prevenire il rischio di frodi, per contrastare le frodi subite) o per lo svolgimento di attività di analisi dei dati (esclusi quelli particolari), secondo parametri di prodotto, caratteristiche di polizza e informazioni sulla sinistrosità, correlate a valutazioni statistiche e tariffarie; ove necessario, per dette finalità, nonché per le relative attività amministrative e contabili, i Dati potranno essere acquisiti ed utilizzati dalle altre società del nostro Gruppo7. La base giuridica, in tali casi, consiste nel legittimo interesse di UniSalute e delle altre società del nostro Gruppo allo svolgimento delle sopra indicate attività.",
+   "prov": [
+    {
+     "page": 53,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "Il conferimento dei Dati Personali è indispensabile al perseguimento delle suddette finalità; in caso di mancato conferimento non saremmo in grado di fornirLe correttamente le prestazioni richieste. Il rilascio facoltativo di alcuni dati ulteriori relativi ai Suoi recapiti può, inoltre, risultare utile per agevolare l’invio di avvisi e comunicazioni di servizio.",
+   "prov": [
+    {
+     "page": 53,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "footnote",
+   "text": "2 Ad esempio, contraenti di polizze assicurative in cui risulti assicurato o beneficiario, eventuali coobbligati; altri operatori assicurativi (quali intermediari assicurativi, imprese di assicurazione, ecc.) da cui possono essere acquisiti dati relativi a polizze o sinistri anche a fini di prevenzione delle frodi; soggetti ai quali, per soddisfare le tue richieste (ad es. di rilascio o di rinnovo di una copertura, di liquidazione di un sinistro, ecc.) richiediamo informazioni commerciali; organismi associativi (es. ANIA) e consortili propri del settore assicurativo, altri soggetti pubblici; eventuali soggetti muniti di delega.",
+   "prov": [
+    {
+     "page": 53,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "footnote",
+   "text": "3 Ad esempio, per predisporre o stipulare contratti assicurativi, per la raccolta dei premi, la liquidazione dei sinistri o il pagamento o l’esecuzione di altre prestazioni; per riassicurazione e coassicurazione; per l’adempimento di altri specifici obblighi contrattuali; per la prevenzione e l’accertamento, di concerto con le altre compagnie del Gruppo Unipol, delle frodi assicurative e relative azioni legali; per la costituzione, l’esercizio e la difesa di diritti dell'assicuratore; per l’analisi di nuovi mercati assicurativi; per la gestione ed il controllo interno; per attività statistico-tariffarie.",
+   "prov": [
+    {
+     "page": 53,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "footnote",
+   "text": "4 Per l’adempimento di specifici obblighi di legge, ad esempio per (i) disposizioni di IVASS, CONSOB, COVIP, Banca d’Italia, AGCM, Garante Privacy, (ii) adempimenti in materia di accertamenti fiscali, (iii) adempimenti in materia di identificazione, conservazione ed adeguata verifica della clientela e per segnalazione di operazioni sospette ai sensi della normativa in materia di antiriciclaggio e di contrasto al finanziamento del terrorismo (D. Lgs. 231/07), (iv) alimentare un Archivio Centrale Informatizzato, gestito dalla Consap per conto del Ministero dell’Economia e delle Finanze (quale Titolare) per finalità di prevenzione delle frodi mediante furto di identità, (v) alimentare altre banche dati a cui la comunicazione dei dati è obbligatoria. L’elenco completo è disponibile presso la nostra sede o presso il Responsabile per il riscontro.",
+   "prov": [
+    {
+     "page": 53,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "footnote",
+   "text": "5 Ai sensi dell’art. 9 del Regolamento, per categorie particolari di dati si intendono i dati personali che rivelino l'origine razziale o etnica, le opinioni politiche, le convinzioni religiose o filosofiche, o l'appartenenza sindacale, dati genetici, dati biometrici intesi a identificare in modo univoco una persona fisica, dati relativi alla salute o alla vita sessuale o all'orientamento sessuale della persona. Ai sensi dell’art 4 punto 1) del Regolamento  dati personali (non appartenenti a categorie particolari) sono costituiti da qualunque informazione relativa a persona fisica, identificata o identificabile, anche indirettamente, mediante riferimento a un identificativo come il nome, un numero di identificazione, dati relativi all’ubicazione o un identificativo online.",
+   "prov": [
+    {
+     "page": 53,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "footnote",
+   "text": "6 Le facciamo inoltre presente che il trattamento dei dati personali, non rientranti in categorie particolari, può essere comunque legittimamente effettuato da UniSalute, senza il Suo consenso, per l’esecuzione di prestazioni contrattuali da Lei richieste o previste in Suo favore, per l’adempimento di obblighi posti dalla legge a carico di UniSalute, per lo svolgimento delle attività amministrative-contabili correlate alla gestione del rapporto assicurativo e per il perseguimento di altri legittimi interessi di UniSalute e delle Società del Gruppo Unipol (es.: prevenzione e contrasto di frodi, difesa di diritti in sede giudiziaria). Resta fermo l’eventuale trattamento di tali dati, ove indispensabile per lo svolgimento di investigazioni difensive e per la tutela giudiziaria dei diritti in ambito penale rispetto a comportamenti illeciti o fraudolenti.",
+   "prov": [
+    {
+     "page": 53,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "footnote",
+   "text": "7 Gruppo Unipol, con capogruppo Unipol Gruppo S.p.A. L’elenco delle società del Gruppo è disponibile sul sito di Unipol Gruppo S.p.A. www.unipol.it.",
+   "prov": [
+    {
+     "page": 53,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ ]
+}

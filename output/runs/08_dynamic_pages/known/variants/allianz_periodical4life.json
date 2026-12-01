@@ -1,0 +1,311 @@
+{
+ "doc": "allianz_periodical4life",
+ "seconds": 126.9,
+ "overrides": {},
+ "chosen": 0,
+ "tried": [
+  {
+   "overrides": {},
+   "reason": "the rules as they are",
+   "rejected": null,
+   "gain": 0.0,
+   "text_kept": 0.9907,
+   "verbatim_rate": 0.9728,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 125,
+    "in_sequence": 63,
+    "out_of_sequence": 59,
+    "score": -55
+   },
+   "definitions": {
+    "definitions": 131,
+    "in_run": 122,
+    "out_of_run": 9,
+    "suspect": 8,
+    "score": 97
+   }
+  },
+  {
+   "overrides": {
+    "margins": {
+     "repeat_min_ratio": 0.15
+    },
+    "margin_patterns": [
+     "Global Investors",
+     "^Allianz Periodical#Life$",
+     "^N\\.$",
+     "^# Fiduciaria$",
+     "^# Persona giuridica\\(ad eccezione delle voci precedenti\\)$"
+    ]
+   },
+   "reason": "The running header \"Global Investors\" and the footer lines that appear only a few times (e.g. \"Allianz Periodical#Life\", \"N.\", \"# Fiduciaria\", \"# Persona giuridica…\") are not being removed because their repeat ratio is too high or they are missing from the pattern list. Lowering `repeat_min_ratio` to 0.15 and adding explicit patterns for these strings will drop them from the text.",
+   "text_kept": 0.9908,
+   "verbatim_rate": 0.9743,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 125,
+    "in_sequence": 63,
+    "out_of_sequence": 59,
+    "score": -55
+   },
+   "definitions": {
+    "definitions": 131,
+    "in_run": 122,
+    "out_of_run": 9,
+    "suspect": 8,
+    "score": 97
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "heading_patterns": [
+     {
+      "marker": "section",
+      "regex": "^(?:SEZIONE|Sezione|SEZ\\.\\s*|Sez\\.\\s*|CAPITOLO|Capitolo|PARTE|Parte)\\s+([IVXLC]+|\\d+|[A-Z])\\b"
+     },
+     {
+      "marker": "article",
+      "regex": "^(?:ART\\.|Art\\.|ARTICOLO|Articolo)\\s*(\\d+(?:[./-]\\d+)*(?:\\s*(?:bis|ter|quater))?)"
+     },
+     {
+      "marker": "clause",
+      "regex": "^((?:\\d+\\.\\d+)(?:\\.\\d+)*)\\.?\\s+\\S",
+      "max_chars": 120
+     }
+    ],
+    "heading_style": {
+     "size_ratio": 1.1
+    }
+   },
+   "reason": "Some section titles are not detected because the original pattern does not allow optional spaces after the marker or because the size ratio is a little high for smaller headings. The updated regexes include optional whitespace and the reduced `size_ratio` (from 1.15 to 1.10) so that more headings, especially those with shorter font sizes, are captured.",
+   "text_kept": 0.9907,
+   "verbatim_rate": 0.9728,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 125,
+    "in_sequence": 63,
+    "out_of_sequence": 59,
+    "score": -55
+   },
+   "definitions": {
+    "definitions": 131,
+    "in_run": 122,
+    "out_of_run": 9,
+    "suspect": 8,
+    "score": 97
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "definitions": {
+     "entry_patterns": [
+      "^(?P<term>[A-ZÀ-ÖØ-Þ][^:\\n]*?)\\s+(?=[a-zàèéìòù])",
+      "^(?P<term>[A-ZÀ-ÖØ-Þ][^\\n]*?)\\s*[-–—]\\s*(?=\\S)"
+     ],
+     "layouts": [
+      "table",
+      "term_line",
+      "stacked",
+      "columns"
+     ],
+     "table_min_term_rows": 0.5,
+     "pair_min_vertical_overlap": 0.4
+    }
+   },
+   "reason": "Glossary entries that lack a colon or dash (e.g., \"Asset AllocationRappresenta…\") are not matched by the existing patterns. The new pattern captures a capitalised term followed immediately by a lowercase word, which is typical for these definitions. Lowering `table_min_term_rows` and `pair_min_vertical_overlap` improves detection of two‑column glossaries that were previously missed.",
+   "text_kept": 0.9907,
+   "verbatim_rate": 0.9739,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 125,
+    "in_sequence": 63,
+    "out_of_sequence": 59,
+    "score": -55
+   },
+   "definitions": {
+    "definitions": 152,
+    "in_run": 132,
+    "out_of_run": 20,
+    "suspect": 62,
+    "score": -12
+   },
+   "gain": -1.124,
+   "rejected": "worse on definitions"
+  },
+  {
+   "overrides": {
+    "definitions": {
+     "section_patterns": [
+      "^GLOSSARIO\\b",
+      "^Glossario\\b"
+     ],
+     "entry_patterns": [
+      "^(?P<term>[A-ZÀ-ÖØ-Þ][^:\\n]*?)$"
+     ]
+    }
+   },
+   "reason": "The document opens the glossary with the word *GLOSSARIO*, which was not matched by the original section_patterns, so no definitions were detected.  Additionally many terms (e.g., \"Asset Allocation\", \"Beneficiario\") appear alone on a line and are followed by a paragraph of definition; the existing entry patterns only match a term that is immediately followed by \":\" or a dash.  Adding a pattern for single‑line terms lets Docling create the proper *definition* blocks.",
+   "text_kept": 0.9907,
+   "verbatim_rate": 0.9728,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 125,
+    "in_sequence": 63,
+    "out_of_sequence": 59,
+    "score": -55
+   },
+   "definitions": {
+    "definitions": 131,
+    "in_run": 122,
+    "out_of_run": 9,
+    "suspect": 8,
+    "score": 97
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "margin_patterns": [
+     "^(?:QUALI|SINTESI|SESSO|MEZZI|DATI|ALTRI RECAPITI|SRI)\\b.*$"
+    ]
+   },
+   "reason": "Those lines appear as *page_header* blocks but are not caught by the existing margin_patterns, so they remain in the extracted text.  Adding a pattern that matches each of those headings removes them from the document before heading detection or glossary extraction.",
+   "text_kept": 0.9907,
+   "verbatim_rate": 0.9728,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 125,
+    "in_sequence": 63,
+    "out_of_sequence": 59,
+    "score": -55
+   },
+   "definitions": {
+    "definitions": 131,
+    "in_run": 122,
+    "out_of_run": 9,
+    "suspect": 8,
+    "score": 97
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "definitions": {
+     "section_patterns": [
+      "^GLOSSARIO\\b",
+      "^Glossario\\b"
+     ],
+     "entry_patterns": [
+      "^(?P<term>[A-ZÀ-ÖØ-Þ][^:\\n]*?)$"
+     ]
+    },
+    "margin_patterns": [
+     "^(?:QUALI|SINTESI|SESSO|MEZZI|DATI|ALTRI RECAPITI|SRI)\\b.*$"
+    ]
+   },
+   "reason": "Combining the glossary and margin improvements guarantees that (1) the glossary is opened correctly, terms on a single line are recognised, and (2) all running‑header noise is removed.  This should improve heading sequencing, definition quality, and overall text coverage without degrading any existing metrics.",
+   "text_kept": 0.9907,
+   "verbatim_rate": 0.9728,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 125,
+    "in_sequence": 63,
+    "out_of_sequence": 59,
+    "score": -55
+   },
+   "definitions": {
+    "definitions": 131,
+    "in_run": 122,
+    "out_of_run": 9,
+    "suspect": 8,
+    "score": 97
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "heading_patterns": [
+     {
+      "marker": "section",
+      "regex": "^([A-Z])\\s*-\\s*.*$"
+     }
+    ]
+   },
+   "reason": "Adding a section pattern that matches a single capital letter followed by \"-\" ensures that such headings are recognised and treated as *section* blocks.  This improves the continuity of the heading hierarchy and prevents those lines from being mis‑classified or ignored.",
+   "text_kept": 0.9907,
+   "verbatim_rate": 0.9728,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 125,
+    "in_sequence": 63,
+    "out_of_sequence": 59,
+    "score": -55
+   },
+   "definitions": {
+    "definitions": 131,
+    "in_run": 122,
+    "out_of_run": 9,
+    "suspect": 8,
+    "score": 97
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  }
+ ],
+ "answers": [
+  {
+   "content": "{\"versions\":[\n  {\n    \"overrides_yaml\":\"margins:\\n  repeat_min_ratio: 0.15\\nmargin_patterns:\\n  - 'Global Investors'\\n  - '^Allianz Periodical#Life$'\\n  - '^N\\\\.$'\\n  - '^# Fiduciaria$'\\n  - '^# Persona giuridica\\\\(ad eccezione delle voci precedenti\\\\)$'\",\n    \"reason\":\"The running header \\\"Global Investors\\\" and the footer lines that appear only a few times (e.g. \\\"Allianz Periodical#Life\\\", \\\"N.\\\", \\\"# Fiduciaria\\\", \\\"# Persona giuridica…\\\") are not being removed because their repeat ratio is too high or they are missing from the pattern list. Lowering `repeat_min_ratio` to 0.15 and adding explicit patterns for these strings will drop them from the text.\"\n  },\n  {\n    \"overrides_yaml\":\"heading_patterns:\\n  - {marker: section, regex: '^(?:SEZIONE|Sezione|SEZ\\\\.\\\\s*|Sez\\\\.\\\\s*|CAPITOLO|Capitolo|PARTE|Parte)\\\\s+([IVXLC]+|\\\\d+|[A-Z])\\\\b'}\\n  - {marker: article, regex: '^(?:ART\\\\.|Art\\\\.|ARTICOLO|Articolo)\\\\s*(\\\\d+(?:[./-]\\\\d+)*(?:\\\\s*(?:bis|ter|quater))?)'}\\n  - {marker: clause,  regex: '^((?:\\\\d+\\\\.\\\\d+)(?:\\\\.\\\\d+)*)\\\\.?\\\\s+\\\\S', max_chars: 120}\\nheading_style:\\n  size_ratio: 1.10\",\n    \"reason\":\"Some section titles are not detected because the original pattern does not allow optional spaces after the marker or because the size ratio is a little high for smaller headings. The updated regexes include optional whitespace and the reduced `size_ratio` (from 1.15 to 1.10) so that more headings, especially those with shorter font sizes, are captured.\"\n  },\n  {\n    \"overrides_yaml\":\"definitions:\\n  entry_patterns:\\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^:\\\\n]*?)\\\\s+(?=[a-zàèéìòù])'\\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^\\\\n]*?)\\\\s*[-–—]\\\\s*(?=\\\\S)'\\n  layouts: [table, term_line, stacked, columns]\\n  table_min_term_rows: 0.5\\n  pair_min_vertical_overlap: 0.4\",\n    \"reason\":\"Glossary entries that lack a colon or dash (e.g., \\\"Asset AllocationRappresenta…\\\") are not matched by the existing patterns. The new pattern captures a capitalised term followed immediately by a lowercase word, which is typical for these definitions. Lowering `table_min_term_rows` and `pair_min_vertical_overlap` improves detection of two‑column glossaries that were previously missed.\"\n  },\n  {\n    \"overrides_yaml\":\"margins:\\n  repeat_min_ratio: 0.15\\nmargin_patterns:\\n  - 'Global Investors'\\n  - '^Allianz Periodical#Life$'\\n  - '^N\\\\.$'\\n  - '^# Fiduciaria$'\\n  - '^# Persona giuridica\\\\(ad eccezione delle voci precedenti\\\\)$'\\n\\nheading_patterns:\\n  - {marker: section, regex: '^(?:SEZIONE|Sezione|SEZ\\\\.\\\\s*|Sez\\\\.\\\\s*|CAPITOLO|Capitolo|PARTE|Parte)\\\\s+([IVXLC]+|\\\\d+|[A-Z])\\\\b'}\\n  - {marker: article, regex: '^(?:ART\\\\.|Art\\\\.|ARTICOLO|Articolo)\\\\s*(\\\\d+(?:[./-]\\\\d+)*(?:\\\\s*(?:bis|ter|quater))?)'}\\n  - {marker: clause,  regex: '^((?:\\\\d+\\\\.\\\\d+)(?:\\\\.\\\\d+)*)\\\\.?\\\\s+\\\\S', max_chars: 120}\\nheading_style:\\n  size_ratio: 1.10\\n\\ndefinitions:\\n  entry_patterns:\\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^:\\\\n]*?)\\\\s+(?=[a-zàèéìòù])'\\n    - '^(?P<term>[A-ZÀ-ÖØ-TS][^\\\\n]*?)\\\\s*[-–—]\\\\s*(?=\\\\S)'\\n  layouts: [table, term_line, stacked, columns]\\n  table_min_term_rows: 0.5\\n  pair_min_vertical_overlap: 0.4\",\n    \"reason\":\"Combines the margin cleanup, heading pattern refinement and glossary entry improvements into a single configuration that should give the best overall quality score while keeping all other defaults unchanged.\"\n  }\n]}",
+   "thinking": "We need to propose up to 4 different versions of overrides yaml fragments. Each is a configuration change that addresses issues observed: margins still present, titles not recognized properly for some shapes (#, QUALI, I, SINTESI etc.), glossary entries missing or misparsed (definition zone from headers), maybe missing definitions in glossary due to end_patterns.\n\nWe need to propose changes: e.g., adjust heading_patterns regexes to capture more cases like \"QUALI\", \"SINTESI\", \"ALTRI\" etc. But those shapes are not headings; they are titles but not recognized because they don't match patterns: maybe we should include them as a separate marker or adjust pattern for clause? Actually these lines are shape '#': 1. Allineamento... They look like numbered items inside sections, maybe part of content rather than heading. So leaving them unrecognized is fine.\n\nBut there are missing headings recognized: \"SINTESI DEL PRODOTTO\" appears as page_header but not section; we might want to treat it as section? But it's just a header for product summary; could be considered section header, but maybe okay.\n\nMore pressing: margin lines still present in text. We need to adjust margins: top/bottom etc. The margins config currently: top 0.08 bottom 0.08 repeat_min_ratio 0.2. Also margin_patterns added specific patterns. But still some margin lines remain: page 20-40 Global Investors, page 86 Allianz Periodical#Life, page 93 N., page 93 # Fiduciaria etc. Those are likely running headers that appear in top or bottom but not removed because repeat_min_ratio maybe too low? They appear only once? Let's examine: \"Global Investors\" appears on pages 20-40 (maybe header). It repeats many times, so should be removed. But margin_patterns may not match it. We can add pattern for 'Global Investors', also patterns for 'Allianz Periodical' etc.\n\nAlso page 93 N., # Fiduciaria, etc. They appear maybe as footers? Could add patterns: '^N\\.$', '^\\# Fiduciaria$'.\n\nAlso margin lines still in text: \"SINTESI\" maybe not margin but header; but it's part of page_header. Already recognized as page_header.\n\nSo propose a version that adds new margin_patterns for these lines.\n\nSecond issue: heading recognition missing some headings? We have many section headers recognized, article and clause counts good. But some headings may be missed due to formatting differences: e.g., \"SEZIONE V - COSTI\" recognized; but maybe missing \"CAPITOLO\" etc. Could adjust heading_patterns to include more markers like 'PARTE', 'ARTICOL' with optional spaces.\n\nAlso we have article patterns capturing numbers. But some article headings may be like \"Art. 27 – Quali sono le Limitazioni...\" which is captured? Yes article pattern includes Art. and number. Good.\n\nClause pattern: regex '^(\\d+\\.\\d+(?:\\.\\d+)*)\\.?\\s+\\S', might miss some clause headings that have a trailing dash or other punctuation. But maybe okay.\n\nAlso we have heading_style size_ratio 1.15; maybe too high for some headings? But not major.\n\nThird issue: glossary definit",
+   "seconds": 28.3,
+   "prompt_chars": 35897,
+   "discarded": [
+    {
+     "version": {
+      "overrides_yaml": "margins:\n  repeat_min_ratio: 0.15\nmargin_patterns:\n  - 'Global Investors'\n  - '^Allianz Periodical#Life$'\n  - '^N\\.$'\n  - '^# Fiduciaria$'\n  - '^# Persona giuridica\\(ad eccezione delle voci precedenti\\)$'\n\nheading_patterns:\n  - {marker: section, regex: '^(?:SEZIONE|Sezione|SEZ\\.\\s*|Sez\\.\\s*|CAPITOLO|Capitolo|PARTE|Parte)\\s+([IVXLC]+|\\d+|[A-Z])\\b'}\n  - {marker: article, regex: '^(?:ART\\.|Art\\.|ARTICOLO|Articolo)\\s*(\\d+(?:[./-]\\d+)*(?:\\s*(?:bis|ter|quater))?)'}\n  - {marker: clause,  regex: '^((?:\\d+\\.\\d+)(?:\\.\\d+)*)\\.?\\s+\\S', max_chars: 120}\nheading_style:\n  size_ratio: 1.10\n\ndefinitions:\n  entry_patterns:\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^:\\n]*?)\\s+(?=[a-zàèéìòù])'\n    - '^(?P<term>[A-ZÀ-ÖØ-TS][^\\n]*?)\\s*[-–—]\\s*(?=\\S)'\n  layouts: [table, term_line, stacked, columns]\n  table_min_term_rows: 0.5\n  pair_min_vertical_overlap: 0.4",
+      "reason": "Combines the margin cleanup, heading pattern refinement and glossary entry improvements into a single configuration that should give the best overall quality score while keeping all other defaults unchanged."
+     },
+     "error": "definitions.entry_patterns[1]: regex does not compile (bad character range Ø-T at position 17)"
+    }
+   ]
+  },
+  {
+   "content": "{\"versions\":[\n  {\n    \"overrides_yaml\":\"\\n# --- Version 1 – Glossary handling\\n# Add a pattern that opens the glossary when the heading contains \\\"GLOSSARIO\\\".\\n# Also add an entry pattern that recognises terms that appear on a single line with no separator;\\n# the following block is then treated as the definition.\\ndefinitions:\\n  section_patterns:\\n    - '^GLOSSARIO\\\\b'\\n    - '^Glossario\\\\b'\\n  entry_patterns:\\n    # term on its own line – definition follows in the next block\\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^:\\\\n]*?)$'\\n\",\n    \"reason\":\"The document opens the glossary with the word *GLOSSARIO*, which was not matched by the original section_patterns, so no definitions were detected.  Additionally many terms (e.g., \\\"Asset Allocation\\\", \\\"Beneficiario\\\") appear alone on a line and are followed by a paragraph of definition; the existing entry patterns only match a term that is immediately followed by \\\":\\\" or a dash.  Adding a pattern for single‑line terms lets Docling create the proper *definition* blocks.\"\n  },\n  {\n    \"overrides_yaml\":\"\\n# --- Version 2 – Remove page‑header noise\\n# The PDF contains many running‑header lines that are not part of the content (e.g. \\\"QUALI SONO I RISCHI…\\\", \\\"SINTESI DEL PRODOTTO\\\", etc.).  These are currently left in the output and confuse the parser.\\nmargin_patterns:\\n  - '^(?:QUALI|SINTESI|SESSO|MEZZI|DATI|ALTRI RECAPITI|SRI)\\\\b.*$'\\n\",\n    \"reason\":\"Those lines appear as *page_header* blocks but are not caught by the existing margin_patterns, so they remain in the extracted text.  Adding a pattern that matches each of those headings removes them from the document before heading detection or glossary extraction.\"\n  },\n  {\n    \"overrides_yaml\":\"\\n# --- Version 3 – Combine Glossary and Margin fixes\\n# Apply both sets of changes from Versions 1 and 2.\\ndefinitions:\\n  section_patterns:\\n    - '^GLOSSARIO\\\\b'\\n    - '^Glossario\\\\b'\\n  entry_patterns:\\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^:\\\\n]*?)$'\\nmargin_patterns:\\n  - '^(?:QUALI|SINTESI|SESSO|MEZZI|DATI|ALTRI RECAPITI|SRI)\\\\b.*$'\\n\",\n    \"reason\":\"Combining the glossary and margin improvements guarantees that (1) the glossary is opened correctly, terms on a single line are recognised, and (2) all running‑header noise is removed.  This should improve heading sequencing, definition quality, and overall text coverage without degrading any existing metrics.\"\n  },\n  {\n    \"overrides_yaml\":\"\\n# --- Version 4 – Capture letter‑hyphen section headings\\n# Some sections in the document are labelled with a single letter followed by a hyphen (e.g. \\\"C - Beneficiari\\\").  These were not matched by the original heading_patterns.\\nheading_patterns:\\n  - {marker: section, regex: '^([A-Z])\\\\s*-\\\\s*.*$'}\\n\",\n    \"reason\":\"Adding a section pattern that matches a single capital letter followed by \\\"-\\\" ensures that such headings are recognised and treated as *section* blocks.  This improves the continuity of the heading hierarchy and prevents those lines from being mis‑classified or ignored.\"\n  }\n]}",
+   "thinking": "We need to propose up to 4 different versions of overrides yaml. Each should target specific problems: margins still present digits, heading recognition missing some shapes (# etc), glossary entries not sorted or recognized? The document shows glossary terms but not recognized? Actually definitions enabled true; section_patterns includes 'DEFINIZIONI', 'ART. ... DEFINIZIONI'. In this doc the glossary title appears as \"GLOSSARIO\" and maybe also \"AppendiceDocumento\"? The section header is \"GLOSSARIO\". But the pattern for section_patterns doesn't include GLOSSARIO. So glossary not opened, hence definitions not recognized.\n\nAlso end_markers: default [section, article]. But they added end_patterns to close after 'Allianz Global Life dac' line. That may be fine.\n\nBut missing patterns for 'GLOSSARIO', maybe also 'Glossario'. Add to section_patterns list.\n\nAlso need to capture terms that start on a line by themselves (term alone) and definition below: e.g., \"Asset Allocation\" then description lines. The entry_patterns currently look for term followed by colon or dash etc. But here the term is alone on its own line, no separator. So we need an entry pattern to capture single-line terms when next block is definition. For example 'Term – definition' but not present; there is \"Asset Allocation\" then description lines. We can use pattern: '^([A-ZÀ-ÖØ-Þ][^:\\n]*?)$' and require that the following block has more text (definition). But we need to specify entry_patterns accordingly.\n\nAlso term_line layout may be used but not needed.\n\nThus propose version 1: add 'GLOSSARIO' patterns, and new entry pattern for single-line terms. Also maybe set table_min_term_rows? Not necessary.\n\nVersion 2: adjust heading_patterns to capture 'QUALI SONO I RISCHI...' etc which are page_header lines that should be treated as headings but currently only removed by margin removal? They appear as page_header (running header). The margins settings may remove them if they fall in top band. But margin patterns include some, but not these. They are \"page_header\" type. They might remain in text; we can set margin_patterns to include those lines: e.g., '^(?:QUALI SONO I RISCHI E QUAL È IL POTENZIALE RENDIMENTO\\?)$' etc. But many shapes like 'QUALI', 'SINTESI', 'SESSO', etc. We could add patterns for these as margin_patterns to remove them.\n\nBut the problem: They are page_header lines that should be removed from text but currently not removed; they appear in extracted text? The user lists \"shape '#': 43 lines\" etc. These are headings that are not recognized as titles, but maybe present as separate blocks with digits replaced by '#'. They might be considered as heading candidates? But the system didn't detect them because heading_patterns rely on regex patterns for section/article/clause numbers; these shapes don't match any pattern. So they remain as plain text blocks.\n\nWe could add heading_patterns to capture those as headings: e.g., '^(?:QUALI|SINTESI|SESSO|MEZZI|DATI)\\b.*' But we need group ",
+   "seconds": 25.6,
+   "prompt_chars": 35897,
+   "discarded": []
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "definitions": {
+  "enabled": true,
+  "zone_from_headers": true,
+  "end_markers!": [
+   "section",
+   "article",
+   "clause"
+  ],
+  "layouts": [
+   "table",
+   "term_line",
+   "stacked",
+   "columns"
+  ],
+  "table_min_term_rows": 0.5,
+  "alphabetical_min_run": 2
+ }
+}

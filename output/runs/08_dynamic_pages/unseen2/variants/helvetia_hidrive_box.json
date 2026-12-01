@@ -1,0 +1,155 @@
+{
+ "doc": "helvetia_hidrive_box",
+ "seconds": 79.1,
+ "overrides": {},
+ "chosen": 0,
+ "tried": [
+  {
+   "overrides": {},
+   "reason": "the rules as they are",
+   "rejected": null,
+   "gain": 0.0,
+   "text_kept": 0.9996,
+   "verbatim_rate": 0.9898,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 91,
+    "in_sequence": 79,
+    "out_of_sequence": 10,
+    "score": 59
+   },
+   "definitions": {
+    "definitions": 68,
+    "in_run": 63,
+    "out_of_run": 5,
+    "suspect": 0,
+    "score": 58
+   }
+  },
+  {
+   "overrides": {
+    "definitions": {
+     "entry_patterns": [
+      "^(?P<term>[A-ZÀ-ÖØ-Þ][^:\\n]*?)\\s*[:–—]\\s+(?=\\S)",
+      "^(?P<term>[A-ZÀ-ÖØ-Þ][^\\n]*?)\\s+[–—-]\\s+(?=\\S)"
+     ]
+    }
+   },
+   "reason": "Extend the glossary entry patterns to recognise terms separated by any of the common dash symbols (hyphen, en‑dash, em‑dash).  This covers entries that use an en‑dash or em‑dash instead of a simple colon, ensuring all glossary terms are correctly extracted.",
+   "text_kept": 0.9996,
+   "verbatim_rate": 0.9898,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 91,
+    "in_sequence": 79,
+    "out_of_sequence": 10,
+    "score": 59
+   },
+   "definitions": {
+    "definitions": 68,
+    "in_run": 63,
+    "out_of_run": 5,
+    "suspect": 0,
+    "score": 58
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "definitions": {
+     "stacked_max_gap": 25,
+     "table_min_term_rows": 0.4
+    }
+   },
+   "reason": "Allow a slightly larger vertical gap between term and definition blocks (stacked layout) and lower the minimum proportion of table rows that must be terms, so that more glossary entries are recognised even when formatting is imperfect.",
+   "text_kept": 0.9996,
+   "verbatim_rate": 0.9898,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 91,
+    "in_sequence": 79,
+    "out_of_sequence": 10,
+    "score": 59
+   },
+   "definitions": {
+    "definitions": 68,
+    "in_run": 63,
+    "out_of_run": 5,
+    "suspect": 0,
+    "score": 58
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  }
+ ],
+ "answers": [
+  {
+   "content": "{\"versions\":[\n{\"overrides_yaml\":\"margins:\\n  top: 0.10\\n  bottom: 0.12\\nmargin_patterns:\\n  - '^\\\\s*(?:Che cosa è assicurato|Ci sono limiti di copertura)\\\\s*$'\\n  - '^\\\\s*•\\\\s.*$'\\n  - '^\\\\s*PRESTAZIONI OPERANTI ESCLUSIVAMENTE QUANDO IL SINISTRO SI VERIFICA ALL'ESTERO\\\\s*$'\", \"reason\":\"Increase the size of the header/footer bands and add explicit patterns for the repeated page‑header lines that are still leaking into the body (e.g. \\\"Che cosa è assicurato?\\\", \\\"Ci sono limiti di copertura?\\\" and the bullet line with ‘•’).  The added pattern also removes the long ‘PRESTAZIONI OPERANTI…’ header that appears in several pages.\"},\n{\"overrides_yaml\":\"heading_patterns:\\n  - {marker: article, regex: '^(?:ART\\\\. |Art\\\\. |ARTICOLO|Articolo)\\\\s*#\\\\.\\\\#', max_chars: 120}\\n  - {marker: subheading, regex: '^(?:\\\\d+|I)[)\\\\.\\\\-]\\\\s.*', max_chars: 200}\", \"reason\":\"Add a pattern that recognises article headings whose numeric part is missing or replaced by ‘#’ (e.g. \\\"Art. #.# – …\\\").  Also add a generic sub‑heading pattern for lines that start with a number or Roman numeral followed by a parenthesis/period/dash (e.g. \\\"1) – VEICOLI AZIONATI ELETTRICAMENTE\\\", \\\"I) – VEICOLI AZIONATI…\\\").  These patterns capture headings that were previously ignored, improving the heading hierarchy.\"},\n{\"overrides_yaml\":\"definitions:\\n  entry_patterns:\\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^:\\\\n]*?)\\\\s*[:–—]\\\\s+(?=\\\\S)'\\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^\\\\n]*?)\\\\s+[–—-]\\\\s+(?=\\\\S)'\", \"reason\":\"Extend the glossary entry patterns to recognise terms separated by any of the common dash symbols (hyphen, en‑dash, em‑dash).  This covers entries that use an en‑dash or em‑dash instead of a simple colon, ensuring all glossary terms are correctly extracted.\"},\n{\"overrides_yaml\":\"margins:\\n  top: 0.10\\n  bottom: 0.12\\nmargin_patterns:\\n  - '^\\\\s*(?:Che cosa è assicurato|Ci sono limiti di copertura)\\\\s*$'\\n  - '^\\\\s*•\\\\s.*$'\\n  - '^\\\\s*PRESTAZIONI OPERANTI ESCLUSIVAMENTE QUANDO IL SINISTRO SI VERIFICA ALL'ESTERO\\\\s*$'\\nheading_patterns:\\n  - {marker: article, regex: '^(?:ART\\\\. |Art\\\\. |ARTICOLO|Articolo)\\\\s*#\\\\.\\\\#', max_chars: 120}\\n  - {marker: subheading, regex: '^(?:\\\\d+|I)[)\\\\.\\\\-]\\\\s.*', max_chars: 200}\", \"reason\":\"Combine the margin fixes and heading pattern enhancements in a single version.  This addresses both the residual header/footer text that leaks into the body and the missed article/sub‑heading lines, giving the parser a more comprehensive set of rules for this document.\"}]}",
+   "thinking": "We need to produce up to 4 different YAML fragments overriding settings. We must propose hypotheses addressing issues:\n\n- Margins: leftover margin lines still appear in text. The margins patterns may not catch some page numbers, e.g., \"Che cosa è assicurato?\" appears as margin line? Wait those are section headers repeated? Actually margin lines with digits (#) appear in pages: many numeric lines that look like headings but not recognized. They might be leftover from header/footer margins.\n\n- Titles: Some titles shapes (e.g., '1.' etc.) not recognized; maybe heading_patterns need to handle shape '#', 'HI#', 'I', 'OPZIONI', 'SINISTRI', 'INFORTUNI'. These are likely part of section headers or subheadings but not captured. We could add patterns for these shapes.\n\n- Glossaries: The glossary entries may be misparsed; maybe definitions not recognized because entry_patterns missing hyphen forms? But the sample shows \"Term – definition\" etc. Already covered. But there is also \"DEFINIZIONI GENERALI\" and \"DEFINIZIONI “SPECIFICHE” SEZIONE ...\" which may open glossary but perhaps not closed properly due to end_markers. They close at next section/article heading; that seems fine. However, some entries might be misidentified as headings because they start with capital letters only? But entry_patterns handle.\n\n- Also margin lines like \"Art. #.# - INSTALLAZIONE E ATTIVAZIONE DELLA BLACKBOX\" appear as article but digits replaced by '#', due to OCR or mask. They are not recognized as article heading; we need pattern that matches 'Art\\. \\d+\\.\\d+' maybe with missing digits? The pattern currently: '^(?:ART\\.|Art\\.|ARTICOLO|Articolo)\\s*(\\d+(?:[.\\-/]\\d+)*(?:\\s*(?:bis|ter|quater))?)'. This expects digits; but the text shows '#.#' due to OCR. We could add a pattern that matches 'Art\\. \\S+'? But we should not over-generalize.\n\n- Also margin lines like \"1) - VEICOLI AZIONATI ELETTRICAMENTE\" etc. These are subheadings inside section 38; they might be considered headings but not recognized as article or clause. They have shape '1)' pattern. We could add heading_patterns for subheading with numbers and parentheses.\n\n- Also \"OPZIONI CON SCONTO SUL PREMIO\" etc. They appear as section_header in outline, but maybe they are not recognized due to not matching patterns; but they already appear as [section_header] from outline? Actually the outline shows them as [section_header], meaning Docling recognized them as headers? Wait outline shows each block with [section_header]. So those lines were recognized as headings. But earlier we saw 'shape OPZIONI' missing? The list of shapes not recognized includes 'OPZIONI', but maybe those are part of the section header, not separate heading.\n\n- The margin lines that remain: \"Che cosa è assicurato?\" etc. Those are repeated page headers; they appear as margin lines but still in text. We need to adjust margins patterns or increase repeat_min_pages? The margins top and bottom bands might be too wide? They are 0.08 of page height each, maybe not en",
+   "seconds": 45.6,
+   "prompt_chars": 34590,
+   "discarded": [
+    {
+     "version": {
+      "overrides_yaml": "margins:\n  top: 0.10\n  bottom: 0.12\nmargin_patterns:\n  - '^\\s*(?:Che cosa è assicurato|Ci sono limiti di copertura)\\s*$'\n  - '^\\s*•\\s.*$'\n  - '^\\s*PRESTAZIONI OPERANTI ESCLUSIVAMENTE QUANDO IL SINISTRO SI VERIFICA ALL'ESTERO\\s*$'",
+      "reason": "Increase the size of the header/footer bands and add explicit patterns for the repeated page‑header lines that are still leaking into the body (e.g. \"Che cosa è assicurato?\", \"Ci sono limiti di copertura?\" and the bullet line with ‘•’).  The added pattern also removes the long ‘PRESTAZIONI OPERANTI…’ header that appears in several pages."
+     },
+     "error": "not YAML: while parsing a block collection\n  in \"<unicode string>\", line 5, column 3:\n      - '^\\s*(?:Che cosa è assicurato| ... \n      ^\nexpected <block end>, but found '<scalar>'\n  in \"<unicode stri"
+    },
+    {
+     "version": {
+      "overrides_yaml": "heading_patterns:\n  - {marker: article, regex: '^(?:ART\\. |Art\\. |ARTICOLO|Articolo)\\s*#\\.\\#', max_chars: 120}\n  - {marker: subheading, regex: '^(?:\\d+|I)[)\\.\\-]\\s.*', max_chars: 200}",
+      "reason": "Add a pattern that recognises article headings whose numeric part is missing or replaced by ‘#’ (e.g. \"Art. #.# – …\").  Also add a generic sub‑heading pattern for lines that start with a number or Roman numeral followed by a parenthesis/period/dash (e.g. \"1) – VEICOLI AZIONATI ELETTRICAMENTE\", \"I) – VEICOLI AZIONATI…\").  These patterns capture headings that were previously ignored, improving the heading hierarchy."
+     },
+     "error": "heading_patterns[0]: needs a group that captures the number; heading_patterns[1]: needs a group that captures the number"
+    },
+    {
+     "version": {
+      "overrides_yaml": "margins:\n  top: 0.10\n  bottom: 0.12\nmargin_patterns:\n  - '^\\s*(?:Che cosa è assicurato|Ci sono limiti di copertura)\\s*$'\n  - '^\\s*•\\s.*$'\n  - '^\\s*PRESTAZIONI OPERANTI ESCLUSIVAMENTE QUANDO IL SINISTRO SI VERIFICA ALL'ESTERO\\s*$'\nheading_patterns:\n  - {marker: article, regex: '^(?:ART\\. |Art\\. |ARTICOLO|Articolo)\\s*#\\.\\#', max_chars: 120}\n  - {marker: subheading, regex: '^(?:\\d+|I)[)\\.\\-]\\s.*', max_chars: 200}",
+      "reason": "Combine the margin fixes and heading pattern enhancements in a single version.  This addresses both the residual header/footer text that leaks into the body and the missed article/sub‑heading lines, giving the parser a more comprehensive set of rules for this document."
+     },
+     "error": "not YAML: while parsing a block collection\n  in \"<unicode string>\", line 5, column 3:\n      - '^\\s*(?:Che cosa è assicurato| ... \n      ^\nexpected <block end>, but found '<scalar>'\n  in \"<unicode stri"
+    }
+   ]
+  },
+  {
+   "content": "{\n  \"versions\": [\n    {\n      \"overrides_yaml\": \"margins:\\n  top: 0.12\\n  bottom: 0.12\\nmargin_patterns:\\n  - '^\\\\s*(?:Che cosa è assicurato\\\\?|Ci sono limiti di copertura\\\\?)$'\\n  - '^\\\\s*PRESTAZIONI OPERANTI ESCLUSIVAMENTE QUANDO IL SINISTRO SI VERIFICA ALL'ESTERO\\\\s*$'\",\n      \"reason\": \"Increase the top and bottom margin bands so that header‑style lines are removed earlier. Add explicit patterns for the most common leftover margin titles (e.g. \\\"Che cosa è assicurato?\\\", \\\"Ci sono limiti di copertura?\\\") and for the long glossary‑like line that was still in the body.\"\n    },\n    {\n      \"overrides_yaml\": \"heading_patterns:\\n  - {marker: article, regex: '^(?:ART\\\\.|Art\\\\.|ARTICOLO|Articolo)\\\\s*([#\\\\d]+(?:[./-][#\\\\d]+)*).*'}\\n  - {marker: clause, regex: '^([IVXLCDM]+\\\\))\\\\b.*$'}\\n  - {marker: section, regex: '^(?:OPZIONI|SINISTRI|INFORTUNI)\\\\b.*$'}\",\n      \"reason\": \"Add patterns that capture headings whose numbers were replaced by ‘#’ (e.g. \\\"Art. #.# – …\\\"), Roman‑numeral or letter list items (e.g. \\\"I)\\\") and uppercase words such as \\\"OPZIONI\\\", \\\"SINISTRI\\\" and \\\"INFORTUNI\\\" that the current regex set misses.\"\n    },\n    {\n      \"overrides_yaml\": \"definitions:\\n  stacked_max_gap: 25\\n  table_min_term_rows: 0.4\",\n      \"reason\": \"Allow a slightly larger vertical gap between term and definition blocks (stacked layout) and lower the minimum proportion of table rows that must be terms, so that more glossary entries are recognised even when formatting is imperfect.\"\n    },\n    {\n      \"overrides_yaml\": \"# Combined changes for best overall quality\\nmargins:\\n  top: 0.12\\n  bottom: 0.12\\nmargin_patterns:\\n  - '^\\\\s*(?:Che cosa è assicurato\\\\?|Ci sono limiti di copertura\\\\?)$'\\n  - '^\\\\s*PRESTAZIONI OPERANTI ESCLUSIVAMENTE QUANDO IL SINISTRO SI VERIFICA ALL'ESTERO\\\\s*$'\\nheading_patterns:\\n  - {marker: article, regex: '^(?:ART\\\\.|Art\\\\.|ARTICOLO|Articolo)\\\\s*([#\\\\d]+(?:[./-][#\\\\d]+)*).*'}\\n  - {marker: clause, regex: '^([IVXLCDM]+\\\\))\\\\b.*$'}\\n  - {marker: section, regex: '^(?:OPZIONI|SINISTRI|INFORTUNI)\\\\b.*$'}\\ndefinitions:\\n  stacked_max_gap: 25\\n  table_min_term_rows: 0.4\",\n      \"reason\": \"Apply all the above fixes in one configuration so that margin removal, heading recognition (including #‑placeholders and Roman numerals), and glossary extraction are simultaneously improved.\"\n    }\n  ]\n}",
+   "thinking": "We need to propose up to 4 different versions of overrides yaml. Each version addresses a hypothesis: maybe margins, heading patterns, glossary section patterns, etc.\n\nWe have issues:\n\n- Margin lines still present in text: Che cosa è assicurato? etc. These are titles but not recognized as headings. They appear within margin band? Actually they are inside header area? The margin settings top: 0.08, bottom: 0.08. The margin patterns include page numbers and dashes; but these lines are not matched by margin_patterns. So they remain in text.\n\n- Titles recognized now: article 86 titles, section 5 titles. But some lines that look like numbered titles but not recognized: shape '#', 'HI#', 'I', 'OPZIONI', 'SINISTRI', 'INFORTUNI'. These shapes are likely headings but not captured by heading_patterns. They might be in margin band? Some of them have digits as # placeholders.\n\n- Glossary: definitions section patterns include 'DEFINIZIONI' etc. But some glossary entries may not be recognized due to term patterns or layout detection.\n\nAlso missing titles: maybe \"Art. 14.2 - INSTALLAZIONE E ATTIVAZIONE DELLA BLACKBOX\" appears but with # placeholders (#.#). That indicates digits replaced by # in the text? Actually the document shows lines where digits are replaced by '#', meaning OCR didn't capture numbers properly? The margin lines show page numbers etc.\n\nWe need to propose changes to handle these issues:\n\n1. Margin removal: Add patterns to remove lines that look like titles but are not headings, maybe using regex matching \"^\\s*(?:Che cosa è assicurato?|Ci sono limiti di copertura?)\". But we can't list all specific lines; better add a margin pattern that matches lines starting with uppercase words and no colon? But risk removing legitimate text.\n\nAlternatively adjust top/bottom margins to include more area: increase top margin to 0.12 maybe, but risk losing header content.\n\n2. Heading patterns: Add patterns for \"HI#\": maybe treat as heading if line starts with 'HI' followed by digits and dash. Also pattern for lines starting with letters like 'I', 'OPZIONI', etc. But these may be list items; we need to differentiate.\n\n3. Glossary: The glossary sections are recognized, but some entries not captured due to term patterns requiring capital start. Many terms start with capital letter but maybe include accented characters and spaces. They also have \"Term – definition\" with dash. We might add entry pattern for '^\\s*(?P<term>[A-ZÀ-ÖØ-Þ][^:\\n]*?)\\s+–\\s+(?=\\S)' already covers dash; but we need to capture terms that start with capital letter and maybe include spaces, e.g., \"BlackBox\". Already captured. But some terms might be multi-word starting lowercase? Not likely.\n\nAlso layout detection may fail: stacked or term_line may not detect due to missing vertical alignment. We could adjust 'stacked_max_gap' from 15 to higher (e.g., 20) to allow more gap.\n\nAlso 'term_stoplist' maybe excluding some terms incorrectly; but seems fine.\n\n4. Titles with digits replaced by '#': The r",
+   "seconds": 26.1,
+   "prompt_chars": 34590,
+   "discarded": [
+    {
+     "version": {
+      "overrides_yaml": "margins:\n  top: 0.12\n  bottom: 0.12\nmargin_patterns:\n  - '^\\s*(?:Che cosa è assicurato\\?|Ci sono limiti di copertura\\?)$'\n  - '^\\s*PRESTAZIONI OPERANTI ESCLUSIVAMENTE QUANDO IL SINISTRO SI VERIFICA ALL'ESTERO\\s*$'",
+      "reason": "Increase the top and bottom margin bands so that header‑style lines are removed earlier. Add explicit patterns for the most common leftover margin titles (e.g. \"Che cosa è assicurato?\", \"Ci sono limiti di copertura?\") and for the long glossary‑like line that was still in the body."
+     },
+     "error": "not YAML: while parsing a block collection\n  in \"<unicode string>\", line 5, column 3:\n      - '^\\s*(?:Che cosa è assicurato\\ ... \n      ^\nexpected <block end>, but found '<scalar>'\n  in \"<unicode stri"
+    },
+    {
+     "version": {
+      "overrides_yaml": "heading_patterns:\n  - {marker: article, regex: '^(?:ART\\.|Art\\.|ARTICOLO|Articolo)\\s*([#\\d]+(?:[./-][#\\d]+)*).*'}\n  - {marker: clause, regex: '^([IVXLCDM]+\\))\\b.*$'}\n  - {marker: section, regex: '^(?:OPZIONI|SINISTRI|INFORTUNI)\\b.*$'}",
+      "reason": "Add patterns that capture headings whose numbers were replaced by ‘#’ (e.g. \"Art. #.# – …\"), Roman‑numeral or letter list items (e.g. \"I)\") and uppercase words such as \"OPZIONI\", \"SINISTRI\" and \"INFORTUNI\" that the current regex set misses."
+     },
+     "error": "heading_patterns[2]: needs a group that captures the number"
+    },
+    {
+     "version": {
+      "overrides_yaml": "# Combined changes for best overall quality\nmargins:\n  top: 0.12\n  bottom: 0.12\nmargin_patterns:\n  - '^\\s*(?:Che cosa è assicurato\\?|Ci sono limiti di copertura\\?)$'\n  - '^\\s*PRESTAZIONI OPERANTI ESCLUSIVAMENTE QUANDO IL SINISTRO SI VERIFICA ALL'ESTERO\\s*$'\nheading_patterns:\n  - {marker: article, regex: '^(?:ART\\.|Art\\.|ARTICOLO|Articolo)\\s*([#\\d]+(?:[./-][#\\d]+)*).*'}\n  - {marker: clause, regex: '^([IVXLCDM]+\\))\\b.*$'}\n  - {marker: section, regex: '^(?:OPZIONI|SINISTRI|INFORTUNI)\\b.*$'}\ndefinitions:\n  stacked_max_gap: 25\n  table_min_term_rows: 0.4",
+      "reason": "Apply all the above fixes in one configuration so that margin removal, heading recognition (including #‑placeholders and Roman numerals), and glossary extraction are simultaneously improved."
+     },
+     "error": "not YAML: while parsing a block collection\n  in \"<unicode string>\", line 6, column 3:\n      - '^\\s*(?:Che cosa è assicurato\\ ... \n      ^\nexpected <block end>, but found '<scalar>'\n  in \"<unicode stri"
+    }
+   ]
+  }
+ ]
+}

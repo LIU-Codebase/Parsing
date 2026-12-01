@@ -56,15 +56,6 @@ def clean_text(text: str, space_hyphen: bool = False) -> str:
 _SEP = " :–—-"   # what may sit between a glossary term and its definition
 
 
-def split_leading_term(text: str, term: str) -> tuple[str, str] | None:
-    """Split "Term: definition" into (term, definition) if `term` leads `text` verbatim."""
-    term, text = clean_text(term), text.lstrip()
-    if not term or not text.startswith(term):
-        return None
-    rest = re.sub(r"^\s*[:–—-]?\s*", "", text[len(term):])
-    return (term, rest) if rest else None
-
-
 # --------------------------------------------------------------------------- #
 # Values (amounts, percentages, dates, days) with character spans
 # --------------------------------------------------------------------------- #

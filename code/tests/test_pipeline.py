@@ -318,7 +318,7 @@ def test_general_rules_for_new_layouts():
 
 
 def test_glossary_named_by_running_header_and_version_choice():
-    from navisio_parsing.dynamic import choose, glossary_score
+    from navisio_parsing.dynamic import glossary_score
     cfg = load_config()
     cfg["definitions"]["zone_from_headers"] = True
     rn = RuleNormalizer(cfg)
@@ -332,13 +332,10 @@ def test_glossary_named_by_running_header_and_version_choice():
     out = rn.definitions(rn.remove_margins(heads + body, pages), pages)
     defs = [b for b in out if b.type == "definition"]
     assert [b.term for b in defs] == terms and all(b.glossary == "Glossario" for b in defs), [(b.term, b.glossary) for b in out]
-    # the score rewards terms in alphabetical order; the configuration as it is wins a tie
+    # the score rewards terms in alphabetical order
     doc = {"blocks": [{"type": "definition", "term": t, "glossary": "G"} for t in terms]}
     q = {"details": {"definitions_suspect_share": {"n_suspect": 0}}}
     assert glossary_score(doc, q)["score"] == 5
-    res = [{"overrides": {}, "score": 5, "rejected": None}, {"overrides": {"x": 1}, "score": 5, "rejected": None},
-           {"overrides": {"y": 1}, "score": 9, "rejected": "loses text"}]
-    assert choose(res)["overrides"] == {}
 
 
 def test_model_answers_are_checked_and_titles_scored():

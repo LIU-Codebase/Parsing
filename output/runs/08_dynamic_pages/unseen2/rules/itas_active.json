@@ -1,0 +1,8 @@
+{
+ "heading_patterns": [
+  {
+   "marker": "article",
+   "regex": "^(?:ART|Art)\\s*(\\d+(?:[.\\/\\-]\\d+)*(?:\\s*(?:bis|ter|quater))?)"
+  }
+ ]
+}

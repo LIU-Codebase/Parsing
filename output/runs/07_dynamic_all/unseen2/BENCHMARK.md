@@ -1,7 +1,18 @@
 # Benchmark: unseen2 (8 PDF)
 
-Generato da `tools/benchmark.py` il 01/12/2026 (commit 2f3d2ee più modifiche locali). Docling con le sole regole comuni; PyMuPDF lavora dentro la pipeline (strato di testo, testo recuperato, page check).
+Generato da `tools/benchmark.py` il 01/12/2026 (commit 8464983 più modifiche locali). Docling con le sole regole comuni; PyMuPDF lavora dentro la pipeline (strato di testo, testo recuperato, page check).
 
+## Accuratezza sul silver standard (media sui 1 PDF che hanno pagine annotate)
+
+| Sistema | Blocchi F1 | Tipi | Titoli F1 | Definizioni F1 | Termini | Ordine | Testo | Celle tabelle |
+|---|---|---|---|---|---|---|---|---|
+| Docling + regole | 0,819 | 0,977 | 0,824 | – | – | 1,000 | 0,963 | – |
+
+## Per PDF: blocchi F1 / titoli F1 / definizioni F1
+
+| Sistema | groupama_protezione_fabbricati | helvetia_hidrive_box | helvetia_infortuni_cumulativa | itas_active | itas_impresa_difesa | linear_auto | verti_multisettore | vittoria_touring_assistenza |
+|---|---|---|---|---|---|---|---|---|
+| Docling + regole | – / – / – | – / – / – | – / – / – | – / – / – | – / – / – | – / – / – | 0,819 / 0,824 / – | – / – / – |
 
 ## Qualità senza gold (PDF interi, media sui 8)
 
@@ -22,16 +33,16 @@ Generato da `tools/benchmark.py` il 01/12/2026 (commit 2f3d2ee più modifiche lo
 | verti_multisettore | 0,998 | 0,990 | 0,000 | 0,318 | 0,778 | 0,021 | 0,003 | 981 | 193 | 22 | 12 | 3 | verbatim_rate clause_sequence_ok definitions_suspect_share |
 | vittoria_touring_assistenza | 1,000 | 1,000 | 0,000 | 0,000 | 1,000 | 0,000 | 0,005 | 434 | 57 | 19 | 3 | 0 | – |
 
+## Etichette strutturali sul silver standard (media sui PDF che le contengono)
+
+Nel gold (dopo la revisione umana di 5 pagine): key_value 21 (4 PDF), toc_entry 26 e form_field 129 (Allianz), notice 9, example 4, formula 1, collegamenti definizione → riquadro 9 (Generali). Le voci di elenco e i paragrafi di una voce di glossario fanno parte della definizione.
+
+| Sistema | key_value F1 | Chiavi | toc_entry F1 | form_field F1 | notice F1 | example F1 | formula F1 | Figli (richiamo) |
+|---|---|---|---|---|---|---|---|---|
+| Docling + regole | 0,000 | – | – | – | – | – | – | – |
+
 ## Etichette strutturali (somma sui 8 PDF interi)
 
 | Sistema | key_value | example | notice | toc_entry | form_field | formula | legal_emphasis | alias | figli | con section_path |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Docling + regole | 29 | 4 | 14 | 516 | 0 | 0 | 225 | 8 | 85 | 0,917 |
-
-## Costo del parsing (8 PDF, 400 pagine, RTX 5070 Ti 16 GB)
-
-| Sistema | Secondi per pagina | Memoria GPU (picco) | RAM (picco) |
-|---|---|---|---|
-| Docling + regole | 0,495 | 1,9 GB | 5,4 GB |
-
-Conversioni e costo da `output/runs/05_text_bbox/unseen2`. Le regole aggiungono circa 0,01 s per pagina. Il costo è misurato con `tools/parser_cost.py`, un processo per PDF (avvio a freddo incluso).

@@ -1,0 +1,9 @@
+{
+ "heading_patterns": [
+  {
+   "marker": "article",
+   "regex": "^\\s*(\\d+)\\.\\s+[^0-9].*",
+   "max_chars": 200
+  }
+ ]
+}

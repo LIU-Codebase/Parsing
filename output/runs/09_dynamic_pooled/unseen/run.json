@@ -1,0 +1,10 @@
+{
+ "date": "2026-12-01T19:09",
+ "commit": "8464983",
+ "local_changes": true,
+ "set": "unseen",
+ "n_docs": 15,
+ "docling_json": "output/unseen/baseline/docling/json",
+ "convert": false,
+ "rules_dir": "output/runs/09_dynamic_pooled/unseen/rules"
+}

@@ -1,0 +1,406 @@
+{
+ "doc": "itas_active",
+ "seconds": 4.0,
+ "overrides": {
+  "heading_patterns": [
+   {
+    "marker": "article",
+    "regex": "^(?:ART|Art)\\s*(\\d+(?:[.\\/\\-]\\d+)*(?:\\s*(?:bis|ter|quater))?)"
+   }
+  ]
+ },
+ "chosen": 7,
+ "tried": [
+  {
+   "overrides": {},
+   "reason": "the rules as they are",
+   "rejected": null,
+   "gain": 0.0,
+   "text_kept": 0.9977,
+   "verbatim_rate": 1.0,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 40,
+    "in_sequence": 35,
+    "out_of_sequence": 4,
+    "score": 27
+   },
+   "definitions": {
+    "definitions": 28,
+    "in_run": 27,
+    "out_of_run": 1,
+    "suspect": 0,
+    "score": 26
+   }
+  },
+  {
+   "overrides": {
+    "definitions": {
+     "zone_from_headers": true
+    }
+   },
+   "reason": "Enable glossary zones on pages whose running header contains the glossary title, so that definitions are captured even when the heading appears only in the page header.",
+   "text_kept": 0.9977,
+   "verbatim_rate": 1.0,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 40,
+    "in_sequence": 35,
+    "out_of_sequence": 4,
+    "score": 27
+   },
+   "definitions": {
+    "definitions": 28,
+    "in_run": 27,
+    "out_of_run": 1,
+    "suspect": 0,
+    "score": 26
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "margins": {
+     "repeat_min_pages": 2
+    },
+    "margin_patterns": [
+     "^(?:\\s*Pagina\\s*\\d+\\s*(?:di\\s*\\d+)?)?\\s*$",
+     "^(?:\\s*di\\s*\\d+(?:[.,]\\d+)?)?\\s*$"
+    ]
+   },
+   "reason": "The document still contains page‑number lines (e.g. \"Pagina 10 di 17\") and short \"di #.#\" lines that are not removed by the existing margin patterns.  By raising `repeat_min_pages` to 2 we allow a band of text that repeats at least twice to be considered a true margin, while the two new regexes catch the remaining page‑number styles so they are stripped from the body.",
+   "text_kept": 0.9977,
+   "verbatim_rate": 1.0,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 40,
+    "in_sequence": 35,
+    "out_of_sequence": 4,
+    "score": 27
+   },
+   "definitions": {
+    "definitions": 28,
+    "in_run": 27,
+    "out_of_run": 1,
+    "suspect": 0,
+    "score": 26
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "definitions": {
+     "zone_from_headers": true
+    }
+   },
+   "reason": "The glossary title \"Glossario\" only appears in the running header, so no definition zone is opened.  Enabling `zone_from_headers` tells Docling to treat any page whose header contains a glossary title as the start of a definitions section, improving term extraction.",
+   "text_kept": 0.9977,
+   "verbatim_rate": 1.0,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 40,
+    "in_sequence": 35,
+    "out_of_sequence": 4,
+    "score": 27
+   },
+   "definitions": {
+    "definitions": 28,
+    "in_run": 27,
+    "out_of_run": 1,
+    "suspect": 0,
+    "score": 26
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "margins": {
+     "top": 0.12,
+     "bottom": 0.12
+    },
+    "margin_patterns": [
+     "^ *\\!? *(?:Infortuni|Rimborso Spese|Responsabilità Civile|Tutela Legale|Massa.*)"
+    ]
+   },
+   "reason": "The top and bottom bands were too small to cover the real‑world header/footer height.  Raising them to 12 % of page height captures most of the running headers (e.g., \"! Infortuni\") and footer numbers (“Pagina # di #”).  The added pattern removes those specific header lines that are not caught by the generic page‑number patterns.",
+   "text_kept": 0.9977,
+   "verbatim_rate": 1.0,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 40,
+    "in_sequence": 35,
+    "out_of_sequence": 4,
+    "score": 27
+   },
+   "definitions": {
+    "definitions": 28,
+    "in_run": 27,
+    "out_of_run": 1,
+    "suspect": 0,
+    "score": 26
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "definitions": {
+     "zone_from_headers": true,
+     "section_patterns": [
+      "^(?:GLOSSARIO|Definizioni|DEFINIZIONI|Glossario)"
+     ],
+     "entry_patterns": [
+      "^(?P<term>[A-ZÀ-ÖØ-Þ][^:\\n]*?)\\s+:(?=\\S)",
+      "^(?P<term>[A-ZÀ-ÖØ-Þ][^\\n]*?)\\s+[–—-]\\s+(?=\\S)",
+      "^(?P<term>[A-ZÀ-ÖØ-Þ][^\\n:]*?)\\s+(?=(?:indica|indicano|significa|significano)\\b)",
+      "^(?P<term>[A-ZÀ-ÖØ-Þ][^\\n]*?)\\s+(?=\\S)"
+     ]
+    }
+   },
+   "reason": "The glossary header \"GLOSSARIO\" was not part of the original section_patterns, so no definition zone opened.  Setting `zone_from_headers` to true also opens a zone when the running header is \"Glossario\", catching cases where the title appears only as a page header.\n\nA fourth entry pattern handles the common case in this document where a term is followed directly by a space and then its definition (e.g. \"Attività giudiziale …\").  The other three patterns are kept for colon/dash separators and verb‑based definitions.",
+   "text_kept": 0.9977,
+   "verbatim_rate": 1.0,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 40,
+    "in_sequence": 35,
+    "out_of_sequence": 4,
+    "score": 27
+   },
+   "definitions": {
+    "definitions": 30,
+    "in_run": 27,
+    "out_of_run": 3,
+    "suspect": 2,
+    "score": 20
+   },
+   "gain": -0.231,
+   "rejected": "worse on definitions"
+  },
+  {
+   "overrides": {
+    "margins": {
+     "top": 0.12
+    },
+    "margin_patterns": [
+     "^(?:Pagina\\s+\\d+\\s+di\\s+\\d+)\\s*$",
+     "^(?:Assicurazione multirischio per chi pratica sport nel tempo libero|Infortuni)$"
+    ]
+   },
+   "reason": "The header/footer lines that are still present in the output (e.g. \"Assicurazione multirischio…\", \"Infortuni\" and the \"Pagina X di Y\" lines) lie just below the current top‑margin band. Raising `margins.top` to 0.12 captures them, while adding two new patterns removes the page‑number header style that is not caught by the existing regexes.",
+   "text_kept": 0.9977,
+   "verbatim_rate": 1.0,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 40,
+    "in_sequence": 35,
+    "out_of_sequence": 4,
+    "score": 27
+   },
+   "definitions": {
+    "definitions": 28,
+    "in_run": 27,
+    "out_of_run": 1,
+    "suspect": 0,
+    "score": 26
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "heading_patterns": [
+     {
+      "marker": "article",
+      "regex": "^(?:ART|Art)\\s*(\\d+(?:[.\\/\\-]\\d+)*(?:\\s*(?:bis|ter|quater))?)"
+     }
+    ]
+   },
+   "reason": "The current article pattern requires a dot after \"ART\" or \"Art\" (e.g. \"Art.\"), so titles such as \"Art 1.12 – LIMITE DI ETÀ\" are not recognised. Adding a variant that accepts the word without a trailing period ensures these headings are correctly identified as articles.",
+   "text_kept": 0.9977,
+   "verbatim_rate": 1.0,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 41,
+    "in_sequence": 36,
+    "out_of_sequence": 4,
+    "score": 28
+   },
+   "definitions": {
+    "definitions": 28,
+    "in_run": 27,
+    "out_of_run": 1,
+    "suspect": 0,
+    "score": 26
+   },
+   "gain": 0.037,
+   "rejected": null
+  },
+  {
+   "overrides": {
+    "definitions": {
+     "zone_from_headers": true,
+     "entry_patterns": [
+      "^(?P<term>[A-ZÀ-ÖØ-Þ][^:\\n]*?)\\s+–\\s+(?=\\S)",
+      "^(?P<term>[A-ZÀ-ÖØ-Þ][^:\\n]*?)\\s+-\\s+(?=\\S)"
+     ]
+    }
+   },
+   "reason": "Glossary sections that start with a running header (e.g. the page‑header \"ITAS Active Glossario\") are not opened as zones because `zone_from_headers` is false. Setting it to true forces Docling to create a glossary zone on those pages. The two new entry patterns catch term/definition pairs separated by an en‑dash or a hyphen, which covers most of the glossary entries that currently slip through.",
+   "text_kept": 0.9977,
+   "verbatim_rate": 1.0,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 40,
+    "in_sequence": 35,
+    "out_of_sequence": 4,
+    "score": 27
+   },
+   "definitions": {
+    "definitions": 28,
+    "in_run": 27,
+    "out_of_run": 1,
+    "suspect": 0,
+    "score": 26
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "margins": {
+     "top": 0.12
+    },
+    "margin_patterns": [
+     "^(?:Pagina\\s+\\d+\\s+di\\s+\\d+)\\s*$",
+     "^(?:Assicurazione multirischio per chi pratica sport nel tempo libero|Infortuni)$"
+    ],
+    "heading_patterns": [
+     {
+      "marker": "article",
+      "regex": "^(?:ART|Art)\\s*(\\d+(?:[.\\/\\-]\\d+)*(?:\\s*(?:bis|ter|quater))?)"
+     }
+    ],
+    "definitions": {
+     "zone_from_headers": true,
+     "entry_patterns": [
+      "^(?P<term>[A-ZÀ-ÖØ-Þ][^:\\n]*?)\\s+–\\s+(?=\\S)",
+      "^(?P<term>[A-ZÀ-ÖØ-Þ][^:\\n]*?)\\s+-\\s+(?=\\S)"
+     ]
+    }
+   },
+   "reason": "This version incorporates all the improvements above: tighter top‑margin handling, additional page‑header removal patterns, a more permissive article heading regex, and glossary zone activation with robust entry detection. It should resolve margin bleed, missing article headings, and incomplete glossaries in one go.",
+   "text_kept": 0.9977,
+   "verbatim_rate": 1.0,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 41,
+    "in_sequence": 36,
+    "out_of_sequence": 4,
+    "score": 28
+   },
+   "definitions": {
+    "definitions": 28,
+    "in_run": 27,
+    "out_of_run": 1,
+    "suspect": 0,
+    "score": 26
+   },
+   "gain": 0.037,
+   "rejected": null
+  }
+ ],
+ "answers": [
+  {
+   "content": "{\n  \"versions\": [\n    {\n      \"overrides_yaml\": \"margin_patterns:\\n  - '^(?:\\\\s*pag(\\\\. |ina)?\\\\s*[#\\\\\\\\d]+(?:\\\\s*(di|/)?\\\\s*[#\\\\\\\\d]+)?\\\\s*$')\\n  - '^\\\\s*MTASTAS\\\\s*$'\\n  - '^\\\\s*ITASMUTUA\\\\s*$'\",\n      \"reason\": \"Add margin patterns that match the remaining page‑number lines where digits were replaced by ‘#’, and capture the two footer strings (‘MTASTAS’ and ‘ITASMUTUA’) that are still present in the text.\"\n    },\n    {\n      \"overrides_yaml\": \"heading_patterns:\\n  - {marker: article, regex: '^(?:ART|Art)\\\\\\\\s*(\\\\\\\\d+(?:[./-]\\\\\\\\d+)*(?:\\\\s*(?:bis|ter|quater))?)'}\\n  - {marker: section, regex: '^(?:MASSIMALI|LIMITI DI COPERTURA|COPERTURA)'}\",\n      \"reason\": \"Extend heading detection to recognise article headings that lack a period after ‘Art’ and to treat the generic ‘MASSIMALI …’ lines as section headings.\"\n    },\n    {\n      \"overrides_yaml\": \"definitions:\\n  zone_from_headers: true\",\n      \"reason\": \"Enable glossary zones on pages whose running header contains the glossary title, so that definitions are captured even when the heading appears only in the page header.\"\n    },\n    {\n      \"overrides_yaml\": \"margin_patterns:\\n  - '^(?:\\\\s*pag(\\\\. |ina)?\\\\s*[#\\\\\\\\d]+(?:\\\\s*(di|/)?\\\\s*[#\\\\\\\\d]+)?\\\\s*$')\\n  - '^\\\\s*MTASTAS\\\\s*$'\\n  - '^\\\\s*ITASMUTUA\\\\s*$'\\nheading_patterns:\\n  - {marker: article, regex: '^(?:ART|Art)\\\\\\\\s*(\\\\\\\\d+(?:[./-]\\\\\\\\d+)*(?:\\\\s*(?:bis|ter|quater))?)'}\\n  - {marker: section, regex: '^(?:MASSIMALI|LIMITI DI COPERTURA|COPERTURA)'}\\ndefinitions:\\n  zone_from_headers: true\",\n      \"reason\": \"Combine all three improvements: robust margin removal (including ‘#’ digits), expanded heading recognition for missing periods and generic titles, and glossary zone activation based on page headers.\"\n    }\n  ]\n}",
+   "thinking": "We need to propose up to 4 different versions of overrides yaml that adjust settings for this particular doc. We should test hypotheses: margins removal, heading patterns etc. Provide reason.\n\nObservations:\n\n- Margin lines still present: digits (#). These are page numbers, footers etc. The margin_patterns list includes patterns like '^\\s*pag(\\.|ina)?\\s*\\d+...' and others but maybe not capturing \"Pagina # di #\" or \"MTASTAS\" etc. We might need to extend margin_patterns to catch these.\n\n- Titles recognized: many article titles are recognized, but some lines that look like numbered titles but not recognized: shape '#': 12 lines e.g., \"1 mese\", \"3 mesi\". These might be part of headings? They appear as separate blocks maybe in the text. We need to treat them as headings or skip? They may be bullet items with numbers. Not sure.\n\n- Shape 'Pagina #': page header lines like \"Pagina 10 di 17\" etc. They are not recognized as titles but they should be removed (margin). So margin_patterns should include pattern for that shape: '^Pagina\\s+\\d+\\s+di\\s+\\d+' maybe also 'Pagina \\d+$'.\n\n- Shape 'Art #.#' e.g., \"Art 1.12 - LIMITE DI ETÀ\" Not recognized by heading_patterns? Actually heading_patterns includes article regex '^(?:ART\\.|Art\\.|ARTICOLO|Articolo)\\s*(\\d+(?:[.\\-/]\\d+)*(?:\\s*(?:bis|ter|quater))?)'. The pattern expects \"ART.\" or \"Art.\", not \"Art\". So \"Art 1.12\" missing dot. Should add alternative: '^(?:ART\\.?|Art\\.?|ARTICOLO|Articolo) ...' But we can modify article regex to accept optional period after ART? Actually current pattern has 'ART\\.' and 'Art\\.' but not plain 'Art'. So adding a new entry or editing.\n\n- Shape 'MASSIMALI': appears as section header \"MASSIMALI E LIMITI DI COPERTURA\" recognized? It might be matched by heading_patterns with marker: clause regex '^(\\d+\\.\\d+(?:\\.\\d+)*)\\.?\\s+\\S', but not for this. However it's a title; maybe needs to be included in heading_patterns as separate pattern: '^(?:MASSIMALI|LIMITI|COPERTURA)'? But we can add to section or article patterns.\n\n- The glossary: there is a GLOSSARIO page header and section_header \"GLOSSARIO\" but the definitions are not being parsed? We need to enable zone_from_headers true maybe, as comment says. Also entry_patterns might miss some terms due to colon vs dash etc. But we can adjust.\n\n- The margins: some margin lines like \"MTASTAS\", \"ITASMUTUA\" appear on page 21. These may be header/footer logos or text; need to add to margin_patterns.\n\n- In margins, the pattern for page numbers: '^\\s*pag(\\.|ina)?\\s*\\d+...' covers \"Pagina # di #\" but maybe not capturing exactly due to spaces? It has optional '.' after pag. The pattern '^\\\\s*pag(\\\\. |ina)?\\\\s*\\\\d+'? Actually pattern is '^\\s*pag(\\.|ina)?\\s*\\d+(\\s*(di|/)\\s*\\d+)?\\s*$' So it matches \"Pagina 10 di 17\" because pag(.|ina) matches \"pagina\". Yes. But the example lines show \"Pagina # di #\" pattern but maybe with different formatting? They might have missing spaces or line breaks. But margin_patterns already covers that.\n\n- However the margin lines stil",
+   "seconds": 22.0,
+   "prompt_chars": 18793,
+   "discarded": [
+    {
+     "version": {
+      "overrides_yaml": "margin_patterns:\n  - '^(?:\\s*pag(\\. |ina)?\\s*[#\\\\d]+(?:\\s*(di|/)?\\s*[#\\\\d]+)?\\s*$')\n  - '^\\s*MTASTAS\\s*$'\n  - '^\\s*ITASMUTUA\\s*$'",
+      "reason": "Add margin patterns that match the remaining page‑number lines where digits were replaced by ‘#’, and capture the two footer strings (‘MTASTAS’ and ‘ITASMUTUA’) that are still present in the text."
+     },
+     "error": "not YAML: while parsing a block collection\n  in \"<unicode string>\", line 2, column 3:\n      - '^(?:\\s*pag(\\. |ina)?\\s*[#\\\\d] ... \n      ^\nexpected <block end>, but found '<scalar>'\n  in \"<unicode stri"
+    },
+    {
+     "version": {
+      "overrides_yaml": "margin_patterns:\n  - '^(?:\\s*pag(\\. |ina)?\\s*[#\\\\d]+(?:\\s*(di|/)?\\s*[#\\\\d]+)?\\s*$')\n  - '^\\s*MTASTAS\\s*$'\n  - '^\\s*ITASMUTUA\\s*$'\nheading_patterns:\n  - {marker: article, regex: '^(?:ART|Art)\\\\s*(\\\\d+(?:[./-]\\\\d+)*(?:\\s*(?:bis|ter|quater))?)'}\n  - {marker: section, regex: '^(?:MASSIMALI|LIMITI DI COPERTURA|COPERTURA)'}\ndefinitions:\n  zone_from_headers: true",
+      "reason": "Combine all three improvements: robust margin removal (including ‘#’ digits), expanded heading recognition for missing periods and generic titles, and glossary zone activation based on page headers."
+     },
+     "error": "not YAML: while parsing a block collection\n  in \"<unicode string>\", line 2, column 3:\n      - '^(?:\\s*pag(\\. |ina)?\\s*[#\\\\d] ... \n      ^\nexpected <block end>, but found '<scalar>'\n  in \"<unicode stri"
+    }
+   ]
+  },
+  {
+   "content": "{\"versions\":[\n  {\n    \"overrides_yaml\":\"margins:\\n  repeat_min_pages: 2\\nmargin_patterns:\\n  - '^(?:\\\\s*Pagina\\\\s*\\\\d+\\\\s*(?:di\\\\s*\\\\d+)?)?\\\\s*$'\\n  - '^(?:\\\\s*di\\\\s*\\\\d+(?:[.,]\\\\d+)?)?\\\\s*$'\",\n    \"reason\":\"The document still contains page‑number lines (e.g. \\\"Pagina 10 di 17\\\") and short \\\"di #.#\\\" lines that are not removed by the existing margin patterns.  By raising `repeat_min_pages` to 2 we allow a band of text that repeats at least twice to be considered a true margin, while the two new regexes catch the remaining page‑number styles so they are stripped from the body.\"\n  },\n  {\n    \"overrides_yaml\":\"heading_patterns:\\n  - {marker: article, regex: '^(?:ART\\\\\\\\.?|Art\\\\\\\\.?|ARTICOLO|Articolo)\\\\\\\\s*(\\\\\\\\d+(?:[.\\\\\\\\/\\\\-]\\\\\\\\d+)*(?:\\\\\\\\s*(?:bis|ter|quater))?)'}\\n  - {marker: section, regex: '^MASSIMALI'}\",\n    \"reason\":\"Article headings in the PDF sometimes appear without a dot after \\\"Art\\\" (e.g., \\\"Art 1.12 – …\\\").  The original article pattern requires the dot and therefore skips those lines.  Adding an optional dot makes all article numbers recognised.  The heading \\\"MASSIMALI E LIMITI DI COPERTURA\\\" is not captured by any existing pattern; a new section marker for it ensures that it becomes part of the outline.\"\n  },\n  {\n    \"overrides_yaml\":\"definitions:\\n  zone_from_headers: true\",\n    \"reason\":\"The glossary title \\\"Glossario\\\" only appears in the running header, so no definition zone is opened.  Enabling `zone_from_headers` tells Docling to treat any page whose header contains a glossary title as the start of a definitions section, improving term extraction.\"\n  },\n  {\n    \"overrides_yaml\":\"margins:\\n  repeat_min_pages: 2\\nmargin_patterns:\\n  - '^(?:\\\\s*Pagina\\\\s*\\\\d+\\\\s*(?:di\\\\s*\\\\d+)?)?\\\\s*$'\\n  - '^(?:\\\\s*di\\\\s*\\\\d+(?:[.,]\\\\d+)?)?\\\\s*$'\\nheading_patterns:\\n  - {marker: article, regex: '^(?:ART\\\\\\\\.?|Art\\\\\\\\.?|ARTICOLO|Articolo)\\\\\\\\s*(\\\\\\\\d+(?:[.\\\\\\\\/\\\\-]\\\\\\\\d+)*(?:\\\\\\\\s*(?:bis|ter|quater))?)'}\\n  - {marker: section, regex: '^MASSIMALI'}\\ndefinitions:\\n  zone_from_headers: true\",\n    \"reason\":\"Combining all the previous adjustments addresses every observed issue: it removes residual page‑number lines, correctly recognises article headings with or without a dot and the \\\"MASSIMALI\\\" section header, and opens glossary zones when the running header contains the title.  This version should produce a cleaner outline, fewer margin residues and more complete definition extraction.\"\n  }\n]}",
+   "thinking": "We need to propose up to 4 different versions of overrides.yaml fragments. Each should test a hypothesis: e.g., margins, titles, glossaries, combined.\n\nWe must consider the issues:\n\n- Margin lines still in text: digits (#). Some margin patterns not catching them; maybe adjust margin_patterns or margins settings.\n\n- Titles recognition: some lines look like numbered titles but not recognized. They have shape '#', 'Pagina #', etc. We can add heading_patterns for those shapes? But they are not headings, just page numbers or other text. Maybe we need to exclude them from titles by adding more precise patterns, or adjust heading_style max_chars? Actually these lines might be misinterpreted as headings because of numbering? The heading_patterns currently detect section, article, clause. They may incorrectly treat \"1 mese\" etc as clause? Clause pattern: '^(\\d+\\.\\d+(?:\\.\\d+)*)\\.?\\s+\\S', which expects digits separated by dots; \"1 mese\" won't match. So maybe these lines are not headings.\n\nBut the document shows titles recognized now: 40 article titles. Lines that look like numbered titles but NOT recognised: shape '#': 12 lines e.g., '1 mese', '3 mesi'; shape 'Pagina #': 2 lines; shape 'di #.#': 1 line; shape 'Art #.#': 1 line; shape 'MASSIMALI': 1 line.\n\nThese might be incorrectly being captured as headings? Actually they are not recognized, so maybe they remain in text. They may interfere with parsing.\n\nWe need to propose overrides to handle these: e.g., add heading_patterns for page numbers? But we don't want them as headings. So we should add patterns to ignore these lines or treat them as margin residue and remove them.\n\nMargin patterns currently include page number patterns but maybe not all forms: '^\\s*pag(\\.|ina)?\\s*\\d+...' etc. We might need to add more patterns for 'Pagina #', 'di #.#', 'Art #.#', 'MASSIMALI' etc.\n\nAlso, margin residue still present; we can adjust margin_patterns or margins settings like repeat_min_pages? But the lines appear only once? They are not repeated across pages. So maybe they should be removed as boilerplate patterns: add to boilerplate_patterns.\n\nHowever, margin_residue refers to margin blocks that repeat at least 3 times. These lines not repeating; but still present in text. We might want to remove them via margin_patterns.\n\nThus version1: adjust margins: add new pattern for '^\\s*Pagina\\s*\\d+\\s*(?:di\\s*\\d+)?\\s*$' and maybe '^\\s*di\\s*\\d+(?:[.,]\\d+)?\\s*$', '^\\s*Art\\s*\\d+(\\.\\d+)*\\s*-\\s*.*$' (but that might match article headings). Actually we should not match article headings; but they are already matched by heading_patterns. So maybe add pattern for 'MASSIMALI E LIMITI DI COPERTURA'? But that's a section header.\n\nBut the problem is these lines are in margins: e.g., page 2: \"L’assicurazione non è prestata per le persone di età superiore a # anni.\" This line includes digits (#). It's not a margin; it's inside body text but with digits replaced by '#'. These are probably OCR errors. They might be still present because they ",
+   "seconds": 23.0,
+   "prompt_chars": 18793,
+   "discarded": []
+  },
+  {
+   "content": "{\"versions\":[\n  {\n    \"overrides_yaml\":\"\\n# --- Version 1: Tighten margins and add a pattern for the header lines that still appear.\\nmargins:\\n  top: 0.12\\n  bottom: 0.12\\n\\nmargin_patterns:\\n  - '^\\u0020*\\\\!?\\u0020*(?:Infortuni|Rimborso Spese|Responsabilità Civile|Tutela Legale|Massa.*)'\\n\",\n    \"reason\":\"The top and bottom bands were too small to cover the real‑world header/footer height.  Raising them to 12 % of page height captures most of the running headers (e.g., \\\"! Infortuni\\\") and footer numbers (“Pagina # di #”).  The added pattern removes those specific header lines that are not caught by the generic page‑number patterns.\"\n  },\n  {\n    \"overrides_yaml\":\"\\n# --- Version 2: Expand heading recognition.\\nheading_patterns:\\n  - {marker: article, regex: '^(?:ART\\\\.|Art\\\\.|ARTICOLO|Articolo|Art)\\\\s*(\\\\d+(?:[.\\\\/\\\\-]\\\\d+)*(?:\\\\s*(?:bis|ter|quater))?)'}\\n  - {marker: section, regex: '^[A-Z][A-Z\\\\\\\\s]{2,}$', max_chars: 160}\\n\",\n    \"reason\":\"Some article titles lack the dot after \\\"Art\\\" (e.g. \\\"Art 1.12 – LIMITE DI ETÀ\\\"), so the original pattern missed them.  Adding a variant that accepts both \\\"Art.\\\" and \\\"Art\\\" fixes this.\\n\\nMany section headers are written in all caps without a prefix (e.g. \\\"MASSIMALI E LIMITI DI COPERTURA\\\").  The new generic uppercase‑only pattern captures those while still respecting the max_chars limit to avoid false positives.\"\n  },\n  {\n    \"overrides_yaml\":\"\\n# --- Version 3: Improve glossary detection.\\ndefinitions:\\n  zone_from_headers: true\\n  section_patterns:\\n    - '^(?:GLOSSARIO|Definizioni|DEFINIZIONI|Glossario)'\\n  entry_patterns:\\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^:\\\\n]*?)\\\\s+:(?=\\\\S)'\\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^\\\\n]*?)\\\\s+[–—-]\\\\s+(?=\\\\S)'\\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^\\\\n:]*?)\\\\s+(?=(?:indica|indicano|significa|significano)\\\\b)'\\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^\\\\n]*?)\\\\s+(?=\\\\S)'\\n\",\n    \"reason\":\"The glossary header \\\"GLOSSARIO\\\" was not part of the original section_patterns, so no definition zone opened.  Setting `zone_from_headers` to true also opens a zone when the running header is \\\"Glossario\\\", catching cases where the title appears only as a page header.\\n\\nA fourth entry pattern handles the common case in this document where a term is followed directly by a space and then its definition (e.g. \\\"Attività giudiziale …\\\").  The other three patterns are kept for colon/dash separators and verb‑based definitions.\"\n  },\n  {\n    \"overrides_yaml\":\"\\n# --- Version 4: Combine all the above changes.\\nmargins:\\n  top: 0.12\\n  bottom: 0.12\\n\\nmargin_patterns:\\n  - '^\\u0020*\\\\!?\\u0020*(?:Infortuni|Rimborso Spese|Responsabilità Civile|Tutela Legale|Massa.*)'\\n\\nheading_patterns:\\n  - {marker: article, regex: '^(?:ART\\\\.|Art\\\\.|ARTICOLO|Articolo|Art)\\\\s*(\\\\d+(?:[.\\\\/\\\\-]\\\\d+)*(?:\\\\s*(?:bis|ter|quater))?)'}\\n  - {marker: section, regex: '^[A-Z][A-Z\\\\\\\\s]{2,}$', max_chars: 160}\\n\\ndefinitions:\\n  zone_from_headers: true\\n  section_patterns:\\n    - '^(?:GLOSSARIO|Definizioni|DEFINIZIONI|Glossario)'\\n  entry_patterns:\\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^:\\\\n]*?)\\\\s+:(?=\\\\S)'\\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^\\\\n]*?)\\\\s+[–—-]\\\\s+(?=\\\\S)'\\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^\\\\n:]*?)\\\\s+(?=(?:indica|indicano|significa|significano)\\\\b)'\\n    - '^(?P<term>[A-ZÀ-ÖØ-TS][^\\\\n]*?)\\\\s+(?=\\\\S)'\\n\",\n    \"reason\":\"This variant applies the margin tightening, heading expansion and glossary improvements all at once.  It is expected to reduce leftover margin text, correctly identify article titles without a dot, capture uppercase section headers, open a glossary zone when the running header says \\\"Glossario\\\", and recognize all common term‑definition formats in this document.\"\n  }\n]}",
+   "thinking": "We need to produce up to 4 different versions of overrides yaml that modify settings. The goal is to fix issues:\n\n- Margin lines still in the text, digits shown as #; some margin lines not removed: page1: header, page2: ! Infortuni etc. Also page21 with emails, etc.\n\n- Titles recognized but missing others: shape '#': 12 lines like \"1 mese\", \"3 mesi\". shape 'Pagina #' etc. Those are probably in the table of contents or index pages where pagination is shown; they should be removed as margin/footer? They appear as part of text block maybe not flagged as margin because margins top/bottom may miss them due to page positions. Possibly need to adjust margin_patterns or margins top/bottom ratio.\n\n- Also some titles not recognized: 'Art #.#' pattern missing? heading_patterns currently has article regex for Art. but maybe \"Art 1.12\" is missing colon? The heading pattern expects 'ART\\.|Art\\.|ARTICOLO|Articolo' then number with optional suffix. But \"Art 1.12 - LIMITE DI ETÀ\" appears; that matches? It starts with \"Art.\"? Actually \"Art 1.12 - LIMITE\". The regex: ^(?:ART\\.|Art\\.|ARTICOLO|Articolo)\\s*(\\d+(?:[.\\-/]\\d+)*(?:\\s*(?:bis|ter|quater))?) . That expects 'Art.' or 'Art' with period? It includes Art\\. (with dot). But \"Art 1.12\" has no dot; but the regex includes Art\\. only, not Art. So it won't match. Should modify heading_patterns to include \"Art\" without dot.\n\nAlso 'MASSIMALI' maybe missing article pattern; but that's a heading with text not numbered; but it's recognized? The list shows shape 'MASSIMALI': 1 line. It might be recognized as clause or something. But maybe we need to add heading pattern for uppercase words like \"MASSIMALI\" etc.\n\nAlso glossary: zone_from_headers false, but glossary titles appear only as page_header (running header). So we may set zone_from_headers: true to open a glossary zone on pages whose running header is a glossary title. That might help definitions detection? Actually the glossary starts at page 7 with \"Glossario\" as page header; but there is also \"GLOSSARIO\" heading inside blocks. The definitions section patterns include 'section_patterns' that match headings like 'DEFINIZIONI', 'ART\\. ... DEFINIZIONI', etc. But here, heading is just \"GLOSSARIO\". That may not be matched by existing patterns. So we need to add a pattern for glossary: e.g., add 'GLOSSARIO' as section_pattern.\n\nAlso the entries have term lines separated by colon or dash; current entry_patterns handle colon and dash but maybe missing leading uppercase letters only? But there are many entries like \"Attività giudiziale\" etc. They start with uppercase letter, no colon, just space then definition. The pattern 3: '^(?P<term>[A-ZÀ-ÖØ-Þ][^\\n:]*?)\\s+(?=(?:indica|indicano|significa|significano)\\b)' expects the verb \"indica\" etc., but not for definitions that start with definition after space. So we need to add an entry pattern: '^(?P<term>[A-ZÀ-ÖØ-Þ][^\\n]*?)\\s+(?=\\S)' maybe similar to colon pattern but no separator. But the first two patterns already handle colon an",
+   "seconds": 32.8,
+   "prompt_chars": 27971,
+   "discarded": [
+    {
+     "version": {
+      "overrides_yaml": "\n# --- Version 2: Expand heading recognition.\nheading_patterns:\n  - {marker: article, regex: '^(?:ART\\.|Art\\.|ARTICOLO|Articolo|Art)\\s*(\\d+(?:[.\\/\\-]\\d+)*(?:\\s*(?:bis|ter|quater))?)'}\n  - {marker: section, regex: '^[A-Z][A-Z\\\\s]{2,}$', max_chars: 160}\n",
+      "reason": "Some article titles lack the dot after \"Art\" (e.g. \"Art 1.12 – LIMITE DI ETÀ\"), so the original pattern missed them.  Adding a variant that accepts both \"Art.\" and \"Art\" fixes this.\n\nMany section headers are written in all caps without a prefix (e.g. \"MASSIMALI E LIMITI DI COPERTURA\").  The new generic uppercase‑only pattern captures those while still respecting the max_chars limit to avoid false positives."
+     },
+     "error": "heading_patterns[1]: needs a group that captures the number"
+    },
+    {
+     "version": {
+      "overrides_yaml": "\n# --- Version 4: Combine all the above changes.\nmargins:\n  top: 0.12\n  bottom: 0.12\n\nmargin_patterns:\n  - '^ *\\!? *(?:Infortuni|Rimborso Spese|Responsabilità Civile|Tutela Legale|Massa.*)'\n\nheading_patterns:\n  - {marker: article, regex: '^(?:ART\\.|Art\\.|ARTICOLO|Articolo|Art)\\s*(\\d+(?:[.\\/\\-]\\d+)*(?:\\s*(?:bis|ter|quater))?)'}\n  - {marker: section, regex: '^[A-Z][A-Z\\\\s]{2,}$', max_chars: 160}\n\ndefinitions:\n  zone_from_headers: true\n  section_patterns:\n    - '^(?:GLOSSARIO|Definizioni|DEFINIZIONI|Glossario)'\n  entry_patterns:\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^:\\n]*?)\\s+:(?=\\S)'\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^\\n]*?)\\s+[–—-]\\s+(?=\\S)'\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^\\n:]*?)\\s+(?=(?:indica|indicano|significa|significano)\\b)'\n    - '^(?P<term>[A-ZÀ-ÖØ-TS][^\\n]*?)\\s+(?=\\S)'\n",
+      "reason": "This variant applies the margin tightening, heading expansion and glossary improvements all at once.  It is expected to reduce leftover margin text, correctly identify article titles without a dot, capture uppercase section headers, open a glossary zone when the running header says \"Glossario\", and recognize all common term‑definition formats in this document."
+     },
+     "error": "definitions.entry_patterns[3]: regex does not compile (bad character range Ø-T at position 17); heading_patterns[1]: needs a group that captures the number"
+    }
+   ]
+  },
+  {
+   "content": "{\n  \"versions\": [\n    {\n      \"overrides_yaml\": \"\\n# --- Margin rules -------------------------------------------------\\nmargins:\\n  top: 0.12\\nmargin_patterns:\\n  - '^(?:Pagina\\\\s+\\\\d+\\\\s+di\\\\s+\\\\d+)\\\\s*$'\\n  - '^(?:Assicurazione multirischio per chi pratica sport nel tempo libero|Infortuni)$'\\n\",\n      \"reason\": \"The header/footer lines that are still present in the output (e.g. \\\"Assicurazione multirischio…\\\", \\\"Infortuni\\\" and the \\\"Pagina X di Y\\\" lines) lie just below the current top‑margin band. Raising `margins.top` to 0.12 captures them, while adding two new patterns removes the page‑number header style that is not caught by the existing regexes.\"\n    },\n    {\n      \"overrides_yaml\": \"\\n# --- Heading rules -------------------------------------------------\\nheading_patterns:\\n  - {marker: article, regex: '^(?:ART|Art)\\\\s*(\\\\d+(?:[.\\\\/\\\\-]\\\\d+)*(?:\\\\s*(?:bis|ter|quater))?)'}\\n\",\n      \"reason\": \"The current article pattern requires a dot after \\\"ART\\\" or \\\"Art\\\" (e.g. \\\"Art.\\\"), so titles such as \\\"Art 1.12 – LIMITE DI ETÀ\\\" are not recognised. Adding a variant that accepts the word without a trailing period ensures these headings are correctly identified as articles.\"\n    },\n    {\n      \"overrides_yaml\": \"\\n# --- Glossary rules -------------------------------------------------\\ndefinitions:\\n  zone_from_headers: true\\n  entry_patterns:\\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^:\\\\n]*?)\\\\s+–\\\\s+(?=\\\\S)'\\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^:\\\\n]*?)\\\\s+-\\\\s+(?=\\\\S)'\\n\",\n      \"reason\": \"Glossary sections that start with a running header (e.g. the page‑header \\\"ITAS Active Glossario\\\") are not opened as zones because `zone_from_headers` is false. Setting it to true forces Docling to create a glossary zone on those pages. The two new entry patterns catch term/definition pairs separated by an en‑dash or a hyphen, which covers most of the glossary entries that currently slip through.\"\n    },\n    {\n      \"overrides_yaml\": \"\\n# --- Combined rule set ----------------------------------------------\\nmargins:\\n  top: 0.12\\nmargin_patterns:\\n  - '^(?:Pagina\\\\s+\\\\d+\\\\s+di\\\\s+\\\\d+)\\\\s*$'\\n  - '^(?:Assicurazione multirischio per chi pratica sport nel tempo libero|Infortuni)$'\\nheading_patterns:\\n  - {marker: article, regex: '^(?:ART|Art)\\\\s*(\\\\d+(?:[.\\\\/\\\\-]\\\\d+)*(?:\\\\s*(?:bis|ter|quater))?)'}\\ndefinitions:\\n  zone_from_headers: true\\n  entry_patterns:\\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^:\\\\n]*?)\\\\s+–\\\\s+(?=\\\\S)'\\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^:\\\\n]*?)\\\\s+-\\\\s+(?=\\\\S)'\\n\",\n      \"reason\": \"This version incorporates all the improvements above: tighter top‑margin handling, additional page‑header removal patterns, a more permissive article heading regex, and glossary zone activation with robust entry detection. It should resolve margin bleed, missing article headings, and incomplete glossaries in one go.\"\n    }\n  ]\n}",
+   "thinking": "We need to propose up to 4 different overrides. Each override should be a YAML fragment that changes some settings from the general config. We must consider issues observed: margin lines still in the text, titles not recognized properly (like '1 mese', 'Pagina 10 di 17', 'di 20.000 €', 'Art 1.12 - LIMITE DI ETÀ', 'MASSIMALI'). Also glossary zone_from_headers: currently false; we might need true to open zone on pages whose running header is a glossary title.\n\nAlso headings: heading_patterns for section, article, clause are given. Some titles not recognized due to patterns missing or too strict? For example \"Art 1.12 - LIMITE DI ETÀ\" has no period after Art and dash after number; pattern currently expects '^(?:ART\\.|Art\\.|ARTICOLO|Articolo)\\s*(\\d+(?:[.\\-/]\\d+)*(?:\\s*(?:bis|ter|quater))?)' which matches Art. or Art, but here \"Art 1.12\" missing period after Art; pattern may not match because it expects 'ART\\.|Art\\.'? Actually the regex has (?:ART\\.|Art\\.|ARTICOLO|Articolo) so requires a dot after ART or Art. So fails. Also dash after number: pattern doesn't capture dash after number but that's okay.\n\nAlso \"MASSIMALI\" is not captured by heading_patterns; we might need to add a pattern for 'MASSIMALI' as section? But maybe it's part of glossary? Actually MASSIMALI appears in page 16-17 under [section_header] \"MASSIMALI E LIMITI DI COPERTURA\". That is recognized as section header but not article or clause. So okay.\n\nAlso lines with shape '#': e.g., '1 mese', '3 mesi' - those may be part of text, not headings. But they might be misinterpreted? They are not captured by heading_patterns; maybe they appear inside a block that is too short and flagged as heading incorrectly? Not sure.\n\nAlso margin lines: digits shown as #: page 1: \"Assicurazione multirischio per chi pratica sport nel tempo libero\" etc. These are in margins. The margin_patterns list includes patterns for page numbers but not these. We may need to add pattern to remove margin lines with text like 'Assicurazione multirischio...' maybe they appear in left margin as header? Actually the margin_lines still in text: on page 1, it's likely a header or footer that should be removed. The margin_patterns currently include patterns for page numbers but not these. We could add pattern to match these lines; e.g., '^(?:Assicurazione multirischio per chi pratica sport nel tempo libero|Infortuni|L’assicurazione non è prestata per le persone di età superiore a \\d+ anni\\.)'? But we don't want to hardcode too many. Maybe better to adjust margins.top/bottom or margin_patterns for generic header lines: maybe use pattern like '^\\s*Assicurazione multirischio.*$' but that's specific.\n\nAlternatively, the issue might be that margin_top is 0.08 fraction of page height; maybe these headers appear slightly below top? We could increase margin_top to capture them. But we need a general rule: margins.top and bottom are fractions; if header lines appear at 0.1 fraction, increasing top to 0.12 may help.\n\nAlso the 'margin_patt",
+   "seconds": 22.4,
+   "prompt_chars": 27971,
+   "discarded": []
+  }
+ ]
+}

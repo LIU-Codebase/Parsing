@@ -6,7 +6,8 @@
  "metrics": {
   "schema_valid": 1.0,
   "text_kept": 0.9985,
-  "verbatim_rate": 0.9928,
+  "verbatim_rate": 0.9956,
+  "ocr_only_share": 0.0029,
   "clause_sequence_ok": null,
   "headings_uncertain_share": 0.0343,
   "definitions_suspect_share": 0.5,
@@ -17,7 +18,7 @@
  "status": {
   "schema_valid": "ok",
   "text_kept": "ok",
-  "verbatim_rate": "warn",
+  "verbatim_rate": "ok",
   "clause_sequence_ok": "n/a",
   "headings_uncertain_share": "ok",
   "definitions_suspect_share": "warn",
@@ -34,6 +35,57 @@
   "verbatim_rate": {
    "not_found": [
     {
+     "id": "b154",
+     "pages": [
+      9
+     ],
+     "text": "COSA NON ASSICURO ..............................................................",
+     "part": "COSA NON ASSICURO ......................................................................................................... Art. 1.11 - Esclusioni Garanzie Danni al veicolo 20 ..................................................................... 20"
+    },
+    {
+     "id": "b156",
+     "pages": [
+      9
+     ],
+     "text": "COME MI ASSICURO ...............................................................",
+     "part": "COME MI ASSICURO ............................................................................................................ Art. 1.13 - Scelta del Programma assicurativo e delle garanzie opzionali 24 ........................... 24"
+    },
+    {
+     "id": "b160",
+     "pages": [
+      9
+     ],
+     "text": "TABELLE DEI LIMITI DI INDENNIZZO, SCOPERTI E/O FRANCHIGIE ......................",
+     "part": "TABELLE DEI LIMITI DI INDENNIZZO, SCOPERTI E/O FRANCHIGIE ..................................... 26 34"
+    },
+    {
+     "id": "b172",
+     "pages": [
+      9
+     ],
+     "text": "Art. 2.8 - Obblighi dell'Assicurato in caso di richiesta di assistenza .........",
+     "part": "Art. 2.8 - Obblighi dell'Assicurato in caso di richiesta di assistenza ..................................... TABELLE DEI LIMITI DI INDENNIZZO, SCOPERTI E/O FRANCHIGIE 43 ..................................... 43"
+    },
+    {
+     "id": "b226",
+     "pages": [
+      11
+     ],
+     "text": "INFORMATIVA PRIVACY SULL'USO DEI DATI BIOMETRICI CONNESSI ALLA FIRMA GRAFOMETRIC",
+     "part": "INFORMATIVA PRIVACY SULL'USO DEI DATI BIOMETRICI CONNESSI ALLA FIRMA GRAFOMETRICA ............................................................................................................... INFORMATIVA SUL TRATTAMENTO DEI DATI PERSONALI RELATIVI AI SERVIZI TELEMATICI DI CALCOLO DEL PUNTEGGIO INFORMATIVO DEDICATA AI CLIENTI CHE HANNO ADERITO AL SERVIZIO TELEMATICO ................................................................... INFORMATIVA SULL'USO DELLE TECNICHE DI COMUNICAZIONE A DISTANZA PER LE INFORMAZIONI PRECONTRATTUALI E LA GESTIONE DEI CONTRATTI ASSICURATIVI ..... 79 81 84"
+    },
+    {
+     "id": "b1185",
+     "pages": [
+      70
+     ],
+     "text": "Esempio: sinistro Kasko con riparazione in Rete\nScoperto previsto dalla Tabella ",
+     "part": "Esempio: sinistro Kasko con riparazione in Rete\nScoperto previsto dalla Tabella 1: 10%\nPunteggio rilevato dalla telematica nativa : 6\nRiduzione della percentuale di scoperto: - 2,5%\nAlla liquidazione sarà applicato uno scoperto del 7,5%\nPuoi controllare il punteggio nella sezione dedicata dell'app youCARe, inserendo i dati richiesti."
+    }
+   ],
+   "n_not_found": 6,
+   "ocr_only": [
+    {
      "id": "b9",
      "pages": [
       2
@@ -48,53 +100,11 @@
      "text": "programma assicurativo"
     },
     {
-     "id": "b154",
-     "pages": [
-      9
-     ],
-     "text": "COSA NON ASSICURO .............................................................."
-    },
-    {
-     "id": "b156",
-     "pages": [
-      9
-     ],
-     "text": "COME MI ASSICURO ..............................................................."
-    },
-    {
-     "id": "b160",
-     "pages": [
-      9
-     ],
-     "text": "TABELLE DEI LIMITI DI INDENNIZZO, SCOPERTI E/O FRANCHIGIE ......................"
-    },
-    {
-     "id": "b172",
-     "pages": [
-      9
-     ],
-     "text": "Art. 2.8 - Obblighi dell'Assicurato in caso di richiesta di assistenza ........."
-    },
-    {
-     "id": "b226",
-     "pages": [
-      11
-     ],
-     "text": "INFORMATIVA PRIVACY SULL'USO DEI DATI BIOMETRICI CONNESSI ALLA FIRMA GRAFOMETRIC"
-    },
-    {
      "id": "b261",
      "pages": [
       20
      ],
      "text": "X"
-    },
-    {
-     "id": "b1185",
-     "pages": [
-      70
-     ],
-     "text": "Esempio: sinistro Kasko con riparazione in Rete\nScoperto previsto dalla Tabella "
     },
     {
      "id": "b1501",
@@ -104,12 +114,15 @@
      "text": "programma assicurativo"
     }
    ],
-   "n_not_found": 10
+   "n_ocr_only": 4,
+   "ocr_only_share": 0.0029
   },
   "clause_sequence_ok": {
    "n_clauses": 0,
    "out_of_sequence": [],
-   "n_out_of_sequence": 0
+   "n_out_of_sequence": 0,
+   "document_gaps": [],
+   "n_document_gaps": 0
   },
   "headings_uncertain_share": {
    "n_headings": 233,
@@ -142,7 +155,6 @@
   }
  },
  "warnings": [
-  "verbatim_rate",
   "definitions_suspect_share"
  ]
 }

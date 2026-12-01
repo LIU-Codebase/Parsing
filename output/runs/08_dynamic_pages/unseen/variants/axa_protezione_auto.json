@@ -1,0 +1,211 @@
+{
+ "doc": "axa_protezione_auto",
+ "seconds": 70.5,
+ "overrides": {
+  "heading_patterns": [
+   {
+    "marker": "article",
+    "regex": "^\\s*(\\d+)\\.\\s+[^0-9].*",
+    "max_chars": 200
+   }
+  ]
+ },
+ "chosen": 1,
+ "tried": [
+  {
+   "overrides": {},
+   "reason": "the rules as they are",
+   "rejected": null,
+   "gain": 0.0,
+   "text_kept": 0.9988,
+   "verbatim_rate": 0.9954,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 70,
+    "in_sequence": 60,
+    "out_of_sequence": 9,
+    "score": 42
+   },
+   "definitions": {
+    "definitions": 1,
+    "in_run": 0,
+    "out_of_run": 1,
+    "suspect": 1,
+    "score": -3
+   }
+  },
+  {
+   "overrides": {
+    "heading_patterns": [
+     {
+      "marker": "article",
+      "regex": "^\\s*(\\d+)\\.\\s+[^0-9].*",
+      "max_chars": 200
+     }
+    ]
+   },
+   "reason": "Catches the \"number dot space title\" style headings that are not prefixed by ART./ARTICOLO (e.g. \"5. TITOLO …\").  The regex captures only the first number in group 1, satisfying the requirement to expose the numeric part of an article heading.",
+   "text_kept": 0.9988,
+   "verbatim_rate": 0.9954,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 79,
+    "in_sequence": 67,
+    "out_of_sequence": 11,
+    "score": 45
+   },
+   "definitions": {
+    "definitions": 0,
+    "in_run": 0,
+    "out_of_run": 0,
+    "suspect": 0,
+    "score": 0
+   },
+   "gain": 0.371,
+   "rejected": null
+  },
+  {
+   "overrides": {
+    "definitions": {
+     "zone_from_headers": true
+    }
+   },
+   "reason": "Ensures that a glossary zone is opened even when the opening title appears only as a page header (e.g. the \"Glossario\" header on pages 12‑19).  This prevents the parser from missing definition blocks that follow such headers.",
+   "text_kept": 0.9988,
+   "verbatim_rate": 0.9954,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 70,
+    "in_sequence": 60,
+    "out_of_sequence": 9,
+    "score": 42
+   },
+   "definitions": {
+    "definitions": 1,
+    "in_run": 0,
+    "out_of_run": 1,
+    "suspect": 1,
+    "score": -3
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "heading_patterns": [
+     {
+      "marker": "section",
+      "regex": "^\\s*(\\d+)\\.\\s*(?:SEZIONE|Sezione|CAPITOLO|Capitolo|PARTE|Parte)\\b"
+     }
+    ]
+   },
+   "reason": "The current `section` pattern expects the number after the heading word. In this document many sections start with a leading number (e.g., \"1. SEZIONE GARANZIE…\"). Adding a new pattern that captures the number before the heading word restores recognition of all such titles without affecting the existing patterns.",
+   "text_kept": 0.9988,
+   "verbatim_rate": 0.9954,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 75,
+    "in_sequence": 63,
+    "out_of_sequence": 10,
+    "score": 43
+   },
+   "definitions": {
+    "definitions": 0,
+    "in_run": 0,
+    "out_of_run": 0,
+    "suspect": 0,
+    "score": 0
+   },
+   "gain": 0.324,
+   "rejected": null
+  },
+  {
+   "overrides": {
+    "margin_patterns": [
+     "^AXA\\s+Assicurazioni\\s+S\\.p\\.A\\.$",
+     "^programma\\s+assicurativo\\s+youCARe$"
+    ]
+   },
+   "reason": "Company name and program title appear at the top of many pages but are not covered by the existing `margin_patterns`. Removing them prevents these lines from being interpreted as content blocks.",
+   "text_kept": 0.9988,
+   "verbatim_rate": 0.9954,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 70,
+    "in_sequence": 60,
+    "out_of_sequence": 9,
+    "score": 42
+   },
+   "definitions": {
+    "definitions": 1,
+    "in_run": 0,
+    "out_of_run": 1,
+    "suspect": 1,
+    "score": -3
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  }
+ ],
+ "answers": [
+  {
+   "content": "{\"versions\":[\n  {\n    \"overrides_yaml\":\"heading_patterns:\\n  - {marker: section, regex: '^\\\\s*\\\\d+\\\\.\\\\s+(?:SEZIONE|CAPITOLO|PARTE)\\\\b', max_chars: 200}\\n  - {marker: section, regex: '^(?:OPZIONI|LIMITI|VEICOLI|ARTICOLI)\\\\b', max_chars: 200}\\n  - {marker: section, regex: '^([A-Z])\\\\s*-\\\\s+.*', max_chars: 200}\",\n    \"reason\":\"Adds explicit patterns for the numbered‑section headings that appear before the word SEZIONE (e.g. \\\"1. SEZIONE…\\\"), for the standalone capital words that are used as section titles (OPZIONI, LIMITI, VEICOLI, ARTICOLI) and for letter‑dash titles such as \\\"C – …\\\".  These patterns capture the number in group 1 where applicable and increase `max_chars` so long headings are not truncated.\"\n  },\n  {\n    \"overrides_yaml\":\"heading_patterns:\\n  - {marker: article, regex: '^\\\\s*(\\\\d+)\\\\.\\\\s+[^0-9].*', max_chars: 200}\",\n    \"reason\":\"Catches the \\\"number dot space title\\\" style headings that are not prefixed by ART./ARTICOLO (e.g. \\\"5. TITOLO …\\\").  The regex captures only the first number in group 1, satisfying the requirement to expose the numeric part of an article heading.\"\n  },\n  {\n    \"overrides_yaml\":\"definitions:\\n  zone_from_headers: true\",\n    \"reason\":\"Ensures that a glossary zone is opened even when the opening title appears only as a page header (e.g. the \\\"Glossario\\\" header on pages 12‑19).  This prevents the parser from missing definition blocks that follow such headers.\"\n  },\n  {\n    \"overrides_yaml\":\"heading_patterns:\\n  - {marker: section, regex: '^\\\\s*\\\\d+\\\\.\\\\s+(?:SEZIONE|CAPITOLO|PARTE)\\\\b', max_chars: 200}\\n  - {marker: section, regex: '^(?:OPZIONI|LIMITI|VEICOLI|ARTICOLI)\\\\b', max_chars: 200}\\n  - {marker: section, regex: '^([A-Z])\\\\s*-\\\\s+.*', max_chars: 200}\\n  - {marker: article, regex: '^\\\\s*(\\\\d+)\\\\.\\\\s+[^0-9].*', max_chars: 200}\\ndefinitions:\\n  zone_from_headers: true\\nheading_style:\\n  size_ratio: 1.10\",\n    \"reason\":\"Combines the improvements from versions 1–3 and slightly lowers the font‑size threshold (`size_ratio`) so that headings with a modestly larger font are still detected when no regex matches.  This version should capture all section, article and clause titles while keeping glossary zones open on header‑only pages.\"\n  }\n]}",
+   "thinking": "We need to propose up to 4 different versions of overrides. Each should be a YAML fragment that changes some settings relative to the general config. We have to consider the described issues:\n\n- Margins: margin lines still in text? It says (none). So maybe margins are okay.\n\n- Titles recognized: we have article titles recognized correctly, but other numbered titles not recognized: shape '#', 'I', 'VEICOLI', etc. These likely are section headings with numbers like \"1. SEZIONE GARANZIE PER I DANNI AL VEICOLO\". The heading_patterns currently have a pattern for marker section that matches starting with SEZIONE, CAPITOLO, PARTE etc. But it doesn't capture the number preceding them (like \"1.\" or \"A)\", etc). Also shape 'VEICOLI' lines might be titles that are just labels like \"VEICOLI acquistati…\". Those may need a different pattern.\n\n- The heading patterns currently: \n  - section regex: '^(?:SEZIONE|Sezione|SEZ\\.|Sez\\.|CAPITOLO|Capitolo|PARTE|Parte)\\s+([IVXLC]+|\\d+|[A-Z])\\b'\n  This expects the number after the word SEZIONE etc. But many headings have the number before: \"1. SEZIONE GARANZIE PER I DANNI AL VEICOLO\". That pattern would not match because it expects \"SEZIONE <number>\" not \"<number>. SEZIONE ...\".\n\n- Also shape 'I' lines like \"I Programmi assicurativi disponibili sono:\" are maybe section headings with letter I preceding. They have a leading \"I\" but no dot? Actually \"I Programmi...\" The pattern might need to match a single capital Roman numeral or letter followed by space and then title.\n\n- The heading_patterns also include article regex: '^ (?:ART\\.|Art\\.|ARTICOLO|Articolo)\\s*(\\d+(?:[.\\-/]\\d+)*(?:\\s*(?:bis|ter|quater))?)' So this matches \"Art. 1.1 - Veicoli assicurati\". Good.\n\n- Clause regex: '^(\\d+\\.\\d+(?:\\.\\d+)*)\\.?\\s+\\S', max_chars 120. That covers clause headings like \"4.10 - Relitto\" etc. But we also have some headings that start with a number and a dot but no second level? Actually there are many article numbers: \"Art. 1.1\", \"Art. 2.1\". For clause pattern, maybe not needed.\n\n- The heading patterns missing for titles like \"VEICOLI acquistati “Nuovi” TUTTI gli ALTRI VEICOLI\" which start with a capital word but no number or article prefix. Might be considered a section heading (like the product description). Could add a pattern to match lines that are all caps and long enough.\n\n- Also \"OPZIONI CON PREMIO AGGIUNTIVO (disponibili solo con la FORMULA FULL):\" is a heading; we need to capture it as section. It starts with OPZIONI. The current section regex doesn't include OPZIONI but includes SEZIONE, CAPITOLO, PARTE etc. So add OPZIONI to the pattern.\n\n- Similarly \"LIMITI ED ESCLUSIONI:\" - needs to be recognized as a heading. Add LIMITI to patterns.\n\n- \"Da 1 a 4 Nessuna riduzione Da 5 a 7 -2,5 punti percentuali\" maybe not a heading but a note; might ignore.\n\n- \"ARTICOLI DI LEGGE\" is a heading but current section pattern does not include ARTICOLI. So add that.\n\nThus we propose a new heading_patterns override to capture these additional pattern",
+   "seconds": 40.6,
+   "prompt_chars": 34055,
+   "discarded": [
+    {
+     "version": {
+      "overrides_yaml": "heading_patterns:\n  - {marker: section, regex: '^\\s*\\d+\\.\\s+(?:SEZIONE|CAPITOLO|PARTE)\\b', max_chars: 200}\n  - {marker: section, regex: '^(?:OPZIONI|LIMITI|VEICOLI|ARTICOLI)\\b', max_chars: 200}\n  - {marker: section, regex: '^([A-Z])\\s*-\\s+.*', max_chars: 200}",
+      "reason": "Adds explicit patterns for the numbered‑section headings that appear before the word SEZIONE (e.g. \"1. SEZIONE…\"), for the standalone capital words that are used as section titles (OPZIONI, LIMITI, VEICOLI, ARTICOLI) and for letter‑dash titles such as \"C – …\".  These patterns capture the number in group 1 where applicable and increase `max_chars` so long headings are not truncated."
+     },
+     "error": "heading_patterns[0]: needs a group that captures the number; heading_patterns[1]: needs a group that captures the number"
+    },
+    {
+     "version": {
+      "overrides_yaml": "heading_patterns:\n  - {marker: section, regex: '^\\s*\\d+\\.\\s+(?:SEZIONE|CAPITOLO|PARTE)\\b', max_chars: 200}\n  - {marker: section, regex: '^(?:OPZIONI|LIMITI|VEICOLI|ARTICOLI)\\b', max_chars: 200}\n  - {marker: section, regex: '^([A-Z])\\s*-\\s+.*', max_chars: 200}\n  - {marker: article, regex: '^\\s*(\\d+)\\.\\s+[^0-9].*', max_chars: 200}\ndefinitions:\n  zone_from_headers: true\nheading_style:\n  size_ratio: 1.10",
+      "reason": "Combines the improvements from versions 1–3 and slightly lowers the font‑size threshold (`size_ratio`) so that headings with a modestly larger font are still detected when no regex matches.  This version should capture all section, article and clause titles while keeping glossary zones open on header‑only pages."
+     },
+     "error": "heading_patterns[0]: needs a group that captures the number; heading_patterns[1]: needs a group that captures the number"
+    }
+   ]
+  },
+  {
+   "content": "{\"versions\":[\n  {\n    \"overrides_yaml\":\"#--- Version A – catch numbered section titles that appear as \\\"1. SEZIONE …\\\" or similar\\nheading_patterns:\\n  - {marker: section, regex: '^\\\\s*(\\\\d+)\\\\.\\\\s*(?:SEZIONE|Sezione|CAPITOLO|Capitolo|PARTE|Parte)\\\\b'}\",\n    \"reason\":\"The current `section` pattern expects the number after the heading word. In this document many sections start with a leading number (e.g., \\\"1. SEZIONE GARANZIE…\\\"). Adding a new pattern that captures the number before the heading word restores recognition of all such titles without affecting the existing patterns.\"\n  },\n  {\n    \"overrides_yaml\":\"#--- Version B – catch non‑numbered section titles such as \\\"OPZIONI …\\\", \\\"LIMITI ED ESCLUSIONI\\\" or \\\"COSA NON ASSICURO\\\"\\nheading_patterns:\\n  - {marker: section, regex: '^(?:OPZIONI|LIMITI|COSA\\\\s+(?:ASSICURO|NON\\\\s+ASSICURO))\\\\b'}\",\n    \"reason\":\"These headings are not matched by any current pattern because they lack a numeric prefix and are not in the list of words used for `section`. Adding this pattern allows them to be treated as sections, keeping the document structure intact.\"\n  },\n  {\n    \"overrides_yaml\":\"#--- Version C – remove recurring header lines that were left in the text\\nmargin_patterns:\\n  - '^AXA\\\\s+Assicurazioni\\\\s+S\\\\.p\\\\.A\\\\.$'\\n  - '^programma\\\\s+assicurativo\\\\s+youCARe$'\",\n    \"reason\":\"Company name and program title appear at the top of many pages but are not covered by the existing `margin_patterns`. Removing them prevents these lines from being interpreted as content blocks.\"\n  },\n  {\n    \"overrides_yaml\":\"#--- Version D – combine A, B and C for a comprehensive fix\\nheading_patterns:\\n  - {marker: section, regex: '^\\\\s*(\\\\d+)\\\\.\\\\s*(?:SEZIONE|Sezione|CAPITOLO|Capitolo|PARTE|Parte)\\\\b'}\\n  - {marker: section, regex: '^(?:OPZIONI|LIMITI|COSA\\\\s+(?:ASSICURO|NON\\\\s+ASSICURO))\\\\b'}\\nmargin_patterns:\\n  - '^AXA\\\\s+Assicurazioni\\\\s+S\\\\.p\\\\.A\\\\.$'\\n  - '^programma\\\\s+assicurativo\\\\s+youCARe$'\",\n    \"reason\":\"This version tests all hypotheses together: it restores recognition of numbered sections, non‑numbered headings, and removes persistent header lines. If any single hypothesis is sufficient the parser will still improve; if more than one is needed this combined change ensures maximum coverage.\"\n  }\n]}",
+   "thinking": "We need to produce up to 4 different versions of overrides yaml fragments. Each version should test a hypothesis: e.g., improve margin removal, heading patterns for section titles not recognized (like shape '#', 'I', etc.), glossary detection improvements.\n\nWe must analyze the problem: The document has many headings that are not recognized as \"section\" or other markers because they don't match current heading_patterns. For example:\n\n- Lines like \"1. SEZIONE GARANZIE PER I DANNI AL VEICOLO\". This is a section heading with number and word \"SEZIONE\". Current heading_patterns for section: regex '^(?:SEZIONE|Sezione|SEZ\\.|Sez\\.|CAPITOLO|Capitolo|PARTE|Parte)\\s+([IVXLC]+|\\d+|[A-Z])\\b'. This expects the number after SEZIONE, but here it's \"1. SEZIONE\". So it doesn't match.\n\n- Similarly \"2. SEZIONE GARANZIA ASSISTENZA IN VIAGGIO\" etc.\n\nAlso headings like \"COSA ASSICURO\" or \"COSA NON ASSICURO\": these are not matched as section (they don't have a number). They might be considered section but they lack numbering; maybe we want to treat them as article? But pattern for article: '^(?:ART\\.|Art\\.|ARTICOLO|Articolo)\\s*(\\d+(?:[.\\-/]\\d+)*(?:\\s*(?:bis|ter|quater))?)'. This matches only \"Art. 1.1\". So not.\n\nAlso headings like \"OPZIONI CON PREMIO AGGIUNTIVO (disponibili solo con la FORMULA FULL):\" - these are section but start with OPZIONI, a word not in pattern.\n\nAlso \"LIMITI ED ESCLUSIONI:\" etc.\n\nThus we need to modify heading_patterns to capture more variants. Also maybe use pre_note_patterns? Not relevant.\n\nAlso the glossary: definitions detection may fail if entries not recognized due to patterns. The glossary section is at page 12-19, but headings inside it like \"Termini validi per tutte le sezioni\" etc. The entry patterns are:\n\n- '^(?P<term>[A-ZÀ-ÖØ-Þ][^:\\n]*?)\\s*:\\s+(?=\\S)'\n- '^(?P<term>[A-ZÀ-ÖØ-Þ][^\\n]*?)\\s+[–—-]\\s+(?=\\S)'\n- '^(?P<term>[A-ZÀ-ÖØ-Þ][^\\n:]*?)\\s+(?=(?:indica|indicano|significa|significano)\\b)'\n\nBut the glossary entries are in format \"Anno assicurativo:\" etc. That matches first pattern. Good.\n\nHowever, some terms may be multi-line (like \"Aderente Assicurato:\" with long definition). The parser might mis-handle due to line breaks? But maybe fine.\n\nAlso there is a potential issue: headings like \"Art. 1.1 - Veicoli assicurati\" are recognized as article titles; but the numbering includes dash and spaces. Pattern for article uses optional hyphen? It expects 'ART\\.|Art\\. ...' then number group. The pattern doesn't capture dash after number, but that's fine.\n\nBut we also have \"5. TITOLO\" or \"RCL. 5 - Titolo\": not present in this doc but maybe.\n\nNow the margin removal: margin_patterns include page numbers etc. But there might be other margins like \"AXA Assicurazioni S.p.A.\" on top of page, which is removed? Actually [page_header] lines show header content: e.g., p1 [page_header] AXA Assicurazioni S.p.A. So margin removal may already handle that with margin_patterns. But maybe some header/footer left: \"Pagina 1 di 90\" etc. Not shown.\n\nAlso the margins top",
+   "seconds": 23.0,
+   "prompt_chars": 34055,
+   "discarded": [
+    {
+     "version": {
+      "overrides_yaml": "#--- Version B – catch non‑numbered section titles such as \"OPZIONI …\", \"LIMITI ED ESCLUSIONI\" or \"COSA NON ASSICURO\"\nheading_patterns:\n  - {marker: section, regex: '^(?:OPZIONI|LIMITI|COSA\\s+(?:ASSICURO|NON\\s+ASSICURO))\\b'}",
+      "reason": "These headings are not matched by any current pattern because they lack a numeric prefix and are not in the list of words used for `section`. Adding this pattern allows them to be treated as sections, keeping the document structure intact."
+     },
+     "error": "heading_patterns[0]: needs a group that captures the number"
+    },
+    {
+     "version": {
+      "overrides_yaml": "#--- Version D – combine A, B and C for a comprehensive fix\nheading_patterns:\n  - {marker: section, regex: '^\\s*(\\d+)\\.\\s*(?:SEZIONE|Sezione|CAPITOLO|Capitolo|PARTE|Parte)\\b'}\n  - {marker: section, regex: '^(?:OPZIONI|LIMITI|COSA\\s+(?:ASSICURO|NON\\s+ASSICURO))\\b'}\nmargin_patterns:\n  - '^AXA\\s+Assicurazioni\\s+S\\.p\\.A\\.$'\n  - '^programma\\s+assicurativo\\s+youCARe$'",
+      "reason": "This version tests all hypotheses together: it restores recognition of numbered sections, non‑numbered headings, and removes persistent header lines. If any single hypothesis is sufficient the parser will still improve; if more than one is needed this combined change ensures maximum coverage."
+     },
+     "error": "heading_patterns[1]: needs a group that captures the number"
+    }
+   ]
+  }
+ ]
+}

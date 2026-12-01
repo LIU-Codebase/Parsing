@@ -115,7 +115,8 @@ def _check_rules(data: dict, common: dict, errors: list, warnings: list) -> tupl
             errors.append(f"heading_patterns[{i}]: needs 'marker' and 'regex'")
             continue
         try:
-            re.compile(h["regex"])
+            if re.compile(h["regex"]).groups < 1:
+                errors.append(f"heading_patterns[{i}]: needs a group that captures the number")
         except re.error as e:
             errors.append(f"heading_patterns[{i}]: regex does not compile ({e})")
         if h["marker"] not in markers:

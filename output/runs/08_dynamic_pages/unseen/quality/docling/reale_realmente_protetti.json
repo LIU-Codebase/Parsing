@@ -1,0 +1,253 @@
+{
+ "doc_id": "reale_realmente_protetti",
+ "parser": "docling",
+ "mode": "rules",
+ "carrier": null,
+ "metrics": {
+  "schema_valid": 1.0,
+  "text_kept": 0.9993,
+  "verbatim_rate": 0.998,
+  "ocr_only_share": 0.0046,
+  "clause_sequence_ok": 1.0,
+  "headings_uncertain_share": 0.0,
+  "definitions_suspect_share": 0.0702,
+  "margin_residue_share": 0.0,
+  "table_empty_cell_share": 0.1516,
+  "sec_per_page": 0.008
+ },
+ "status": {
+  "schema_valid": "ok",
+  "text_kept": "ok",
+  "verbatim_rate": "ok",
+  "clause_sequence_ok": "ok",
+  "headings_uncertain_share": "ok",
+  "definitions_suspect_share": "warn",
+  "margin_residue_share": "ok",
+  "table_empty_cell_share": "ok"
+ },
+ "details": {
+  "schema_valid": {},
+  "text_kept": {
+   "pages_below_threshold": []
+  },
+  "verbatim_rate": {
+   "not_found": [
+    {
+     "id": "b87",
+     "pages": [
+      6
+     ],
+     "text": "Oo 8 COME E CON QUALI CONDIZIONI OPERATIVE MI ASSICURO. . . . . . . . . . . . . ",
+     "part": "Oo 8 COME E CON QUALI CONDIZIONI OPERATIVE MI ASSICURO. . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19"
+    },
+    {
+     "id": "b396",
+     "pages": [
+      22
+     ],
+     "text": "Esempio di infortuni avvenuti durante la pratica di sport\nMarco stipula Realment",
+     "part": "Esempio di infortuni avvenuti durante la pratica di sport\nMarco stipula Realmente Protetti Start&Stop scegliendo la limitazione dei rischi sportivi in fase di sottoscrizione. Durante una vacanza in montagna, mentre sta sciando, perde il controllo e cade, riportando una frattura alla gamba. Reale Mutua, in questo caso, paga gli indennizzi derivanti dall’infortunio ridotti del 30%.\nCondizioni di assicurazione REALMENTE PROTETTI - Start&Stop 20 / 48"
+    },
+    {
+     "id": "b852",
+     "pages": [
+      56
+     ],
+     "text": "8 O0 HOW AND UNDER WHICH TERMS AM I INSURED. . . . . . . . . . . . . . . . . . .",
+     "part": "8 O0 HOW AND UNDER WHICH TERMS AM I INSURED. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19"
+    }
+   ],
+   "n_not_found": 3,
+   "ocr_only": [
+    {
+     "id": "b397",
+     "pages": [
+      23
+     ],
+     "text": "X"
+    },
+    {
+     "id": "b559",
+     "pages": [
+      34
+     ],
+     "text": "X"
+    },
+    {
+     "id": "b621",
+     "pages": [
+      38
+     ],
+     "text": "Oo"
+    },
+    {
+     "id": "b763",
+     "pages": [
+      49
+     ],
+     "text": "NOTE"
+    },
+    {
+     "id": "b795",
+     "pages": [
+      53
+     ],
+     "text": "6"
+    },
+    {
+     "id": "b1490",
+     "pages": [
+      88
+     ],
+     "text": "Oo"
+    },
+    {
+     "id": "b1632",
+     "pages": [
+      99
+     ],
+     "text": "NOTES"
+    }
+   ],
+   "n_ocr_only": 7,
+   "ocr_only_share": 0.0046
+  },
+  "clause_sequence_ok": {
+   "n_clauses": 96,
+   "out_of_sequence": [],
+   "n_out_of_sequence": 0,
+   "document_gaps": [
+    {
+     "page": 15,
+     "id": "b269",
+     "after": "4.2",
+     "found": "6.1",
+     "after_id": "b259"
+    },
+    {
+     "page": 24,
+     "id": "b414",
+     "after": "8.3",
+     "found": "10.1",
+     "after_id": "b384"
+    },
+    {
+     "page": 35,
+     "id": "b583",
+     "after": "12.1",
+     "found": "14.1",
+     "after_id": "b506"
+    },
+    {
+     "page": 42,
+     "id": "b677",
+     "after": "18.2",
+     "found": "20.1",
+     "after_id": "b665"
+    },
+    {
+     "page": 63,
+     "id": "b1029",
+     "after": "20.4",
+     "found": "1.1",
+     "after_id": "b707"
+    },
+    {
+     "page": 65,
+     "id": "b1084",
+     "after": "4.2",
+     "found": "6.1",
+     "after_id": "b1074"
+    },
+    {
+     "page": 74,
+     "id": "b1268",
+     "after": "8.3",
+     "found": "10.1",
+     "after_id": "b1213"
+    },
+    {
+     "page": 85,
+     "id": "b1451",
+     "after": "12.1",
+     "found": "14.1",
+     "after_id": "b1371"
+    },
+    {
+     "page": 92,
+     "id": "b1548",
+     "after": "18.2",
+     "found": "20.1",
+     "after_id": "b1536"
+    }
+   ],
+   "n_document_gaps": 9
+  },
+  "headings_uncertain_share": {
+   "n_headings": 350,
+   "n_style_only": 0
+  },
+  "definitions_suspect_share": {
+   "n_definitions": 57,
+   "n_suspect": 4,
+   "suspect": [
+    {
+     "id": "b397",
+     "page": 23,
+     "term": "9. CHE COSA NON È ASSICURATO",
+     "why": "no words in the definition"
+    },
+    {
+     "id": "b559",
+     "page": 34,
+     "term": "13. CHE COSA NON È ASSICURATO",
+     "why": "no words in the definition"
+    },
+    {
+     "id": "b621",
+     "page": 38,
+     "term": "17. COME E CON QUALI CONDIZIONI OPERATIVE MI ASSICURO",
+     "why": "no words in the definition"
+    },
+    {
+     "id": "b634",
+     "page": 39,
+     "term": "18. CHE COSA NON È ASSICURATO",
+     "why": "no words in the definition"
+    }
+   ],
+   "definitions_per_page": {
+    "9": 14,
+    "10": 7,
+    "11": 13,
+    "12": 3,
+    "14": 1,
+    "15": 1,
+    "17": 1,
+    "19": 1,
+    "20": 1,
+    "21": 2,
+    "23": 3,
+    "25": 1,
+    "26": 3,
+    "27": 2,
+    "31": 1,
+    "34": 1,
+    "38": 1,
+    "39": 1
+   }
+  },
+  "margin_residue_share": {
+   "n_margin_kept": 17,
+   "n_repeated": 0,
+   "repeated_patterns": []
+  },
+  "table_empty_cell_share": {
+   "n_tables": 16,
+   "mostly_empty_tables": []
+  }
+ },
+ "warnings": [
+  "definitions_suspect_share"
+ ]
+}

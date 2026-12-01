@@ -33,7 +33,7 @@ from benchmark import documents  # noqa: E402
 from navisio_parsing.checks import _tokens  # noqa: E402
 from navisio_parsing.config import load_config  # noqa: E402
 from navisio_parsing.parsers import page_images, page_texts  # noqa: E402
-from navisio_parsing.quality import _norm, _ocr_only, _text, _vnorm, quality  # noqa: E402
+from navisio_parsing.quality import _norm, _vnorm, quality  # noqa: E402
 
 CHECKS = {"verbatim_rate": "Verbatim", "clause_sequence_ok": "Numerazione",
           "definitions_suspect_share": "Definizioni sospette", "text_kept": "Testo conservato",

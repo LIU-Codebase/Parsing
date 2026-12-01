@@ -1,8 +1,0 @@
-{
- "section_patterns": [
-  "^\\s*(?:GLOSSARIO|Glossario)\\b"
- ],
- "end_patterns": [
-  "^\\s*FAC-SIMILE"
- ]
-}

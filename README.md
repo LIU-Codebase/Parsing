@@ -86,7 +86,8 @@ is kept when the target metric improves on `unseen` and the silver accuracy of `
 
 Each PDF gets its own rules (`code/navisio_parsing/dynamic.py`). A local model (gpt-oss:20b) gets the general
 rules (`common.yaml` with its comments, and the carrier file if any) and what the document shows (an outline of its
-headings, the margin lines left in the text, the lines that look like numbered titles but are not recognised). It
+headings, the margin lines left in the text, the lines that look like numbered titles but are not recognised, and
+the text of a few pages picked by simple signs: the index, the start of the glossary, a page of conditions). It
 may change **any setting** it finds missing or wrong for this document, as a carrier-file fragment: a scalar
 replaces the value, a list is appended, a key ending with `!` replaces a list (`end_markers!: [section]`). It
 answers twice; every version is checked like a carrier file (`carrier_check.check_overrides`) and run on the PDF.
@@ -111,7 +112,8 @@ OLLAMA_CONTEXT_LENGTH=24576 ollama serve        # once, in another terminal
 A few minutes per PDF. The run folder gets `rules/<doc>.json` (the chosen fragment) and `variants/<doc>.json`
 (every version tried with its scores and why it was rejected, and the model's answers: the data a later bandit or
 RL step learns from), then the usual benchmark report (`benchmark.py --rules-dir`). `--samples` sets the answers
-per PDF, `--model-cache <run>` reuses the answers of an earlier run.
+per PDF, `--model-cache <run> [<run> ...]` reuses the answers of earlier runs (several runs: all their versions
+are tried, as in `output/runs/09_dynamic_pooled`, the reference run).
 
 ## 3. Run the steps separately
 
@@ -204,6 +206,7 @@ entry in the carrier file.
 | `data/silver/` | silver standard: 40 pages, 8 per PDF, reviewed by hand (`specs/` per page, `gold/` per PDF) |
 | `data/gold_navisio/` | 20 pages on the same PDFs, annotated by Claude (not by hand) |
 | `data/samples/` | synthetic PDFs and gold files of the tests |
+| `data/silver_new/` | silver standard of the unseen PDFs: 22 pages of 12 PDFs, where the general rules and the model's rules differ (see its README) |
 | `output/runs/` | one folder per step of the work (`<NN>_<step>/known`, `/unseen`) and `PROGRESS.md`; `00_baseline` is the reference |
 | `output/wp3/` | WP3 baseline of the 5 PDFs, with the Docling conversions reused by the runs |
 | `output/unseen/baseline/` | first run on the 15 unseen PDFs, with their Docling conversions and `NOTE.md` |

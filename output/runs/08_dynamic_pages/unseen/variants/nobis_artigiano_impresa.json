@@ -1,0 +1,275 @@
+{
+ "doc": "nobis_artigiano_impresa",
+ "seconds": 64.5,
+ "overrides": {
+  "definitions": {
+   "section_patterns": [
+    "^(?:SEZIONE|PARTE|CAPITOLO).*?(?:GLOSSARIO|DEFINIZIONI)\\b"
+   ],
+   "entry_patterns": [
+    "^\\s*-\\s*(?P<term>[A-ZÀ-ÖØ-Þ][^:\\n]*?)\\s*[:–—-]\\s+(?=\\S)"
+   ]
+  }
+ },
+ "chosen": 5,
+ "tried": [
+  {
+   "overrides": {},
+   "reason": "the rules as they are",
+   "rejected": null,
+   "gain": 0.0,
+   "text_kept": 0.9999,
+   "verbatim_rate": 0.9674,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 145,
+    "in_sequence": 115,
+    "out_of_sequence": 25,
+    "score": 65
+   },
+   "definitions": {
+    "definitions": 38,
+    "in_run": 0,
+    "out_of_run": 38,
+    "suspect": 10,
+    "score": -58
+   }
+  },
+  {
+   "overrides": {
+    "margins": {
+     "bottom": 0.12
+    },
+    "margin_patterns": [
+     "^\\s*pag(\\.|ina)?\\s*\\d+(\\s*(di|/ )\\s*\\d+)?\\s*$",
+     "^\\s*\\d+\\s*(di|/ )\\s*\\d+\\s*$",
+     "^\\s*-?\\s*\\d{1,3}\\s*-?\\s*$",
+     "^\\s*Notes?\\s*$",
+     "^\\s*CONTATTI UTILI\\s*$",
+     "^\\s*ALTRI EVENTI COPERTI PER LA GARANZIA INCENDIO\\s*$"
+    ]
+   },
+   "reason": "The PDF still contains footer lines such as \"Notes\", \"CONTATTI UTILI\" and the long \"ALTRI…\" heading. By enlarging the bottom margin band (0.12 instead of 0.08) and adding explicit patterns for these strings, we remove them from the parsed text without affecting the rest of the document.",
+   "text_kept": 0.9999,
+   "verbatim_rate": 0.9674,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 145,
+    "in_sequence": 115,
+    "out_of_sequence": 25,
+    "score": 65
+   },
+   "definitions": {
+    "definitions": 38,
+    "in_run": 0,
+    "out_of_run": 38,
+    "suspect": 10,
+    "score": -58
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "definitions": {
+     "zone_from_headers": true,
+     "entry_patterns": [
+      "^(?P<term>[A-ZÀ-ÖØ-Þ][^:\\n]*?)\\s*:\\s+(?=\\S)",
+      "^(?P<term>[A-ZÀ-ÖØ-Þ][^\\n]*?)\\s+[–—-]\\s+(?=\\S)",
+      "^(?P<term>[A-ZÀ-ÖØ-Þ][^\\n:]*?)\\s+(?=(?:indica|indicano|significa|significano)\\b)",
+      "^-?\\s*(?P<term>[a-zà-öø-ÿ]+(?:\\s+[a-zà-öø-ÿ]+)*)\\s*[–—-]\\s+(?=\\S)"
+     ],
+     "pair_min_vertical_overlap": 0.4,
+     "layouts": [
+      "table",
+      "term_line",
+      "stacked",
+      "columns"
+     ]
+    }
+   },
+   "reason": "The glossary on pages 29‑31 contains many entries that start with a hyphen and are written in lower case (e.g. \"- insegne e tende frangisole\"). The original entry patterns only matched capitalized terms, so most definitions were lost. Adding a pattern for lowercase terms after a dash and enabling zone_from_headers ensures the entire glossary section is captured as a definition block.",
+   "text_kept": 0.9999,
+   "verbatim_rate": 0.9665,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 145,
+    "in_sequence": 115,
+    "out_of_sequence": 25,
+    "score": 65
+   },
+   "definitions": {
+    "definitions": 39,
+    "in_run": 0,
+    "out_of_run": 39,
+    "suspect": 10,
+    "score": -59
+   },
+   "gain": -0.017,
+   "rejected": "worse on definitions"
+  },
+  {
+   "overrides": {
+    "margins": {
+     "bottom": 0.12
+    },
+    "margin_patterns": [
+     "^\\s*pag(\\.|ina)?\\s*\\d+(\\s*(di|/ )\\s*\\d+)?\\s*$",
+     "^\\s*\\d+\\s*(di|/ )\\s*\\d+\\s*$",
+     "^\\s*-?\\s*\\d{1,3}\\s*-?\\s*$",
+     "^\\s*Notes?\\s*$",
+     "^\\s*CONTATTI UTILI\\s*$",
+     "^\\s*ALTRI EVENTI COPERTI PER LA GARANZIA INCENDIO\\s*$"
+    ],
+    "definitions": {
+     "zone_from_headers": true,
+     "entry_patterns": [
+      "^(?P<term>[A-ZÀ-ÖØ-Þ][^:\\n]*?)\\s*:\\s+(?=\\S)",
+      "^(?P<term>[A-ZÀ-ÖØ-Þ][^\\n]*?)\\s+[–—-]\\s+(?=\\S)",
+      "^(?P<term>[A-ZÀ-ÖØ-Þ][^\\n:]*?)\\s+(?=(?:indica|indicano|significa|significano)\\b)",
+      "^-?\\s*(?P<term>[a-zà-öø-ÿ]+(?:\\s+[a-zà-öø-ÿ]+)*)\\s*[–—-]\\s+(?=\\S)"
+     ],
+     "pair_min_vertical_overlap": 0.4
+    }
+   },
+   "reason": "Version 4 brings together the two most critical fixes: it removes persistent footer lines by enlarging the bottom margin band and adds patterns for those lines, while simultaneously improving glossary extraction with a new entry pattern for lowercase terms and enabling zone detection via headers. This combination should give the best overall parsing quality without compromising other rules.",
+   "text_kept": 0.9999,
+   "verbatim_rate": 0.9664,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 145,
+    "in_sequence": 115,
+    "out_of_sequence": 25,
+    "score": 65
+   },
+   "definitions": {
+    "definitions": 39,
+    "in_run": 0,
+    "out_of_run": 39,
+    "suspect": 10,
+    "score": -59
+   },
+   "gain": -0.017,
+   "rejected": "worse on definitions"
+  },
+  {
+   "overrides": {
+    "margins": {
+     "top": 0.12
+    },
+    "margin_patterns": [
+     "^\\s*CONTATTI\\s+UTILI\\s*$",
+     "^\\s*INOBIS\\s*$",
+     "^\\s*Notes?\\s*$"
+    ]
+   },
+   "reason": "The PDF still contains header/footer remnants such as \"CONTATTI UTILI\", \"INOBIS\" and \"Notes\" that are not removed by the existing margin_patterns. Increasing the top band to 12 % of page height captures these lines, while the new patterns explicitly match them so they are discarded before heading detection.",
+   "text_kept": 0.9999,
+   "verbatim_rate": 0.9678,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 145,
+    "in_sequence": 115,
+    "out_of_sequence": 25,
+    "score": 65
+   },
+   "definitions": {
+    "definitions": 37,
+    "in_run": 0,
+    "out_of_run": 37,
+    "suspect": 9,
+    "score": -55
+   },
+   "gain": 0.052,
+   "rejected": null
+  },
+  {
+   "overrides": {
+    "definitions": {
+     "section_patterns": [
+      "^(?:SEZIONE|PARTE|CAPITOLO).*?(?:GLOSSARIO|DEFINIZIONI)\\b"
+     ],
+     "entry_patterns": [
+      "^\\s*-\\s*(?P<term>[A-ZÀ-ÖØ-Þ][^:\\n]*?)\\s*[:–—-]\\s+(?=\\S)"
+     ]
+    }
+   },
+   "reason": "The current section_patterns only match headings that start with \"DEFINIZIONI\" or similar. In this PDF the glossary heading is \"SEZIONE I – GLOSSARIO E DEFINIZIONI\", so it was not recognized. The new pattern matches any SEZIONE/ CAPITOLO header containing GLOSSARIO or DEFINIZIONI, opening the glossary zone correctly. Additionally, many glossary entries are bullet points; the added entry_pattern allows terms to be captured even when prefixed with a hyphen.",
+   "text_kept": 0.9999,
+   "verbatim_rate": 0.9681,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 145,
+    "in_sequence": 115,
+    "out_of_sequence": 25,
+    "score": 65
+   },
+   "definitions": {
+    "definitions": 109,
+    "in_run": 68,
+    "out_of_run": 41,
+    "suspect": 10,
+    "score": 7
+   },
+   "gain": 1.121,
+   "rejected": null
+  }
+ ],
+ "answers": [
+  {
+   "content": "{\n  \"versions\": [\n    {\n      \"overrides_yaml\": \"\\n# --- Version 1 – Tighten margin removal\\nmargins:\\n  bottom: 0.12   # enlarge the footer band so that more of the recurring notes and page‑numbers are caught\\nmargin_patterns:\\n  - '^\\\\s*pag(\\\\.|ina)?\\\\s*\\\\d+(\\\\s*(di|/ )\\\\s*\\\\d+)?\\\\s*$'\\n  - '^\\\\s*\\\\d+\\\\s*(di|/ )\\\\s*\\\\d+\\\\s*$'\\n  - '^\\\\s*-?\\\\s*\\\\d{1,3}\\\\s*-?\\\\s*$'\\n  # New footer patterns that were still leaking into the body\\n  - '^\\\\s*Notes?\\\\s*$'\\n  - '^\\\\s*CONTATTI UTILI\\\\s*$'\\n  - '^\\\\s*ALTRI EVENTI COPERTI PER LA GARANZIA INCENDIO\\\\s*$'\\n\",\n      \"reason\": \"The PDF still contains footer lines such as \\\"Notes\\\", \\\"CONTATTI UTILI\\\" and the long \\\"ALTRI…\\\" heading. By enlarging the bottom margin band (0.12 instead of 0.08) and adding explicit patterns for these strings, we remove them from the parsed text without affecting the rest of the document.\"\n    },\n    {\n      \"overrides_yaml\": \"\\n# --- Version 2 – Capture numbered list items as clauses\\nheading_patterns:\\n  - {marker: section, regex: '^(?:SEZIONE|Sezione|SEZ\\\\.|Sez\\\\.|CAPITOLO|Capitolo|PARTE|Parte)\\\\s+([IVXLC]+|\\\\\\\\d+|[A-Z])\\\\b'}\\n  - {marker: article, regex: '^(?:ART\\\\\\\\.|Art\\\\\\\\.|ARTICOLO|Articolo)\\\\s*(\\\\\\\\d+(?:[.\\\\\\\\-/]\\\\\\\\d+)*(?:\\\\s*(?:bis|ter|quater))?)'}\\n  - {marker: clause,  regex: '^(\\\\\\\\d+\\\\.\\\\\\\\d+(?:\\\\.\\\\\\\\d+)*)\\\\.?\\\\\\\\s+\\\\S', max_chars: 120}\\n  # New pattern for items that start with a number followed by a closing parenthesis\\n  - {marker: clause, regex: '^(\\\\\\\\d+)\\\\s*\\\\)', max_chars: 150}\\n\",\n      \"reason\": \"Many section bodies contain numbered points written as \\\"6) Infortuni…\\\" or \\\"14) Eliminazione…\\\". These are currently treated as normal text and break the heading sequence. Adding a clause pattern that matches a number followed by a parenthesis captures them as clauses, preserving the structural integrity of the document.\"\n    },\n    {\n      \"overrides_yaml\": \"\\n# --- Version 3 – Improve glossary extraction\\ndefinitions:\\n  zone_from_headers: true   # open a glossary zone when the running header is a glossary title\\n  entry_patterns:\\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^:\\\\n]*?)\\\\s*:\\\\s+(?=\\\\S)'\\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^\\\\n]*?)\\\\s+[–—-]\\\\s+(?=\\\\S)'\\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^\\\\n:]*?)\\\\s+(?=(?:indica|indicano|significa|significano)\\\\b)'\\n    # New pattern to catch lower‑case terms that follow a hyphen or dash\\n    - '^-?\\\\s*(?P<term>[a-zà-öø-ÿ]+(?:\\\\s+[a-zà-öø-ÿ]+)*)\\\\s*[–—-]\\\\s+(?=\\\\S)'\\n  pair_min_vertical_overlap: 0.4   # allow a wider vertical gap for two‑column glossaries\\n  layouts: [table, term_line, stacked, columns]\\n\",\n      \"reason\": \"The glossary on pages 29‑31 contains many entries that start with a hyphen and are written in lower case (e.g. \\\"- insegne e tende frangisole\\\"). The original entry patterns only matched capitalized terms, so most definitions were lost. Adding a pattern for lowercase terms after a dash and enabling zone_from_headers ensures the entire glossary section is captured as a definition block.\"\n    },\n    {\n      \"overrides_yaml\": \"\\n# --- Version 4 – Combine margin tightening and glossary fixes\\nmargins:\\n  bottom: 0.12\\nmargin_patterns:\\n  - '^\\\\s*pag(\\\\.|ina)?\\\\s*\\\\d+(\\\\s*(di|/ )\\\\s*\\\\d+)?\\\\s*$'\\n  - '^\\\\s*\\\\d+\\\\s*(di|/ )\\\\s*\\\\d+\\\\s*$'\\n  - '^\\\\s*-?\\\\s*\\\\d{1,3}\\\\s*-?\\\\s*$'\\n  - '^\\\\s*Notes?\\\\s*$'\\n  - '^\\\\s*CONTATTI UTILI\\\\s*$'\\n  - '^\\\\s*ALTRI EVENTI COPERTI PER LA GARANZIA INCENDIO\\\\s*$'\\ndefinitions:\\n  zone_from_headers: true\\n  entry_patterns:\\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^:\\\\n]*?)\\\\s*:\\\\s+(?=\\\\S)'\\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^\\\\n]*?)\\\\s+[–—-]\\\\s+(?=\\\\S)'\\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^\\\\n:]*?)\\\\s+(?=(?:indica|indicano|significa|significano)\\\\b)'\\n    - '^-?\\\\s*(?P<term>[a-zà-öø-ÿ]+(?:\\\\s+[a-zà-öø-ÿ]+)*)\\\\s*[–—-]\\\\s+(?=\\\\S)'\\n  pair_min_vertical_overlap: 0.4\\n\",\n      \"reason\": \"Version 4 brings together the two most critical fixes: it removes persistent footer lines by enlarging the bottom margin band and adds patterns for those lines, while simultaneously improving glossary extraction with a new entry pattern for lowercase terms and enabling zone detection via headers. This combination should give the best overall parsing quality without compromising other rules.\"\n    }\n  ]\n}",
+   "thinking": "We need to produce up to 4 different versions of overrides yaml fragments. Each version includes changes to settings that might improve parsing for this specific Italian insurance policy PDF.\n\nWe have to analyze issues: margins still in text, missing titles recognized due to shape '#', 'I', 'II', etc. Glossaries not fully captured? The glossary section appears at page 29-30. The definitions may be incomplete because of list items like \"- insegne e tende frangisole\". Also the \"definitions\" rules might need adjustment: entry_patterns maybe too strict; term_max_chars, pair_min_vertical_overlap, table_min_term_rows etc.\n\nAlso margins: margin lines still in text show digits (#) on many pages. The margin_patterns currently remove certain patterns but not all. We may need to adjust margin_patterns or margins.top/bottom percentages or repeat thresholds to capture more margin content. Also maybe add pattern for \"CONTATTI UTILI\" and other header/footer lines.\n\nAlso heading recognition: missing titles with shape '#', 'I', etc. These are likely headings that were incorrectly captured as plain text because the regex didn't match due to digits replaced by '#' placeholder in description. We need to adjust heading_patterns or add new patterns for these shapes. For example, \"Art. # - ...\" but actual digits present; pattern currently matches Art. 1-... maybe missing digits with hyphen? Actually heading_patterns already have article regex: '^(?:ART\\.|Art\\.|ARTICOLO|Articolo)\\s*(\\d+(?:[.\\-/]\\d+)*(?:\\s*(?:bis|ter|quater))?)' That should match Art. 1 - DICHIARAZIONI etc. But maybe some headings like \"2.1 Eventi sociopolitici:\" recognized as clause; yes.\n\nBut missing titles: shape '#': lines like \"6) Infortuni accaduti a causa di uso non terapeutico di stupefacenti, allucinoge\". These are likely part of section 5? Actually page 5 shows many items with numbers and parentheses. They might be sub-headings or bullet list items that were not recognized as headings but should be recognized as clauses maybe? But they have shape '#': e.g., \"6) Infortuni accaduti...\" This looks like a numbered item inside a clause list, not necessarily heading. The issue is that these lines are captured as plain text and might affect structure.\n\nAlso the heading patterns may need to handle \"CAPITOLO 1 - INCENDIO\" etc. That pattern is part of article? Actually CAPITOLO is considered section. Already heading_patterns includes 'section' regex capturing SEZIONE, CAPITOLO etc. It doesn't include CAPITOLO with number and dash? The first marker: '^(?:SEZIONE|Sezione|SEZ\\.|Sez\\.|CAPITOLO|Capitolo|PARTE|Parte)\\s+([IVXLC]+|\\d+|[A-Z])\\b'. That should match \"CAPITOLO 1 - INCENDIO\"? The regex expects a space after CAPITOLO and then number or roman numeral. It doesn't allow dash after the number. But we have 'CAPITOLO 1 - INCENDIO' which has dash, but the pattern still matches because after number there may be a dash? The regex stops at \\b after capturing group; so \"1\" matched, then space and dash not part o",
+   "seconds": 32.3,
+   "prompt_chars": 31130,
+   "discarded": [
+    {
+     "version": {
+      "overrides_yaml": "\n# --- Version 2 – Capture numbered list items as clauses\nheading_patterns:\n  - {marker: section, regex: '^(?:SEZIONE|Sezione|SEZ\\.|Sez\\.|CAPITOLO|Capitolo|PARTE|Parte)\\s+([IVXLC]+|\\\\d+|[A-Z])\\b'}\n  - {marker: article, regex: '^(?:ART\\\\.|Art\\\\.|ARTICOLO|Articolo)\\s*(\\\\d+(?:[.\\\\-/]\\\\d+)*(?:\\s*(?:bis|ter|quater))?)'}\n  - {marker: clause,  regex: '^(\\\\d+\\.\\\\d+(?:\\.\\\\d+)*)\\.?\\\\s+\\S', max_chars: 120}\n  # New pattern for items that start with a number followed by a closing parenthesis\n  - {marker: clause, regex: '^(\\\\d+)\\s*\\)', max_chars: 150}\n",
+      "reason": "Many section bodies contain numbered points written as \"6) Infortuni…\" or \"14) Eliminazione…\". These are currently treated as normal text and break the heading sequence. Adding a clause pattern that matches a number followed by a parenthesis captures them as clauses, preserving the structural integrity of the document."
+     },
+     "error": "heading_patterns[1]: regex does not compile (bad character range \\\\-/ at position 49)"
+    }
+   ]
+  },
+  {
+   "content": "{\"versions\":[\n{\"overrides_yaml\":\"\\n# Version 1 – Tighten margin handling\\nmargins:\\n  top: 0.12   # increase the header band so that lines just above the current band are removed\\nmargin_patterns:\\n  - '^\\\\s*CONTATTI\\\\s+UTILI\\\\s*$'\\n  - '^\\\\s*INOBIS\\\\s*$'\\n  - '^\\\\s*Notes?\\\\s*$'\\n\",\"reason\":\"The PDF still contains header/footer remnants such as \\\"CONTATTI UTILI\\\", \\\"INOBIS\\\" and \\\"Notes\\\" that are not removed by the existing margin_patterns. Increasing the top band to 12 % of page height captures these lines, while the new patterns explicitly match them so they are discarded before heading detection.\"},\n\n{\"overrides_yaml\":\"\\n# Version 2 – Expand heading recognition\\nheading_patterns:\\n  # Article headings that consist only of a number followed by a dot (e.g. \\\"5. TITOLO\\\")\\n  - {marker: article, regex: '^\\\\d+\\\\.\\\\s*[A-ZÀ-ÖØ-Þ]'}\\n  # Article headings prefixed with \\\"RCL.\\\" (used in some sections)\\n  - {marker: article, regex: '^RCL\\\\.\\\\s*(\\\\d+)\\\\s*-?'}\\n  # Generic all‑caps headings that are not caught by the other patterns\\n  - {marker: section, regex: '^(?:CONTATTI UTILI|INOBIS|ALTRI EVENTI COPERTI PER LA GARANZIA INCENDIO|EVENTI COPERTI PER LA GARANZIA FURTO)$'}\\n\",\"reason\":\"Several titles are missing from the current heading_patterns. Adding a pattern for numeric‑dot headings (e.g., \\\"5. TITOLO\\\"), one for the \\\"RCL.\\\" prefix, and a catch‑all for all‑caps headings that appear in the document ensures these sections are correctly identified as either article or section.\"},\n\n{\"overrides_yaml\":\"\\n# Version 3 – Improve glossary detection\\ndefinitions:\\n  # Open a glossary when the heading contains GLOSSARIO or DEFINIZIONI anywhere after SEZIONE/ CAPITOLO etc.\\n  section_patterns:\\n    - '^(?:SEZIONE|PARTE|CAPITOLO).*?(?:GLOSSARIO|DEFINIZIONI)\\\\b'\\n  # Accept bullet‑prefixed glossary entries\\n  entry_patterns:\\n    - '^\\\\s*-\\\\s*(?P<term>[A-ZÀ-ÖØ-Þ][^:\\\\n]*?)\\\\s*[:–—-]\\\\s+(?=\\\\S)'\\n\",\"reason\":\"The current section_patterns only match headings that start with \\\"DEFINIZIONI\\\" or similar. In this PDF the glossary heading is \\\"SEZIONE I – GLOSSARIO E DEFINIZIONI\\\", so it was not recognized. The new pattern matches any SEZIONE/ CAPITOLO header containing GLOSSARIO or DEFINIZIONI, opening the glossary zone correctly. Additionally, many glossary entries are bullet points; the added entry_pattern allows terms to be captured even when prefixed with a hyphen.\"},\n\n{\"overrides_yaml\":\"\\n# Version 4 – Combined optimisation (margin + headings + glossary)\\nmargins:\\n  top: 0.12\\nmargin_patterns:\\n  - '^\\\\s*CONTATTI\\\\s+UTILI\\\\s*$'\\n  - '^\\\\s*INOBIS\\\\s*$'\\n  - '^\\\\s*Notes?\\\\s*$'\\nheading_patterns:\\n  - {marker: article, regex: '^\\\\d+\\\\.\\\\s*[A-ZÀ-ÖØ-Þ]'}\\n  - {marker: article, regex: '^RCL\\\\.\\\\s*(\\\\d+)\\\\s*-?'}\\n  - {marker: section, regex: '^(?:CONTATTI UTILI|INOBIS|ALTRI EVENTI COPERTI PER LA GARANZIA INCENDIO|EVENTI COPERTI PER LA GARANZIA FURTO)$'}\\ndefinitions:\\n  section_patterns:\\n    - '^(?:SEZIONE|PARTE|CAPITOLO).*?(?:GLOSSARIO|DEFINIZIONI)\\\\b'\\n  entry_patterns:\\n    - '^\\\\s*-\\\\s*(?P<term>[A-ZÀ-ÖØ-Þ][^:\\\\n]*?)\\\\s*[:–—-]\\\\s+(?=\\\\S)'\\n\",\"reason\":\"This version bundles all the previous fixes into a single configuration. It expands the header band, removes residual margin lines, captures previously missed article and section headings, and correctly opens the glossary zone while handling bullet‑prefixed terms. Running this variant should give the best overall quality for this specific document.\"}]}",
+   "thinking": "We need to produce up to 4 different overrides yaml fragments. Each includes changes that might improve parsing of this specific Italian insurance PDF.\n\nObservations:\n\n- Margins: many margin lines still present, digits (#). They appear in top or bottom margins? The list shows pages with margin lines: e.g., page1 has \"Documento redatto...\" etc. Those are likely header/footer content. The margins config currently has patterns to remove certain pagination lines; but other leftover lines like \"CONTATTI UTILI\" and \"INOBIS\" appear not removed. We can add more margin_patterns to catch those.\n\n- Also the top band maybe too small? top: 0.08 (8% of height). Might need larger to capture header lines that are outside this band, e.g., page1 header might be above 0.08? But we don't know. Could adjust margins.top to 0.12 or 0.15.\n\n- Also bottom margin patterns may not catch some footers like \"Notes\" etc. Add pattern for '^\\s*Notes\\s*$' maybe.\n\n- Titles: heading_patterns currently capture section, article, clause. Some headings are missing: e.g., \"CONTATTI UTILI\", \"INOBIS\", \"ALTRI EVENTI COPERTI PER LA GARANZIA INCENDIO\" etc. These appear as section_header but not matched by patterns; they might be considered generic headings.\n\nWe could add a heading pattern for generic titles with all caps and no numbering? But risk of false positives. Maybe we can treat them as \"section\" if they are all caps and maybe include words like \"CONTATTI\", \"INOBIS\". Add a pattern: '^(?:[A-ZÀ-ÖØ-Þ]+(?:\\s+[A-ZÀ-ÖØ-Þ]+)*)$' but that would match many other lines. Maybe restrict to those specific terms by adding patterns for each? But better to add a new heading pattern with marker \"section\" and regex capturing those specific words: '^(?:CONTATTI UTILI|INOBIS|ALTRI EVENTI COPERTI PER LA GARANZIA INCENDIO|EVENTI COPERTI PER LA GARANZIA FURTO)$' maybe.\n\nAlso there are headings like \"SEZIONE I – GLOSSARIO E DEFINIZIONI\" which is matched; but the dash used is a special hyphen '–'. The pattern for section uses regex with 'SEZIONE|Sezione|SEZ\\.|Sez\\.|CAPITOLO|Capitolo|PARTE|Parte' etc. It might not match 'SEZIONE I – GLOSSARIO E DEFINIZIONI' because the dash is \"–\" maybe still fine.\n\nBut there are headings like \"C -\", \"D -\". Not sure.\n\nAlso article pattern: '^(?:ART\\.|Art\\.|ARTICOLO|Articolo)\\s*(\\d+(?:[.\\-/]\\d+)*(?:\\s*(?:bis|ter|quater))?)' might not capture \"5. TITOLO\" or \"RCL. 5 - Titolo\". So we need to add patterns for article numbering like '^\\d+\\.\\s*' and '^[A-Z]\\.'? Actually \"5. TITOLO\" is a heading but article pattern expects prefix; maybe treat as section? But spec says titles have kind: \"article\" for a title with one number (Art. 5, \"5. TITOLO\", \"RCL. 5 - Titolo\") So we need to add regex for those forms.\n\nThus override: add heading_patterns entries:\n\n- {marker: article, regex: '^\\d+\\.\\s*[A-ZÀ-ÖØ-Þ]'}? Actually we want capture number group1. Use '^(?:\\d+)\\.(?:\\s*[^0-9])' but capturing the number.\n\nSimpler: add pattern: '{marker: article, regex: '^(\\d+)\\.\\s*(?:[A-Z][^\\\\n]*)'}', but we nee",
+   "seconds": 19.0,
+   "prompt_chars": 31130,
+   "discarded": [
+    {
+     "version": {
+      "overrides_yaml": "\n# Version 2 – Expand heading recognition\nheading_patterns:\n  # Article headings that consist only of a number followed by a dot (e.g. \"5. TITOLO\")\n  - {marker: article, regex: '^\\d+\\.\\s*[A-ZÀ-ÖØ-Þ]'}\n  # Article headings prefixed with \"RCL.\" (used in some sections)\n  - {marker: article, regex: '^RCL\\.\\s*(\\d+)\\s*-?'}\n  # Generic all‑caps headings that are not caught by the other patterns\n  - {marker: section, regex: '^(?:CONTATTI UTILI|INOBIS|ALTRI EVENTI COPERTI PER LA GARANZIA INCENDIO|EVENTI COPERTI PER LA GARANZIA FURTO)$'}\n",
+      "reason": "Several titles are missing from the current heading_patterns. Adding a pattern for numeric‑dot headings (e.g., \"5. TITOLO\"), one for the \"RCL.\" prefix, and a catch‑all for all‑caps headings that appear in the document ensures these sections are correctly identified as either article or section."
+     },
+     "error": "heading_patterns[0]: needs a group that captures the number; heading_patterns[2]: needs a group that captures the number"
+    },
+    {
+     "version": {
+      "overrides_yaml": "\n# Version 4 – Combined optimisation (margin + headings + glossary)\nmargins:\n  top: 0.12\nmargin_patterns:\n  - '^\\s*CONTATTI\\s+UTILI\\s*$'\n  - '^\\s*INOBIS\\s*$'\n  - '^\\s*Notes?\\s*$'\nheading_patterns:\n  - {marker: article, regex: '^\\d+\\.\\s*[A-ZÀ-ÖØ-Þ]'}\n  - {marker: article, regex: '^RCL\\.\\s*(\\d+)\\s*-?'}\n  - {marker: section, regex: '^(?:CONTATTI UTILI|INOBIS|ALTRI EVENTI COPERTI PER LA GARANZIA INCENDIO|EVENTI COPERTI PER LA GARANZIA FURTO)$'}\ndefinitions:\n  section_patterns:\n    - '^(?:SEZIONE|PARTE|CAPITOLO).*?(?:GLOSSARIO|DEFINIZIONI)\\b'\n  entry_patterns:\n    - '^\\s*-\\s*(?P<term>[A-ZÀ-ÖØ-Þ][^:\\n]*?)\\s*[:–—-]\\s+(?=\\S)'\n",
+      "reason": "This version bundles all the previous fixes into a single configuration. It expands the header band, removes residual margin lines, captures previously missed article and section headings, and correctly opens the glossary zone while handling bullet‑prefixed terms. Running this variant should give the best overall quality for this specific document."
+     },
+     "error": "heading_patterns[0]: needs a group that captures the number; heading_patterns[2]: needs a group that captures the number"
+    }
+   ]
+  }
+ ]
+}

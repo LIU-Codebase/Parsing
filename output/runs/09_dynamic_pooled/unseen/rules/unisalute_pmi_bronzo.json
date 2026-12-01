@@ -1,0 +1,14 @@
+{
+ "definitions": {
+  "term_max_chars": 80,
+  "table_min_term_rows": 0.5,
+  "end_markers!": [
+   "section",
+   "article",
+   "clause"
+  ],
+  "entry_patterns": [
+   "^(?P<term>[A-ZÀ-ÖØ-Þ][^:\\n]*?)\\s*:\\s+(?=\\\\S)"
+  ]
+ }
+}

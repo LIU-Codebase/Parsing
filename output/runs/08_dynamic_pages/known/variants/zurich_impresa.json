@@ -1,0 +1,266 @@
+{
+ "doc": "zurich_impresa",
+ "seconds": 122.0,
+ "overrides": {},
+ "chosen": 0,
+ "tried": [
+  {
+   "overrides": {},
+   "reason": "the rules as they are",
+   "rejected": null,
+   "gain": 0.0,
+   "text_kept": 0.9969,
+   "verbatim_rate": 0.9998,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 346,
+    "in_sequence": 337,
+    "out_of_sequence": 5,
+    "score": 327
+   },
+   "definitions": {
+    "definitions": 143,
+    "in_run": 124,
+    "out_of_run": 19,
+    "suspect": 0,
+    "score": 105
+   }
+  },
+  {
+   "overrides": {
+    "margin_patterns": [
+     "^\\s*P\\.\\d{3,}\\.[A-Z]+\\s+-\\s+ED\\. \\d{2}\\.\\d{4}\\s+-\\s+PAG\\.\\s*\\d+\\s+di\\s+\\d+$"
+    ]
+   },
+   "reason": "Adds a pattern that matches the header line that appears at the top of every page (e.g. \"P.0397.CGA - ED. 03.2023 - PAG. 5 di 131\"). This prevents those lines from being kept in the output and improves margin removal without affecting real headings.",
+   "text_kept": 0.9969,
+   "verbatim_rate": 0.9998,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 346,
+    "in_sequence": 337,
+    "out_of_sequence": 5,
+    "score": 327
+   },
+   "definitions": {
+    "definitions": 143,
+    "in_run": 124,
+    "out_of_run": 19,
+    "suspect": 0,
+    "score": 105
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "definitions": {
+     "entry_patterns": [
+      "^\\s*•\\s*(?P<term>[A-ZÀ-ÖØ-Þ][^:\\n]*?)\\s*[:]\\s+(?=\\S)",
+      "^(?P<term>[A-ZÀ-ÖØ-Þ][^\\n]*?)\\s+[–—]\\s+(?=\\S)"
+     ]
+    }
+   },
+   "reason": "Adds a pattern that matches bullet‑prefixed terms (e.g. \"• Abitazione:\") and a pattern that accepts both en‑dash and em‑dash as separators. This captures glossary entries that were previously missed because of the bullet symbol or dash type.",
+   "text_kept": 0.9969,
+   "verbatim_rate": 0.9998,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 346,
+    "in_sequence": 337,
+    "out_of_sequence": 5,
+    "score": 327
+   },
+   "definitions": {
+    "definitions": 143,
+    "in_run": 124,
+    "out_of_run": 19,
+    "suspect": 0,
+    "score": 105
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "margin_patterns": [
+     "^\\\\S+.*PAG\\.\\s*\\\\d+\\s*di\\s*\\\\d+$"
+    ]
+   },
+   "reason": "The current margin_patterns miss the long header that appears on every page of the PDF (e.g. \"P.0397.CGA – ED. 03.2023 – PAG. 5 di 131\"). Adding a pattern that matches any line containing \"PAG.\" followed by a page number removes these lines from the raw text, improving margin clean‑up without affecting normal content.",
+   "text_kept": 0.9969,
+   "verbatim_rate": 0.9998,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 346,
+    "in_sequence": 337,
+    "out_of_sequence": 5,
+    "score": 327
+   },
+   "definitions": {
+    "definitions": 143,
+    "in_run": 124,
+    "out_of_run": 19,
+    "suspect": 0,
+    "score": 105
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "heading_patterns": [
+     {
+      "marker": "article",
+      "regex": "^Caso\\\\s+(\\\\d+)",
+      "max_chars": 120
+     },
+     {
+      "marker": "section",
+      "regex": "^(?:Allegato|Allegati)\\\\s*(\\\\d+)?",
+      "max_chars": 120
+     }
+    ]
+   },
+   "reason": "Several important sub‑headings such as \"Caso 1:\" or \"Allegato 1\" are not matched by the existing patterns and therefore become plain text. Adding these two patterns ensures they are recognised as headings, keeping the heading hierarchy intact.",
+   "text_kept": 0.9969,
+   "verbatim_rate": 0.9998,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 346,
+    "in_sequence": 337,
+    "out_of_sequence": 5,
+    "score": 327
+   },
+   "definitions": {
+    "definitions": 143,
+    "in_run": 124,
+    "out_of_run": 19,
+    "suspect": 0,
+    "score": 105
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "definitions": {
+     "entry_patterns": [
+      "-\\\\s+(?P<term>[A-ZÀ-ÖØ-Þ][^:\\\\n]*?)\\\\s*(?:[:–—-]\\\\s*)?(?=\\\\S)",
+      "•\\\\s+(?P<term>[A-ZÀ-ÖØ-Þ][^:\\\\n]*?)\\\\s*(?:[:–—-]\\\\s*)?(?=\\\\S)"
+     ]
+    }
+   },
+   "reason": "Glossary entries that begin with a hyphen or a bullet are not matched by the current entry_patterns, so those rows are lost. The two new patterns capture such terms and allow the glossary parser to treat them as valid term/definition pairs.",
+   "text_kept": 0.9969,
+   "verbatim_rate": 0.9998,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 346,
+    "in_sequence": 337,
+    "out_of_sequence": 5,
+    "score": 327
+   },
+   "definitions": {
+    "definitions": 143,
+    "in_run": 124,
+    "out_of_run": 19,
+    "suspect": 0,
+    "score": 105
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "margin_patterns": [
+     "^\\\\S+.*PAG\\.\\s*\\\\d+\\s*di\\s*\\\\d+$"
+    ],
+    "definitions": {
+     "entry_patterns": [
+      "-\\\\s+(?P<term>[A-ZÀ-ÖØ-Þ][^:\\\\n]*?)\\\\s*(?:[:–—-]\\\\s*)?(?=\\\\S)",
+      "•\\\\s+(?P<term>[A-ZÀ-ÖØ-Þ][^:\\\\n]*?)\\\\s*(?:[:–—-]\\\\s*)?(?=\\\\S)"
+     ]
+    },
+    "heading_patterns": [
+     {
+      "marker": "clause",
+      "regex": "^([IVXLC]+)$",
+      "max_chars": 120
+     }
+    ]
+   },
+   "reason": "This version bundles the most promising changes: it removes the long page headers, captures bullet‑prefixed glossary terms, and recognises single Roman‑numeral lines that act as sub‑clauses. Together they should improve margin cleanliness, glossary extraction and heading hierarchy without degrading any other part of the parser.",
+   "text_kept": 0.9969,
+   "verbatim_rate": 0.9998,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 346,
+    "in_sequence": 337,
+    "out_of_sequence": 5,
+    "score": 327
+   },
+   "definitions": {
+    "definitions": 143,
+    "in_run": 124,
+    "out_of_run": 19,
+    "suspect": 0,
+    "score": 105
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  }
+ ],
+ "answers": [
+  {
+   "content": "{\"versions\":[\n  {\n    \"overrides_yaml\":\"margin_patterns:\\n  - '^\\\\s*P\\\\.\\\\d{3,}\\\\.[A-Z]+\\\\s+-\\\\s+ED\\\\. \\\\d{2}\\\\.\\\\d{4}\\\\s+-\\\\s+PAG\\\\.\\\\s*\\\\d+\\\\s+di\\\\s+\\\\d+$'\\n\",\n    \"reason\":\"Adds a pattern that matches the header line that appears at the top of every page (e.g. \\\"P.0397.CGA - ED. 03.2023 - PAG. 5 di 131\\\"). This prevents those lines from being kept in the output and improves margin removal without affecting real headings.\"\n  },\n  {\n    \"overrides_yaml\":\"heading_patterns:\\n  - {marker: article, regex: '^(?:I|II|III|IV|V|VI|VII|VIII|IX|X)\\\\b', max_chars: 120}\\n  - {marker: clause, regex: '^#\\\\s*(\\\\d+)', max_chars: 120}\\n  - {marker: article, regex: '^Caso\\\\s+(\\\\d+):', max_chars: 120}\\n\",\n    \"reason\":\"Extends heading recognition to Roman‑numeral headings (e.g. \\\"I reclami…\\\"), numeric “#” headings that appear in the text, and \\\"Caso N:\\\" lines. These patterns capture the number in group 1 so that the parser can treat them as proper titles while keeping existing section/article/clause logic intact.\"\n  },\n  {\n    \"overrides_yaml\":\"definitions:\\n  entry_patterns:\\n    - '^\\\\s*•\\\\s*(?P<term>[A-ZÀ-ÖØ-Þ][^:\\\\n]*?)\\\\s*[:]\\\\s+(?=\\\\S)'\\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^\\\\n]*?)\\\\s+[–—]\\\\s+(?=\\\\S)'\\n\",\n    \"reason\":\"Adds a pattern that matches bullet‑prefixed terms (e.g. \\\"• Abitazione:\\\") and a pattern that accepts both en‑dash and em‑dash as separators. This captures glossary entries that were previously missed because of the bullet symbol or dash type.\"\n  },\n  {\n    \"overrides_yaml\":\"margin_patterns:\\n  - '^\\\\s*P\\\\.\\\\d{3,}\\\\.[A-Z]+\\\\s+-\\\\s+ED\\\\. \\\\d{2}\\\\.\\\\d{4}\\\\s+-\\\\s+PAG\\\\.\\\\s*\\\\d+\\\\s+di\\\\s+\\\\d+$'\\n\\nheading_patterns:\\n  - {marker: article, regex: '^(?:I|II|III|IV|V|VI|VII|VIII|IX|X)\\\\b', max_chars: 120}\\n  - {marker: clause, regex: '^#\\\\s*(\\\\d+)', max_chars: 120}\\n  - {marker: article, regex: '^Caso\\\\s+(\\\\d+):', max_chars: 120}\\n\\ndefinitions:\\n  entry_patterns:\\n    - '^\\\\s*•\\\\s*(?P<term>[A-ZÀ-ÖØ-Þ][^:\\\\n]*?)\\\\s*[:]\\\\s+(?=\\\\S)'\\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^\\\\n]*?)\\\\s+[–—]\\\\s+(?=\\\\S)'\\n\",\n    \"reason\":\"Combines all the previous improvements: header removal, enhanced heading recognition for Roman numerals, \\\"#\\\" and \\\"Caso N:\\\" patterns, and glossary entry patterns that handle bullets and both dash types. This version should give the best overall quality while keeping each change isolated.\"\n  }\n]}",
+   "thinking": "We need to produce up to 4 different overrides fragments. Each includes changes to settings that may improve recognition of margins, headings, glossary definitions etc.\n\nWe should analyze issues:\n\n- Margins: many margin lines still in text (numbers). We have custom margin_patterns added for footer pattern but not top margin? They show page numbers with \"P.0397.CGA - ED. 03.2023 - PAG. 5 di 131\" at top of pages. That's a header, not margin? Actually it's top band (top margin). The margins config includes top:0.08 bottom:0.08. Pattern for margin removal is only for page numbers etc but maybe header lines like \"P.0397.CGA - ED. 03.2023 - PAG.\" are not matched by patterns and thus remain. We may add pattern to remove these header lines.\n\nAlso many margin lines with digits shown as # appear inside text, e.g., \"2 pages (4-54): Che obblighi ho?\" etc. Those are likely page numbers inserted into body due to PDF layout. They might be in top or bottom margins? They show at various positions maybe within the block. We may need to adjust margin_patterns to catch those patterns: lines with only digits and some text like \"Che obblighi ho?\" etc.\n\nBut we also have \"margin_residue\" quality check; but removal of these lines is important.\n\nAlso note that the doc has many headings recognized as section headers, but there are many lines that look like numbered titles but not recognized (like shape '#', 'I', 'Caso #', 'OPZIONI'). These likely correspond to clause or article headings but pattern fails. We need better heading_patterns for these shapes.\n\nSpecifically:\n\n- Lines starting with '#' followed by number: e.g., \"3) i danni derivanti dalla caduta di neve...\" This is a clause heading maybe? Actually it may be part of a list under a section, not a heading. But we might want to treat them as headings if they are top-level numbering? They appear in the middle of page 8 etc. Might be subheadings within a section; but currently not recognized. We could add pattern for '#' followed by number and optional parenthesis: e.g., '^\\s*\\#\\s*(\\d+)\\b' or '^\\s*\\(?\\d+\\)?\\.?'\n\n- Lines starting with 'I', 'II', etc: Roman numerals; maybe headings of sections within a clause. We may add pattern for roman numeral heading.\n\n- \"Caso #\": lines like \"Caso 1:\" etc. They might be sub-subheadings inside a section (like case examples). Might treat as article? But perhaps not needed.\n\n- 'OPZIONI': lines like \"OPZIONI CON RIDUZIONE DEL PREMIO\". These are heading-like but no number; maybe article headings with no number. We could add pattern for all-caps words starting with uppercase letters and maybe preceding digits?\n\nBut we must be careful to not misclassify other blocks.\n\nAlso glossary: definitions section defined, but there is also a \"Definizioni\" list inside clause 2.9.3. The existing config sets end_markers: [clause] (in carrier file). That means glossary ends when a clause heading appears. But the glossary may be closed by an article or section too? Already set.\n\nBut we might need to adjust",
+   "seconds": 25.9,
+   "prompt_chars": 34736,
+   "discarded": [
+    {
+     "version": {
+      "overrides_yaml": "heading_patterns:\n  - {marker: article, regex: '^(?:I|II|III|IV|V|VI|VII|VIII|IX|X)\\b', max_chars: 120}\n  - {marker: clause, regex: '^#\\s*(\\d+)', max_chars: 120}\n  - {marker: article, regex: '^Caso\\s+(\\d+):', max_chars: 120}\n",
+      "reason": "Extends heading recognition to Roman‑numeral headings (e.g. \"I reclami…\"), numeric “#” headings that appear in the text, and \"Caso N:\" lines. These patterns capture the number in group 1 so that the parser can treat them as proper titles while keeping existing section/article/clause logic intact."
+     },
+     "error": "heading_patterns[0]: needs a group that captures the number"
+    },
+    {
+     "version": {
+      "overrides_yaml": "margin_patterns:\n  - '^\\s*P\\.\\d{3,}\\.[A-Z]+\\s+-\\s+ED\\. \\d{2}\\.\\d{4}\\s+-\\s+PAG\\.\\s*\\d+\\s+di\\s+\\d+$'\n\nheading_patterns:\n  - {marker: article, regex: '^(?:I|II|III|IV|V|VI|VII|VIII|IX|X)\\b', max_chars: 120}\n  - {marker: clause, regex: '^#\\s*(\\d+)', max_chars: 120}\n  - {marker: article, regex: '^Caso\\s+(\\d+):', max_chars: 120}\n\ndefinitions:\n  entry_patterns:\n    - '^\\s*•\\s*(?P<term>[A-ZÀ-ÖØ-Þ][^:\\n]*?)\\s*[:]\\s+(?=\\S)'\n    - '^(?P<term>[A-ZÀ-ÖØ-Þ][^\\n]*?)\\s+[–—]\\s+(?=\\S)'\n",
+      "reason": "Combines all the previous improvements: header removal, enhanced heading recognition for Roman numerals, \"#\" and \"Caso N:\" patterns, and glossary entry patterns that handle bullets and both dash types. This version should give the best overall quality while keeping each change isolated."
+     },
+     "error": "heading_patterns[0]: needs a group that captures the number"
+    }
+   ]
+  },
+  {
+   "content": "{\n  \"versions\": [\n    {\n      \"overrides_yaml\": \"# Version 1 – improve margin removal\\nmargin_patterns:\\n  # remove the page‑header lines that contain \\\"PAG.\\\" and a page number (e.g. \\\"P.0397.CGA - ED. 03.2023 - PAG. 5 di 131\\\")\\n  - '^\\\\\\\\S+.*PAG\\\\.\\\\s*\\\\\\\\d+\\\\s*di\\\\s*\\\\\\\\d+$'\",\n      \"reason\": \"The current margin_patterns miss the long header that appears on every page of the PDF (e.g. \\\"P.0397.CGA – ED. 03.2023 – PAG. 5 di 131\\\"). Adding a pattern that matches any line containing \\\"PAG.\\\" followed by a page number removes these lines from the raw text, improving margin clean‑up without affecting normal content.\"\n    },\n    {\n      \"overrides_yaml\": \"# Version 2 – capture headings that are not currently recognised\\nheading_patterns:\\n  # \\\"Caso 1:\\\" etc. – treat as an article heading (the number is captured in group 1)\\n  - {marker: article, regex: '^Caso\\\\\\\\s+(\\\\\\\\d+)', max_chars: 120}\\n  # “Allegato 1” style headings that appear before form pages\\n  - {marker: section, regex: '^(?:Allegato|Allegati)\\\\\\\\s*(\\\\\\\\d+)?', max_chars: 120}\",\n      \"reason\": \"Several important sub‑headings such as \\\"Caso 1:\\\" or \\\"Allegato 1\\\" are not matched by the existing patterns and therefore become plain text. Adding these two patterns ensures they are recognised as headings, keeping the heading hierarchy intact.\"\n    },\n    {\n      \"overrides_yaml\": \"# Version 3 – recognise glossary terms that start with a bullet point\\ndefinitions:\\n  entry_patterns:\\n    # bullet‑prefixed term (e.g. \\\"- Non combustibile\\\")\\n    - '-\\\\\\\\s+(?P<term>[A-ZÀ-ÖØ-Þ][^:\\\\\\\\n]*?)\\\\\\\\s*(?:[:–—-]\\\\\\\\s*)?(?=\\\\\\\\S)'\\n    # Unicode bullet prefix\\n    - '•\\\\\\\\s+(?P<term>[A-ZÀ-ÖØ-Þ][^:\\\\\\\\n]*?)\\\\\\\\s*(?:[:–—-]\\\\\\\\s*)?(?=\\\\\\\\S)'\",\n      \"reason\": \"Glossary entries that begin with a hyphen or a bullet are not matched by the current entry_patterns, so those rows are lost. The two new patterns capture such terms and allow the glossary parser to treat them as valid term/definition pairs.\"\n    },\n    {\n      \"overrides_yaml\": \"# Version 4 – combine margin removal, bullet‑term recognition and single‑letter clause headings\\nmargin_patterns:\\n  # remove page‑header lines with \\\"PAG.\\\"\\n  - '^\\\\\\\\S+.*PAG\\\\.\\\\s*\\\\\\\\d+\\\\s*di\\\\s*\\\\\\\\d+$'\\ndefinitions:\\n  entry_patterns:\\n    # bullet‑prefixed term\\n    - '-\\\\\\\\s+(?P<term>[A-ZÀ-ÖØ-Þ][^:\\\\\\\\n]*?)\\\\\\\\s*(?:[:–—-]\\\\\\\\s*)?(?=\\\\\\\\S)'\\n    # Unicode bullet prefix\\n    - '•\\\\\\\\s+(?P<term>[A-ZÀ-ÖØ-Þ][^:\\\\\\\\n]*?)\\\\\\\\s*(?:[:–—-]\\\\\\\\s*)?(?=\\\\\\\\S)'\\nheading_patterns:\\n  # single Roman‑numeral headings that appear alone (e.g. \\\"I\\\", \\\"II\\\") – treat as clause headings\\n  - {marker: clause, regex: '^([IVXLC]+)$', max_chars: 120}\",\n      \"reason\": \"This version bundles the most promising changes: it removes the long page headers, captures bullet‑prefixed glossary terms, and recognises single Roman‑numeral lines that act as sub‑clauses. Together they should improve margin cleanliness, glossary extraction and heading hierarchy without degrading any other part of the parser.\"\n    }\n  ]\n}",
+   "thinking": "We need to produce up to 4 different versions of overrides yaml fragments. Each version propose changes to settings that might improve parsing for this specific document. We need to analyze issues described:\n\n- Margin lines still in the text: many margin lines with digits (#). The margins patterns are not catching all. Need adjust margin_patterns or margins settings? The margin patterns already include page numbers etc. But there are still left margin lines like \"Che obblighi ho?\" etc. These might be part of main content, but maybe they should be considered headings? They appear as separate blocks (like a heading). We could treat them as headings by adjusting heading_patterns or heading_style? Actually these are not recognized as titles: shape '#', 'I', 'Caso #', etc. So we need to adjust heading patterns to capture those.\n\n- Titles that look like numbered but not recognized: shapes '#', 'I', 'Caso #', 'OPZIONI', 'DANNI', 'II', 'Allegato #'. These appear as lines with digits or letters; they might be subheadings inside sections. We may need to add heading_patterns for these.\n\n- Glossaries: The glossary entries have term: definition format, but the patterns already capture \"Term:\" and \"Term –\". They also include \"term – definition\" with dash. But there are also bullet lines like \"- Non combustibile\". These might not be captured; we could use a pattern to treat bullet lines as definitions too.\n\n- The glossary may have term: definition across multiple lines, maybe with hyphen at end of line? Already dehyphenate_space true.\n\n- Also \"Definizioni\" list inside clause 2.9.3: the carrier file already added definitions.end_markers: [clause] to close glossary on clause heading. That is good.\n\n- The margin patterns may need to be extended to catch the page numbers with digits and \"P.0397.CGA - ED. 03.2023 - PAG. 5 di 131\" lines etc. Already included pattern for '^\\d+\\s+di\\s+\\d+\\s+modello\\s+P\\.\\d+\\.\\w+\\s*-\\s*ed\\.'. But the page numbers include \"PAG.\" and \"di\". Maybe add pattern to catch that.\n\n- The margin patterns also need to match lines like \"Che obblighi ho?\" etc. Those are not margins but perhaps headings? They might be considered as heading with no number. Could treat them as section heading if they appear alone on a line, maybe we can adjust heading_patterns to capture those without numbers. But we risk capturing too many normal paragraphs.\n\n- The margin patterns: also margin lines like \"P.0397.CGA - ED. 03.2023 - PAG. 5 di 131\". We could add pattern '^.*P\\.?\\d+\\.\\w+.*PAG\\.\\s*\\d+\\s*di\\s*\\d+$' maybe.\n\n- The headings: we have heading_patterns for section, article, clause. But some headings like \"OPZIONI CON RIDUZIONE DEL PREMIO\" appear as [section_header] but the system recognized them as section header? In outline they show p16 [section_header] OPZIONI etc. So those are recognized as section headers already via heading_patterns? They likely matched by 'section' pattern because of no number? Wait heading_patterns for section uses regex '^... (?:SEZIONE|S",
+   "seconds": 26.7,
+   "prompt_chars": 34736,
+   "discarded": []
+  }
+ ]
+}

@@ -1,7 +1,18 @@
 # Benchmark: unseen2 (8 PDF)
 
-Generato da `tools/benchmark.py` il 01/12/2026 (commit 2f3d2ee più modifiche locali). Docling con le sole regole comuni; PyMuPDF lavora dentro la pipeline (strato di testo, testo recuperato, page check).
+Generato da `tools/benchmark.py` il 01/12/2026 (commit 8464983 più modifiche locali). Docling con le sole regole comuni; PyMuPDF lavora dentro la pipeline (strato di testo, testo recuperato, page check).
 
+## Accuratezza sul silver standard (media sui 1 PDF che hanno pagine annotate)
+
+| Sistema | Blocchi F1 | Tipi | Titoli F1 | Definizioni F1 | Termini | Ordine | Testo | Celle tabelle |
+|---|---|---|---|---|---|---|---|---|
+| Docling + regole | 0,757 | 0,738 | 0,875 | 0,000 | – | 1,000 | 0,950 | – |
+
+## Per PDF: blocchi F1 / titoli F1 / definizioni F1
+
+| Sistema | groupama_protezione_fabbricati | helvetia_hidrive_box | helvetia_infortuni_cumulativa | itas_active | itas_impresa_difesa | linear_auto | verti_multisettore | vittoria_touring_assistenza |
+|---|---|---|---|---|---|---|---|---|
+| Docling + regole | – / – / – | – / – / – | – / – / – | – / – / – | – / – / – | – / – / – | 0,757 / 0,875 / 0,000 | – / – / – |
 
 ## Qualità senza gold (PDF interi, media sui 8)
 
@@ -21,6 +32,14 @@ Generato da `tools/benchmark.py` il 01/12/2026 (commit 2f3d2ee più modifiche lo
 | linear_auto | 0,997 | 0,947 | 0,003 | 0,145 | 0,912 | 0,011 | 0,001 | 2283 | 464 | 172 | 39 | 3 | verbatim_rate clause_sequence_ok definitions_suspect_share |
 | verti_multisettore | 0,997 | 0,981 | 0,000 | 0,317 | 0,793 | 0,048 | 0,003 | 987 | 188 | 60 | 11 | 3 | verbatim_rate clause_sequence_ok definitions_suspect_share |
 | vittoria_touring_assistenza | 0,998 | 0,988 | 0,000 | 0,000 | 1,000 | 0,240 | 0,005 | 430 | 75 | 20 | 3 | 1 | verbatim_rate |
+
+## Etichette strutturali sul silver standard (media sui PDF che le contengono)
+
+Nel gold (dopo la revisione umana di 5 pagine): key_value 21 (4 PDF), toc_entry 26 e form_field 129 (Allianz), notice 9, example 4, formula 1, collegamenti definizione → riquadro 9 (Generali). Le voci di elenco e i paragrafi di una voce di glossario fanno parte della definizione.
+
+| Sistema | key_value F1 | Chiavi | toc_entry F1 | form_field F1 | notice F1 | example F1 | formula F1 | Figli (richiamo) |
+|---|---|---|---|---|---|---|---|---|
+| Docling + regole | 0,000 | – | – | – | – | – | – | – |
 
 ## Etichette strutturali (somma sui 8 PDF interi)
 

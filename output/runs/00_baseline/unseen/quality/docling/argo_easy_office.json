@@ -6,7 +6,8 @@
  "metrics": {
   "schema_valid": 1.0,
   "text_kept": 0.9961,
-  "verbatim_rate": 0.8771,
+  "verbatim_rate": 0.9937,
+  "ocr_only_share": 0.114,
   "clause_sequence_ok": 0.0,
   "headings_uncertain_share": 0.0,
   "definitions_suspect_share": 0.0488,
@@ -38,56 +39,24 @@
      "pages": [
       4
      ],
-     "text": "Data di realizzazione del DIP aggiuntivo Danni: 08/04/2019"
+     "text": "Data di realizzazione del DIP aggiuntivo Danni: 08/04/2019",
+     "part": "Data di realizzazione del DIP aggiuntivo Danni: 08/04/2019"
     },
     {
      "id": "b386",
      "pages": [
       17
      ],
-     "text": "SEZIONE III) CAPITOLO 1 CHE COSA E' ASSICURATO - OGGETTO DELL'ASSICURAZIONE Art."
+     "text": "SEZIONE III) CAPITOLO 1 CHE COSA E' ASSICURATO - OGGETTO DELL'ASSICURAZIONE Art.",
+     "part": "SEZIONE III) CAPITOLO 1 CHE COSA E' ASSICURATO - OGGETTO DELL'ASSICURAZIONE Art. 34 - APPARECCHIATURE AD IMPIEGO MOBILE"
     },
     {
      "id": "b387",
      "pages": [
       17
      ],
-     "text": "Art. 32 - OGGETTO DELL'ASSICURAZIONE Art. 33 - CONSERVAZIONE DEI BENI ASSICURATI"
-    },
-    {
-     "id": "b411",
-     "pages": [
-      18
-     ],
-     "text": "ARREDAMENTO ED ATTREZZATURA Mobilio, cancelleria, stampati, oggetti d'arte e qua"
-    },
-    {
-     "id": "b415",
-     "pages": [
-      18
-     ],
-     "text": "CASSAFORTE A MURO Cassaforte a muro avente le seguenti caratteristiche minime:\nP"
-    },
-    {
-     "id": "b416",
-     "pages": [
-      18
-     ],
-     "text": "CASSAFORTE DI GRADO A O SUPERIORE Cassaforte avente le seguenti caratteristiche "
-    },
-    {
-     "id": "b424",
-     "pages": [
-      19
-     ],
-     "text": "FABBRICATO I locali occupati dall'Assicurato e nei quali si svolge l'attività in"
-    },
-    {
-     "id": "b452",
-     "pages": [
-      21
-     ],
-     "text": "VALORE A NUOVO Per \"valore a nuovo\" s'intende:\nrelativamente al FABBRICATO e al "
+     "text": "Art. 32 - OGGETTO DELL'ASSICURAZIONE Art. 33 - CONSERVAZIONE DEI BENI ASSICURATI",
+     "part": "Art. 32 - OGGETTO DELL'ASSICURAZIONE Art. 33 - CONSERVAZIONE DEI BENI ASSICURATI Art. 35 - DANNI DA FURTO"
     },
     {
      "id": "b660",
@@ -96,7 +65,8 @@
       36,
       36
      ],
-     "text": "3) Danni da interruzioni o sospensioni di attività responsabilità civile dell'As"
+     "text": "3) Danni da interruzioni o sospensioni di attività responsabilità civile dell'As",
+     "part": "3) Danni da interruzioni o sospensioni di attività responsabilità civile dell'Assicurato: per i danni derivanti da interruzioni o sospensioni, totali o parziali, di attività industriali, commerciali, artigianali, agricole o di servizi, purché conseguenti a Sinistro indennizzabile in base alla presente Polizza; 4) Cose in consegna e custodia: responsabilità civile dell'Assicurato per i danni alle cose di terzi, consegnate o non consegnate, per le quali l'Assicurato è tenuto a rispondere in caso di sottrazione, marche, titoli di credito, valori, animali, motoveicoli, veicoli a motore beni in Leasing e cose in essi distruzione o deterioramento. L'Assicurazione non vale per gli oggetti preziosi, denaro, valori bollati, contenute;"
     },
     {
      "id": "b667",
@@ -104,7 +74,18 @@
       37,
       37
      ],
-     "text": "8) Danni da Incendio: la garanzia comprende le responsabilità derivanti all'Assi"
+     "text": "8) Danni da Incendio: la garanzia comprende le responsabilità derivanti all'Assi",
+     "part": "8) Danni da Incendio: la garanzia comprende le responsabilità derivanti all'Assicurato per danni a cose garanzia viene prestata in eccedenza ad eventuali analoghe coperture previste da esistenti polizze di terzi causati da incendio di cose dell'Assicurato o da esso detenute a qualsiasi titolo. La presente incendio, purché valide ed operanti. Art. 42 - ESTENSIONE TERRITORIALE"
+    }
+   ],
+   "n_not_found": 5,
+   "ocr_only": [
+    {
+     "id": "b787",
+     "pages": [
+      49
+     ],
+     "text": "35/42"
     },
     {
      "id": "b788",
@@ -175,9 +156,73 @@
       50
      ],
      "text": "Agli effetti degli artt. 1341 e 1342 C.C. il sottoscritto dichiara di approvare "
+    },
+    {
+     "id": "b798",
+     "pages": [
+      50
+     ],
+     "text": "La presente polizza è stata redatta in TRE originali ad un solo effetto ed è com"
+    },
+    {
+     "id": "b799",
+     "pages": [
+      50
+     ],
+     "text": "IL CONTRAENTE"
+    },
+    {
+     "id": "b800",
+     "pages": [
+      50
+     ],
+     "text": "LA SOCIETA'"
+    },
+    {
+     "id": "b801",
+     "pages": [
+      50
+     ],
+     "text": "ArgoGlobal"
+    },
+    {
+     "id": "b802",
+     "pages": [
+      50
+     ],
+     "text": "Assicurazioni S.p.A."
+    },
+    {
+     "id": "b803",
+     "pages": [
+      50
+     ],
+     "text": "Il Contraente dichiara di aver ricevuto il \"Set Informativo\", di cui al Regolame"
+    },
+    {
+     "id": "b804",
+     "pages": [
+      50
+     ],
+     "text": "IL CONTRAENTE"
+    },
+    {
+     "id": "b805",
+     "pages": [
+      51
+     ],
+     "text": "ALLEGATO CATASTROFALI"
+    },
+    {
+     "id": "b807",
+     "pages": [
+      52
+     ],
+     "text": "INFORMATIVA SCRITTA PER L'ACCESSO ALL'AREA RISERVATA:"
     }
    ],
-   "n_not_found": 110
+   "n_ocr_only": 102,
+   "ocr_only_share": 0.114
   },
   "clause_sequence_ok": {
    "n_clauses": 28,
@@ -185,125 +230,147 @@
     {
      "page": 8,
      "id": "b202",
-     "after": "50.0",
-     "found": "2.0"
+     "after": "50.000",
+     "found": "2.000",
+     "after_id": "b200"
     },
     {
      "page": 8,
      "id": "b203",
-     "after": "2.0",
-     "found": "5.0"
+     "after": "2.000",
+     "found": "5.000",
+     "after_id": "b202"
     },
     {
      "page": 8,
      "id": "b204",
-     "after": "5.0",
-     "found": "50.0"
+     "after": "5.000",
+     "found": "50.000",
+     "after_id": "b203"
     },
     {
      "page": 8,
      "id": "b205",
-     "after": "50.0",
-     "found": "50.0"
+     "after": "50.000",
+     "found": "50.000",
+     "after_id": "b204"
     },
     {
      "page": 8,
      "id": "b206",
-     "after": "50.0",
-     "found": "10.0"
+     "after": "50.000",
+     "found": "10.000",
+     "after_id": "b205"
     },
     {
      "page": 8,
      "id": "b207",
-     "after": "10.0",
-     "found": "10.0"
+     "after": "10.000",
+     "found": "10.000",
+     "after_id": "b206"
     },
     {
      "page": 8,
      "id": "b208",
-     "after": "10.0",
-     "found": "5.0"
+     "after": "10.000",
+     "found": "5.000",
+     "after_id": "b207"
     },
     {
      "page": 8,
      "id": "b209",
-     "after": "5.0",
-     "found": "50.0"
+     "after": "5.000",
+     "found": "50.000",
+     "after_id": "b208"
     },
     {
      "page": 8,
      "id": "b211",
-     "after": "50.0",
-     "found": "50.0"
+     "after": "50.000",
+     "found": "50.000",
+     "after_id": "b209"
     },
     {
      "page": 8,
      "id": "b212",
-     "after": "50.0",
-     "found": "30.0"
+     "after": "50.000",
+     "found": "30.000",
+     "after_id": "b211"
     },
     {
      "page": 8,
      "id": "b213",
-     "after": "30.0",
-     "found": "50.0"
+     "after": "30.000",
+     "found": "50.000",
+     "after_id": "b212"
     },
     {
      "page": 8,
      "id": "b214",
-     "after": "50.0",
-     "found": "15.0"
+     "after": "50.000",
+     "found": "15.000",
+     "after_id": "b213"
     },
     {
      "page": 8,
      "id": "b215",
-     "after": "15.0",
-     "found": "5.0"
+     "after": "15.000",
+     "found": "5.000",
+     "after_id": "b214"
     },
     {
      "page": 39,
      "id": "b692",
-     "after": "5.0",
-     "found": "50.0"
+     "after": "5.000",
+     "found": "50.000",
+     "after_id": "b215"
     },
     {
      "page": 39,
      "id": "b694",
-     "after": "50.0",
-     "found": "2.0"
+     "after": "50.000",
+     "found": "2.000",
+     "after_id": "b692"
     },
     {
      "page": 39,
      "id": "b695",
-     "after": "2.0",
-     "found": "5.0"
+     "after": "2.000",
+     "found": "5.000",
+     "after_id": "b694"
     },
     {
      "page": 39,
      "id": "b696",
-     "after": "5.0",
-     "found": "50.0"
+     "after": "5.000",
+     "found": "50.000",
+     "after_id": "b695"
     },
     {
      "page": 39,
      "id": "b697",
-     "after": "50.0",
-     "found": "50.0"
+     "after": "50.000",
+     "found": "50.000",
+     "after_id": "b696"
     },
     {
      "page": 39,
      "id": "b698",
-     "after": "50.0",
-     "found": "10.0"
+     "after": "50.000",
+     "found": "10.000",
+     "after_id": "b697"
     },
     {
      "page": 39,
      "id": "b699",
-     "after": "10.0",
-     "found": "10.0"
+     "after": "10.000",
+     "found": "10.000",
+     "after_id": "b698"
     }
    ],
-   "n_out_of_sequence": 27
+   "n_out_of_sequence": 27,
+   "document_gaps": [],
+   "n_document_gaps": 0
   },
   "headings_uncertain_share": {
    "n_headings": 200,

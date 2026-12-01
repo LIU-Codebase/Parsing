@@ -3,7 +3,8 @@ them on the document and keeps the one the document confirms best.
 
 The model (gpt-oss through an Ollama server) gets the general rules (common.yaml with its comments, plus the
 carrier file if any) and what the document shows: an outline of its headings, the margin lines left in the text,
-the lines that look like numbered titles but are not recognised. It may change ANY setting it finds missing or
+the lines that look like numbered titles but are not recognised, and the text of a few pages (index, glossary,
+conditions) picked by simple signs. It may change ANY setting it finds missing or
 wrong for this document, as a carrier-file fragment: scalars replace, lists are appended, a key ending with "!"
 replaces a list. It answers `samples` times; every version is checked like a carrier file (check_overrides).
 
@@ -19,14 +20,12 @@ aspect's gain relative to its size) wins. The rules as they are win when no vers
 """
 from __future__ import annotations
 
-import copy
 import json
 import re
 import urllib.request
 from collections import defaultdict
 from pathlib import Path
 
-from .config import _merge
 from .parsers import page_images, page_texts
 from .pipeline import run
 from .quality import _next_clause, quality
@@ -136,12 +135,6 @@ def choose_version(src: Path, pdf: Path, carrier: str | None, versions: list[dic
     return {"overrides": best["overrides"], "chosen": tried.index(best), "tried": tried}
 
 
-def choose(results: list[dict]) -> dict:
-    """The best score among the versions not rejected; on a tie the earlier one (the configuration as it is)."""
-    ok = [r for r in results if not r["rejected"]]
-    return max(ok, key=lambda r: (r["score"], -results.index(r)))
-
-
 # --------------------------------------------------------------------------- #
 # What the model sees
 # --------------------------------------------------------------------------- #
@@ -205,6 +198,39 @@ def title_lines(doc: dict, limit: int = 30) -> tuple[str, str]:
     return rec, unrec
 
 
+_TOC_LINE = re.compile(r"(?:\.{3,}|\s)\s*(?:pag\.?\s*)?\d{1,3}(?:\s*/\s*\d+)?\s*$", re.I)
+_GLOSSARY_TITLE = re.compile(r"^\s*(?:(?:\d+(?:\.\d+)*|[A-Z]|art\.?\s*\d+)\s*[-–.:)]?\s*)?(?:glossario|definizioni)\b", re.I)
+_NUMBERED = re.compile(r"^\s*(?:[A-Za-z]{1,6}\.?\s*)?\d+(?:\.\d+)*[.)]?\s+[A-ZÀ-Ú]")
+
+
+def sample_pages(pdf: Path, max_chars: int = 2200) -> list[tuple[str, int, str]]:
+    """A few pages of the PDF's text layer, picked by simple signs, for the model to read the real text:
+    the index (most lines ending with a page number, among the first pages), the first page of the glossary
+    and the page after it, and the page of conditions with the most numbered titles (not the index)."""
+    texts = page_texts(pdf)
+    lines = {p: [l.strip() for l in t.splitlines() if l.strip()] for p, t in texts.items()}
+    picks = []
+    # an index page: an index title, or many lines ending with a page number or made of the number alone
+    refs = lambda p: sum(bool(_TOC_LINE.search(l) or re.fullmatch(r"\d{1,3}", l)) for l in lines[p])
+    is_toc = lambda p: (refs(p) >= 0.3 * max(len(lines[p]), 1)
+                        or any(re.fullmatch(r"(?i)indice|sommario|contenuti", l) for l in lines[p][:6]))
+    first = [p for p in sorted(lines) if p <= max(10, len(lines) // 5)]
+    toc = max(first, key=lambda p: (is_toc(p), refs(p)), default=None)
+    if toc and is_toc(toc):
+        picks.append(("index", toc))
+    # the glossary title as a line of its own, not an index line ("GLOSSARIO ....... 9") on an index page
+    gl = next((p for p in sorted(lines) if p != toc and not is_toc(p)
+               and any(_GLOSSARY_TITLE.match(l) and len(l) < 60 and not _TOC_LINE.search(l) for l in lines[p])), None)
+    if gl:
+        picks += [("glossary, first page", gl)] + ([("glossary, next page", gl + 1)] if gl + 1 in lines else [])
+    taken = {p for _, p in picks}
+    cond = max((p for p in lines if p not in taken and not is_toc(p)),
+               key=lambda p: sum(bool(_NUMBERED.match(l)) for l in lines[p]), default=None)
+    if cond:
+        picks.append(("conditions", cond))
+    return [(what, p, "\n".join(lines[p])[:max_chars]) for what, p in picks]
+
+
 PROMPT = """You configure a rule-based parser for Italian insurance policies (PDF). Docling finds the blocks;
 these rules clean them (margins), mark titles (headings), turn glossaries into term/definition pairs (definitions)
 and more. The rules are general; for THIS document you may change ANY setting you find missing or wrong.
@@ -232,6 +258,15 @@ Lines that look like numbered titles but are NOT recognised (shape = letters kep
 Outline of headings (page, label, text; [page_header] = running header, removed from the text; a glossary title
 seen only as [page_header] needs definitions.zone_from_headers):
 {outline}
+
+Some pages of the PDF's text as it is (picked by simple signs: the index, the start of the glossary, a page of
+conditions), to see the real numbering of titles and the shape of glossary entries:
+{pages}
+
+Titles have a kind: "section" for a part of the document (SEZIONE, CAPITOLO, PARTE, or a part letter "C -"),
+"article" for a title with one number (Art. 5, "5. TITOLO", "RCL. 5 - Titolo": a prefix and one number), "clause"
+for a title with two or more numbers (5.1, 5.1.2). Use the index to see which level each numbering is. A heading
+pattern must capture the number in group 1 (e.g. "^RCL\\.\\s*(\\d+)\\s*-").
 
 The code will try every version on the document: a version is kept only if no aspect gets worse (margins left,
 titles in sequence, glossary terms in alphabetical order, text kept) and one gets better. So propose up to {k}
@@ -281,15 +316,16 @@ def parse_answer(content: str, k: int = 4) -> tuple[list[dict], list[dict]]:
     return ok, bad
 
 
-def build_prompt(docling_json: Path, base_doc: dict, carrier: str | None, k: int = 4) -> str:
+def build_prompt(docling_json: Path, base_doc: dict, carrier: str | None, k: int = 4, pdf: Path | None = None) -> str:
     from .config import CONFIG_DIR
     titles, unrec = title_lines(base_doc)
     common = (CONFIG_DIR / "common.yaml").read_text(encoding="utf-8")
     carrier_text = ""
     if carrier and (f := CONFIG_DIR / "carriers" / f"{carrier}.yaml").exists():
         carrier_text = f"\nThe carrier file of this insurer, already applied:\n```yaml\n{f.read_text(encoding='utf-8')}\n```\n"
+    pages = "\n\n".join(f"--- page {p} ({what}) ---\n{text}" for what, p, text in (sample_pages(pdf) if pdf else [])) or "(none)"
     return PROMPT.format(common=common.strip(), carrier=carrier_text, margin_lines=margin_lines(base_doc),
-                         titles=titles, unrecognised=unrec, outline=outline(docling_json), k=k)
+                         titles=titles, unrecognised=unrec, outline=outline(docling_json), pages=pages, k=k)
 
 
 def ask_model(prompt: str, model: str = "gpt-oss:20b", url: str = "http://localhost:11434",
@@ -307,9 +343,9 @@ def ask_model(prompt: str, model: str = "gpt-oss:20b", url: str = "http://localh
 
 
 def model_versions(docling_json: Path, base_doc: dict, carrier: str | None, samples: int = 2, k: int = 4,
-                   **kw) -> tuple[list[dict], list[dict]]:
+                   pdf: Path | None = None, **kw) -> tuple[list[dict], list[dict]]:
     """The model answers `samples` times; the valid versions of all answers are pooled."""
-    prompt = build_prompt(docling_json, base_doc, carrier, k)
+    prompt = build_prompt(docling_json, base_doc, carrier, k, pdf)
     pooled, answers = [], []
     for _ in range(samples):
         a = ask_model(prompt, **kw)

@@ -1,0 +1,502 @@
+{
+ "doc_id": "linear_auto",
+ "parser": "docling",
+ "mode": "rules",
+ "carrier": null,
+ "metrics": {
+  "schema_valid": 1.0,
+  "text_kept": 0.9988,
+  "verbatim_rate": 0.9766,
+  "ocr_only_share": 0.0009,
+  "clause_sequence_ok": 0.9125,
+  "headings_uncertain_share": 0.0111,
+  "definitions_suspect_share": 0.1868,
+  "margin_residue_share": 0.0013,
+  "table_empty_cell_share": 0.0222,
+  "sec_per_page": 0.042
+ },
+ "status": {
+  "schema_valid": "ok",
+  "text_kept": "ok",
+  "verbatim_rate": "warn",
+  "clause_sequence_ok": "warn",
+  "headings_uncertain_share": "ok",
+  "definitions_suspect_share": "warn",
+  "margin_residue_share": "ok",
+  "table_empty_cell_share": "ok"
+ },
+ "details": {
+  "schema_valid": {},
+  "text_kept": {
+   "pages_below_threshold": [
+    17
+   ]
+  },
+  "verbatim_rate": {
+   "not_found": [
+    {
+     "id": "b286",
+     "pages": [
+      15
+     ],
+     "text": "Centrale operativa UnipolAssistance (per la garanzia Assistenza stradale) origin",
+     "part": "origine alla legislazione in vigore negli altri Paesi aderenti alla convenzione, qualora tale legislazione preveda una maggior tutela a favore dei danneggiati. Parte della Struttura organizzativa di UnipolAssistance S.c.r.l. costituita da medici, tecnici, operatori, in funzione 24 ore su 24, tutti i giorni dell'anno, che, in base a specifica convenzione con Linear, è deputata a ricevere le richieste di assistenza, organizzare le prestazioni previste in polizza ed erogarne direttamente alcune."
+    },
+    {
+     "id": "b481",
+     "pages": [
+      25
+     ],
+     "text": "Imposte e tasse 1.15 Imposte, tasse e gli altri oneri stabiliti per legge relati",
+     "part": "Imposte e tasse 1.15"
+    },
+    {
+     "id": "b490",
+     "pages": [
+      26
+     ],
+     "text": "Oggetto dell'assicurazione 2.1 Linear assicura, in conformità alle norme della l",
+     "part": "Oggetto dell'assicurazione 2.1"
+    },
+    {
+     "id": "b544",
+     "pages": [
+      28
+     ],
+     "text": "Massimali 2.6",
+     "part": "Massimali 2.6"
+    },
+    {
+     "id": "b551",
+     "pages": [
+      28
+     ],
+     "text": "Tipo di guida 2.8",
+     "part": "Tipo di guida 2.8"
+    },
+    {
+     "id": "b654",
+     "pages": [
+      33
+     ],
+     "text": "Riparazione diretta 2.10",
+     "part": "Riparazione diretta 2.10"
+    },
+    {
+     "id": "b688",
+     "pages": [
+      35
+     ],
+     "text": "Bonus protetto 3.3",
+     "part": "Bonus protetto 3.3"
+    },
+    {
+     "id": "b717",
+     "pages": [
+      37
+     ],
+     "text": "Oggetto dell'assicurazione 4.1",
+     "part": "Oggetto dell'assicurazione 4.1"
+    },
+    {
+     "id": "b950",
+     "pages": [
+      45
+     ],
+     "text": "Oggetto dell'assicurazione 6.1 Linear indennizza i danni materiali e diretti sub",
+     "part": "Oggetto dell'assicurazione 6.1"
+    },
+    {
+     "id": "b959",
+     "pages": [
+      45
+     ],
+     "text": "Esclusioni 6.2",
+     "part": "Esclusioni 6.2"
+    },
+    {
+     "id": "b979",
+     "pages": [
+      46
+     ],
+     "text": "Forma dell'assicurazione 6.5",
+     "part": "Forma dell'assicurazione 6.5"
+    },
+    {
+     "id": "b998",
+     "pages": [
+      47
+     ],
+     "text": "Oggetto dell'assicurazione 7.1",
+     "part": "Oggetto dell'assicurazione 7.1"
+    },
+    {
+     "id": "b1002",
+     "pages": [
+      47
+     ],
+     "text": "Esclusioni 7.2",
+     "part": "Esclusioni 7.2"
+    },
+    {
+     "id": "b1026",
+     "pages": [
+      48
+     ],
+     "text": "Forma dell'assicurazione 7.5",
+     "part": "Forma dell'assicurazione 7.5"
+    },
+    {
+     "id": "b1038",
+     "pages": [
+      49
+     ],
+     "text": "Oggetto dell'assicurazione 8.1",
+     "part": "Oggetto dell'assicurazione 8.1"
+    },
+    {
+     "id": "b1058",
+     "pages": [
+      50
+     ],
+     "text": "Esclusioni 8.3",
+     "part": "Esclusioni 8.3"
+    },
+    {
+     "id": "b1069",
+     "pages": [
+      50
+     ],
+     "text": "Forma dell'assicurazione 8.6",
+     "part": "Forma dell'assicurazione 8.6"
+    },
+    {
+     "id": "b1087",
+     "pages": [
+      51
+     ],
+     "text": "Oggetto dell'assicurazione 9.1",
+     "part": "Oggetto dell'assicurazione 9.1"
+    },
+    {
+     "id": "b1094",
+     "pages": [
+      51
+     ],
+     "text": "Esclusioni 9.2",
+     "part": "Esclusioni 9.2"
+    },
+    {
+     "id": "b1134",
+     "pages": [
+      53
+     ],
+     "text": "Oggetto dell'assicurazione 10.1",
+     "part": "Oggetto dell'assicurazione 10.1"
+    }
+   ],
+   "n_not_found": 55,
+   "ocr_only": [
+    {
+     "id": "b2",
+     "pages": [
+      1
+     ],
+     "text": "Linear"
+    },
+    {
+     "id": "b1943",
+     "pages": [
+      91
+     ],
+     "text": "UniSalute"
+    }
+   ],
+   "n_ocr_only": 2,
+   "ocr_only_share": 0.0009
+  },
+  "clause_sequence_ok": {
+   "n_clauses": 84,
+   "out_of_sequence": [
+    {
+     "page": 41,
+     "id": "b849",
+     "after": "4.4.3",
+     "found": "4.4.5",
+     "after_id": "b829"
+    },
+    {
+     "page": 45,
+     "id": "b954",
+     "after": "4.5.3",
+     "found": "6.1.1",
+     "after_id": "b876"
+    },
+    {
+     "page": 62,
+     "id": "b1329",
+     "after": "6.1.1",
+     "found": "15.2.1",
+     "after_id": "b954"
+    },
+    {
+     "page": 64,
+     "id": "b1360",
+     "after": "15.2.2",
+     "found": "16.2.1",
+     "after_id": "b1332"
+    },
+    {
+     "page": 67,
+     "id": "b1426",
+     "after": "16.5.2",
+     "found": "17.2.1",
+     "after_id": "b1395"
+    },
+    {
+     "page": 74,
+     "id": "b1600",
+     "after": "17.2.2",
+     "found": "20.1.1",
+     "after_id": "b1434"
+    },
+    {
+     "page": 80,
+     "id": "b1753",
+     "after": "20.3.4.2",
+     "found": "20.3.4.4",
+     "after_id": "b1744"
+    }
+   ],
+   "n_out_of_sequence": 7,
+   "document_gaps": [
+    {
+     "page": 29,
+     "id": "b563",
+     "after": "1.7.5",
+     "found": "2.9.1",
+     "after_id": "b417"
+    },
+    {
+     "page": 37,
+     "id": "b724",
+     "after": "2.9.4",
+     "found": "4.3.1",
+     "after_id": "b626"
+    },
+    {
+     "page": 65,
+     "id": "b1387",
+     "after": "16.2.3",
+     "found": "16.5.1",
+     "after_id": "b1369"
+    }
+   ],
+   "n_document_gaps": 3
+  },
+  "headings_uncertain_share": {
+   "n_headings": 449,
+   "n_style_only": 5
+  },
+  "definitions_suspect_share": {
+   "n_definitions": 182,
+   "n_suspect": 34,
+   "suspect": [
+    {
+     "id": "b279",
+     "page": 15,
+     "term": "Assicurato",
+     "why": "repeated term"
+    },
+    {
+     "id": "b281",
+     "page": 15,
+     "term": "Assicurazione",
+     "why": "repeated term"
+    },
+    {
+     "id": "b291",
+     "page": 16,
+     "term": "Contraente",
+     "why": "repeated term"
+    },
+    {
+     "id": "b310",
+     "page": 17,
+     "term": "Infortunio",
+     "why": "repeated term"
+    },
+    {
+     "id": "b315",
+     "page": 17,
+     "term": "L",
+     "why": "no words in the definition"
+    },
+    {
+     "id": "b346",
+     "page": 18,
+     "term": "Sinistro",
+     "why": "repeated term"
+    },
+    {
+     "id": "b396",
+     "page": 21,
+     "term": "Pagamento del premio in 12 rate",
+     "why": "no words in the definition"
+    },
+    {
+     "id": "b668",
+     "page": 34,
+     "term": "R.C. AUTO",
+     "why": "no words in the definition"
+    },
+    {
+     "id": "b669",
+     "page": 34,
+     "term": "Garanzia",
+     "why": "repeated term"
+    },
+    {
+     "id": "b686",
+     "page": 35,
+     "term": "Utilizzo del gancio traino",
+     "why": "repeated term"
+    },
+    {
+     "id": "b708",
+     "page": 36,
+     "term": "Garanzia",
+     "why": "repeated term"
+    },
+    {
+     "id": "b709",
+     "page": 36,
+     "term": "Responsabilità civile dei trasportati",
+     "why": "no words in the definition"
+    },
+    {
+     "id": "b710",
+     "page": 36,
+     "term": "Responsabilità civile per fatto di minori",
+     "why": "no words in the definition"
+    },
+    {
+     "id": "b711",
+     "page": 36,
+     "term": "Utilizzo del gancio traino",
+     "why": "repeated term"
+    },
+    {
+     "id": "b881",
+     "page": 42,
+     "term": "Estensione territoriale",
+     "why": "repeated term"
+    },
+    {
+     "id": "b1292",
+     "page": 60,
+     "term": "Estensione territoriale",
+     "why": "repeated term"
+    },
+    {
+     "id": "b1346",
+     "page": 63,
+     "term": "Rinuncia alla rivalsa",
+     "why": "repeated term"
+    },
+    {
+     "id": "b1404",
+     "page": 66,
+     "term": "Rinuncia alla rivalsa",
+     "why": "repeated term"
+    },
+    {
+     "id": "b1406",
+     "page": 66,
+     "term": "Estensione territoriale",
+     "why": "repeated term"
+    },
+    {
+     "id": "b1448",
+     "page": 68,
+     "term": "Rinuncia alla rivalsa",
+     "why": "repeated term"
+    }
+   ],
+   "definitions_per_page": {
+    "15": 14,
+    "16": 16,
+    "17": 10,
+    "18": 18,
+    "19": 3,
+    "21": 1,
+    "22": 1,
+    "23": 2,
+    "24": 1,
+    "25": 1,
+    "26": 1,
+    "29": 1,
+    "31": 1,
+    "32": 3,
+    "34": 3,
+    "35": 1,
+    "36": 5,
+    "42": 2,
+    "44": 1,
+    "45": 1,
+    "46": 1,
+    "49": 1,
+    "54": 1,
+    "57": 2,
+    "58": 1,
+    "59": 3,
+    "60": 1,
+    "61": 2,
+    "62": 1,
+    "63": 2,
+    "64": 1,
+    "65": 1,
+    "66": 3,
+    "67": 2,
+    "68": 3,
+    "69": 2,
+    "70": 2,
+    "71": 1,
+    "72": 1,
+    "79": 1,
+    "80": 2,
+    "81": 1,
+    "83": 1,
+    "92": 7,
+    "94": 7,
+    "95": 8,
+    "97": 22,
+    "98": 1,
+    "101": 11,
+    "102": 2,
+    "103": 1,
+    "107": 1
+   }
+  },
+  "margin_residue_share": {
+   "n_margin_kept": 30,
+   "n_repeated": 3,
+   "repeated_patterns": [
+    {
+     "pattern": "# art. # del codice delle assicurazioni private.",
+     "count": 3,
+     "example_page": 23
+    }
+   ]
+  },
+  "table_empty_cell_share": {
+   "n_tables": 39,
+   "mostly_empty_tables": []
+  }
+ },
+ "warnings": [
+  "verbatim_rate",
+  "clause_sequence_ok",
+  "definitions_suspect_share"
+ ]
+}

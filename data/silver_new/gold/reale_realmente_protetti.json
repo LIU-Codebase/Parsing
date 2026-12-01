@@ -1,0 +1,718 @@
+{
+ "doc_id": "reale_realmente_protetti",
+ "annotator": "claude-opus-5-5 (silver standard, from page images and text layer); not reviewed by a human yet",
+ "note": "Headers, footers and page numbers excluded. bbox not annotated (evaluation uses pages only).",
+ "blocks": [
+  {
+   "type": "heading",
+   "text": "8.\t COME E CON QUALI CONDIZIONI OPERATIVE MI ASSICURO",
+   "prov": [
+    {
+     "page": 21,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "article",
+    "number": "8"
+   }
+  },
+  {
+   "type": "heading",
+   "text": "8.1\t \t AMBITO DI COPERTURA",
+   "prov": [
+    {
+     "page": 21,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "clause",
+    "number": "8.1"
+   }
+  },
+  {
+   "type": "text",
+   "text": "L’assicurazione copre solo gli infortuni accaduti in ambito extraprofessionale.",
+   "prov": [
+    {
+     "page": 21,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "Se l’assicurazione è sottoscritta da persone con domicilio al di fuori dell’Italia ma all’interno dello spazio economico europeo la durata della copertura non può eccedere il periodo di permanenza sul territorio italiano e in ogni caso non può essere superiore a 4 mesi.",
+   "prov": [
+    {
+     "page": 21,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "8.2\t\t RISCHI ASSICURATI CON PARTICOLARI DELIMITAZIONI",
+   "prov": [
+    {
+     "page": 21,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "clause",
+    "number": "8.2"
+   }
+  },
+  {
+   "type": "text",
+   "text": "L’assicurazione comprende anche gli infortuni subiti:",
+   "prov": [
+    {
+     "page": 21,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "•\t in conseguenza di imperizia, imprudenza o negligenza anche gravi; stato di malore o incoscienza; tumulti popolari purché l’assicurato non vi abbia preso parte attiva; per legittima difesa o atti di temerarietà compiuti per dovere di solidarietà umana;",
+   "prov": [
+    {
+     "page": 21,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "•\t a causa di guerra, se l’assicurato si trova all’estero in un paese fino ad allora in pace. L’assicurazione vale per 14 giorni dall’inizio delle ostilità.",
+   "prov": [
+    {
+     "page": 21,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "•\t a causa di terremoto, eruzioni vulcaniche, inondazioni, trombe d’aria e uragani. Per le sole garanzie Indennità Spese funerarie e Invalidità permanente da infortunio, se l’infortunio si verifica in Italia, nella Repubblica di San Marino o nello Stato Città del Vaticano, l’indennizzo è pagato al 50%.",
+   "prov": [
+    {
+     "page": 21,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "8.3\t\t RISCHI SPORTIVI",
+   "prov": [
+    {
+     "page": 21,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "clause",
+    "number": "8.3"
+   }
+  },
+  {
+   "type": "heading",
+   "text": "RISCHI SPORTIVI SEMPRE ESCLUSI",
+   "prov": [
+    {
+     "page": 21,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "L’assicurazione non opera mai per gli infortuni derivanti da:",
+   "prov": [
+    {
+     "page": 21,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "•\t pratica a titolo professionistico di sport in genere;",
+   "prov": [
+    {
+     "page": 21,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "•\t pratica di sport estremi;",
+   "prov": [
+    {
+     "page": 21,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "•\t partecipazione ad imprese di carattere eccezionale (a titolo esemplificativo: spedizioni esplorative o artiche, hima­ layane, andine, regate oceaniche, sci estremo);",
+   "prov": [
+    {
+     "page": 21,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "•\t partecipazioni a gare e/o prove motoristiche, compresi i liberi accessi a circuiti, sia con veicoli a motore che natanti;",
+   "prov": [
+    {
+     "page": 21,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "•\t pratica di paracadutismo e sport aerei in genere (deltaplani, ultraleggeri e simili); pratica di bungee jumping e attività simili;",
+   "prov": [
+    {
+     "page": 21,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "•\t pugilato;",
+   "prov": [
+    {
+     "page": 21,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "•\t kitesurf, rafting (salvo i casi in cui il rafting venga praticato insieme ad un istruttore), canoa o idrospeed o canyo­ ning in tratti caratterizzati da rapide e simili;",
+   "prov": [
+    {
+     "page": 21,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "•\t snowkite, salto del trampolino con sci, idroscì, sci di velocità, sci acrobatico, snowboard acrobatico, bob-slitti­ no-skeleton praticati su pista, alpinismo oltre il 5° grado della scala di valutazione della difficoltà U.I.A.A., alpi­ nismo o free climbing in solitaria o in territorio extraeuropeo. Per alpinismo/free climbing in solitaria si intende la progressione su roccia o ghiaccio senza l’assicurazione garantita da un compagno di cordata. Non si considerano “in solitaria” le escursioni, comunque compiute, sino al livello E.E.A. (Escursionisti Esperti con Attrezzatura) com­ preso della Scala delle Difficoltà Escursionistiche.",
+   "prov": [
+    {
+     "page": 21,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "9.\t CHE COSA NON È ASSICURATO",
+   "prov": [
+    {
+     "page": 23,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "article",
+    "number": "9"
+   }
+  },
+  {
+   "type": "heading",
+   "text": "NON ASSICURABILITÁ",
+   "prov": [
+    {
+     "page": 23,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "Reale Mutua non assicura le seguenti persone:",
+   "prov": [
+    {
+     "page": 23,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "•\t affette da alcolismo, tossicodipendenza, A.I.D.S. o sindromi correlate, schizofrenia, psicosi in genere, infermità mentali determinate da sindromi organiche cerebrali;",
+   "prov": [
+    {
+     "page": 23,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "•\t che hanno un’età pari o superiore a 70 anni al momento della stipulazione dell’assicurazione;",
+   "prov": [
+    {
+     "page": 23,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "•\t domiciliate al di fuori dello Spazio Economico Europeo.",
+   "prov": [
+    {
+     "page": 23,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "CESSAZIONE DELL’ASSICURAZIONE",
+   "prov": [
+    {
+     "page": 23,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "L’assicurazione cessa automaticamente se si verifica una o più delle condizioni sopra previste nel capoverso NON ASSICURABILITÁ. Reale Mutua restituisce la parte di premio non goduto al netto delle imposte.",
+   "prov": [
+    {
+     "page": 23,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "NON INDENNIZZABILITÀ",
+   "prov": [
+    {
+     "page": 23,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "Reale Mutua non indennizza gli infortuni:",
+   "prov": [
+    {
+     "page": 23,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "•\t occorsi dalla guida di veicoli sotto l’influenza dell’alcool, quando l’alcolemia accertata sia superiore a 0,8 grammi per litro, sanzionabile ai sensi dell’Art 186 del D. Lgs 285/1992 e successive modificazioni o integrazioni;",
+   "prov": [
+    {
+     "page": 23,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "•\t derivanti da alcolismo, tossicodipendenza, uso non terapeutico di sostanze stupefacenti o allucinogeni o psicofarmaci;",
+   "prov": [
+    {
+     "page": 23,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "•\t occorsi prima dell’effetto dell’assicurazione e le loro conseguenze;",
+   "prov": [
+    {
+     "page": 23,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "•\t derivanti da atti dolosi compiuti o tentati dall’assicurato;",
+   "prov": [
+    {
+     "page": 23,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "•\t derivanti da trasformazioni o assestamenti energetici dell’atomo (naturali o provocati) e accelerazioni di particelle atomiche, salvo quelle subite come paziente per applicazioni radioterapiche;",
+   "prov": [
+    {
+     "page": 23,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "•\t derivanti da guerre, insurrezioni in genere e tumulti popolari salvo quanto previsto al punto 8.2 “Rischi assicurati con particolari delimitazioni”;",
+   "prov": [
+    {
+     "page": 23,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "•\t derivanti dalla pratica della speleologia;",
+   "prov": [
+    {
+     "page": 23,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "•\t derivanti da patologie psichiatriche, disturbi psichici e loro conseguenze",
+   "prov": [
+    {
+     "page": 23,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "•\t subiti dall’assicurato in qualità di membro dell’equipaggio di aeromobili in genere;",
+   "prov": [
+    {
+     "page": 23,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "•\t subiti dall’assicurato in qualità di passeggero durante i viaggi aerei effettuati su aeromobili di aeroclub, di società / aziende di lavoro aereo per voli diversi dal Trasporto Pubblico Passeggeri, nonché su apparecchi per il volo da diporto o sportivo.",
+   "prov": [
+    {
+     "page": 23,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "Sono comunque esclusi gli infarti e le ernie.",
+   "prov": [
+    {
+     "page": 23,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "Sono inoltre confermate le esclusioni di cui all’art. 8.3 “Rischi sportivi sempre esclusi.”",
+   "prov": [
+    {
+     "page": 23,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "In ultimo, le garanzie Diaria per Ricovero da Infortunio e Diaria da Immobilizzazione non operano nei seguenti casi:",
+   "prov": [
+    {
+     "page": 23,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "•\t malformazioni o difetti fisici preesistenti all’effetto dell’assicurazione;",
+   "prov": [
+    {
+     "page": 23,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "•\t conseguenze di movimenti tellurici ed eruzioni vulcaniche verificatisi in Italia, Repubblica di San Marino, Stato Città del Vaticano.",
+   "prov": [
+    {
+     "page": 23,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ ]
+}

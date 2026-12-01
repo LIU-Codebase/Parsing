@@ -1,0 +1,1242 @@
+{
+ "doc_id": "quixa_auto",
+ "annotator": "claude-opus-5-5 (silver standard, from page images and text layer); not reviewed by a human yet",
+ "note": "Headers, footers and page numbers excluded. bbox not annotated (evaluation uses pages only).",
+ "blocks": [
+  {
+   "type": "heading",
+   "text": "INDICE",
+   "prov": [
+    {
+     "page": 7,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "toc_entry",
+   "text": "PREMESSA 1",
+   "prov": [
+    {
+     "page": 7,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "toc_entry",
+   "text": "GLOSSARIO 2",
+   "prov": [
+    {
+     "page": 7,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "toc_entry",
+   "text": "NORME CHE REGOLANO IL CONTRATTO IN GENERALE 4",
+   "prov": [
+    {
+     "page": 7,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "toc_entry",
+   "text": "Art. 1.1 COME POSSO STIPULARE LA MIA POLIZZA? 4",
+   "prov": [
+    {
+     "page": 7,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "toc_entry",
+   "text": "Art. 1.2 IN CHE MODO SI CONCLUDE IL MIO CONTRATTO? 4",
+   "prov": [
+    {
+     "page": 7,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "toc_entry",
+   "text": "Art. 1.3 COSA DEVO FARE SE I DATI CHE HO DICHIARATO CAMBIANO NEL TEMPO? 4",
+   "prov": [
+    {
+     "page": 7,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "toc_entry",
+   "text": "Art. 1.4 COSA FA QUIXA PER IL CONTROLLO E LA REPRESSIONE DELLE FRODI? 4",
+   "prov": [
+    {
+     "page": 7,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "toc_entry",
+   "text": "Art. 1.5 SONO PREVISTE DELLE SPESE IN CASO DI MODIFICA DI CONTRATTO? 4",
+   "prov": [
+    {
+     "page": 7,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "toc_entry",
+   "text": "Art. 1.6 COSA SUCCEDE SE TRASFERISCO LA PROPRIETÀ DELLA MIA AUTO (SE LA VENDO, LA CEDO IN CONTO VENDITA, LA DEMOLISCO, LA ESPORTO DEFINITIVAMENTE ALL’ESTERO, LA RITIRO DALLA PUBBLICA CIRCOLAZIONE)? 5",
+   "prov": [
+    {
+     "page": 7,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "toc_entry",
+   "text": "Art. 1.6.1 Cosa succede se ometto di comunicare a QUIXA di aver trasferito la proprietà della mia auto? 5",
+   "prov": [
+    {
+     "page": 7,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "toc_entry",
+   "text": "Art. 1.7 COSA SUCCEDE AL MIO CONTRATTO SE MI RUBANO L’AUTO? 5",
+   "prov": [
+    {
+     "page": 7,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "toc_entry",
+   "text": "Art. 1.8 SE ANCHE QUIXA È D’ACCORDO, POSSO ANNULLARE IL MIO CONTRATTO ANCHE PER ALTRI MOTIVI? 5",
+   "prov": [
+    {
+     "page": 7,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "toc_entry",
+   "text": "Art. 1.9 SE MI RIVOLGO A UN INTERMEDIARIO? 5",
+   "prov": [
+    {
+     "page": 7,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "toc_entry",
+   "text": "Art. 1.9.1 Paesi soggetti a sanzioni internazionali – Clausola di esclusione per sanzioni economiche e finanziarie 5",
+   "prov": [
+    {
+     "page": 7,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "toc_entry",
+   "text": "Art. 1.10 QUAL È IL FORO COMPETENTE? 6",
+   "prov": [
+    {
+     "page": 7,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "toc_entry",
+   "text": "RESPONSABILITÀ CIVILE AUTO 7",
+   "prov": [
+    {
+     "page": 7,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "toc_entry",
+   "text": "Art. 2.1 CHE COSA È ASSICURATO? 7",
+   "prov": [
+    {
+     "page": 7,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "toc_entry",
+   "text": "Art. 2.2 CI SONO LIMITI DI COPERTURA? 7",
+   "prov": [
+    {
+     "page": 7,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "toc_entry",
+   "text": "Art. 2.3 POSSO PERSONALIZZARE LA POLIZZA IN BASE AL CONDUCENTE? (GUIDA LIBERA – GUIDA ESPERTA) 7",
+   "prov": [
+    {
+     "page": 7,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "toc_entry",
+   "text": "Art. 2.4 QUALI OPZIONI POSSO ATTIVARE? 8",
+   "prov": [
+    {
+     "page": 7,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "toc_entry",
+   "text": "Art. 2.5 OPZIONI CON SCONTO SUL PREMIO 8",
+   "prov": [
+    {
+     "page": 7,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "toc_entry",
+   "text": "Art. 2.5.1 Total Quality “Riparazione diretta” del veicolo in caso di sinistri gestiti in regime di risarcimento diretto senza responsabilità dell’assicurato – Opzione per risarcimento in forma specifica tramite carrozzerie convenzionate 8",
+   "prov": [
+    {
+     "page": 7,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "toc_entry",
+   "text": "Art. 2.5.2 Opzione quixaBOX 9",
+   "prov": [
+    {
+     "page": 7,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "toc_entry",
+   "text": "Art. 2.6 OPZIONE CON PAGAMENTO DI PREMIO AGGIUNTIVO – ZERO RIVALSA IN CASO DI GUIDA IN STATO DI EBBREZZA 9",
+   "prov": [
+    {
+     "page": 7,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "toc_entry",
+   "text": "Art. 2.7 QUALE FORMA TARIFFARIA È APPLICATA AL MIO CONTRATTO? 9",
+   "prov": [
+    {
+     "page": 7,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "toc_entry",
+   "text": "Art. 2.8 COS’È L’ATTESTATO DI RISCHIO? 10",
+   "prov": [
+    {
+     "page": 7,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "toc_entry",
+   "text": "Art. 2.9 DOVE VALE LA MIA ASSICURAZIONE R.C.AUTO? 10",
+   "prov": [
+    {
+     "page": 7,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "toc_entry",
+   "text": "DANNI AL VEICOLO 11",
+   "prov": [
+    {
+     "page": 7,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "toc_entry",
+   "text": "Art. 3.1 COSA ASSICURANO LE GARANZIE DANNI? 11",
+   "prov": [
+    {
+     "page": 7,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "toc_entry",
+   "text": "Art. 3.2 CI SONO DEI LIMITI DI COPERTURA? 11",
+   "prov": [
+    {
+     "page": 7,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "toc_entry",
+   "text": "Art. 3.3 COSA COMPRENDE LA GARANZIA INCENDIO E FURTO? 11",
+   "prov": [
+    {
+     "page": 7,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "toc_entry",
+   "text": "Art. 3.3.1 Ci sono delle esclusioni/limitazioni specifiche della garanzia Incendio e furto? 11",
+   "prov": [
+    {
+     "page": 7,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "toc_entry",
+   "text": "Art. 3.4 CHE COSA ASSICURA LA GARANZIA CRISTALLI? 11",
+   "prov": [
+    {
+     "page": 7,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "toc_entry",
+   "text": "Art. 3.4.1 Ci sono delle esclusioni/limitazioni specifiche della garanzia Cristalli? 12",
+   "prov": [
+    {
+     "page": 7,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "toc_entry",
+   "text": "Art. 3.5 COSA ASSICURA LA GARANZIA EVENTI NATURALI? 12",
+   "prov": [
+    {
+     "page": 7,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "toc_entry",
+   "text": "Art. 3.5.1 Ci sono delle esclusioni/limitazioni specifiche della garanzia Eventi Naturali? 12",
+   "prov": [
+    {
+     "page": 7,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "toc_entry",
+   "text": "Art. 3.6 COSA ASSICURA LA GARANZIA VEICOLI NON ASSICURATI? 12",
+   "prov": [
+    {
+     "page": 7,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "toc_entry",
+   "text": "Art. 3.6.1 Ci sono delle esclusioni/limitazioni specifiche della garanzia Veicoli Non assicurati? 12",
+   "prov": [
+    {
+     "page": 7,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "toc_entry",
+   "text": "Art. 3.7 COSA ASSICURA LA GARANZIA COLLISIONE? 13",
+   "prov": [
+    {
+     "page": 7,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "toc_entry",
+   "text": "Art. 3.7.1 Ci sono delle esclusioni/limitazioni specifiche della garanzia Collisione? 13",
+   "prov": [
+    {
+     "page": 7,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "toc_entry",
+   "text": "Art. 3.8 COSA ASSICURA LA GARANZIA KASKO? 13",
+   "prov": [
+    {
+     "page": 7,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "toc_entry",
+   "text": "Art. 3.8.1 Ci sono delle esclusioni/limitazioni specifiche della garanzia Kasko 13",
+   "prov": [
+    {
+     "page": 7,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "toc_entry",
+   "text": "Art. 3.9 COSA ASSICURA LA GARANZIA ATTI VANDALICI? 13",
+   "prov": [
+    {
+     "page": 7,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "toc_entry",
+   "text": "Art. 3.9.1 Ci sono delle esclusioni/limitazioni specifiche della garanzia Atti vandalici? 13",
+   "prov": [
+    {
+     "page": 7,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "toc_entry",
+   "text": "Art. 3.10 PERDITA DELLE CHIAVI 13",
+   "prov": [
+    {
+     "page": 7,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "PREMESSA",
+   "prov": [
+    {
+     "page": 10,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "Assicurazione Auto è un prodotto assicurativo multigaranzia pensato per proteggere fino a cinque abitazioni, di proprietà o in locazione.",
+   "prov": [
+    {
+     "page": 10,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Sezioni di copertura",
+   "prov": [
+    {
+     "page": 10,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "Il prodotto si articola in diverse Sezioni di copertura che comprendono garanzie di base e garanzie opzionali, da selezionare in base alle tue esigenze specifiche:",
+   "prov": [
+    {
+     "page": 10,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "1. Incendio e altri danni alla casa",
+   "prov": [
+    {
+     "page": 10,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "2. Furto",
+   "prov": [
+    {
+     "page": 10,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "3. Tutela delle opere d’arte e degli strumenti musicali",
+   "prov": [
+    {
+     "page": 10,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "4. Responsabilità Civile verso terzi",
+   "prov": [
+    {
+     "page": 10,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "5. Tutela Legale",
+   "prov": [
+    {
+     "page": 10,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "6. Vita Digitale",
+   "prov": [
+    {
+     "page": 10,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "7. Assistenza",
+   "prov": [
+    {
+     "page": 10,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "8. Vivo Casa!",
+   "prov": [
+    {
+     "page": 10,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "9. Confido",
+   "prov": [
+    {
+     "page": 10,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "10. Green",
+   "prov": [
+    {
+     "page": 10,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Avvertenze",
+   "prov": [
+    {
+     "page": 10,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "Ti ricordiamo che quando acquisti Assicurazione Auto :",
+   "prov": [
+    {
+     "page": 10,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "sulla polizza trovi indicate le garanzie con le quali ti assicuri, con l’indicazione delle somme assicurate, dei massimali e il premio che hai pagato;",
+   "prov": [
+    {
+     "page": 10,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "sulla polizza e sulle Condizioni di Assicurazione, trovi indicati i limiti di indennizzo, di risarcimento, gli scoperti e le franchigie;",
+   "prov": [
+    {
+     "page": 10,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "le definizioni del Glossario hanno valore convenzionale e quindi integrano a tutti gli effetti la normativa contrattuale. Trovi un Glossario generale, valido per tutte le Sezioni di copertura e un Glossario specifico per le Sezioni “Tutela delle opere d’arte e degli strumenti musicali”, “Vita Digitale”, “Vivo Casa” e “Confido” che integra quello generale;",
+   "prov": [
+    {
+     "page": 10,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "le tue dichiarazioni riportate in polizza hanno pieno valore contrattuale;",
+   "prov": [
+    {
+     "page": 10,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "le presenti Condizioni di Assicurazione costituiscono parte integrante della polizza Nuova Protezione Casa da te stipulata.",
+   "prov": [
+    {
+     "page": 10,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Legenda",
+   "prov": [
+    {
+     "page": 10,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "Per rendere più chiara la lettura delle Condizioni di Assicurazione sono stati usati i seguenti elementi grafici:",
+   "prov": [
+    {
+     "page": 10,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "› sfondo rosa per evidenziare le frasi che indicano:",
+   "prov": [
+    {
+     "page": 10,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "decadenze e nullità;",
+   "prov": [
+    {
+     "page": 10,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "limitazioni ed esclusioni che possono comportare la riduzione o il mancato pagamento dell’indennizzo;",
+   "prov": [
+    {
+     "page": 10,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "comportamenti da seguire.",
+   "prov": [
+    {
+     "page": 10,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "› grassetto corsivo per indicare i termini contenuti nel Glossario;",
+   "prov": [
+    {
+     "page": 10,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "› riquadri con bordo tratteggiato per i contatti di AXA o AXA Partners;",
+   "prov": [
+    {
+     "page": 10,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "› riquadri con linea continua per:",
+   "prov": [
+    {
+     "page": 10,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "chiarire con esempi pratici le regole di funzionamento di alcuni meccanismi tipici delle assicurazioni. Questi esempi non hanno alcun valore contrattuale;",
+   "prov": [
+    {
+     "page": 10,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "semplificare e rendere più chiari alcuni concetti tipici delle assicurazioni.",
+   "prov": [
+    {
+     "page": 10,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "Ti ricordiamo anche che di seguito puoi consultare:",
+   "prov": [
+    {
+     "page": 10,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "la pagina Contatti Utili, per tutte le comunicazioni relative alla polizza;",
+   "prov": [
+    {
+     "page": 10,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "la pagina dedicata alla tua Area Clienti, uno spazio dedicato dove potrai consultare la tua posizione assicurativa, ovunque tu sia.",
+   "prov": [
+    {
+     "page": 10,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ ]
+}

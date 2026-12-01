@@ -1,0 +1,577 @@
+{
+ "doc_id": "axa_protezione_auto",
+ "annotator": "claude-opus-5-5 (silver standard, from page images and text layer); not reviewed by a human yet",
+ "note": "Headers, footers and page numbers excluded. bbox not annotated (evaluation uses pages only).",
+ "blocks": [
+  {
+   "type": "heading",
+   "text": "GLOSSARIO",
+   "prov": [
+    {
+     "page": 12,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "Di seguito, sono riportate le definizioni dei termini più rilevanti usati nel Set Informativo (evidenziati in grassetto corsivo) e il rispettivo significato comune per la stipula ed esecuzione del contratto.",
+   "prov": [
+    {
+     "page": 12,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Termini validi per tutte le sezioni",
+   "prov": [
+    {
+     "page": 12,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "definition",
+   "text": "periodo di un anno che inizia dalla data di sottoscrizione della polizza e scade il giorno e il mese corrispondenti, nell’anno sola successivo alla stipula.",
+   "prov": [
+    {
+     "page": 12,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "term": "Anno assicurativo"
+  },
+  {
+   "type": "definition",
+   "text": "il soggetto, persona fisica o giuridica, aderente al contratto collettivo stipulato da RCI Banque S.A., nell’interesse dei propri clienti, tutelato dal contratto di assicurazione (nei rami danni coincide con il beneficiario). A lui viene dato il “tu”.",
+   "prov": [
+    {
+     "page": 12,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "term": "Aderente Assicurato"
+  },
+  {
+   "type": "definition",
+   "text": "impossessarsi della cosa di un altro con lo scopo di procurare un ingiusto profitto a sé o a qualcun altro.",
+   "prov": [
+    {
+     "page": 12,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "term": "Appropriazione indebita"
+  },
+  {
+   "type": "definition",
+   "text": "contratto con il quale l’assicuratore, dietro pagamento di un premio, si obbliga a rivalere l’assicurato, nei limiti prestabiliti, in caso di sinistro, o a pagare un capitale o una rendita al verificarsi di un evento attinente alla vita umana.",
+   "prov": [
+    {
+     "page": 12,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "term": "Assicurazione"
+  },
+  {
+   "type": "definition",
+   "text": "AXA Assicurazioni S.p.A.",
+   "prov": [
+    {
+     "page": 12,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "term": "AXA"
+  },
+  {
+   "type": "definition",
+   "text": "entrato in vigore il 1° febbraio 2007 e successive modifiche, è la raccolta di tutte le leggi riguardanti l’ambito delle assicurazioni, e regolamenta di fatto qualsiasi aspetto del contratto di assicurazione. (Decreto Legislativo 7 settembre 2005 n. 209).",
+   "prov": [
+    {
+     "page": 12,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "term": "Codice delle Assicurazioni private"
+  },
+  {
+   "type": "definition",
+   "text": "approvato con Decreto Legislativo 30 aprile 1992, n. 285 e successive modifiche, è un complesso di norme emanate per regolare la circolazione su strada di pedoni, veicoli e animali.",
+   "prov": [
+    {
+     "page": 12,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "term": "Codice della Strada"
+  },
+  {
+   "type": "definition",
+   "text": "la persona fisica che agisce per fini estranei al quadro delle proprie attività professionali.",
+   "prov": [
+    {
+     "page": 12,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "term": "Consumatore"
+  },
+  {
+   "type": "definition",
+   "text": "RCI Banque S.A.",
+   "prov": [
+    {
+     "page": 12,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "term": "Contraente"
+  },
+  {
+   "type": "definition",
+   "text": "il contratto assicurativo stipulato in favore del terzo, ai sensi del disposto di cui agli artt. 1891 e 1411 c.c. e seguenti, al quale possono aderire i clienti di RCI Banque S.A., la quale ha ottenuto da AXA specifiche condizioni di favore, commisurate alle esigenze dei clienti stessi.",
+   "prov": [
+    {
+     "page": 12,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "term": "Contratto Collettivo"
+  },
+  {
+   "type": "heading",
+   "text": "1. SEZIONE GARANZIE PER I DANNI AL VEICOLO",
+   "prov": [
+    {
+     "page": 23,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "section",
+    "number": "1"
+   }
+  },
+  {
+   "type": "heading",
+   "text": "COSA ASSICURO",
+   "prov": [
+    {
+     "page": 23,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "Le garanzie sono efficaci solo se acquistate e indicate nel Modulo di Adesione e se viene pagato il relativo premio.",
+   "prov": [
+    {
+     "page": 23,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "Per ogni sinistro l’importo pagato è limitato, ridotto, o entrambe le cose, come riportato nelle “Tabelle dei limiti di indennizzo, scoperti e/o franchigie”.",
+   "prov": [
+    {
+     "page": 23,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "Le prestazioni non comprese nelle garanzie, sono elencate nel capitolo “COSA NON ASSICURO”.",
+   "prov": [
+    {
+     "page": 23,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Avviso Eventi Naturali - Prometeo",
+   "prov": [
+    {
+     "page": 23,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "heading_hint": {
+    "marker": "other",
+    "number": null
+   }
+  },
+  {
+   "type": "text",
+   "text": "AXA può allertarti in caso di eventi atmosferici e catastrofali nel luogo di residenza del proprietario dei beni da te dichiarati in polizza.",
+   "prov": [
+    {
+     "page": 23,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "A evento concluso, ti viene inviata una comunicazione per spiegarti come puoi denunciare in modo semplice e veloce il sinistro.",
+   "prov": [
+    {
+     "page": 23,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "AXA si basa su dati pubblici e sulle analisi effettuate dalla comunità scientifica e considera la probabilità e l’intensità dell’evento.",
+   "prov": [
+    {
+     "page": 23,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "L’informazione dipende dalla disponibilità delle reti internet o telefoniche di soggetti terzi.",
+   "prov": [
+    {
+     "page": 23,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "L’allerta che ti inviamo è gratuita e serve ad aiutarti a proteggere - per quanto possibile - i beni da te assicurati, ma non determina obblighi né da parte tua né di AXA.",
+   "prov": [
+    {
+     "page": 23,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "L’allerta:",
+   "prov": [
+    {
+     "page": 23,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "non determina obblighi per le parti;",
+   "prov": [
+    {
+     "page": 23,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "non rientra nelle prestazioni dell’assicurazione stipulata;",
+   "prov": [
+    {
+     "page": 23,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "non attiva l’obbligo di salvataggio1.",
+   "prov": [
+    {
+     "page": 23,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "Per spiegarti meglio, se non ti viene inviata la comunicazione di allerta e il bene assicurato non viene protetto:",
+   "prov": [
+    {
+     "page": 23,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "tu o AXA non vi trovate ad avere responsabilità;",
+   "prov": [
+    {
+     "page": 23,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "non hai diritto a rimborsi di qualsiasi tipo;",
+   "prov": [
+    {
+     "page": 23,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "list_item",
+   "text": "non si tratta di inadempimento contrattuale.",
+   "prov": [
+    {
+     "page": 23,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "L’attivazione del servizio è prevista se hai acquistato una garanzia Eventi Naturali (sia per veicoli sia per abitazioni).",
+   "prov": [
+    {
+     "page": 23,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "AXA ti informa dell’attivazione o disattivazione del servizio al recapito che hai indicato in polizza.",
+   "prov": [
+    {
+     "page": 23,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "Puoi disattivare o riattivare l’invio dell’avviso quando vuoi, chiamando il numero verde AXA.",
+   "prov": [
+    {
+     "page": 23,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "footnote",
+   "text": "1 Cfr. Art. 1914 – Codice Civile",
+   "prov": [
+    {
+     "page": 23,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ ]
+}

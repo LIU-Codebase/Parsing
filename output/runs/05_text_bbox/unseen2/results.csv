@@ -5,5 +5,5 @@ Docling + regole,helvetia_infortuni_cumulativa,,,,,,,,,1.0,0.9966,0.0,0.0455,,,,
 Docling + regole,itas_active,,,,,,,,,0.9977,1.0,0.0,0.0,,,,,,,,,,0.0,0.0086,463,98,28,7,0,
 Docling + regole,itas_impresa_difesa,,,,,,,,,0.999,0.985,0.0,0.0746,,,,,,,,,0.875,0.0036,0.0029,1701,279,67,12,3,verbatim_rate clause_sequence_ok definitions_suspect_share
 Docling + regole,linear_auto,,,,,,,,,0.9985,0.9771,0.0013,0.2048,,,,,,,,,0.9125,0.0108,0.0008,2274,465,166,39,3,verbatim_rate clause_sequence_ok definitions_suspect_share
-Docling + regole,verti_multisettore,,,,,,,,,0.9979,0.9896,0.0,0.2973,,,,,,,,,0.7778,0.0428,0.0031,987,187,37,11,3,verbatim_rate clause_sequence_ok definitions_suspect_share
+Docling + regole,verti_multisettore,0.8929,0.86,0.875,0.0,,1.0,0.9884,,0.9979,0.9896,0.0,0.2973,0.0,,,,,,,,0.7778,0.0428,0.0031,987,187,37,11,3,verbatim_rate clause_sequence_ok definitions_suspect_share
 Docling + regole,vittoria_touring_assistenza,,,,,,,,,1.0,1.0,0.0,0.0,,,,,,,,,1.0,0.0,0.0047,434,57,19,3,0,

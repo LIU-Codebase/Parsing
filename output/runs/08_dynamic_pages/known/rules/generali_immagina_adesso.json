@@ -1,0 +1,8 @@
+{
+ "definitions": {
+  "table_min_term_rows": 0.4,
+  "entry_patterns": [
+   "^(?P<term>Art\\. \\d+(?:\\.\\d+)*)"
+  ]
+ }
+}

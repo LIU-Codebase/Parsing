@@ -6,7 +6,8 @@
     .venv/bin/python code/tools/benchmark.py --no-run --out output/<run>                # rebuild the report only
 
 Sets: `known` = the 5 PDFs of the silver standard in data/inputs, with their carrier files (accuracy + quality);
-any other name = the PDFs in data/inputs/<name> (unseen, unseen2 ...), no carrier file and no gold (quality only).
+any other name = the PDFs in data/inputs/<name> (unseen, unseen2 ...), no carrier file; accuracy on the PDFs that
+have pages in data/silver_new (silver standard of the unseen PDFs), quality on all.
 
 The rules run on saved Docling conversions: --docling-json picks the folder (default <out>/docling/json), so a run
 that only changes the rules reuses the conversions of the baseline (about 1 minute). With --convert, Docling converts
@@ -27,7 +28,6 @@ import copy
 import csv
 import json
 import subprocess
-import sys
 from datetime import datetime
 from pathlib import Path
 
@@ -71,7 +71,9 @@ def documents(name: str) -> list[tuple]:
     folder = INPUTS / name
     if not folder.is_dir():
         raise SystemExit(f"no folder {folder}")
-    return [(p.stem, p, None, None) for p in sorted(folder.glob("*.pdf"))]
+    # the silver standard of the unseen PDFs (data/silver_new, a few pages each) where there is one
+    gold = lambda stem: g if (g := DATA / "silver_new" / "gold" / f"{stem}.json").exists() else None
+    return [(p.stem, p, None, gold(p.stem)) for p in sorted(folder.glob("*.pdf"))]
 
 
 def mean(xs):
@@ -79,7 +81,7 @@ def mean(xs):
     return sum(xs) / len(xs) if xs else None
 
 
-def fmt(v, pct=False):
+def fmt(v):
     if v is None:
         return "–"
     return f"{v:.3f}".replace(".", ",")
@@ -183,7 +185,8 @@ def main():
          + ("Docling con le regole e i file carrier" if a.set == "known" else "Docling con le sole regole comuni")
          + "; PyMuPDF lavora dentro la pipeline (strato di testo, testo recuperato, page check).", ""]
     if has_gold:
-        L += [f"## Accuratezza sul silver standard (media sui {len(names)} PDF)", "",
+        n_gold = sum(1 for d, *_, g in docs if g and d in names)
+        L += [f"## Accuratezza sul silver standard (media sui {n_gold} PDF che hanno pagine annotate)", "",
               "| Sistema | " + " | ".join(h for _, h in ACC) + " |", "|---" * (len(ACC) + 1) + "|"]
         for s in labels:
             L.append(f"| {s} | " + " | ".join(fmt(mean([r[k] for r in by(s)])) for k, _ in ACC) + " |")

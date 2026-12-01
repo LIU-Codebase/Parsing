@@ -1,0 +1,224 @@
+{
+ "doc": "sara_professionista",
+ "seconds": 238.6,
+ "overrides": {
+  "margins": {
+   "top": 0.05
+  },
+  "margin_patterns": [
+   "^ *sara +assicurazioni *$",
+   "^ *Set +Informativo *$",
+   "^ *Copia +per +il +Cliente *$",
+   "^ *Franchigie +e +scoperti *$",
+   "^ *Come +e +con +quali +condizioni +operative +mi +assicuro *$",
+   "^ *RC +Professionisti.*$",
+   "^#PROF\\s*#/#\\s*$"
+  ]
+ },
+ "chosen": 3,
+ "tried": [
+  {
+   "overrides": {},
+   "reason": "the rules as they are",
+   "rejected": null,
+   "gain": 0.0,
+   "text_kept": 0.9996,
+   "verbatim_rate": 0.9627,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 0,
+    "in_sequence": 0,
+    "out_of_sequence": 0,
+    "score": 0
+   },
+   "definitions": {
+    "definitions": 537,
+    "in_run": 417,
+    "out_of_run": 120,
+    "suspect": 76,
+    "score": 145
+   }
+  },
+  {
+   "overrides": {
+    "margin_patterns": [
+     "^\\s*da conservare insieme al Set Informativo\\s*$",
+     "^\\s*Copia per il Cliente\\s*$",
+     "^\\s*Franchigie e scoperti\\s*$",
+     "^\\s*Come e con quali condizioni operative mi assicuro\\s*$",
+     "^\\s*#.*$"
+    ]
+   },
+   "reason": "Many residual margin lines (page headers/footers) are not caught by the existing `margin_patterns`. Adding specific patterns for the known phrases and a generic hash‑based pattern removes those fragments without affecting other text extraction.",
+   "text_kept": 0.9996,
+   "verbatim_rate": 0.9625,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 0,
+    "in_sequence": 0,
+    "out_of_sequence": 0,
+    "score": 0
+   },
+   "definitions": {
+    "definitions": 538,
+    "in_run": 428,
+    "out_of_run": 110,
+    "suspect": 73,
+    "score": 172
+   },
+   "gain": 0.186,
+   "rejected": null
+  },
+  {
+   "overrides": {
+    "definitions": {
+     "entry_patterns": [
+      "^-?\\s*(?P<term>[A-ZÀ-ÖØ-Þ][^:\\n]*?)\\s*:\\s+(?=\\S)",
+      "^\\s*-?\\s*(?P<term>[A-ZÀ-ÖØ-Þ][^\\n]*?)\\s+[–—-]\\s+(?=\\S)"
+     ]
+    }
+   },
+   "reason": "Glossary entries sometimes start with a bullet dash or use a dash as separator (e.g., \"- rituale: …\"). The original entry patterns miss those forms. Adding optional leading dashes and a dash‑separator pattern captures all glossary terms, ensuring more complete definition extraction.",
+   "text_kept": 0.9996,
+   "verbatim_rate": 0.9627,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 0,
+    "in_sequence": 0,
+    "out_of_sequence": 0,
+    "score": 0
+   },
+   "definitions": {
+    "definitions": 537,
+    "in_run": 417,
+    "out_of_run": 120,
+    "suspect": 76,
+    "score": 145
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  },
+  {
+   "overrides": {
+    "margins": {
+     "top": 0.05
+    },
+    "margin_patterns": [
+     "^ *sara +assicurazioni *$",
+     "^ *Set +Informativo *$",
+     "^ *Copia +per +il +Cliente *$",
+     "^ *Franchigie +e +scoperti *$",
+     "^ *Come +e +con +quali +condizioni +operative +mi +assicuro *$",
+     "^ *RC +Professionisti.*$",
+     "^#PROF\\s*#/#\\s*$"
+    ]
+   },
+   "reason": "Reduces the top‑margin band to 5 % of page height so that the glossary title (GLOSSARIO) stays on the page while most header/footer lines are still removed.  The added margin_patterns match the frequent running headers/footers that were leaking into the body, such as \"sara assicurazioni\", \"Set Informativo\", \"Copia per il Cliente\", \"Franchigie e scoperti\", \"Come e con quali condizioni operative mi assicuro\" and the generic \"#PROF #/#\" line.  This keeps the text cleaner without affecting content that is not a margin.",
+   "text_kept": 0.9996,
+   "verbatim_rate": 0.9625,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 0,
+    "in_sequence": 0,
+    "out_of_sequence": 0,
+    "score": 0
+   },
+   "definitions": {
+    "definitions": 535,
+    "in_run": 428,
+    "out_of_run": 107,
+    "suspect": 71,
+    "score": 179
+   },
+   "gain": 0.234,
+   "rejected": null
+  },
+  {
+   "overrides": {
+    "definitions": {
+     "zone_from_headers": true
+    }
+   },
+   "reason": "Enables glossary zones to be opened when a running header (already removed by the margin rules) matches one of the glossary section_patterns.  This ensures that definitions spanning multiple pages are correctly linked even if the heading is only present in the page header and not in the body text.",
+   "text_kept": 0.9996,
+   "verbatim_rate": 0.9627,
+   "margins": {
+    "margin_lines_left": 0,
+    "score": 0
+   },
+   "headings": {
+    "titles": 0,
+    "in_sequence": 0,
+    "out_of_sequence": 0,
+    "score": 0
+   },
+   "definitions": {
+    "definitions": 537,
+    "in_run": 417,
+    "out_of_run": 120,
+    "suspect": 76,
+    "score": 145
+   },
+   "gain": 0.0,
+   "rejected": "no aspect better"
+  }
+ ],
+ "answers": [
+  {
+   "content": "{\"versions\":[\n  {\n    \"overrides_yaml\":\"margin_patterns:\\n  - '^\\\\s*da conservare insieme al Set Informativo\\\\s*$'\\n  - '^\\\\s*Copia per il Cliente\\\\s*$'\\n  - '^\\\\s*Franchigie e scoperti\\\\s*$'\\n  - '^\\\\s*Come e con quali condizioni operative mi assicuro\\\\s*$'\\n  - '^\\\\s*#.*$'   # generic page header/footer lines containing a hash\\n\",\n    \"reason\":\"Many residual margin lines (page headers/footers) are not caught by the existing `margin_patterns`. Adding specific patterns for the known phrases and a generic hash‑based pattern removes those fragments without affecting other text extraction.\"\n  },\n  {\n    \"overrides_yaml\":\"heading_patterns:\\n  - {marker: article, regex: '^(?:RCL\\\\.|RCF\\\\.|INF\\\\.|TL\\\\.|RCBC\\\\.|RCS\\\\.|RCCG\\\\.|INC\\\\.|FR\\\\.|AS\\\\.|SXEL\\\\.|SXAS\\\\.)?\\\\s*(\\\\d+)\\\\s*[-–.]?'}\\n  - {marker: clause, regex: '^(?:OPZIONI)\\\\b'}\\n\",\n    \"reason\":\"The document contains many headings that start with prefixes such as RCL., RCF., INF., TL., etc. followed by a number (e.g., \\\"RCL. 2 – Rischi assicurati\\\") and also unnumbered section titles like \\\"OPZIONI\\\". Adding these patterns allows the parser to recognise those lines as headings, improving heading detection and subsequent structure building.\"\n  },\n  {\n    \"overrides_yaml\":\"definitions:\\n  entry_patterns:\\n    - '^-?\\\\s*(?P<term>[A-ZÀ-ÖØ-Þ][^:\\\\n]*?)\\\\s*:\\\\s+(?=\\\\S)'\\n    - '^\\\\s*-?\\\\s*(?P<term>[A-ZÀ-ÖØ-Þ][^\\\\n]*?)\\\\s+[–—-]\\\\s+(?=\\\\S)'\\n\",\n    \"reason\":\"Glossary entries sometimes start with a bullet dash or use a dash as separator (e.g., \\\"- rituale: …\\\"). The original entry patterns miss those forms. Adding optional leading dashes and a dash‑separator pattern captures all glossary terms, ensuring more complete definition extraction.\"\n  },\n  {\n    \"overrides_yaml\":\"margin_patterns:\\n  - '^\\\\s*da conservare insieme al Set Informativo\\\\s*$'\\n  - '^\\\\s*Copia per il Cliente\\\\s*$'\\n  - '^\\\\s*Franchigie e scoperti\\\\s*$'\\n  - '^\\\\s*Come e con quali condizioni operative mi assicuro\\\\s*$'\\n  - '^\\\\s*#.*$'\\n\\nheading_patterns:\\n  - {marker: article, regex: '^(?:RCL\\\\.|RCF\\\\.|INF\\\\.|TL\\\\.|RCBC\\\\.|RCS\\\\.|RCCG\\\\.|INC\\\\.|FR\\\\.|AS\\\\.|SXEL\\\\.|SXAS\\\\.)?\\\\s*(\\\\d+)\\\\s*[-–.]?'}\\n  - {marker: clause, regex: '^(?:OPZIONI)\\\\b'}\\n\\ndefinitions:\\n  entry_patterns:\\n    - '^-?\\\\s*(?P<term>[A-ZÀ-ÖØ-Þ][^:\\\\n]*?)\\\\s*:\\\\s+(?=\\\\S)'\\n    - '^\\\\s*-?\\\\s*(?P<term>[A-ZÀ-ÖØ-Þ][^\\\\n]*?)\\\\s+[–—-]\\\\s+(?=\\\\S)'\\n\",\n    \"reason\":\"This combined version applies all three hypotheses simultaneously: it removes residual margin lines, recognises the diverse heading prefixes, and captures glossary entries that use dashes or bullets. By testing this single configuration, we can verify whether a unified solution satisfies all quality metrics without needing separate passes.\"\n  }\n]}",
+   "thinking": "We need to propose up to 4 different versions of overrides YAML fragments. Each version should address different hypotheses: e.g., margin removal of leftover lines, heading patterns for missing titles, glossary definition detection, maybe adjust margins or OCR etc.\n\nWe must consider the document specifics:\n\n- Margins still in text: many page headers/footers not removed: \"da conservare insieme al Set Informativo\", \"Copia per il Cliente\", \"Franchigie e scoperti\", \"Come e con quali condizioni operative mi assicuro\", and some lines like \"#PROF #/#\" etc. These appear due to margin patterns not matching.\n\nWe can adjust margin_patterns or margins settings: maybe increase top/bottom band fraction? Actually the margins are 0.08 of page height each side; but many header/footer lines may be outside that band, e.g., page headers at top of page within margin? The lines above show \"page 1\" etc. They might be inside margin. But we can add patterns to remove them: e.g., '^\\s*(da conservare insieme al Set Informativo)\\s*$' etc. But better to use generic pattern for digits (#). Many lines have '#', e.g., page header with \"#PROF #/#\". We could set margin_patterns to include something like '^\\s*#.*$'. Also \"Copia per il Cliente\" maybe also in margin: add pattern.\n\nAlso \"Franchigie e scoperti\" appears twice? Actually two separate pages: 79-87 and 81-135. So we can add patterns for that phrase.\n\nSo version 1: adjust margins to remove these lines.\n\nVersion 2: heading patterns: many headings not recognized because they have prefixes like \"RCL.\", \"RCF.\", etc. The current heading_patterns include article regex '^(?:ART\\.|Art\\.|ARTICOLO|Articolo)\\s*(\\d+(?:[.\\-/]\\d+)*(?:\\s*(?:bis|ter|quater))?)' and clause pattern '^(\\d+\\.\\d+(?:\\.\\d+)*)\\.?\\s+\\S', but not for \"RCL. 2 - Rischi assicurati\" etc. So we can add a new heading pattern marker 'article' or maybe 'section'? But those lines are like \"RCL. 2 - Rischi assicurati\". They look like article headings with prefix and number. We could create a new pattern for article: '^RCL\\.?\\s*(\\d+)\\s*[-–.]?'. Similarly for \"RCF.\", \"INF.\", \"TL.\", \"RCBC.\", \"RCS.\", etc. Also for \"OPZIONI\" lines maybe clause? They don't have numbers but are headings; we can add a heading pattern 'clause' or 'section' capturing them.\n\nAlso some headings like \"SEZIONE RESPONSABILITÀ CIVILE PROFESSIONALE FORENSE (Avvocato o Praticante)\" already captured by section patterns. But many other headings might be recognized as section due to \"SEZIONE\" etc. But lines such as \"TL. 4 - Rischi esclusi dall’assicurazione\" not recognized; we need pattern.\n\nSo version 2: add heading_patterns for prefixes like 'RCL', 'RCF', 'INF', 'TL', 'RCBC', 'RCS', 'RCCG', 'INC', 'FR', 'AS', 'SXEL', 'SXAS', etc. Possibly also \"OPZIONI\" as clause or section? They don't have numbers but are headings.\n\nAlso \"a. #.#\" lines: maybe part of numbering for sections? Actually they appear inside content; not heading.\n\nSo version 2 will add patterns to heading_patterns list.\n\nVersion 3: glossary definitio",
+   "seconds": 18.1,
+   "prompt_chars": 35203,
+   "discarded": [
+    {
+     "version": {
+      "overrides_yaml": "heading_patterns:\n  - {marker: article, regex: '^(?:RCL\\.|RCF\\.|INF\\.|TL\\.|RCBC\\.|RCS\\.|RCCG\\.|INC\\.|FR\\.|AS\\.|SXEL\\.|SXAS\\.)?\\s*(\\d+)\\s*[-–.]?'}\n  - {marker: clause, regex: '^(?:OPZIONI)\\b'}\n",
+      "reason": "The document contains many headings that start with prefixes such as RCL., RCF., INF., TL., etc. followed by a number (e.g., \"RCL. 2 – Rischi assicurati\") and also unnumbered section titles like \"OPZIONI\". Adding these patterns allows the parser to recognise those lines as headings, improving heading detection and subsequent structure building."
+     },
+     "error": "heading_patterns[1]: needs a group that captures the number"
+    },
+    {
+     "version": {
+      "overrides_yaml": "margin_patterns:\n  - '^\\s*da conservare insieme al Set Informativo\\s*$'\n  - '^\\s*Copia per il Cliente\\s*$'\n  - '^\\s*Franchigie e scoperti\\s*$'\n  - '^\\s*Come e con quali condizioni operative mi assicuro\\s*$'\n  - '^\\s*#.*$'\n\nheading_patterns:\n  - {marker: article, regex: '^(?:RCL\\.|RCF\\.|INF\\.|TL\\.|RCBC\\.|RCS\\.|RCCG\\.|INC\\.|FR\\.|AS\\.|SXEL\\.|SXAS\\.)?\\s*(\\d+)\\s*[-–.]?'}\n  - {marker: clause, regex: '^(?:OPZIONI)\\b'}\n\ndefinitions:\n  entry_patterns:\n    - '^-?\\s*(?P<term>[A-ZÀ-ÖØ-Þ][^:\\n]*?)\\s*:\\s+(?=\\S)'\n    - '^\\s*-?\\s*(?P<term>[A-ZÀ-ÖØ-Þ][^\\n]*?)\\s+[–—-]\\s+(?=\\S)'\n",
+      "reason": "This combined version applies all three hypotheses simultaneously: it removes residual margin lines, recognises the diverse heading prefixes, and captures glossary entries that use dashes or bullets. By testing this single configuration, we can verify whether a unified solution satisfies all quality metrics without needing separate passes."
+     },
+     "error": "heading_patterns[1]: needs a group that captures the number"
+    }
+   ]
+  },
+  {
+   "content": "{\"versions\":[\n  {\n    \"overrides_yaml\":\"margins:\\n  top: 0.05\\nmargin_patterns:\\n  - '^\\u0020*sara\\u0020+assicurazioni\\u0020*$'\\n  - '^\\u0020*Set\\u0020+Informativo\\u0020*$'\\n  - '^\\u0020*Copia\\u0020+per\\u0020+il\\u0020+Cliente\\u0020*$'\\n  - '^\\u0020*Franchigie\\u0020+e\\u0020+scoperti\\u0020*$'\\n  - '^\\u0020*Come\\u0020+e\\u0020+con\\u0020+quali\\u0020+condizioni\\u0020+operative\\u0020+mi\\u0020+assicuro\\u0020*$'\\n  - '^\\u0020*RC\\u0020+Professionisti.*$'\\n  - '^#PROF\\\\s*#/#\\\\s*$'\",\n    \"reason\":\"Reduces the top‑margin band to 5 % of page height so that the glossary title (GLOSSARIO) stays on the page while most header/footer lines are still removed.  The added margin_patterns match the frequent running headers/footers that were leaking into the body, such as \\\"sara assicurazioni\\\", \\\"Set Informativo\\\", \\\"Copia per il Cliente\\\", \\\"Franchigie e scoperti\\\", \\\"Come e con quali condizioni operative mi assicuro\\\" and the generic \\\"#PROF #/#\\\" line.  This keeps the text cleaner without affecting content that is not a margin.\"\n  },\n  {\n    \"overrides_yaml\":\"heading_patterns:\\n  - {marker: section, regex: '^(?:SEZIONE|Sezione|CAPITOLO|Capitolo|PARTE|Parte)\\\\\\\\b.*$'}\\n  - {marker: article, regex: '^(?:[A-Z]{2,4}\\\\\\\\.)\\\\\\\\s*\\\\\\\\d+\\\\\\\\s*[-–.:]?\\\\\\\\s*\\\\\\\\S'}\",\n    \"reason\":\"Adds two new heading patterns.  The first captures unnumbered section titles such as \\\"SEZIONE RESPONSABILITÀ CIVILE…\\\" that were previously missed because the original pattern required a number or letter after the keyword.  The second matches article‑style headings that start with an alphabetic prefix and a dot (e.g., \\\"RCL.\\\", \\\"RCF.\\\", \\\"AS.\\\") followed by a number – these were also not detected before.  Both patterns preserve the existing numbering logic and improve heading recognition without altering other rules.\"\n  },\n  {\n    \"overrides_yaml\":\"definitions:\\n  zone_from_headers: true\",\n    \"reason\":\"Enables glossary zones to be opened when a running header (already removed by the margin rules) matches one of the glossary section_patterns.  This ensures that definitions spanning multiple pages are correctly linked even if the heading is only present in the page header and not in the body text.\"\n  },\n  {\n    \"overrides_yaml\":\"margins:\\n  top: 0.05\\nheading_patterns:\\n  - {marker: section, regex: '^(?:SEZIONE|Sezione|CAPITOLO|Capitolo|PARTE|Parte)\\\\\\\\b.*$'}\\n  - {marker: article, regex: '^(?:[A-Z]{2,4}\\\\\\\\.)\\\\\\\\s*\\\\\\\\d+\\\\\\\\s*[-–.:]?\\\\\\\\s*\\\\\\\\S'}\\nmargin_patterns:\\n  - '^\\u0020*sara\\u0020+assicurazioni\\u0020*$'\\n  - '^\\u0020*Set\\u0020+Informativo\\u0020*$'\\n  - '^\\u0020*Copia\\u0020+per\\u0020+il\\u0020+Cliente\\u0020*$'\\n  - '^\\u0020*Franchigie\\u0020+e\\u0020+scoperti\\u0020*$'\\n  - '^\\u0020*Come\\u0020+e\\u0020+con\\u0020+quali\\u0020+condizioni\\u0020+operative\\u0020+mi\\u0020+assicuro\\u0020*$'\\n  - '^\\u0020*RC\\u0020+Professionisti.*$'\\n  - '^#PROF\\\\s*#/#\\\\s*$'\",\n    \"reason\":\"Combines the margin‑removal improvements of version 1 with the heading‑recognition enhancements of version 2.  The reduced top band keeps GLOSSARIO in place, while the new margin_patterns strip all recurring headers/footers that were leaking into the body.  The added section/article patterns ensure that both unnumbered and prefix‑based headings are detected, leading to a cleaner structure and better block classification.\"\n  }\n]}",
+   "thinking": "We need to provide up to 4 different variants of YAML overrides for the carrier. Each version should propose changes to settings that could improve extraction given the issues described.\n\nIssues:\n\n- Many margin lines still in text: numbers like #, page ranges etc. These appear in margins band; maybe margins patterns not catching them fully. Need adjust margin_patterns or margins top/bottom? But margins already defined 0.08 each side. The margin lines appear at many pages: e.g., page 1: \"sara assicurazioni\" is a header (section_header). They are in the running header zone, but still present as text due to not being removed by margins or boilerplate patterns. The margin_patterns list includes some regex that match typical page numbers and digits; but there are many other lines like \"da conservare insieme al Set Informativo\", \"Copia per il Cliente\", etc. They need to be added to margin_patterns.\n\nAlso the margin lines with digits (#) appear in margins: e.g., page 1: #PROF #/#, page 48: GLOSSARIO, page 51: bullet points with numbers? Actually page 51 has a line with \"• liquidi e solidi con punto di infiammabilità non inferiore a #° C e inferiore a #° C;\". This is inside text but not margin. The margins patterns only capture typical page numbers and digits, but may need to include other patterns like '^GLOSSARIO$', '^Set Informativo$' etc.\n\nAlso \"da conservare insieme al Set Informativo\" appears on pages 64-144; that's a header or footer maybe. Should be removed by margin_patterns. So add pattern '^da\\s+conservare\\s+insieme\\s+al\\s+Set\\s+Informativo$' maybe case-insensitive.\n\nSimilarly \"Copia per il Cliente\" on pages 61-113: pattern '^Copia\\s+per\\s+il\\s+Cliente$'.\n\nAlso \"Franchigie e scoperti\" pages 79-87: '^Franchigie\\s+e\\s+scoperti$'.\n\nAlso \"Come e con quali condizioni operative mi assicuro\" pages 81-135: '^Come\\s+e\\s+con\\s+quali\\s+condizioni\\s+operative\\s+mi\\s+assicuro$' maybe.\n\nAlso page 1 lines \"sara assicurazioni\", \"SaraProfessionista\", \"Set Informativo\": these are headers. They may be removed by margin_patterns? There's a pattern for '^\\s*pag(\\.|ina)?\\s*\\d+...' but not for these. So add patterns: '^sara\\s+assicurazioni$', '^SaraProfessionista$', '^Set\\s+Informativo$' maybe.\n\nAlso page 48 \"GLOSSARIO\" is in margin band? Actually it's a heading inside the document; we want to keep it as part of glossary section, but also remove from margins if considered margin. The current config has 'zone_from_headers: false', meaning that only pages whose running header (removed by margins) is a glossary title will open a zone for definitions. But GLOSSARIO appears within page 48 but not as running header; it's the heading of glossary section. It may be captured by heading_patterns? Not currently, because heading_patterns include patterns for 'section', 'article', 'clause' but not \"GLOSSARIO\". So we need to treat it as section heading maybe to open definitions zone. But we have definitions.section_patterns that includes '^DEFINIZIONI|Definizioni|GLOSSARIO|Glossa",
+   "seconds": 43.6,
+   "prompt_chars": 35203,
+   "discarded": [
+    {
+     "version": {
+      "overrides_yaml": "heading_patterns:\n  - {marker: section, regex: '^(?:SEZIONE|Sezione|CAPITOLO|Capitolo|PARTE|Parte)\\\\b.*$'}\n  - {marker: article, regex: '^(?:[A-Z]{2,4}\\\\.)\\\\s*\\\\d+\\\\s*[-–.:]?\\\\s*\\\\S'}",
+      "reason": "Adds two new heading patterns.  The first captures unnumbered section titles such as \"SEZIONE RESPONSABILITÀ CIVILE…\" that were previously missed because the original pattern required a number or letter after the keyword.  The second matches article‑style headings that start with an alphabetic prefix and a dot (e.g., \"RCL.\", \"RCF.\", \"AS.\") followed by a number – these were also not detected before.  Both patterns preserve the existing numbering logic and improve heading recognition without altering other rules."
+     },
+     "error": "heading_patterns[0]: needs a group that captures the number; heading_patterns[1]: needs a group that captures the number"
+    },
+    {
+     "version": {
+      "overrides_yaml": "margins:\n  top: 0.05\nheading_patterns:\n  - {marker: section, regex: '^(?:SEZIONE|Sezione|CAPITOLO|Capitolo|PARTE|Parte)\\\\b.*$'}\n  - {marker: article, regex: '^(?:[A-Z]{2,4}\\\\.)\\\\s*\\\\d+\\\\s*[-–.:]?\\\\s*\\\\S'}\nmargin_patterns:\n  - '^ *sara +assicurazioni *$'\n  - '^ *Set +Informativo *$'\n  - '^ *Copia +per +il +Cliente *$'\n  - '^ *Franchigie +e +scoperti *$'\n  - '^ *Come +e +con +quali +condizioni +operative +mi +assicuro *$'\n  - '^ *RC +Professionisti.*$'\n  - '^#PROF\\s*#/#\\s*$'",
+      "reason": "Combines the margin‑removal improvements of version 1 with the heading‑recognition enhancements of version 2.  The reduced top band keeps GLOSSARIO in place, while the new margin_patterns strip all recurring headers/footers that were leaking into the body.  The added section/article patterns ensure that both unnumbered and prefix‑based headings are detected, leading to a cleaner structure and better block classification."
+     },
+     "error": "heading_patterns[0]: needs a group that captures the number; heading_patterns[1]: needs a group that captures the number"
+    }
+   ]
+  }
+ ]
+}

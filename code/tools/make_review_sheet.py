@@ -7,7 +7,6 @@ Writes output/revisione/<name> (default scheda_revisione.xlsx) and the page imag
 """
 import sys
 import json
-from pathlib import Path
 
 import pymupdf
 from openpyxl import Workbook

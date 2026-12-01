@@ -3,6 +3,8 @@
 lines <doc> <page>   : print the page's text-layer lines, numbered, with font size/bold when available,
                        and render the page to PNG for visual checking.
 build <doc>          : turn data/silver/specs/<doc>/*.json (one file per page) into data/silver/gold/<doc>.json.
+--root <folder>      : another silver set (data/silver_new for the PDFs of data/inputs/unseen, unseen2 ...);
+                       a doc that is not one of the 5 benchmark PDFs is looked up in data/inputs/*/<doc>.pdf.
 
 Spec format (one JSON list per page), each block:
   {"t": "text|heading|list_item|definition|table|caption|footnote|key_value|example|notice|toc_entry|form_field", "l": "3-5,9", "k": "1-2",
@@ -29,9 +31,18 @@ SCRATCH = OUTPUT / "silver_pages"
 ROOT = DATA / "silver"
 
 
+def pdf_of(doc) -> str:
+    if doc in PDF:
+        return D + PDF[doc]
+    hits = sorted((DATA / "inputs").glob(f"*/{doc}.pdf"))
+    if not hits:
+        raise SystemExit(f"no PDF for {doc}")
+    return str(hits[0])
+
+
 def page_lines(doc, page):
     """Text-layer lines: from the fonts extraction when it is complete, else from plain text."""
-    pg = pymupdf.open(D + PDF[doc])[page - 1]
+    pg = pymupdf.open(pdf_of(doc))[page - 1]
     plain = pg.get_text()
     out = []
     for b in pg.get_text("dict")["blocks"]:
@@ -52,7 +63,7 @@ def cmd_lines(doc, page):
     for i, (t, f, y) in enumerate(page_lines(doc, page), 1):
         print(f"{i:3d} [{f:>5} y{y}] {t}")
     SCRATCH.mkdir(parents=True, exist_ok=True)
-    pg = pymupdf.open(D + PDF[doc])[page - 1]
+    pg = pymupdf.open(pdf_of(doc))[page - 1]
     png = SCRATCH / f"{doc}_p{page}.png"
     pg.get_pixmap(dpi=110).save(png)
     print("IMAGE", png)
@@ -105,8 +116,9 @@ def cmd_build(doc):
                 parent = next(i for i in range(len(blocks) - 1, -1, -1) if blocks[i]["type"] == "definition")
                 blocks[parent].setdefault("children", []).append(len(blocks))
             blocks.append(b)
-    out = {"doc_id": doc, "annotator": "claude-opus-5-5 (silver standard, from page images and text layer); "
-                                     "corrected after human review of 10 pages (10-11/11/2026)",
+    note = ("corrected after human review of 10 pages (10-11/11/2026)" if ROOT == DATA / "silver"
+            else "not reviewed by a human yet")
+    out = {"doc_id": doc, "annotator": f"claude-opus-5-5 (silver standard, from page images and text layer); {note}",
            "note": "Headers, footers and page numbers excluded. bbox not annotated (evaluation uses pages only).",
            "blocks": blocks}
     (ROOT / "gold").mkdir(parents=True, exist_ok=True)
@@ -116,6 +128,10 @@ def cmd_build(doc):
 
 
 if __name__ == "__main__":
+    if "--root" in sys.argv:
+        i = sys.argv.index("--root")
+        ROOT = Path(sys.argv[i + 1])
+        del sys.argv[i:i + 2]
     if sys.argv[1] == "lines":
         cmd_lines(sys.argv[2], int(sys.argv[3]))
     else:

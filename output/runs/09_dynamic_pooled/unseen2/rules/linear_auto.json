@@ -1,0 +1,10 @@
+{
+ "definitions": {
+  "zone_from_headers": true,
+  "entry_patterns": [
+   "^(?P<term>[A-ZÀ-ÖØ-Þ])\\s*$"
+  ],
+  "stacked_max_gap": 25,
+  "pair_min_vertical_overlap": 0.4
+ }
+}

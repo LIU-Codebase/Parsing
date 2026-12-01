@@ -1,16 +1,16 @@
 system,doc,block_f1,type_accuracy,heading_f1,definition_f1,term_accuracy,order_kendall_tau,text_similarity,table_cell_accuracy,text_kept,verbatim_rate,margin_residue_share,definitions_suspect_share,key_value_f1,key_accuracy,toc_entry_f1,form_field_f1,notice_f1,example_f1,formula_f1,children_recall,clause_sequence_ok,headings_uncertain_share,ocr_only_share,blocks,headings,definitions,tables,n_warnings,warnings
 Docling + regole,argo_easy_office,,,,,,,,,0.9987,0.9936,0.0,0.0,,,,,,,,,,0.0,0.1151,884,171,39,7,1,verbatim_rate
-Docling + regole,axa_protezione_auto,,,,,,,,,0.9988,0.9954,0.0,,,,,,,,,,,0.0343,0.0031,1411,233,0,53,0,
+Docling + regole,axa_protezione_auto,0.8065,0.96,0.8,0.0,,1.0,0.6469,,0.9988,0.9954,0.0,,,,,,,,,,,0.0343,0.0031,1411,233,0,53,0,
 Docling + regole,axa_valore_azienda,,,,,,,,,0.9996,0.9913,0.0,,,,,,,,,,0.8611,0.0,0.0,362,65,0,5,2,verbatim_rate clause_sequence_ok
-Docling + regole,ca_protezione_piccola_impresa,,,,,,,,,0.9972,0.9949,0.0,0.2059,,,,,,,,,0.9976,0.0166,0.0003,3071,662,34,84,2,verbatim_rate definitions_suspect_share
-Docling + regole,nobis_artigiano_impresa,,,,,,,,,0.9999,0.9679,0.0,0.2432,,,,,,,,,1.0,0.0,0.001,2138,325,37,12,2,verbatim_rate definitions_suspect_share
-Docling + regole,piuvera_multirischi_impresa,,,,,,,,,0.9995,0.9887,0.0,0.1731,,,,,,,,,,0.008,0.0003,2889,373,156,32,2,verbatim_rate definitions_suspect_share
+Docling + regole,ca_protezione_piccola_impresa,0.6977,1.0,0.7333,,,1.0,0.6657,,0.9972,0.9949,0.0,0.2059,,,,,,,,,0.9976,0.0166,0.0003,3071,662,34,84,2,verbatim_rate definitions_suspect_share
+Docling + regole,nobis_artigiano_impresa,0.8224,0.8636,0.9286,0.0,,1.0,0.9232,,0.9999,0.9679,0.0,0.2432,,,,,,,,,1.0,0.0,0.001,2138,325,37,12,2,verbatim_rate definitions_suspect_share
+Docling + regole,piuvera_multirischi_impresa,0.9825,0.9643,0.0,0.9643,1.0,1.0,0.9959,,0.9995,0.9887,0.0,0.1731,,,,,,,,,,0.008,0.0003,2889,373,156,32,2,verbatim_rate definitions_suspect_share
 Docling + regole,poste_protezione_piccola_impresa,,,,,,,,,0.9997,0.9517,0.0,0.075,,,,,,,,,1.0,0.0096,0.0,640,104,40,4,2,verbatim_rate definitions_suspect_share
 Docling + regole,poste_welfare_infortuni,,,,,,,,,0.998,0.9961,0.0057,0.0,,,,,,,,,1.0,0.0093,0.0,522,107,24,4,0,
-Docling + regole,quixa_auto,,,,,,,,,0.9987,0.9873,0.0,0.0,,,,,,,,,,0.1422,0.0013,1501,225,45,8,1,verbatim_rate
-Docling + regole,reale_casamia,,,,,,,,,0.998,0.9973,0.0,0.0,,,,,,,,,1.0,0.003,0.0037,1999,334,8,16,0,
-Docling + regole,reale_realmente_in_salute,,,,,,,,,0.9992,0.9936,0.0,0.0,,,,,,,,,1.0,0.0,0.0048,693,122,12,16,1,verbatim_rate
-Docling + regole,reale_realmente_protetti,,,,,,,,,0.9993,0.9981,0.0,0.0,,,,,,,,,1.0,0.0,0.0038,1696,367,37,16,0,
-Docling + regole,sara_professionista,,,,,,,,,0.9996,0.9626,0.0,0.1279,,,,,,,,,,0.0025,0.0011,4240,404,524,31,2,verbatim_rate definitions_suspect_share
-Docling + regole,unisalute_pmi_bronzo,,,,,,,,,0.9998,0.9989,0.0,0.0,,,,,,,,,1.0,0.0,0.0034,923,145,53,10,0,
-Docling + regole,zurich_professioni_sanitarie,,,,,,,,,0.9996,0.9925,0.0,0.0,,,,,,,,,0.9759,0.0087,0.0007,1385,229,60,7,2,verbatim_rate clause_sequence_ok
+Docling + regole,quixa_auto,0.9006,0.8442,0.6,,,0.9993,0.9534,,0.9987,0.9873,0.0,0.0,,,0.9565,,0.0,,,,,0.1422,0.0013,1501,225,45,8,1,verbatim_rate
+Docling + regole,reale_casamia,0.8333,1.0,0.0,1.0,1.0,1.0,0.9758,,0.998,0.9973,0.0,0.0,,,,,,,,,1.0,0.003,0.0037,1999,334,8,16,0,
+Docling + regole,reale_realmente_in_salute,0.9333,0.9286,0.0,0.96,1.0,1.0,0.9792,,0.9992,0.9936,0.0,0.0,,,,,,,,,1.0,0.0,0.0048,693,122,12,16,1,verbatim_rate
+Docling + regole,reale_realmente_protetti,0.9375,1.0,1.0,,,1.0,0.9715,,0.9993,0.9981,0.0,0.0,,,,,,,,,1.0,0.0,0.0038,1696,367,37,16,0,
+Docling + regole,sara_professionista,0.7565,0.1507,1.0,,,1.0,0.815,,0.9996,0.9626,0.0,0.1279,,,,,,,,,,0.0025,0.0011,4240,404,524,31,2,verbatim_rate definitions_suspect_share
+Docling + regole,unisalute_pmi_bronzo,0.9438,0.9524,0.8889,,,1.0,0.9432,,0.9998,0.9989,0.0,0.0,,,,,,,,,1.0,0.0,0.0034,923,145,53,10,0,
+Docling + regole,zurich_professioni_sanitarie,0.9919,0.9672,0.96,,,1.0,0.9995,,0.9996,0.9925,0.0,0.0,,,,,,,,,0.9759,0.0087,0.0007,1385,229,60,7,2,verbatim_rate clause_sequence_ok

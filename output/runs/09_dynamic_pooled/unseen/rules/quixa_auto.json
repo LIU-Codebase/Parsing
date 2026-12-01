@@ -1,0 +1,10 @@
+{
+ "margins": {
+  "repeat_min_pages": 1,
+  "repeat_min_ratio": 0.2
+ },
+ "margin_patterns": [
+  "^\\s*Assicurazione\\s+Auto$",
+  "^\\s*CAPITOLO\\s+\\d+$"
+ ]
+}
