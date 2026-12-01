@@ -1,0 +1,350 @@
+{
+ "doc_id": "argo_easy_office",
+ "parser": "docling",
+ "mode": "rules",
+ "carrier": null,
+ "metrics": {
+  "schema_valid": 1.0,
+  "text_kept": 0.9961,
+  "verbatim_rate": 0.8771,
+  "clause_sequence_ok": 0.0,
+  "headings_uncertain_share": 0.0,
+  "definitions_suspect_share": 0.0488,
+  "margin_residue_share": 0.0,
+  "table_empty_cell_share": 0.0901,
+  "sec_per_page": 0.013
+ },
+ "status": {
+  "schema_valid": "ok",
+  "text_kept": "ok",
+  "verbatim_rate": "warn",
+  "clause_sequence_ok": "warn",
+  "headings_uncertain_share": "ok",
+  "definitions_suspect_share": "ok",
+  "margin_residue_share": "ok",
+  "table_empty_cell_share": "ok"
+ },
+ "details": {
+  "schema_valid": {},
+  "text_kept": {
+   "pages_below_threshold": [
+    15
+   ]
+  },
+  "verbatim_rate": {
+   "not_found": [
+    {
+     "id": "b111",
+     "pages": [
+      4
+     ],
+     "text": "Data di realizzazione del DIP aggiuntivo Danni: 08/04/2019"
+    },
+    {
+     "id": "b386",
+     "pages": [
+      17
+     ],
+     "text": "SEZIONE III) CAPITOLO 1 CHE COSA E' ASSICURATO - OGGETTO DELL'ASSICURAZIONE Art."
+    },
+    {
+     "id": "b387",
+     "pages": [
+      17
+     ],
+     "text": "Art. 32 - OGGETTO DELL'ASSICURAZIONE Art. 33 - CONSERVAZIONE DEI BENI ASSICURATI"
+    },
+    {
+     "id": "b411",
+     "pages": [
+      18
+     ],
+     "text": "ARREDAMENTO ED ATTREZZATURA Mobilio, cancelleria, stampati, oggetti d'arte e qua"
+    },
+    {
+     "id": "b415",
+     "pages": [
+      18
+     ],
+     "text": "CASSAFORTE A MURO Cassaforte a muro avente le seguenti caratteristiche minime:\nP"
+    },
+    {
+     "id": "b416",
+     "pages": [
+      18
+     ],
+     "text": "CASSAFORTE DI GRADO A O SUPERIORE Cassaforte avente le seguenti caratteristiche "
+    },
+    {
+     "id": "b424",
+     "pages": [
+      19
+     ],
+     "text": "FABBRICATO I locali occupati dall'Assicurato e nei quali si svolge l'attività in"
+    },
+    {
+     "id": "b452",
+     "pages": [
+      21
+     ],
+     "text": "VALORE A NUOVO Per \"valore a nuovo\" s'intende:\nrelativamente al FABBRICATO e al "
+    },
+    {
+     "id": "b660",
+     "pages": [
+      36,
+      36,
+      36
+     ],
+     "text": "3) Danni da interruzioni o sospensioni di attività responsabilità civile dell'As"
+    },
+    {
+     "id": "b667",
+     "pages": [
+      37,
+      37
+     ],
+     "text": "8) Danni da Incendio: la garanzia comprende le responsabilità derivanti all'Assi"
+    },
+    {
+     "id": "b788",
+     "pages": [
+      50
+     ],
+     "text": "DICHIARAZIONI DEL CONTRAENTE"
+    },
+    {
+     "id": "b789",
+     "pages": [
+      50
+     ],
+     "text": "Ai sensi e agli effetti degli artt. 1892, 1893 e 1894 del Codice Civile il Contr"
+    },
+    {
+     "id": "b790",
+     "pages": [
+      50
+     ],
+     "text": "non ha in corso con altre Società polizze per gli stessi rischi garantiti dalla "
+    },
+    {
+     "id": "b791",
+     "pages": [
+      50
+     ],
+     "text": "nell'ultimo triennio non gli sono state annullate da altre Socíetà polizze a gar"
+    },
+    {
+     "id": "b792",
+     "pages": [
+      50
+     ],
+     "text": "i fabbricati hanno le caratteristiche costruttive previste nelle Condizioni gene"
+    },
+    {
+     "id": "b793",
+     "pages": [
+      50
+     ],
+     "text": "i mezzi di protezione e chiusura delle abitazioni sono conformi a quanto previst"
+    },
+    {
+     "id": "b794",
+     "pages": [
+      50
+     ],
+     "text": "nel ultimo triennio si sono verificati i seguenti sinistri:"
+    },
+    {
+     "id": "b795",
+     "pages": [
+      50
+     ],
+     "text": "L'Assicurazione è regolata dalle condizioni di polizza \"EASY OFFICE edizione set"
+    },
+    {
+     "id": "b796",
+     "pages": [
+      50
+     ],
+     "text": "IL CONTRAENTE"
+    },
+    {
+     "id": "b797",
+     "pages": [
+      50
+     ],
+     "text": "Agli effetti degli artt. 1341 e 1342 C.C. il sottoscritto dichiara di approvare "
+    }
+   ],
+   "n_not_found": 110
+  },
+  "clause_sequence_ok": {
+   "n_clauses": 28,
+   "out_of_sequence": [
+    {
+     "page": 8,
+     "id": "b202",
+     "after": "50.0",
+     "found": "2.0"
+    },
+    {
+     "page": 8,
+     "id": "b203",
+     "after": "2.0",
+     "found": "5.0"
+    },
+    {
+     "page": 8,
+     "id": "b204",
+     "after": "5.0",
+     "found": "50.0"
+    },
+    {
+     "page": 8,
+     "id": "b205",
+     "after": "50.0",
+     "found": "50.0"
+    },
+    {
+     "page": 8,
+     "id": "b206",
+     "after": "50.0",
+     "found": "10.0"
+    },
+    {
+     "page": 8,
+     "id": "b207",
+     "after": "10.0",
+     "found": "10.0"
+    },
+    {
+     "page": 8,
+     "id": "b208",
+     "after": "10.0",
+     "found": "5.0"
+    },
+    {
+     "page": 8,
+     "id": "b209",
+     "after": "5.0",
+     "found": "50.0"
+    },
+    {
+     "page": 8,
+     "id": "b211",
+     "after": "50.0",
+     "found": "50.0"
+    },
+    {
+     "page": 8,
+     "id": "b212",
+     "after": "50.0",
+     "found": "30.0"
+    },
+    {
+     "page": 8,
+     "id": "b213",
+     "after": "30.0",
+     "found": "50.0"
+    },
+    {
+     "page": 8,
+     "id": "b214",
+     "after": "50.0",
+     "found": "15.0"
+    },
+    {
+     "page": 8,
+     "id": "b215",
+     "after": "15.0",
+     "found": "5.0"
+    },
+    {
+     "page": 39,
+     "id": "b692",
+     "after": "5.0",
+     "found": "50.0"
+    },
+    {
+     "page": 39,
+     "id": "b694",
+     "after": "50.0",
+     "found": "2.0"
+    },
+    {
+     "page": 39,
+     "id": "b695",
+     "after": "2.0",
+     "found": "5.0"
+    },
+    {
+     "page": 39,
+     "id": "b696",
+     "after": "5.0",
+     "found": "50.0"
+    },
+    {
+     "page": 39,
+     "id": "b697",
+     "after": "50.0",
+     "found": "50.0"
+    },
+    {
+     "page": 39,
+     "id": "b698",
+     "after": "50.0",
+     "found": "10.0"
+    },
+    {
+     "page": 39,
+     "id": "b699",
+     "after": "10.0",
+     "found": "10.0"
+    }
+   ],
+   "n_out_of_sequence": 27
+  },
+  "headings_uncertain_share": {
+   "n_headings": 200,
+   "n_style_only": 0
+  },
+  "definitions_suspect_share": {
+   "n_definitions": 41,
+   "n_suspect": 2,
+   "suspect": [
+    {
+     "id": "b410",
+     "page": 18,
+     "term": "Peso minimo",
+     "why": "repeated term"
+    },
+    {
+     "id": "b418",
+     "page": 18,
+     "term": "Peso minimo",
+     "why": "repeated term"
+    }
+   ],
+   "definitions_per_page": {
+    "18": 11,
+    "19": 11,
+    "20": 16,
+    "21": 3
+   }
+  },
+  "margin_residue_share": {
+   "n_margin_kept": 12,
+   "n_repeated": 0,
+   "repeated_patterns": []
+  },
+  "table_empty_cell_share": {
+   "n_tables": 7,
+   "mostly_empty_tables": []
+  }
+ },
+ "warnings": [
+  "verbatim_rate",
+  "clause_sequence_ok"
+ ]
+}

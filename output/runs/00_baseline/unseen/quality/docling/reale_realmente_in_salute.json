@@ -1,0 +1,208 @@
+{
+ "doc_id": "reale_realmente_in_salute",
+ "parser": "docling",
+ "mode": "rules",
+ "carrier": null,
+ "metrics": {
+  "schema_valid": 1.0,
+  "text_kept": 0.9883,
+  "verbatim_rate": 0.9699,
+  "clause_sequence_ok": 0.973,
+  "headings_uncertain_share": 0.0,
+  "definitions_suspect_share": null,
+  "margin_residue_share": 0.0,
+  "table_empty_cell_share": 0.0323,
+  "sec_per_page": 0.008
+ },
+ "status": {
+  "schema_valid": "ok",
+  "text_kept": "warn",
+  "verbatim_rate": "warn",
+  "clause_sequence_ok": "warn",
+  "headings_uncertain_share": "ok",
+  "definitions_suspect_share": "n/a",
+  "margin_residue_share": "ok",
+  "table_empty_cell_share": "ok"
+ },
+ "details": {
+  "schema_valid": {},
+  "text_kept": {
+   "pages_below_threshold": []
+  },
+  "verbatim_rate": {
+   "not_found": [
+    {
+     "id": "b12",
+     "pages": [
+      2
+     ],
+     "text": "RREALE"
+    },
+    {
+     "id": "b40",
+     "pages": [
+      4
+     ],
+     "text": "GLOSSARIO . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . "
+    },
+    {
+     "id": "b41",
+     "pages": [
+      4
+     ],
+     "text": "NORME COMUNI A TUTTE LE GARANZIE. . . . . . . NORME COMUNI A TUTTE LE GARANZIE. "
+    },
+    {
+     "id": "b42",
+     "pages": [
+      4
+     ],
+     "text": "1 OBBLIGHI DEL CONTRAENTE/ASSICURATO. . . . . . . . . . . . . . . . . . 1 OBBLIG"
+    },
+    {
+     "id": "b58",
+     "pages": [
+      4
+     ],
+     "text": "SEZIONE INDENNITARIE . . . . . . . . . . SEZIONE INDENNITARIE . . . . . . . . . "
+    },
+    {
+     "id": "b65",
+     "pages": [
+      5
+     ],
+     "text": "艮 9 CHE COSA FARE IN CASO DI SINISTRO. . . . . . . . . . . . . . . . . . . . . ."
+    },
+    {
+     "id": "b70",
+     "pages": [
+      5
+     ],
+     "text": "SEZIONE MALATTIE . . . . . . . . . . SEZIONE MALATTIE . . . . . . . . . . . . . "
+    },
+    {
+     "id": "b79",
+     "pages": [
+      5
+     ],
+     "text": "11 CHE COSA NON È ASSICURATO. . . . . 11 CHE COSA NON È ASSICURATO. . . . . . . "
+    },
+    {
+     "id": "b82",
+     "pages": [
+      5
+     ],
+     "text": "12 CHE COSA FARE IN CASO DI SINISTRO. . . . 12 CHE COSA FARE IN CASO DI SINISTRO"
+    },
+    {
+     "id": "b90",
+     "pages": [
+      5
+     ],
+     "text": "SEZIONE ASSISTENZA . . . . . . . . . SEZIONE ASSISTENZA . . . . . . . . . . . . "
+    },
+    {
+     "id": "b100",
+     "pages": [
+      6
+     ],
+     "text": "APPENDICE APPENDICE APPENDICE APPENDICE 1 - GUIDA AL RIMBORSO. . . . . . . . . ."
+    },
+    {
+     "id": "b255",
+     "pages": [
+      12
+     ],
+     "text": "美"
+    },
+    {
+     "id": "b291",
+     "pages": [
+      15
+     ],
+     "text": "X"
+    },
+    {
+     "id": "b331",
+     "pages": [
+      17
+     ],
+     "text": "自"
+    },
+    {
+     "id": "b429",
+     "pages": [
+      22
+     ],
+     "text": "X"
+    },
+    {
+     "id": "b472",
+     "pages": [
+      23,
+      24
+     ],
+     "text": "Esempio di funzionamento della Carenza\nPer \"carenza\" si intende un periodo inizi"
+    },
+    {
+     "id": "b553",
+     "pages": [
+      28
+     ],
+     "text": "X"
+    },
+    {
+     "id": "b570",
+     "pages": [
+      28
+     ],
+     "text": "自"
+    },
+    {
+     "id": "b706",
+     "pages": [
+      46
+     ],
+     "text": "厂"
+    }
+   ],
+   "n_not_found": 19
+  },
+  "clause_sequence_ok": {
+   "n_clauses": 38,
+   "out_of_sequence": [
+    {
+     "page": 13,
+     "id": "b267",
+     "after": "1.4",
+     "found": "6.1"
+    }
+   ],
+   "n_out_of_sequence": 1
+  },
+  "headings_uncertain_share": {
+   "n_headings": 134,
+   "n_style_only": 0
+  },
+  "definitions_suspect_share": {
+   "n_definitions": 0,
+   "n_suspect": 0,
+   "suspect": [],
+   "definitions_per_page": {}
+  },
+  "margin_residue_share": {
+   "n_margin_kept": 6,
+   "n_repeated": 0,
+   "repeated_patterns": []
+  },
+  "table_empty_cell_share": {
+   "n_tables": 16,
+   "mostly_empty_tables": []
+  }
+ },
+ "warnings": [
+  "text_kept",
+  "verbatim_rate",
+  "clause_sequence_ok"
+ ]
+}

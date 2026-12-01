@@ -1,19 +1,24 @@
-"""Benchmark of every parser on the silver standard, in one comparable file.
+"""Benchmark of the pipeline on a set of PDFs, in one comparable folder per run.
 
-    .venv/bin/python code/tools/benchmark.py            # rerun the rules for every system, then report
-    .venv/bin/python code/tools/benchmark.py --no-run   # report on the outputs already in <out>/bench/
-    .venv/bin/python code/tools/benchmark.py --out output/<run>   # another folder (default output/wp3)
-    .venv/bin/python code/tools/benchmark.py --convert --out output/<run>   # from the PDFs: Docling first, then all
+    .venv/bin/python code/tools/benchmark.py --set known --out output/runs/<NN>_<phase>/known
+    .venv/bin/python code/tools/benchmark.py --set unseen --out output/runs/<NN>_<phase>/unseen
+    .venv/bin/python code/tools/benchmark.py --set known --convert --out output/<run>   # Docling from scratch first
+    .venv/bin/python code/tools/benchmark.py --no-run --out output/<run>                # rebuild the report only
 
-With --convert, Docling converts every PDF of data/inputs from scratch (OCR as in the carrier file), saves the
-conversion in <out>/docling/json/<doc>.json and its cost in <out>/cost/docling.jsonl; without it the saved
-conversions are reused.
+Sets: `known` = the 5 PDFs of the silver standard in data/inputs, with their carrier files (accuracy + quality);
+`unseen` = the PDFs in data/inputs/unseen, no carrier file and no gold (quality only).
 
-For each system (parser + rules) and each of the 5 PDFs it writes <out>/bench/<system>/<doc>.json and the
-scorecard <out>/quality/<system>/<doc>.json, then <out>/BENCHMARK.md and <out>/results.csv with:
-- accuracy on the silver standard (data/silver/gold, 40 pages): blocks, types, headings, definitions, order, text;
-- quality without gold on the whole PDF (quality.py): text kept, verbatim, margin residue, suspect definitions;
-- cost of the parsing step from <out>/cost/<parser>.jsonl (code/tools/parser_cost.py output).
+The rules run on saved Docling conversions: --docling-json picks the folder (default <out>/docling/json), so a run
+that only changes the rules reuses the conversions of the baseline (about 1 minute). With --convert, Docling converts
+every PDF from scratch (OCR as in the carrier file, or common.yaml without one), saves the conversion in
+<out>/docling/json/<doc>.json and its cost in <out>/cost/docling.jsonl.
+
+For each PDF it writes <out>/bench/<system>/<doc>.json and the scorecard <out>/quality/<system>/<doc>.json, then
+<out>/results.csv, <out>/BENCHMARK.md and <out>/run.json (date, commit, set, options) with:
+- accuracy on the silver standard (data/silver/gold, 40 pages), when the set has gold files;
+- quality without gold on the whole PDF (quality.py) and block counts (headings, definitions, tables);
+- cost of the parsing step from the cost file next to the conversions (code/tools/parser_cost.py output).
+code/tools/compare.py compares runs and rebuilds output/runs/PROGRESS.md.
 Only Docling runs as a parser (WP2 choice); PyMuPDF works inside its pipeline (text layer, recovered text, page
 check). The PyMuPDF + rules baseline is in output/wp2. A new parser is one more entry in SYSTEMS (and one cost file).
 """
@@ -22,7 +27,7 @@ import csv
 import json
 import subprocess
 import sys
-from datetime import date
+from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent            # code/
@@ -38,9 +43,10 @@ from navisio_parsing.quality import quality  # noqa: E402
 
 CARRIER = {"allianz_periodical4life": "allianz", "generali_immagina_adesso": "generali",
            "italiana_risparmio": "italiana", "zurich_impresa": "zurich", "zurich_salute": "zurich"}
-# (label, slug, parser, saved conversions under <out> or None for the PDF, cost file, config overrides)
+UNSEEN = DATA / "inputs" / "unseen"
+# (label, slug, parser, cost file, config overrides)
 SYSTEMS = [
-    ("Docling + regole", "docling", "docling", "docling/json", "docling", None),
+    ("Docling + regole", "docling", "docling", "docling", None),
 ]
 ACC = [("block_f1", "Blocchi F1"), ("type_accuracy", "Tipi"), ("heading_f1", "Titoli F1"),
        ("definition_f1", "Definizioni F1"), ("term_accuracy", "Termini"), ("order_kendall_tau", "Ordine"),
@@ -50,6 +56,17 @@ STRUCT = [("key_value_f1", "key_value F1"), ("key_accuracy", "Chiavi"), ("toc_en
           ("formula_f1", "formula F1"), ("children_recall", "Figli (richiamo)")]
 QUAL = [("text_kept", "Testo conservato"), ("verbatim_rate", "Verbatim"), ("margin_residue_share", "Margini residui"),
         ("definitions_suspect_share", "Definizioni sospette")]
+QUAL_MORE = [("clause_sequence_ok", "Numerazione"), ("headings_uncertain_share", "Titoli incerti")]
+COUNTS = [("blocks", "Blocchi"), ("headings", "Titoli"), ("definitions", "Definizioni"), ("tables", "Tabelle"),
+          ("n_warnings", "Avvisi")]
+
+
+def documents(name: str) -> list[tuple]:
+    """(doc, pdf path, carrier or None, gold path or None) for each PDF of the set."""
+    if name == "known":
+        return [(doc, Path(D + PDF[doc]), carrier, DATA / "silver" / "gold" / f"{doc}.json")
+                for doc, carrier in CARRIER.items()]
+    return [(p.stem, p, None, None) for p in sorted(UNSEEN.glob("*.pdf"))]
 
 
 def mean(xs):
@@ -63,8 +80,8 @@ def fmt(v, pct=False):
     return f"{v:.3f}".replace(".", ",")
 
 
-def cost(run_dir, name):
-    f = run_dir / "cost" / f"{name}.jsonl"
+def cost(cost_dir, name):
+    f = cost_dir / f"{name}.jsonl"
     if not f.exists():
         return None
     rows = [json.loads(l) for l in f.read_text().splitlines() if l.startswith("{")]
@@ -73,47 +90,62 @@ def cost(run_dir, name):
             "gpu_mb": max(r["peak_gpu_mb"] for r in rows), "ram_mb": max(r["peak_ram_mb_max_so_far"] for r in rows)}
 
 
+def git(*args) -> str:
+    return subprocess.run(["git", *args], capture_output=True, text=True, cwd=ROOT).stdout.strip()
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--no-run", action="store_true", help="use the outputs already in <out>/bench/")
+    ap.add_argument("--set", choices=["known", "unseen"], default="known",
+                    help="known = 5 PDFs with silver and carrier files; unseen = data/inputs/unseen")
     ap.add_argument("--out", type=Path, default=RUN, help="folder of the run (default output/wp3)")
+    ap.add_argument("--docling-json", type=Path, help="saved Docling conversions (default <out>/docling/json)")
     ap.add_argument("--convert", action="store_true", help="convert the PDFs with Docling first (and measure the cost)")
+    ap.add_argument("--no-run", action="store_true", help="use the outputs already in <out>/bench/")
     a = ap.parse_args()
+    docs = documents(a.set)
+    conv_dir = a.out / "docling" / "json" if a.convert else (a.docling_json or a.out / "docling" / "json")
+    cost_dir = conv_dir.parent.parent / "cost"          # parser_cost.py output next to the conversions
     if a.convert:
         costs = []
-        for doc, carrier in CARRIER.items():
+        for doc, pdf, carrier, _ in docs:
             ocr = load_config(carrier).get("docling", {}).get("ocr", True)
-            costs.append(measure("docling-ocr" if ocr else "docling", D + PDF[doc],
-                                 save_json=a.out / "docling" / "json" / f"{doc}.json"))
+            costs.append(measure("docling-ocr" if ocr else "docling", str(pdf), save_json=conv_dir / f"{doc}.json"))
             print(f"converted {doc}: {costs[-1]['pages']} pages, {costs[-1]['s_per_page']} s/page")
-        (a.out / "cost").mkdir(parents=True, exist_ok=True)
-        (a.out / "cost" / "docling.jsonl").write_text("".join(json.dumps(c) + "\n" for c in costs))
+        cost_dir.mkdir(parents=True, exist_ok=True)
+        (cost_dir / "docling.jsonl").write_text("".join(json.dumps(c) + "\n" for c in costs))
     bench_dir = a.out / "bench"
     rows = []
-    for label, slug, parser, folder, cost_name, overrides in SYSTEMS:
-        for doc, carrier in CARRIER.items():
-            pdf = D + PDF[doc]
+    for label, slug, parser, cost_name, overrides in SYSTEMS:
+        for doc, pdf, carrier, gold in docs:
             out = bench_dir / slug / f"{doc}.json"
             if not a.no_run:
-                src = (a.out / folder / f"{doc}.json") if folder else Path(pdf)
+                src = conv_dir / f"{doc}.json"
                 if not src.exists():
                     print(f"skip {slug}/{doc}: no {src}")
                     continue
                 out.parent.mkdir(parents=True, exist_ok=True)
-                out.write_text(json.dumps(run(src, parser, carrier, pdf=pdf, cfg_overrides=overrides).to_dict(),
+                out.write_text(json.dumps(run(src, parser, carrier, pdf=str(pdf), cfg_overrides=overrides).to_dict(),
                                            ensure_ascii=False))
             if not out.exists():
                 continue
             pred = json.loads(out.read_text(encoding="utf-8"))
-            ev = evaluate(pred, json.loads((DATA / "silver" / "gold" / f"{doc}.json").read_text(encoding="utf-8")))
+            ev = evaluate(pred, json.loads(gold.read_text(encoding="utf-8"))) if gold else {}
             scorecard = quality(pred, page_texts(pdf), load_config(carrier).get("quality", {}))
             q = scorecard["metrics"]
             qf = a.out / "quality" / slug / f"{doc}.json"      # full scorecard (metrics + warnings)
             qf.parent.mkdir(parents=True, exist_ok=True)
             qf.write_text(json.dumps(scorecard, ensure_ascii=False, indent=1), encoding="utf-8")
+            types = [b["type"] for b in pred["blocks"]]
+            counts = {"blocks": len(types), "headings": types.count("heading"),
+                      "definitions": types.count("definition"), "tables": types.count("table"),
+                      "n_warnings": len(scorecard["warnings"])}
             rows.append({"system": label, "doc": doc, **{k: ev.get(k) for k, _ in ACC}, **{k: q.get(k) for k, _ in QUAL},
-                         **{k: ev.get(k) for k, _ in STRUCT}})
-            print(f"{slug:8} {doc:26} blocks {fmt(ev['block_f1'])} defs {fmt(ev['definition_f1'])}")
+                         **{k: ev.get(k) for k, _ in STRUCT}, **{k: q.get(k) for k, _ in QUAL_MORE}, **counts,
+                         "warnings": " ".join(scorecard["warnings"])})
+            acc = f"blocks {fmt(ev['block_f1'])} defs {fmt(ev['definition_f1'])}" if gold else \
+                f"{counts['definitions']} definitions, warn: {' '.join(scorecard['warnings']) or '-'}"
+            print(f"{slug:8} {doc:34} {acc}")
 
     bdir = a.out
     bdir.mkdir(parents=True, exist_ok=True)
@@ -122,57 +154,72 @@ def main():
         w.writeheader()
         w.writerows(rows)
 
-    commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True, cwd=ROOT).stdout.strip()
+    commit, dirty = git("rev-parse", "--short", "HEAD"), bool(git("status", "--porcelain", "--untracked-files=no"))
+    (bdir / "run.json").write_text(json.dumps({
+        "date": datetime.now().isoformat(timespec="minutes"), "commit": commit, "local_changes": dirty,
+        "set": a.set, "n_docs": len(rows), "docling_json": str(conv_dir), "convert": a.convert}, indent=1))
     labels = [s[0] for s in SYSTEMS if any(r["system"] == s[0] for r in rows)]
     by = lambda s, d=None: [r for r in rows if r["system"] == s and (d is None or r["doc"] == d)]
-    L = [f"# Benchmark dei parser", "",
-         f"Generato da `tools/benchmark.py` il {date.today():%d/%m/%Y} (commit {commit} più modifiche locali). "
-         "Docling con le regole e i file carrier; PyMuPDF lavora dentro la pipeline (strato di testo, testo "
-         "recuperato, page check). Il confronto con PyMuPDF come parser è in `output/wp2`.", "",
-         "## Accuratezza sul silver standard (media sui 5 PDF, 40 pagine)", "",
-         "| Sistema | " + " | ".join(h for _, h in ACC) + " |", "|---" * (len(ACC) + 1) + "|"]
+    names = [d for d, *_ in docs if any(r["doc"] == d for r in rows)]
+    has_gold = any(g for *_, g in docs)
+    L = [f"# Benchmark: {a.set} ({len(names)} PDF)", "",
+         f"Generato da `tools/benchmark.py` il {datetime.now():%d/%m/%Y} (commit {commit}"
+         + (" più modifiche locali" if dirty else "") + "). "
+         + ("Docling con le regole e i file carrier" if a.set == "known" else "Docling con le sole regole comuni")
+         + "; PyMuPDF lavora dentro la pipeline (strato di testo, testo recuperato, page check).", ""]
+    if has_gold:
+        L += [f"## Accuratezza sul silver standard (media sui {len(names)} PDF)", "",
+              "| Sistema | " + " | ".join(h for _, h in ACC) + " |", "|---" * (len(ACC) + 1) + "|"]
+        for s in labels:
+            L.append(f"| {s} | " + " | ".join(fmt(mean([r[k] for r in by(s)])) for k, _ in ACC) + " |")
+        L += ["", "## Per PDF: blocchi F1 / titoli F1 / definizioni F1", "",
+              "| Sistema | " + " | ".join(names) + " |", "|---" * (len(names) + 1) + "|"]
+        for s in labels:
+            cells = []
+            for d in names:
+                r = by(s, d)
+                cells.append(" / ".join(fmt(r[0][k]) for k in ("block_f1", "heading_f1", "definition_f1")) if r else "–")
+            L.append(f"| {s} | " + " | ".join(cells) + " |")
+    L += ["", f"## Qualità senza gold (PDF interi, media sui {len(names)})", "",
+          "| Sistema | " + " | ".join(h for _, h in QUAL + QUAL_MORE) + " |", "|---" * (len(QUAL + QUAL_MORE) + 1) + "|"]
     for s in labels:
-        L.append(f"| {s} | " + " | ".join(fmt(mean([r[k] for r in by(s)])) for k, _ in ACC) + " |")
-    L += ["", "## Per PDF: blocchi F1 / titoli F1 / definizioni F1", "",
-          "| Sistema | " + " | ".join(CARRIER) + " |", "|---" * (len(CARRIER) + 1) + "|"]
-    for s in labels:
-        cells = []
-        for d in CARRIER:
-            r = by(s, d)
-            cells.append(" / ".join(fmt(r[0][k]) for k in ("block_f1", "heading_f1", "definition_f1")) if r else "–")
-        L.append(f"| {s} | " + " | ".join(cells) + " |")
-    L += ["", "## Qualità senza gold (PDF interi, media sui 5)", "",
-          "| Sistema | " + " | ".join(h for _, h in QUAL) + " |", "|---" * (len(QUAL) + 1) + "|"]
-    for s in labels:
-        L.append(f"| {s} | " + " | ".join(fmt(mean([r[k] for r in by(s)])) for k, _ in QUAL) + " |")
-    L += ["", "## Etichette strutturali sul silver standard (media sui PDF che le contengono)", "",
-          "Nel gold (dopo la revisione umana di 5 pagine): key_value 21 (4 PDF), toc_entry 26 e form_field 129 "
-          "(Allianz), notice 9, example 4, formula 1, collegamenti definizione → riquadro 9 (Generali). Le voci di "
-          "elenco e i paragrafi di una voce di glossario fanno parte della definizione.", "",
-          "| Sistema | " + " | ".join(h for _, h in STRUCT) + " |", "|---" * (len(STRUCT) + 1) + "|"]
-    for s in labels:
-        L.append(f"| {s} | " + " | ".join(fmt(mean([r[k] for r in by(s)])) for k, _ in STRUCT) + " |")
+        L.append(f"| {s} | " + " | ".join(fmt(mean([r[k] for r in by(s)])) for k, _ in QUAL + QUAL_MORE) + " |")
+    L += ["", "## Qualità per PDF", "",
+          "| PDF | " + " | ".join(h for _, h in QUAL + QUAL_MORE + COUNTS) + " | Avvisi su |",
+          "|---" * (len(QUAL + QUAL_MORE + COUNTS) + 2) + "|"]
+    for s in labels[:1]:
+        for r in by(s):
+            L.append(f"| {r['doc']} | " + " | ".join(fmt(r[k]) for k, _ in QUAL + QUAL_MORE)
+                     + " | " + " | ".join(str(r[k]) for k, _ in COUNTS) + f" | {r['warnings'] or '–'} |")
+    if has_gold:
+        L += ["", "## Etichette strutturali sul silver standard (media sui PDF che le contengono)", "",
+              "Nel gold (dopo la revisione umana di 5 pagine): key_value 21 (4 PDF), toc_entry 26 e form_field 129 "
+              "(Allianz), notice 9, example 4, formula 1, collegamenti definizione → riquadro 9 (Generali). Le voci di "
+              "elenco e i paragrafi di una voce di glossario fanno parte della definizione.", "",
+              "| Sistema | " + " | ".join(h for _, h in STRUCT) + " |", "|---" * (len(STRUCT) + 1) + "|"]
+        for s in labels:
+            L.append(f"| {s} | " + " | ".join(fmt(mean([r[k] for r in by(s)])) for k, _ in STRUCT) + " |")
     new = ["key_value", "example", "notice", "toc_entry", "form_field", "formula"]
-    L += ["", "## Etichette strutturali (somma sui 5 PDF interi)", "",
+    L += ["", f"## Etichette strutturali (somma sui {len(names)} PDF interi)", "",
           "| Sistema | " + " | ".join(new) + " | legal_emphasis | alias | figli | con section_path |",
           "|---" * (len(new) + 5) + "|"]
     for label, slug, *_ in SYSTEMS:
         if label not in labels:
             continue
-        bl = [b for d in CARRIER for b in json.loads((bench_dir / slug / f"{d}.json").read_text(encoding="utf-8"))["blocks"]]
+        bl = [b for d in names for b in json.loads((bench_dir / slug / f"{d}.json").read_text(encoding="utf-8"))["blocks"]]
         cnt = {t: sum(b["type"] == t for b in bl) for t in new}
         L.append(f"| {label} | " + " | ".join(str(cnt[t]) for t in new)
                  + f" | {sum('legal_emphasis' in b['flags'] for b in bl)} | {sum(len(b.get('aliases', [])) for b in bl)}"
                  + f" | {sum(len(b.get('children', [])) for b in bl)} | {fmt(sum(bool(b.get('section_path')) for b in bl) / len(bl))} |")
-    L += ["", "## Costo del parsing (5 PDF, 560 pagine, RTX 5070 Ti 16 GB)", "",
-          "| Sistema | Secondi per pagina | Memoria GPU (picco) | RAM (picco) |", "|---|---|---|---|"]
-    for label, _, _, _, cost_name, _ in SYSTEMS:
-        c = cost(bdir, cost_name)
-        if c and label in labels:
+    costs = [(label, c) for label, _, _, cost_name, _ in SYSTEMS if label in labels and (c := cost(cost_dir, cost_name))]
+    if costs:
+        L += ["", f"## Costo del parsing ({len(names)} PDF, {costs[0][1]['pages']} pagine, RTX 5070 Ti 16 GB)", "",
+              "| Sistema | Secondi per pagina | Memoria GPU (picco) | RAM (picco) |", "|---|---|---|---|"]
+        for label, c in costs:
             L.append(f"| {label} | {fmt(c['s_per_page'])} | {c['gpu_mb'] / 1024:.1f} GB | {c['ram_mb'] / 1024:.1f} GB |"
                      .replace(".", ","))
-    L += ["", "Le regole aggiungono circa 0,01 s per pagina. Il costo è misurato con `tools/parser_cost.py`, un processo "
-          "per PDF (avvio a freddo incluso). Dettagli per PDF in `results.csv`.", ""]
+        L += ["", f"Conversioni e costo da `{cost_dir.parent}`. Le regole aggiungono circa 0,01 s per pagina. Il costo è "
+              "misurato con `tools/parser_cost.py`, un processo per PDF (avvio a freddo incluso).", ""]
     notes = bdir / "NOTE.md"
     if notes.exists():
         L += [notes.read_text(encoding="utf-8")]

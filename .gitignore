@@ -1,12 +1,15 @@
 .venv
-# generated: bytecode, parser outputs, page images, review sheet (the benchmark reports of output/wp2 and wp3 are kept)
+# generated: bytecode, parser outputs, page images, review sheet (the benchmark reports of output/wp2, wp3 and runs are kept)
 __pycache__/
 *.pyc
 output/*
 !output/wp2/
 !output/wp3/
+!output/runs/
 output/wp*/bench/
 output/wp*/docling/
+output/runs/*/*/bench/
+output/runs/*/*/docling/
 *.pdf
 # the synthetic samples are small and needed by the tests
 !data/samples/*.pdf

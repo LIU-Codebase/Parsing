@@ -1,0 +1,158 @@
+{
+ "doc_id": "unisalute_pmi_bronzo",
+ "parser": "docling",
+ "mode": "rules",
+ "carrier": null,
+ "metrics": {
+  "schema_valid": 1.0,
+  "text_kept": 0.9984,
+  "verbatim_rate": 0.9942,
+  "clause_sequence_ok": 1.0,
+  "headings_uncertain_share": 0.0,
+  "definitions_suspect_share": 0.1094,
+  "margin_residue_share": 0.0,
+  "table_empty_cell_share": 0.2803,
+  "sec_per_page": 0.009
+ },
+ "status": {
+  "schema_valid": "ok",
+  "text_kept": "ok",
+  "verbatim_rate": "warn",
+  "clause_sequence_ok": "ok",
+  "headings_uncertain_share": "ok",
+  "definitions_suspect_share": "warn",
+  "margin_residue_share": "ok",
+  "table_empty_cell_share": "ok"
+ },
+ "details": {
+  "schema_valid": {},
+  "text_kept": {
+   "pages_below_threshold": []
+  },
+  "verbatim_rate": {
+   "not_found": [
+    {
+     "id": "b3",
+     "pages": [
+      1
+     ],
+     "text": "SPECIALISTI NELL'ASSICURAZIONE SALUTE"
+    },
+    {
+     "id": "b33",
+     "pages": [
+      1
+     ],
+     "text": " Non sono assicurabili, indipendentemente dalla concreta valutazione dello stat"
+    },
+    {
+     "id": "b65",
+     "pages": [
+      3
+     ],
+     "text": "SPECIALISTI NELL'ASSICURAZIONE SALUTE"
+    },
+    {
+     "id": "b105",
+     "pages": [
+      6
+     ],
+     "text": "足"
+    },
+    {
+     "id": "b146",
+     "pages": [
+      9
+     ],
+     "text": "GRUPPO"
+    }
+   ],
+   "n_not_found": 5
+  },
+  "clause_sequence_ok": {
+   "n_clauses": 8,
+   "out_of_sequence": [],
+   "n_out_of_sequence": 0
+  },
+  "headings_uncertain_share": {
+   "n_headings": 142,
+   "n_style_only": 0
+  },
+  "definitions_suspect_share": {
+   "n_definitions": 64,
+   "n_suspect": 7,
+   "suspect": [
+    {
+     "id": "b249",
+     "page": 14,
+     "term": "Assistenza",
+     "why": "repeated term"
+    },
+    {
+     "id": "b368",
+     "page": 23,
+     "term": "Rimborso spese sanitarie",
+     "why": "no words in the definition"
+    },
+    {
+     "id": "b369",
+     "page": 23,
+     "term": "Assistenza",
+     "why": "repeated term"
+    },
+    {
+     "id": "b491",
+     "page": 33,
+     "term": "Prestazioni diagnostiche particolari",
+     "why": "no words in the definition"
+    },
+    {
+     "id": "b579",
+     "page": 36,
+     "term": "Feci",
+     "why": "repeated term"
+    },
+    {
+     "id": "b595",
+     "page": 36,
+     "term": "Feci",
+     "why": "repeated term"
+    },
+    {
+     "id": "b861",
+     "page": 53,
+     "term": "UNS_Info_Cont_06",
+     "why": "no words in the definition"
+    }
+   ],
+   "definitions_per_page": {
+    "14": 10,
+    "15": 9,
+    "16": 11,
+    "17": 10,
+    "18": 10,
+    "19": 2,
+    "23": 2,
+    "33": 3,
+    "36": 2,
+    "38": 1,
+    "51": 2,
+    "52": 1,
+    "53": 1
+   }
+  },
+  "margin_residue_share": {
+   "n_margin_kept": 7,
+   "n_repeated": 0,
+   "repeated_patterns": []
+  },
+  "table_empty_cell_share": {
+   "n_tables": 10,
+   "mostly_empty_tables": []
+  }
+ },
+ "warnings": [
+  "verbatim_rate",
+  "definitions_suspect_share"
+ ]
+}

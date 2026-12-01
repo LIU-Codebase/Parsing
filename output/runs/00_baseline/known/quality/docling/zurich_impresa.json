@@ -1,0 +1,219 @@
+{
+ "doc_id": "zurich_impresa",
+ "parser": "docling",
+ "mode": "rules",
+ "carrier": "zurich",
+ "metrics": {
+  "schema_valid": 1.0,
+  "text_kept": 0.9947,
+  "verbatim_rate": 0.9977,
+  "clause_sequence_ok": 0.9762,
+  "headings_uncertain_share": 0.0032,
+  "definitions_suspect_share": 0.014,
+  "margin_residue_share": 0.0,
+  "table_empty_cell_share": 0.0697,
+  "sec_per_page": 0.026
+ },
+ "status": {
+  "schema_valid": "ok",
+  "text_kept": "ok",
+  "verbatim_rate": "ok",
+  "clause_sequence_ok": "warn",
+  "headings_uncertain_share": "ok",
+  "definitions_suspect_share": "ok",
+  "margin_residue_share": "ok",
+  "table_empty_cell_share": "ok"
+ },
+ "details": {
+  "schema_valid": {},
+  "text_kept": {
+   "pages_below_threshold": [
+    24,
+    143
+   ]
+  },
+  "verbatim_rate": {
+   "not_found": [
+    {
+     "id": "b1155",
+     "pages": [
+      57
+     ],
+     "text": "Glossario Glossario 5 di 131"
+    },
+    {
+     "id": "b1156",
+     "pages": [
+      57
+     ],
+     "text": "Glossario giuridico valido per la sezione Tutela legale Glossario giuridico vali"
+    },
+    {
+     "id": "b1157",
+     "pages": [
+      57
+     ],
+     "text": "Glossario valido per la sezione Assistenza Glossario valido per la sezione Assis"
+    },
+    {
+     "id": "b1158",
+     "pages": [
+      57
+     ],
+     "text": "Sezione 1 - Norme comuni a tutte le garanzie Sezione 1 - Norme comuni a tutte le"
+    },
+    {
+     "id": "b1164",
+     "pages": [
+      57
+     ],
+     "text": "Sezione 2 - Incendio e Danni ai beni Sezione 2 - Incendio e Danni ai beni"
+    },
+    {
+     "id": "b1170",
+     "pages": [
+      57
+     ],
+     "text": "Sezione 3 - Furto Sezione 3 - Furto"
+    },
+    {
+     "id": "b1176",
+     "pages": [
+      58
+     ],
+     "text": "Sezione 4 - Danni Indiretti Margine di Contribuzione Sezione 4 - Danni Indiretti"
+    },
+    {
+     "id": "b1231",
+     "pages": [
+      59
+     ],
+     "text": "Sezione 9 - Assistenza Sezione 9 - Assistenza"
+    },
+    {
+     "id": "b1242",
+     "pages": [
+      59
+     ],
+     "text": "Allegato 1: Modelli di denuncia Sinistro 124 di 131 Allegato 1: Modelli di denun"
+    },
+    {
+     "id": "b1395",
+     "pages": [
+      66
+     ],
+     "text": "Prestatori di lavoro tutte le persone fisiche di cui, nel rispetto della vigente"
+    },
+    {
+     "id": "b2282",
+     "pages": [
+      99
+     ],
+     "text": "Esempi di calcolo dell'Indennizzo\nCaso A: bene rimpiazzato/ricostruito con uno n"
+    }
+   ],
+   "n_not_found": 11
+  },
+  "clause_sequence_ok": {
+   "n_clauses": 337,
+   "out_of_sequence": [
+    {
+     "page": 71,
+     "id": "b1467",
+     "after": "200.0",
+     "found": "1.1"
+    },
+    {
+     "page": 77,
+     "id": "b1613",
+     "after": "2.6.1",
+     "found": "2.5"
+    },
+    {
+     "page": 77,
+     "id": "b1623",
+     "after": "2.8",
+     "found": "2.6.2"
+    },
+    {
+     "page": 78,
+     "id": "b1650",
+     "after": "2.6.5",
+     "found": "2.5"
+    },
+    {
+     "page": 79,
+     "id": "b1659",
+     "after": "2.8",
+     "found": "2.6.6"
+    },
+    {
+     "page": 131,
+     "id": "b3200",
+     "after": "6.5.18",
+     "found": "6.5.20"
+    },
+    {
+     "page": 175,
+     "id": "b4420",
+     "after": "9.6",
+     "found": "9.61"
+    },
+    {
+     "page": 175,
+     "id": "b4426",
+     "after": "9.61",
+     "found": "9.6.2"
+    }
+   ],
+   "n_out_of_sequence": 8
+  },
+  "headings_uncertain_share": {
+   "n_headings": 625,
+   "n_style_only": 2
+  },
+  "definitions_suspect_share": {
+   "n_definitions": 143,
+   "n_suspect": 2,
+   "suspect": [
+    {
+     "id": "b1416",
+     "page": 67,
+     "term": "Sinistro",
+     "why": "repeated term"
+    },
+    {
+     "id": "b1461",
+     "page": 70,
+     "term": "Sinistro",
+     "why": "repeated term"
+    }
+   ],
+   "definitions_per_page": {
+    "61": 16,
+    "62": 17,
+    "63": 16,
+    "64": 15,
+    "65": 17,
+    "66": 17,
+    "67": 20,
+    "68": 10,
+    "69": 7,
+    "70": 2,
+    "95": 6
+   }
+  },
+  "margin_residue_share": {
+   "n_margin_kept": 182,
+   "n_repeated": 0,
+   "repeated_patterns": []
+  },
+  "table_empty_cell_share": {
+   "n_tables": 23,
+   "mostly_empty_tables": []
+  }
+ },
+ "warnings": [
+  "clause_sequence_ok"
+ ]
+}

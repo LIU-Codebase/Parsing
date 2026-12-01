@@ -1,0 +1,219 @@
+{
+ "doc_id": "reale_casamia",
+ "parser": "docling",
+ "mode": "rules",
+ "carrier": null,
+ "metrics": {
+  "schema_valid": 1.0,
+  "text_kept": 0.9979,
+  "verbatim_rate": 0.982,
+  "clause_sequence_ok": 0.9862,
+  "headings_uncertain_share": 0.0029,
+  "definitions_suspect_share": null,
+  "margin_residue_share": 0.0,
+  "table_empty_cell_share": 0.0041,
+  "sec_per_page": 0.005
+ },
+ "status": {
+  "schema_valid": "ok",
+  "text_kept": "ok",
+  "verbatim_rate": "warn",
+  "clause_sequence_ok": "warn",
+  "headings_uncertain_share": "ok",
+  "definitions_suspect_share": "n/a",
+  "margin_residue_share": "ok",
+  "table_empty_cell_share": "ok"
+ },
+ "details": {
+  "schema_valid": {},
+  "text_kept": {
+   "pages_below_threshold": []
+  },
+  "verbatim_rate": {
+   "not_found": [
+    {
+     "id": "b11",
+     "pages": [
+      2
+     ],
+     "text": "RREALE"
+    },
+    {
+     "id": "b39",
+     "pages": [
+      4
+     ],
+     "text": "GLOSSARIO. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+    },
+    {
+     "id": "b40",
+     "pages": [
+      4
+     ],
+     "text": "NORME COMUNI A TUTTE LE GARANZIE. . . . . . . . . . . . . . . . . . . . . . . . "
+    },
+    {
+     "id": "b46",
+     "pages": [
+      4
+     ],
+     "text": "SEZIONE INCENDIO E COMPLEMENTARI SEZIONE INCENDIO E COMPLEMENTARI SEZIONE INCEND"
+    },
+    {
+     "id": "b52",
+     "pages": [
+      4
+     ],
+     "text": "SEZIONE FURTO. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+    },
+    {
+     "id": "b54",
+     "pages": [
+      4
+     ],
+     "text": "12 COME E CON QUALI CONDIZIONI OPERATIVE MI ASSICURO. . . . . . . . . . . . . . "
+    },
+    {
+     "id": "b55",
+     "pages": [
+      4
+     ],
+     "text": "13 CHE COSA NON È ASSICURATO. . . . . . . . . . . . . . . . . . . . . . . . . . "
+    },
+    {
+     "id": "b56",
+     "pages": [
+      4
+     ],
+     "text": "14 TABELLA RIASSUNTIVA DI LIMITI, FRANCHIGIE E/O SCOPERTI. . . . . . . . . . . ."
+    },
+    {
+     "id": "b57",
+     "pages": [
+      4
+     ],
+     "text": "15 CHE COSA FARE IN CASO DI SINISTRO. . . . . . . . . . . . . . . . . . . . . . "
+    },
+    {
+     "id": "b58",
+     "pages": [
+      4
+     ],
+     "text": "SEZIONE CRISTALLI. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+    },
+    {
+     "id": "b59",
+     "pages": [
+      4
+     ],
+     "text": "16 CHE COSA POSSO ASSICURARE. . . . . . . . . . . . . . . . . . . . . . . . . . "
+    },
+    {
+     "id": "b60",
+     "pages": [
+      4
+     ],
+     "text": "17 COME E CON QUALI CONDIZIONI OPERATIVE MI ASSICURO. . . . . . . . . . . . . . "
+    },
+    {
+     "id": "b61",
+     "pages": [
+      4
+     ],
+     "text": "18 CHE COSA NON È ASSICURATO. . . . . . . . . . . . . . . . . . . . . . . . . . "
+    },
+    {
+     "id": "b62",
+     "pages": [
+      4
+     ],
+     "text": "19 TABELLA RIASSUNTIVA DI LIMITI, FRANCHIGIE E/O SCOPERTI. . . . . . . . . . . ."
+    },
+    {
+     "id": "b63",
+     "pages": [
+      4
+     ],
+     "text": "20 CHE COSA FARE IN CASO DI SINISTRO. . . . . . . . . . . . . . . . . . . . . . "
+    },
+    {
+     "id": "b77",
+     "pages": [
+      5
+     ],
+     "text": "30 CHE COSA FARE IN CASO DI SINISTRO. . . . . . . . . . . . . . . . . . . . . . "
+    },
+    {
+     "id": "b385",
+     "pages": [
+      16
+     ],
+     "text": "区"
+    },
+    {
+     "id": "b421",
+     "pages": [
+      18
+     ],
+     "text": "美"
+    },
+    {
+     "id": "b690",
+     "pages": [
+      30
+     ],
+     "text": "X"
+    },
+    {
+     "id": "b722",
+     "pages": [
+      34
+     ],
+     "text": "自"
+    }
+   ],
+   "n_not_found": 34
+  },
+  "clause_sequence_ok": {
+   "n_clauses": 146,
+   "out_of_sequence": [
+    {
+     "page": 60,
+     "id": "b1200",
+     "after": "20.8",
+     "found": "21.5"
+    },
+    {
+     "page": 60,
+     "id": "b1209",
+     "after": "21.8",
+     "found": "21.1"
+    }
+   ],
+   "n_out_of_sequence": 2
+  },
+  "headings_uncertain_share": {
+   "n_headings": 346,
+   "n_style_only": 1
+  },
+  "definitions_suspect_share": {
+   "n_definitions": 0,
+   "n_suspect": 0,
+   "suspect": [],
+   "definitions_per_page": {}
+  },
+  "margin_residue_share": {
+   "n_margin_kept": 29,
+   "n_repeated": 0,
+   "repeated_patterns": []
+  },
+  "table_empty_cell_share": {
+   "n_tables": 16,
+   "mostly_empty_tables": []
+  }
+ },
+ "warnings": [
+  "verbatim_rate",
+  "clause_sequence_ok"
+ ]
+}

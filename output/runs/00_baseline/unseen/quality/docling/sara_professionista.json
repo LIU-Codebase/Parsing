@@ -1,0 +1,479 @@
+{
+ "doc_id": "sara_professionista",
+ "parser": "docling",
+ "mode": "rules",
+ "carrier": null,
+ "metrics": {
+  "schema_valid": 1.0,
+  "text_kept": 0.9977,
+  "verbatim_rate": 0.9378,
+  "clause_sequence_ok": 0.0,
+  "headings_uncertain_share": 0.0025,
+  "definitions_suspect_share": 0.2248,
+  "margin_residue_share": 0.02,
+  "table_empty_cell_share": 0.0358,
+  "sec_per_page": 0.13
+ },
+ "status": {
+  "schema_valid": "ok",
+  "text_kept": "ok",
+  "verbatim_rate": "warn",
+  "clause_sequence_ok": "warn",
+  "headings_uncertain_share": "ok",
+  "definitions_suspect_share": "warn",
+  "margin_residue_share": "warn",
+  "table_empty_cell_share": "ok"
+ },
+ "details": {
+  "schema_valid": {},
+  "text_kept": {
+   "pages_below_threshold": []
+  },
+  "verbatim_rate": {
+   "not_found": [
+    {
+     "id": "b1244",
+     "pages": [
+      42
+     ],
+     "text": "GLOSSARIO 9 9 9 9"
+    },
+    {
+     "id": "b1245",
+     "pages": [
+      42
+     ],
+     "text": "GLOSSARIO (sezione Data & Privacy Protection) 17 17 17 17"
+    },
+    {
+     "id": "b1246",
+     "pages": [
+      42
+     ],
+     "text": "NORME CHE REGOLANO L'ASSICURAZIONE IN GENERALE 20 20 20 20"
+    },
+    {
+     "id": "b1247",
+     "pages": [
+      42
+     ],
+     "text": "Premessa 20 20 20 20"
+    },
+    {
+     "id": "b1248",
+     "pages": [
+      42
+     ],
+     "text": "NC. 1 - Dichiarazioni relative alle circostanze del rischio 20 20 20 20"
+    },
+    {
+     "id": "b1249",
+     "pages": [
+      42
+     ],
+     "text": "NC. 2 - Altre assicurazioni 20 20 20 20"
+    },
+    {
+     "id": "b1250",
+     "pages": [
+      42
+     ],
+     "text": "NC. 3 - Aggravamento del rischio 21 21 21 21"
+    },
+    {
+     "id": "b1251",
+     "pages": [
+      42
+     ],
+     "text": "NC. 4 - Diminuzione del rischio 21 21 21 21"
+    },
+    {
+     "id": "b1252",
+     "pages": [
+      42
+     ],
+     "text": "NC. 5 - Pagamento del premio e decorrenza della garanzia 21 21 21 21"
+    },
+    {
+     "id": "b1254",
+     "pages": [
+      42
+     ],
+     "text": "21 NC. 7 - Regolazione del premio (valida solo per la garanzia di responsabilità"
+    },
+    {
+     "id": "b1255",
+     "pages": [
+      42
+     ],
+     "text": "22 22 22 22"
+    },
+    {
+     "id": "b1256",
+     "pages": [
+      42
+     ],
+     "text": "22 22 22 22"
+    },
+    {
+     "id": "b1257",
+     "pages": [
+      42
+     ],
+     "text": "NC. 9 - Ripensamento dopo la stipulazione 23 23 23 23 23 23 23 23"
+    },
+    {
+     "id": "b1258",
+     "pages": [
+      42
+     ],
+     "text": "NC. 10 - Recesso in caso di sinistro obbligatoria"
+    },
+    {
+     "id": "b1259",
+     "pages": [
+      42
+     ],
+     "text": "NC. 11 - Mediazione 23 23 23 23"
+    },
+    {
+     "id": "b1260",
+     "pages": [
+      42
+     ],
+     "text": "NC. 12 - Reclami 23 23 23 23"
+    },
+    {
+     "id": "b1261",
+     "pages": [
+      42
+     ],
+     "text": "NC. 13 - Modifiche dell'assicurazione NC. 14 - Oneri fiscali 24 24 24 24"
+    },
+    {
+     "id": "b1262",
+     "pages": [
+      42
+     ],
+     "text": "24 24 24 24 24 24 24 24"
+    },
+    {
+     "id": "b1263",
+     "pages": [
+      42
+     ],
+     "text": "NC. 16 - Difesa dall'inflazione - Indicizzazione (la cui presenza è indicata sul"
+    },
+    {
+     "id": "b1264",
+     "pages": [
+      42
+     ],
+     "text": "RCL - SEZIONE RESPONSABILITÀ CIVILE PROFESSIONI LIBERALI 25 25 25 25 25 25 25 25"
+    }
+   ],
+   "n_not_found": 296
+  },
+  "clause_sequence_ok": {
+   "n_clauses": 7,
+   "out_of_sequence": [
+    {
+     "page": 104,
+     "id": "b3051",
+     "after": "5.0",
+     "found": "2.0"
+    },
+    {
+     "page": 126,
+     "id": "b3588",
+     "after": "2.0",
+     "found": "6.800"
+    },
+    {
+     "page": 127,
+     "id": "b3644",
+     "after": "6.800",
+     "found": "4.500"
+    },
+    {
+     "page": 127,
+     "id": "b3645",
+     "after": "4.500",
+     "found": "7.500"
+    },
+    {
+     "page": 146,
+     "id": "b4103",
+     "after": "7.500",
+     "found": "50.0"
+    },
+    {
+     "page": 146,
+     "id": "b4104",
+     "after": "50.0",
+     "found": "50.0"
+    }
+   ],
+   "n_out_of_sequence": 6
+  },
+  "headings_uncertain_share": {
+   "n_headings": 405,
+   "n_style_only": 1
+  },
+  "definitions_suspect_share": {
+   "n_definitions": 565,
+   "n_suspect": 127,
+   "suspect": [
+    {
+     "id": "b1671",
+     "page": 48,
+     "term": "Addetti",
+     "why": "repeated term"
+    },
+    {
+     "id": "b1675",
+     "page": 48,
+     "term": "Assicurato",
+     "why": "repeated term"
+    },
+    {
+     "id": "b1683",
+     "page": 48,
+     "term": "Codice del Consumo",
+     "why": "repeated term"
+    },
+    {
+     "id": "b1689",
+     "page": 49,
+     "term": "Contraente",
+     "why": "repeated term"
+    },
+    {
+     "id": "b1723",
+     "page": 50,
+     "term": "Franchigia",
+     "why": "repeated term"
+    },
+    {
+     "id": "b1726",
+     "page": 50,
+     "term": "Implosione",
+     "why": "repeated term"
+    },
+    {
+     "id": "b1768",
+     "page": 52,
+     "term": "Polizza",
+     "why": "repeated term"
+    },
+    {
+     "id": "b1798",
+     "page": 53,
+     "term": "Scoperto",
+     "why": "repeated term"
+    },
+    {
+     "id": "b1808",
+     "page": 54,
+     "term": "Sinistro",
+     "why": "repeated term"
+    },
+    {
+     "id": "b1810",
+     "page": 54,
+     "term": "Somma assicurata",
+     "why": "repeated term"
+    },
+    {
+     "id": "b1822",
+     "page": 54,
+     "term": "Supporto durevole",
+     "why": "repeated term"
+    },
+    {
+     "id": "b1824",
+     "page": 54,
+     "term": "Tecnica di comunicazione a distanza",
+     "why": "repeated term"
+    },
+    {
+     "id": "b1837",
+     "page": 55,
+     "term": "Valori",
+     "why": "repeated term"
+    },
+    {
+     "id": "b1848",
+     "page": 56,
+     "term": "Addetti",
+     "why": "repeated term"
+    },
+    {
+     "id": "b1849",
+     "page": 56,
+     "term": "Assicurato",
+     "why": "repeated term"
+    },
+    {
+     "id": "b1852",
+     "page": 56,
+     "term": "Codice del Consumo",
+     "why": "repeated term"
+    },
+    {
+     "id": "b1854",
+     "page": 56,
+     "term": "Contraente",
+     "why": "repeated term"
+    },
+    {
+     "id": "b1859",
+     "page": 56,
+     "term": "Franchigia",
+     "why": "repeated term"
+    },
+    {
+     "id": "b1879",
+     "page": 57,
+     "term": "Polizza",
+     "why": "repeated term"
+    },
+    {
+     "id": "b1881",
+     "page": 57,
+     "term": "Scoperto",
+     "why": "repeated term"
+    }
+   ],
+   "definitions_per_page": {
+    "48": 14,
+    "49": 23,
+    "50": 19,
+    "51": 15,
+    "52": 21,
+    "53": 21,
+    "54": 23,
+    "55": 11,
+    "56": 18,
+    "57": 16,
+    "58": 6,
+    "59": 2,
+    "60": 5,
+    "61": 3,
+    "62": 4,
+    "63": 5,
+    "64": 6,
+    "65": 1,
+    "66": 2,
+    "67": 4,
+    "68": 1,
+    "69": 4,
+    "70": 4,
+    "71": 2,
+    "72": 4,
+    "73": 2,
+    "74": 6,
+    "75": 8,
+    "76": 3,
+    "77": 2,
+    "78": 1,
+    "79": 4,
+    "80": 6,
+    "81": 3,
+    "82": 1,
+    "83": 1,
+    "84": 6,
+    "85": 4,
+    "86": 4,
+    "87": 5,
+    "89": 6,
+    "90": 3,
+    "91": 4,
+    "92": 3,
+    "93": 5,
+    "94": 2,
+    "95": 3,
+    "96": 3,
+    "97": 5,
+    "99": 2,
+    "100": 5,
+    "101": 3,
+    "102": 7,
+    "104": 4,
+    "105": 5,
+    "106": 5,
+    "107": 4,
+    "108": 8,
+    "109": 4,
+    "111": 6,
+    "112": 1,
+    "113": 5,
+    "114": 5,
+    "115": 8,
+    "116": 1,
+    "118": 9,
+    "119": 9,
+    "120": 6,
+    "121": 5,
+    "122": 4,
+    "123": 3,
+    "125": 5,
+    "126": 5,
+    "127": 6,
+    "128": 5,
+    "129": 3,
+    "130": 2,
+    "131": 3,
+    "134": 6,
+    "135": 6,
+    "137": 4,
+    "138": 3,
+    "140": 7,
+    "141": 5,
+    "142": 8,
+    "143": 8,
+    "144": 6,
+    "145": 6,
+    "146": 7,
+    "147": 8,
+    "148": 9,
+    "149": 6,
+    "150": 2,
+    "151": 2,
+    "152": 5,
+    "153": 5
+   }
+  },
+  "margin_residue_share": {
+   "n_margin_kept": 146,
+   "n_repeated": 86,
+   "repeated_patterns": [
+    {
+     "pattern": "registro imprese roma e c.f.# rea roma n.# p.iva #",
+     "count": 41,
+     "example_page": 42
+    },
+    {
+     "pattern": "iscritta al n.#.# nell'albo delle imprese assicurative. capogruppo",
+     "count": 25,
+     "example_page": 42
+    },
+    {
+     "pattern": "via po,# - # roma capitale sociale euro #.#.# (i.v.)",
+     "count": 20,
+     "example_page": 61
+    }
+   ]
+  },
+  "table_empty_cell_share": {
+   "n_tables": 31,
+   "mostly_empty_tables": []
+  }
+ },
+ "warnings": [
+  "verbatim_rate",
+  "clause_sequence_ok",
+  "definitions_suspect_share",
+  "margin_residue_share"
+ ]
+}

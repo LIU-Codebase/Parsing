@@ -1,0 +1,242 @@
+{
+ "doc_id": "poste_protezione_piccola_impresa",
+ "parser": "docling",
+ "mode": "rules",
+ "carrier": null,
+ "metrics": {
+  "schema_valid": 1.0,
+  "text_kept": 0.9711,
+  "verbatim_rate": 0.9283,
+  "clause_sequence_ok": 0.8889,
+  "headings_uncertain_share": 0.0096,
+  "definitions_suspect_share": 0.075,
+  "margin_residue_share": 0.0,
+  "table_empty_cell_share": 0.0,
+  "sec_per_page": 0.007
+ },
+ "status": {
+  "schema_valid": "ok",
+  "text_kept": "warn",
+  "verbatim_rate": "warn",
+  "clause_sequence_ok": "warn",
+  "headings_uncertain_share": "ok",
+  "definitions_suspect_share": "warn",
+  "margin_residue_share": "ok",
+  "table_empty_cell_share": "ok"
+ },
+ "details": {
+  "schema_valid": {},
+  "text_kept": {
+   "pages_below_threshold": [
+    4,
+    8
+   ]
+  },
+  "verbatim_rate": {
+   "not_found": [
+    {
+     "id": "b11",
+     "pages": [
+      2
+     ],
+     "text": "L'AREA RISERVATA ASSICURATIVA È INTERAMENTE DEDICATA A TE L'AREA RISERVATA DI PO"
+    },
+    {
+     "id": "b13",
+     "pages": [
+      2
+     ],
+     "text": "Registrati per consultare la tua posizione assicurativa ed avere accesso ai serv"
+    },
+    {
+     "id": "b14",
+     "pages": [
+      2
+     ],
+     "text": "NON SEI REGISTRATO SU POSTE.IT? NELL'AREA RISERVATA POTRAI:"
+    },
+    {
+     "id": "b15",
+     "pages": [
+      2
+     ],
+     "text": "Segui questi passaggi per creare un account di Poste ed accedere ai servizi onli"
+    },
+    {
+     "id": "b17",
+     "pages": [
+      2
+     ],
+     "text": "\u0007Clicca su Registrati e completa il processo di registrazione per ottenere le cr"
+    },
+    {
+     "id": "b18",
+     "pages": [
+      2
+     ],
+     "text": "In alternativa puoi recarti nell'Ufficio Postale che preferisci e richiedere la "
+    },
+    {
+     "id": "b19",
+     "pages": [
+      2
+     ],
+     "text": "- variare la modalità con la quale desideri ricevere le comunicazioni"
+    },
+    {
+     "id": "b20",
+     "pages": [
+      2
+     ],
+     "text": "SEI GIÀ REGISTRATO SU POSTE.IT? Check-up"
+    },
+    {
+     "id": "b21",
+     "pages": [
+      2
+     ],
+     "text": "SEI TITOLARE DI UN CONTO BANCOPOSTA ABILITATO AD OPERARE ONLINE? da parte della "
+    },
+    {
+     "id": "b22",
+     "pages": [
+      2
+     ],
+     "text": "Accedi alla tua Area Riservata Assicurativa con le stesse modalità con cui acced"
+    },
+    {
+     "id": "b24",
+     "pages": [
+      2
+     ],
+     "text": "\u0007Vai sul sito postevita.it o poste-assicura.it, clicca su Privati nella Sezione "
+    },
+    {
+     "id": "b25",
+     "pages": [
+      2
+     ],
+     "text": "\u0007 \u0007Ricevi la Notifica in App BancoPosta ed autorizza con Codice PosteID o Impron"
+    },
+    {
+     "id": "b26",
+     "pages": [
+      2
+     ],
+     "text": "In alternativa puoi chiedere un Codice SMS di conferma sul numero di telefono as"
+    },
+    {
+     "id": "b27",
+     "pages": [
+      2
+     ],
+     "text": "SEI TITOLARE DI UNA CARTA POSTEPAY? Preventivi Poste Assicura"
+    },
+    {
+     "id": "b30",
+     "pages": [
+      2
+     ],
+     "text": "Accedi alla tua Area Riservata Assicurativa con le stesse modalità con cui acced"
+    },
+    {
+     "id": "b31",
+     "pages": [
+      2
+     ],
+     "text": "\u0007Vai sul sito postevita.it o poste-assicura.it clicca su Privati nella Sezione \""
+    },
+    {
+     "id": "b33",
+     "pages": [
+      2
+     ],
+     "text": "biometrico (se previsti e abilitati sul device in possesso). ricevuto per comple"
+    },
+    {
+     "id": "b34",
+     "pages": [
+      2
+     ],
+     "text": "In alternativa puoi chiedere un Codice SMS di conferma sul numero di telefono as"
+    },
+    {
+     "id": "b35",
+     "pages": [
+      2
+     ],
+     "text": "NON SEI TITOLARE DI UN CONTO BANCOPOSTA ABILITATO AD OPERARE ONLINE O DI UNA CAR"
+    },
+    {
+     "id": "b36",
+     "pages": [
+      2
+     ],
+     "text": "Per accedere alla tua Area Riservata Assicurativa segui questi passaggi: 4) sceg"
+    }
+   ],
+   "n_not_found": 46
+  },
+  "clause_sequence_ok": {
+   "n_clauses": 10,
+   "out_of_sequence": [
+    {
+     "page": 16,
+     "id": "b362",
+     "after": "2.6.4",
+     "found": "5.2.1"
+    }
+   ],
+   "n_out_of_sequence": 1
+  },
+  "headings_uncertain_share": {
+   "n_headings": 104,
+   "n_style_only": 1
+  },
+  "definitions_suspect_share": {
+   "n_definitions": 40,
+   "n_suspect": 3,
+   "suspect": [
+    {
+     "id": "b584",
+     "page": 26,
+     "term": "Indirizzo",
+     "why": "no words in the definition"
+    },
+    {
+     "id": "b594",
+     "page": 26,
+     "term": "Nominativo/i del/i danneggiato/i",
+     "why": "no words in the definition"
+    },
+    {
+     "id": "b631",
+     "page": 28,
+     "term": "f",
+     "why": "no words in the definition"
+    }
+   ],
+   "definitions_per_page": {
+    "24": 18,
+    "25": 17,
+    "26": 4,
+    "28": 1
+   }
+  },
+  "margin_residue_share": {
+   "n_margin_kept": 28,
+   "n_repeated": 0,
+   "repeated_patterns": []
+  },
+  "table_empty_cell_share": {
+   "n_tables": 4,
+   "mostly_empty_tables": []
+  }
+ },
+ "warnings": [
+  "text_kept",
+  "verbatim_rate",
+  "clause_sequence_ok",
+  "definitions_suspect_share"
+ ]
+}

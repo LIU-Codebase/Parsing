@@ -42,7 +42,7 @@ standard, with the file names listed in `code/tools/silver_tools.py`.
 ## 2. Run everything: from the PDFs to the results
 
 ```bash
-.venv/bin/python code/tools/benchmark.py --convert --out output/<run>
+.venv/bin/python code/tools/benchmark.py --set known --convert --out output/<run>
 ```
 
 About 3 minutes on an RTX 5070 Ti. Docling converts each PDF from scratch (OCR only where the carrier file asks
@@ -54,15 +54,33 @@ for it), the rules run, the outputs are scored, and `output/<run>/` gets:
 | `bench/docling/<doc>.json` | final JSON of each PDF |
 | `quality/docling/<doc>.json` | quality scorecard without gold, per PDF |
 | `cost/docling.jsonl` | seconds per page, peak GPU and RAM, per PDF |
-| `BENCHMARK.md`, `results.csv` | accuracy on the silver standard, quality, cost |
+| `BENCHMARK.md`, `results.csv` | accuracy on the silver standard, quality, block counts, cost |
+| `run.json` | date, commit, set and options of the run |
 
 Options:
 
-- without `--convert`: reuse the conversions already in `output/<run>/docling/json/`, only the rules run (about
-  1 minute): the quick way to measure a change to the rules;
-- without `--out`: the run goes to `output/wp3`, the WP3 baseline. Use a new folder for each experiment so
-  nothing is overwritten;
+- `--set known` (default): the 5 PDFs of the silver standard in `data/inputs/`, with their carrier files (accuracy +
+  quality); `--set unseen`: the PDFs in `data/inputs/unseen/`, no carrier file, no gold (quality only);
+- without `--convert`: the rules run on saved conversions, `--docling-json <folder>` or `output/<run>/docling/json/`
+  (about 1 minute): the quick way to measure a change to the rules;
+- without `--out`: the run goes to `output/wp3`. Use a new folder for each experiment so nothing is overwritten;
 - `--no-run`: only rebuild the report from the JSON already in `output/<run>/bench/`.
+
+### Measure a change
+
+Each step of the work is a run of both sets in `output/runs/<NN>_<step>/`, compared with the baseline
+`output/runs/00_baseline/` (same conversions, so only the rules change):
+
+```bash
+.venv/bin/python code/tools/benchmark.py --set known --docling-json output/wp3/docling/json --out output/runs/<NN>_<step>/known
+.venv/bin/python code/tools/benchmark.py --set unseen --docling-json output/unseen/baseline/docling/json --out output/runs/<NN>_<step>/unseen
+.venv/bin/python code/tools/compare.py output/runs/00_baseline/unseen output/runs/<NN>_<step>/unseen
+.venv/bin/python code/tools/compare.py --progress
+```
+
+`compare.py` prints the means of each run, the change per PDF and the regressions (a PDF worse by more than the
+tolerance: 0.02 on the silver accuracy). `--progress` rebuilds `output/runs/PROGRESS.md`, one row per run. A change
+is kept when the target metric improves on `unseen` and the silver accuracy of `known` does not drop beyond 0.02.
 
 ## 3. Run the steps separately
 
@@ -155,7 +173,9 @@ entry in the carrier file.
 | `data/silver/` | silver standard: 40 pages, 8 per PDF, reviewed by hand (`specs/` per page, `gold/` per PDF) |
 | `data/gold_navisio/` | 20 pages on the same PDFs, annotated by Claude (not by hand) |
 | `data/samples/` | synthetic PDFs and gold files of the tests |
-| `output/wp3/` | current run (WP3 baseline): reports in git, `bench/` and `docling/` only on disk |
+| `output/runs/` | one folder per step of the work (`<NN>_<step>/known`, `/unseen`) and `PROGRESS.md`; `00_baseline` is the reference |
+| `output/wp3/` | WP3 baseline of the 5 PDFs, with the Docling conversions reused by the runs |
+| `output/unseen/baseline/` | first run on the 15 unseen PDFs, with their Docling conversions and `NOTE.md` |
 | `output/wp2/` | results presented at WP2, including the PyMuPDF + rules baseline |
 
 `data/inputs/` can be replaced by another folder with the variable `NAVISIO_PDF_DIR`.

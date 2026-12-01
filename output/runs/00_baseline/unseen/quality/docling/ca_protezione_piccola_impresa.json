@@ -1,0 +1,258 @@
+{
+ "doc_id": "ca_protezione_piccola_impresa",
+ "parser": "docling",
+ "mode": "rules",
+ "carrier": null,
+ "metrics": {
+  "schema_valid": 1.0,
+  "text_kept": 0.9963,
+  "verbatim_rate": 0.9943,
+  "clause_sequence_ok": 0.9737,
+  "headings_uncertain_share": 0.0158,
+  "definitions_suspect_share": null,
+  "margin_residue_share": 0.0,
+  "table_empty_cell_share": 0.003,
+  "sec_per_page": 0.005
+ },
+ "status": {
+  "schema_valid": "ok",
+  "text_kept": "ok",
+  "verbatim_rate": "warn",
+  "clause_sequence_ok": "warn",
+  "headings_uncertain_share": "ok",
+  "definitions_suspect_share": "n/a",
+  "margin_residue_share": "ok",
+  "table_empty_cell_share": "ok"
+ },
+ "details": {
+  "schema_valid": {},
+  "text_kept": {
+   "pages_below_threshold": [
+    28,
+    30,
+    45,
+    51,
+    55
+   ]
+  },
+  "verbatim_rate": {
+   "not_found": [
+    {
+     "id": "b67",
+     "pages": [
+      2
+     ],
+     "text": "Alle coperture assicurative - sia Principali che accessorie o opzionali - offert"
+    },
+    {
+     "id": "b71",
+     "pages": [
+      3
+     ],
+     "text": "o dell'Assicurato; (26) conseguenza diretta o indiretta dell'azione dell'uomo; ("
+    },
+    {
+     "id": "b90",
+     "pages": [
+      3
+     ],
+     "text": "La polizza Protezione Piccola Impresa ha durata annuale. L'assicurazione ha effe"
+    },
+    {
+     "id": "b210",
+     "pages": [
+      11
+     ],
+     "text": "B - 1. Quadro generale pag. 16"
+    },
+    {
+     "id": "b212",
+     "pages": [
+      11
+     ],
+     "text": "C - 2. Sezione Danni al Fabbricato pag. 21"
+    },
+    {
+     "id": "b213",
+     "pages": [
+      11
+     ],
+     "text": "3. Sezione Danni Impianti, Macchinari e Attrezzature industriali e commerciali p"
+    },
+    {
+     "id": "b216",
+     "pages": [
+      11
+     ],
+     "text": "6. Sezione Catastrofi Naturali Fabbricato (Terremoto, Inondazioni, Alluvioni ed "
+    },
+    {
+     "id": "b217",
+     "pages": [
+      11
+     ],
+     "text": "7. Sezione Catastrofi Naturali Impianti Macchinari e Attrezzature industriali e "
+    },
+    {
+     "id": "b218",
+     "pages": [
+      11
+     ],
+     "text": "8. Sezione Catastrofi Naturali Merci (Terremoto, Inondazioni, Alluvioni ed Esond"
+    },
+    {
+     "id": "b223",
+     "pages": [
+      11
+     ],
+     "text": "13. Sezione Responsabilità civile per danni a cose di Terzi (c.d. Ricorso Terzi "
+    },
+    {
+     "id": "b224",
+     "pages": [
+      11
+     ],
+     "text": "14 Responsabilità Civile verso Terzi derivante dalla proprietà del Fabbricato (c"
+    },
+    {
+     "id": "b226",
+     "pages": [
+      11
+     ],
+     "text": "D - Dichiarazioni del Cliente e dell'Assicurato pag. 118"
+    },
+    {
+     "id": "b227",
+     "pages": [
+      11
+     ],
+     "text": "15. 16. Modalità di conclusione del Contratto, decorrenza e pagamento del Premio"
+    },
+    {
+     "id": "b232",
+     "pages": [
+      11
+     ],
+     "text": "assicuratori 22. Antiterrorismo e sanzioni internazionali pag. 120"
+    },
+    {
+     "id": "b233",
+     "pages": [
+      11
+     ],
+     "text": "21. Assicurazione presso più pag. 121"
+    },
+    {
+     "id": "b234",
+     "pages": [
+      11
+     ],
+     "text": "23. Imposte e tasse 24. Legge applicabile pag. pag. 121 121"
+    },
+    {
+     "id": "b972",
+     "pages": [
+      43
+     ],
+     "text": "Esempio 1 - Danno diretto al Fabbricato\nG\nSomma assicurata: 200.000€\nDanno accer"
+    }
+   ],
+   "n_not_found": 17
+  },
+  "clause_sequence_ok": {
+   "n_clauses": 420,
+   "out_of_sequence": [
+    {
+     "page": 32,
+     "id": "b744",
+     "after": "2.2.4.5",
+     "found": "2.4.4.6"
+    },
+    {
+     "page": 32,
+     "id": "b746",
+     "after": "2.4.4.6",
+     "found": "2.2.4.7"
+    },
+    {
+     "page": 37,
+     "id": "b887",
+     "after": "2.10",
+     "found": "2.10"
+    },
+    {
+     "page": 37,
+     "id": "b889",
+     "after": "2.10",
+     "found": "2.10.2"
+    },
+    {
+     "page": 40,
+     "id": "b945",
+     "after": "2.14",
+     "found": "2.12"
+    },
+    {
+     "page": 73,
+     "id": "b1661",
+     "after": "5.10.1",
+     "found": "5.10.1.2"
+    },
+    {
+     "page": 82,
+     "id": "b1817",
+     "after": "6.1",
+     "found": "6.1.2"
+    },
+    {
+     "page": 86,
+     "id": "b1922",
+     "after": "7.1",
+     "found": "7.1.2"
+    },
+    {
+     "page": 91,
+     "id": "b2032",
+     "after": "8.1",
+     "found": "8.1.2"
+    },
+    {
+     "page": 128,
+     "id": "b2761",
+     "after": "17.2",
+     "found": "20.1"
+    },
+    {
+     "page": 130,
+     "id": "b2789",
+     "after": "20.2",
+     "found": "27.1"
+    }
+   ],
+   "n_out_of_sequence": 11
+  },
+  "headings_uncertain_share": {
+   "n_headings": 697,
+   "n_style_only": 11
+  },
+  "definitions_suspect_share": {
+   "n_definitions": 0,
+   "n_suspect": 0,
+   "suspect": [],
+   "definitions_per_page": {}
+  },
+  "margin_residue_share": {
+   "n_margin_kept": 89,
+   "n_repeated": 0,
+   "repeated_patterns": []
+  },
+  "table_empty_cell_share": {
+   "n_tables": 84,
+   "mostly_empty_tables": []
+  }
+ },
+ "warnings": [
+  "verbatim_rate",
+  "clause_sequence_ok"
+ ]
+}
