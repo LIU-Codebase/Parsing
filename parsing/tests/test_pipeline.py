@@ -954,6 +954,20 @@ def test_model_tokens_are_recorded_and_priced_per_page():
     assert page_cost([("c", out("x", usage, 40.0))], prices)[0]["usd"] is None
 
 
+def test_capitals_article_only_without_art_headings():
+    """'1. OBBLIGHI DEL CONTRAENTE' is an article where articles are not written 'Art. n'; a list item, a toc line
+    and the same shape in a document with 'Art.' headings are not."""
+    rn = RuleNormalizer(load_config())
+    blk = lambda i, t: Block(i, "heading", t, [Prov(1, [50, 100 + 20 * int(i[1:]), 500, 115 + 20 * int(i[1:])])])
+    doc = [blk("b1", "1. OBBLIGHI DEL CONTRAENTE/ASSICURATO"), blk("b2", "1.1 DICHIARAZIONI"),
+           blk("b3", "2. Se il rischio aumenta, il contraente avvisa."), blk("b4", "3. FORO COMPETENTE ........ 12")]
+    rn._document_patterns(doc)
+    assert rn._match_heading(doc[0].text)[:2] == ("article", "1")
+    assert rn._match_heading(doc[2].text) is None and rn._match_heading(doc[3].text) is None
+    rn._document_patterns(doc + [blk("b5", "Art. 5.3 Mezzi di chiusura")])
+    assert rn._match_heading(doc[0].text) is None
+
+
 if __name__ == "__main__":
     for name in ("pymupdf", "docling"):
         src, kw = (PDF, {}) if name == "pymupdf" else (DJSON, {"pdf": PDF})

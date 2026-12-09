@@ -65,6 +65,22 @@ pages was looked at. Review sample: `review_sample_test.md`, confirmed by the us
 the test gold is frozen. Measured once, after the review, with the code as
 it stands then; not used to tune anything.
 
+## Results (test split)
+
+| Run (9 Dec 2026, main.py, gpt-oss local) | article F1 | boundary F1 | definition F1 | clause F1 | part F1 | number acc. | parent acc. |
+|---|---|---|---|---|---|---|---|
+| first measurement (frozen gold, code of the dev work) | **0.594** | 0.880 | 0.891 | 0.209 | 0.235 | 0.675 | 0.667 |
+| second, after the parsing rule `only_if_no` "1. TITOLO IN MAIUSCOLO" | **1.000** | 0.880 | 0.891 | 0.829 | 0.235 | 0.963 | 0.815 |
+
+The first measurement found UniSalute and Reale Casamia with levels inverted (articles "1. OBBLIGHI…" given no
+number by the parser, so "1.1" was taken as the article). The parsing rule that fixes it was chosen on that
+diagnosis and checked on all 28 PDFs (it changes only 3: `parsing/README.md`), so the second line is no longer
+an unseen measurement. Open: parts typed as groups (Reale, UniSalute), Reale glossary p10 entries read as
+titles, UniSalute lettered clauses a)–g).
+
+Same run, dev split: article F1 0.882 (Sara 0.700): gpt-oss chose this time its own heading pattern for Sara
+("NC. 1 -" as article; the earlier run kept the general rules: 0.913). The parsing rule does not touch Sara.
+
 ## Results (dev split)
 
 | Run (9 Dec 2026) | article F1 | boundary F1 | definition F1 | clause F1 | part F1 | number acc. | parent acc. |

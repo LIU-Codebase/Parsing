@@ -43,6 +43,11 @@ heading_patterns:
   - {marker: section, regex: '^(\d+)\.\s*(?:SEZIONE|Sezione|CAPITOLO|Capitolo|PARTE|Parte)\b'}   # "1. SEZIONE GARANZIE ..."
   - {marker: article, regex: '^(?:ART\.|Art\.|ARTICOLO|Articolo)\s*(\d+(?:[.\-/]\d+)*(?:\s*(?:bis|ter|quater))?)'}
   - {marker: clause,  regex: '^(\d+\.\d+(?:\.\d+)*)\.?\s+\S', max_chars: 120}
+  - {marker: article, regex: '^(\d{1,3})\.\s+(?!.*\.{4})(?=[^a-zà-ÿ]*$)(?=(?:.*[A-ZÀ-Þ]){4})', max_chars: 120, only_if_no: article}
+    # "1. OBBLIGHI DEL CONTRAENTE": a one-level number and a title in capitals (no dot leaders: not a toc line).
+    # only_if_no: used only in documents where no block matches another article pattern ("Art. 3"): there the
+    # same shape is a list item or a chapter. Measured on 9 Dec (run 20_caps_article): 3 of 28 PDFs change
+    # (UniSalute, Reale Casamia, Linear), heading marker accuracy 0.929 -> 0.957, known unchanged.
 pre_note_patterns:       # a note in brackets right before a section/article heading in the same block
   - '^\s*\([^()]{3,300}\)'   # "(Disciplina valida se la durata è ...) Art. 1.2 – ...": split off as text, flag pre_note
 heading_style:

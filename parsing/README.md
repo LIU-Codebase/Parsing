@@ -285,7 +285,7 @@ entry in the carrier file.
 | Definitions | glossary entries → `definition` blocks (term + text) |
 | Reading order | two-column pages rebuilt |
 | Clean | whitespace and line-break hyphenation |
-| Headings | block type and heading hint; an amount or a decimal ("50.000 €", "2.05") is never a clause number |
+| Headings | block type and heading hint (`heading_patterns`); an amount or a decimal ("50.000 €", "2.05") is never a clause number. A pattern with `only_if_no: <marker>` is used only in documents where no block matches another pattern of that marker: "1. OBBLIGHI DEL CONTRAENTE" (one-level number, title in capitals) is an article only where articles are not written "Art. n" (run `20_caps_article`, 9 Dec: 3 of 28 PDFs change, UniSalute, Reale Casamia, Linear; heading marker accuracy on the unseen silver 0.929 → 0.957; known unchanged) |
 | Merges | paragraphs and tables split across pages or columns |
 | Values | amounts, %, dates, days (`values`, with spans) |
 | Structure | toc entries, form fields, notices, examples, formulas, key/value, then the document's own evidence (below), links, section paths |

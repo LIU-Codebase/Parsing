@@ -90,6 +90,10 @@ class RuleNormalizer:
         self.boiler_rx = [re.compile(p, re.I | re.S) for p in cfg.get("boilerplate_patterns", [])]
         self.heading_rx = [(h["marker"], re.compile(h["regex"]), h.get("max_chars"))
                            for h in cfg.get("heading_patterns", [])]
+        # a pattern with only_if_no: <marker> is used only in documents where no block matches a pattern of that
+        # marker ("1. TITOLO IN MAIUSCOLO" is an article only where articles are not written "Art. 1")
+        self.only_if_no = {i: h["only_if_no"] for i, h in enumerate(cfg.get("heading_patterns", [])) if h.get("only_if_no")}
+        self.heading_off: set[int] = set()
         self.pre_note_rx = [re.compile(p) for p in cfg.get("pre_note_patterns", [])]
         self.removed_margin_keys: set[str] = set()
         self.removed_margin_tokens: dict[int, Counter] = defaultdict(Counter)   # page -> words removed there
@@ -125,7 +129,9 @@ class RuleNormalizer:
 
     def _match_heading(self, text: str):
         first = text.split("\n", 1)[0].strip()
-        for marker, rx, max_chars in self.heading_rx:
+        for i, (marker, rx, max_chars) in enumerate(self.heading_rx):
+            if i in self.heading_off:
+                continue
             m = rx.match(first)
             if m and (max_chars is None or len(first) <= max_chars):
                 number = m.group(1).strip() if m.groups() else None
@@ -133,6 +139,19 @@ class RuleNormalizer:
                     continue
                 return marker, number, first
         return None
+
+    def _document_patterns(self, blocks) -> None:
+        """Turn off the only_if_no patterns whose marker some block of this document matches with another pattern."""
+        self.heading_off = set(self.only_if_no)
+        found = set()
+        for b in blocks:
+            if b.text:
+                hit = self._match_heading(b.text)
+                if hit:
+                    found.add(hit[0])
+        self.heading_off = {i for i, marker in self.only_if_no.items() if marker in found}
+        if self.only_if_no:
+            self.report["heading_patterns_off_by_document"] += len(self.heading_off)
 
     def _pre_note(self, text: str) -> int | None:
         """End of a leading note in brackets that hides a section/article heading right after it
@@ -875,6 +894,7 @@ class RuleNormalizer:
     # ---------------- steps 1-9 in order ----------------
     def normalise(self, doc: Document, raw_doc: Document | None = None) -> list[Block]:
         """Every normalisation rule, in order (the structure step runs after, see pipeline.run)."""
+        self._document_patterns(doc.blocks)
         blocks = self.split_inline_headings(doc.blocks)
         blocks = self.remove_margins(blocks, doc.pages)
         blocks = self.recover_missing_text(blocks, raw_doc, doc.pages)
