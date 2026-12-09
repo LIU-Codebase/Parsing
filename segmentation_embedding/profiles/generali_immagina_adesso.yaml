@@ -1,0 +1,36 @@
+doc_id: generali_immagina_adesso
+document: Generali Immagina Adesso - Condizioni di assicurazione
+# Profile for the Docling output of navisio_parsing (the parser chosen at WP2).
+# The WP2 profile for the PyMuPDF fixtures is profiles/wp2/generali_immagina_adesso.yaml.
+match: {text: '(?i)Immagina Adesso'}         # chosen by segment_auto.py when the first pages hold this
+long_chars: 5000
+title_joiner: " "              # "CASA START" + "(SEZIONE SEMPRE PRESENTE)" read as one title
+body_start_page: 26            # pages 1-25: DIP, DIP aggiuntivo and index, kept as front matter
+# Docling marks as headings some lines that are body text: lead-ins ("L'Indennizzo è pagato:"), sentences,
+# list items ("h. fumo, gas o vapori", "e) ...") and lines that continue a sentence.
+text_heading_regex: '^(?:[a-z(•\-–·]|[a-z]\)|[a-z]\.\s)|[:.;,]$'
+rules:
+  - {type: glossary, role: part, level: 1, regex: '^CONDIZIONI SPECIFICHE - DEFINIZIONI$', min_page: 26}
+  # glossary groups: their definitions are their children
+  - {type: glossary, role: group, level: 2, regex: '^DEFINIZIONI (?:COMUNI|SPECIFICHE\b.*)$', min_page: 26}
+  - {type: section, role: part, level: 1, regex: '^CONDIZIONI SPECIFICHE(?:\s+|\s*-\s*)(?!.*(?:\d$|DEFINIZIONI$)).+$', min_page: 26}
+  - {type: summary_table, role: group, level: 4, regex: '^TABELLA RIASSUNTIVA\b', min_page: 26}
+  - {type: condition, role: clause, level: 8, min_page: 26, regex: '^(?:LOCALI INCUSTODITI|PRESENZA DI PERSONE\b.*)$'}
+  - type: coverage
+    role: group
+    level: 2
+    min_page: 26
+    # a cover in capitals ("CASA START", "ASSISTENZA CASA PLUS", "NORME CHE OPERANO IN CASO DI SINISTRO");
+    # Docling puts "(SEZIONE SEMPRE PRESENTE)" / "(SEZIONE ACCESSORIA)" in the next block
+    regex: '^(?=[^a-z]*$)(?![A-Z]\))[A-ZÀ-Ù][A-ZÀ-Ù0-9 ''’,/\-]+(?:\s*\(SEZIONE (?:SEMPRE PRESENTE|ACCESSORIA)\))?$'
+    title_continuation: {block_types: [heading, text], regex: '^\(SEZIONE (?:SEMPRE PRESENTE|ACCESSORIA)\)$', max_blocks: 1}
+  # the questions of the IVASS layout open a group of articles ("Che cosa è assicurato? Garanzie base")
+  - {type: question, role: group, level: 3, regex: '^[A-Z][^?]{2,80}\?(?:\s.*)?$', min_page: 26}
+  - {type: clause, role: clause, level: 5, regex: '^Art\.\s*(\d+\.\d+\.\d+)\s+[-–]?\s*(\S.*)$', parent_by_number: true, min_page: 26}
+  - {type: article, role: article, level: 4, regex: '^Art\.\s*(\d+(?:\.\d+)+)\s+[-–]?\s*(\S.*)$', min_page: 26}
+  # unnumbered headings inside an article, from the outermost: protection means ("Mezzi forti"), the questions
+  # without "?" (what is covered, excluded, limited), conditions in capitals, lettered points
+  - {type: subheading, role: clause, level: 6, min_page: 26, regex: '^Mezzi (?:forti|di chiusura\b.*)$'}
+  - {type: aspect, role: clause, level: 7, min_page: 26,
+     regex: '^(?:Che cosa (?:NON )?(?:è|e'') assicurato|Ci sono limiti di copertura|Come opera la copertura|Dove vale la copertura)$'}
+  - {type: point, role: clause, level: 9, min_page: 26, regex: '^[A-Z]\)\s+\S'}   # "A) APERTURE VERSO L’ESTERNO"

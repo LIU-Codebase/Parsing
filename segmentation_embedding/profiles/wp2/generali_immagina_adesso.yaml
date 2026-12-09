@@ -1,0 +1,9 @@
+doc_id: generali_immagina_adesso
+document: Generali Immagina Adesso - Condizioni di assicurazione
+long_chars: 5000
+rules:
+  - {type: glossary, role: part, level: 1, regex: '^CONDIZIONI SPECIFICHE - DEFINIZIONI$', min_page: 26}
+  - {type: section, role: part, level: 1, regex: '^CONDIZIONI SPECIFICHE(?:\s+|\s*-\s*)(?!.*(?:\d$|DEFINIZIONI$)).+$', min_page: 26}
+  - {type: coverage, role: group, level: 2, regex: '^(?:[A-ZÀ-Ù][A-ZÀ-Ù0-9 /''’\-]+\s*\(SEZIONE (?:SEMPRE PRESENTE|ACCESSORIA)\)|CASA IN TOUCH|NORME CHE OPERANO IN CASO DI SINISTRO)$', min_page: 26}
+  - {type: clause, role: clause, level: 4, regex: '^Art\.\s*(\d+\.\d+\.\d+)\s+[-–]?\s*(\S.*)$', parent_by_number: true, min_page: 26}
+  - {type: article, role: article, level: 3, regex: '^Art\.\s*(\d+(?:\.\d+)+)\s+[-–]?\s*(\S.*)$', min_page: 26}

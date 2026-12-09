@@ -1,8 +1,0 @@
-{
- "heading_patterns": [
-  {
-   "marker": "article",
-   "regex": "^\\s*(\\d+)\\.\\s+[A-Z][^0-9]*$"
-  }
- ]
-}

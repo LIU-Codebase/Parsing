@@ -1,0 +1,2 @@
+numpy
+# search embeds the question with ../segmentation_embedding (see its requirements.txt)

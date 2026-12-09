@@ -1,0 +1,173 @@
+"""Run: python -m unittest discover -s tests -v"""
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from segment_parsed import check_profile, config_from_path, load_parsed, make_retrieval_chunks, segment_document  # noqa: E402
+from segment_auto import infer_profile, match_profile, segment_auto, write_result  # noqa: E402
+
+DOCS = {"zurich": "zurich_impresa", "allianz": "allianz_impresa_sicura", "generali": "generali_immagina_adesso"}
+WP2 = ROOT / "profiles" / "wp2"          # the WP2 profiles, for the PyMuPDF fixtures parsed_*.json
+
+
+def block(bid, kind, text, page=1, **kw):
+    return dict(id=bid, type=kind, text=text, prov=[dict(page=page, bbox=[10, 10, 100, 30])], **kw)
+
+
+class Tests(unittest.TestCase):
+    def test_a_new_format_needs_only_a_profile(self):
+        data = {"doc_id": "custom", "schema_version": "1.0", "pages": [], "blocks": [
+            block("b1", "heading", "PART IV: Property"),
+            block("b2", "heading", "COVERAGE X1 - Fire"),
+            block("b3", "text", "Coverage condition"),
+            block("b4", "heading", "X1-a - Exception"),
+            block("b5", "text", "Limit 123 euros", 2),
+            block("b6", "table", "", 2, rows=[["Limit", "Amount"], ["Fire", "123"]]),
+            block("b7", "text", "Exception condition", 3),
+            block("b8", "page_footer", "Footer", 3)]}
+        cfg = {"doc_id": "custom", "rules": [
+            dict(type="division", role="part", level=1, regex=r"^PART ([IVX]+): (.+)$"),
+            dict(type="coverage", role="article", level=2, regex=r"^COVERAGE ([A-Z]\d+) - (.+)$"),
+            dict(type="exception", role="clause", level=3, regex=r"^([A-Z]\d+-[a-z]) - (.+)$",
+                 parent_by_number=True, number_separator="-")]}
+        segs, a = segment_document(data, check_profile(cfg))
+        self.assertTrue(a["complete_block_accounting"])
+        self.assertEqual(a["excluded_header_footer_blocks"], ["b8"])
+        by = {x["type"]: x for x in segs}
+        self.assertEqual(by["division"]["number"], "IV")
+        self.assertEqual(by["exception"]["parent"], by["coverage"]["id"])
+        self.assertEqual(by["table"]["parent"], by["exception"]["id"])
+        self.assertEqual(by["exception"]["pages"], [1, 2, 3])
+        self.assertIn("Exception condition", by["exception"]["text"])
+        self.assertEqual(by["table"]["rows"][1][1], "123")
+        self.assertTrue(any(c["logical_segment_id"] == by["exception"]["id"] for c in make_retrieval_chunks(segs)))
+
+    def test_a_profile_typo_is_an_error(self):
+        rule = dict(type="article", role="article", level=1, regex=r"^Art\. (\d+)")
+        with self.assertRaisesRegex(ValueError, "unknown keys.*min_pag"):
+            check_profile({"rules": [{**rule, "min_pag": 3}]})
+        with self.assertRaisesRegex(ValueError, "Unknown profile keys"):
+            check_profile({"rules": [rule], "first_page": 3})
+        with self.assertRaisesRegex(ValueError, "Invalid rule"):
+            check_profile({"rules": [{**rule, "role": "chapter"}]})
+
+    def test_front_matter_and_body_text_headings_are_not_flagged(self):
+        data = {"doc_id": "custom", "schema_version": "1.0", "pages": [], "blocks": [
+            block("b1", "heading", "Che cosa è assicurato?", 1),
+            block("b2", "heading", "Art. 1 - Oggetto", 3),
+            block("b3", "heading", "Sono esclusi i danni:", 3),
+            block("b4", "heading", "Premessa", 3)]}
+        cfg = {"rules": [dict(type="article", role="article", level=1, regex=r"^Art\. (\d+) - (.+)$")]}
+        segs, _ = segment_document(data, check_profile(cfg))
+        self.assertEqual(sum(len(s["review"]) for s in segs), 3)
+        segs, _ = segment_document(data, check_profile({**cfg, "body_start_page": 2, "text_heading_regex": ":$"}))
+        self.assertEqual([q["text"] for s in segs for q in s["review"]], ["Premessa"])
+        self.assertIn("Sono esclusi i danni:", next(s for s in segs if s["type"] == "article")["text"])
+
+    def test_docling_profiles(self):
+        """The parser chosen at WP2: the same articles and clauses as the PyMuPDF fixtures, far fewer doubts."""
+        checks = {"zurich": dict(section=10, article=136, clause=192, review=24),
+                  "generali": dict(section=8, article=209, clause=19, review=8)}
+        for n, want in checks.items():
+            with self.subTest(n=n):
+                d = load_parsed(ROOT / "examples" / f"docling_{n}.json")
+                segs, a = segment_document(d, config_from_path(ROOT / "profiles" / f"{DOCS[n]}.yaml"))
+                self.assertTrue(a["complete_block_accounting"])
+                got = {k: a["segment_types"].get(k, 0) for k in ("section", "article", "clause")}
+                self.assertEqual({**got, "review": a["review_segments"]}, want)
+                self.assertFalse([s for s in segs if s["type"] == "article" and s["label"].split(" ", 1)[1][:1] in '"“«'])
+        segs, _ = segment_document(load_parsed(ROOT / "examples" / "docling_zurich.json"),
+                                   config_from_path(ROOT / "profiles" / "zurich_impresa.yaml"))
+        self.assertEqual(next(s for s in segs if s["number"] == "2.4.1")["path"],
+                         "Sezione 2 Incendio e Danni ai beni > Che cosa è assicurato e come? > 2.4 Cose assicurate > 2.4.1 Fabbricato")
+        self.assertIn("Sezione 5 Responsabilità Civile della proprietà del fabbricato", [s["label"] for s in segs])
+
+    def test_any_document_without_a_profile(self):
+        """segment_auto infers the profile: front matter, numbering depth, parser glossary, body-text headings."""
+        h = lambda bid, text, page, marker="other", number=None: block(
+            bid, "heading", text, page, heading_hint=dict(marker=marker, number=number))
+        blocks = [h("b1", "Che cosa è assicurato?", 1), block("b2", "text", "DIP summary", 1),
+                  block("b3", "definition", "the insured person", 2, term="Assicurato", glossary="GLOSSARIO"),
+                  h("b4", "SEZIONE 1 - INCENDIO", 3, "section", "1"),
+                  h("b5", "Art. 1 - Oggetto", 3, "article", "1"), block("b6", "text", "Covered.", 3),
+                  h("b7", "1.1 Fabbricato", 3, "clause", "1.1"), h("b8", "Sono esclusi i danni:", 3),
+                  block("b9", "list_item", "- da guerra", 3), h("b10", "Art. 2 - Esclusioni", 4, "article", "2"),
+                  h("b11", '2.1 "Eventi assicurati";', 4, "clause", "2.1"), h("b12", "Art. 3 - Foro", 4, "article", "3"),
+                  h("b13", "Art. 4 - Recesso", 4, "article", "4"), h("b14", "Art. 5 - Proroga", 4, "article", "5")]
+        data = {"doc_id": "x", "schema_version": "1.0", "pages": [], "blocks": blocks}
+        cfg = infer_profile(data)
+        self.assertEqual(cfg["body_start_page"], 2)
+        r = segment_auto(data, profiles_dir=ROOT / "tests")           # no product profile there
+        self.assertEqual(r["report"]["profile"], "inferred from the document")
+        by = {bid: s for s in r["segments"] for bid in s["heading_block_ids"] + s["source_block_ids"]}
+        seg = {s["id"]: s for s in r["segments"]}
+        self.assertEqual(by["b1"]["type"], "preamble")                # DIP page: front matter, not flagged
+        self.assertEqual(by["b3"]["type"], "definition")
+        self.assertEqual(seg[by["b3"]["parent"]]["label"], "GLOSSARIO")   # the parser's glossary, no heading
+        self.assertEqual((by["b5"]["type"], by["b7"]["type"], by["b7"]["parent"]), ("article", "clause", by["b5"]["id"]))
+        self.assertIn("Sono esclusi i danni:", by["b7"]["text"])     # a lead-in is body text
+        self.assertEqual(by["b11"]["id"], by["b10"]["id"])           # a citation is not a clause
+        self.assertEqual(r["report"]["state"], "safe")
+        self.assertEqual(sum(len(s["review"]) for s in r["segments"]), 0)
+        with tempfile.TemporaryDirectory() as tmp:
+            write_result(r, tmp)
+            self.assertEqual(check_profile(yaml.safe_load((Path(tmp) / "profile.yaml").read_text())), cfg)
+        with self.assertRaisesRegex(ValueError, "schema"):
+            segment_auto({**data, "schema_version": "9"})
+        empty = segment_auto({**data, "blocks": blocks[:2]}, profiles_dir=ROOT / "tests")
+        self.assertEqual(empty["report"]["state"], "failed")
+
+    def test_auto_chooses_the_product_profile_or_infers_the_same_units(self):
+        for n in ("zurich", "generali"):
+            with self.subTest(n=n):
+                d = load_parsed(ROOT / "examples" / f"docling_{n}.json")
+                self.assertEqual(match_profile(d)[0].name, f"{DOCS[n]}.yaml")
+                auto = segment_auto(d)
+                self.assertEqual(auto["report"]["state"], "safe")
+                inferred = segment_auto(d, profiles_dir=ROOT / "tests")["segments"]
+                units = lambda segs: [(s["role"], s["number"], s["page"]) for s in segs if s["role"] in ("article", "clause")
+                                      and s["number"] and s["type"] in ("article", "clause")]
+                self.assertEqual(units(inferred), units(auto["segments"]))
+
+    def test_real_documents(self):
+        checks = [("zurich", "2.4.1", 76, ["20%", "100.000 Euro"], "Incendio e Danni ai beni"),
+                  ("allianz", "2.2", 22, ["Edilizia", "Unione Europea"], "SEZIONE INCENDIO"),
+                  ("generali", "1.1", 54, ["Immobile", "Contenuto"], "CASA START")]
+        for n, num, pg, terms, path in checks:
+            with self.subTest(n=n):
+                d = load_parsed(ROOT / "examples" / f"parsed_{n}.json")
+                segs, a = segment_document(d, config_from_path(WP2 / f"{DOCS[n]}.yaml"))
+                self.assertTrue(a["complete_block_accounting"])
+                self.assertEqual(a["included_blocks"] + len(a["excluded_header_footer_blocks"]), len(d["blocks"]))
+                s = next(x for x in segs if x["number"] == num and x["page"] == pg)
+                for term in terms:
+                    self.assertIn(term, s["text"])
+                self.assertIn(path, s["path"])
+                self.assertEqual(sum(x["type"] == "table" for x in segs), sum(b["type"] == "table" for b in d["blocks"]))
+                self.assertEqual(sum(x["type"] == "definition" for x in segs),
+                                 sum(b["type"] == "definition" for b in d["blocks"]))
+                if n == "zurich":
+                    self.assertEqual(next(x for x in segs if x["id"] == s["parent"])["number"], "2.4")
+                if n == "allianz":
+                    self.assertTrue(any("Possible embedded heading" in q["text"] for x in segs for q in x["review"]))
+
+    def test_same_segments_and_chunks_as_presented_at_wp2(self):
+        """examples/expected = the output of the original repository (WP2 slide 8: 673 / 389 / 472 segments)."""
+        for n, profile in DOCS.items():
+            with self.subTest(n=n):
+                segs, _ = segment_document(load_parsed(ROOT / "examples" / f"parsed_{n}.json"),
+                                           config_from_path(WP2 / f"{profile}.yaml"))
+                exp = ROOT / "examples" / "expected"
+                self.assertEqual(segs, json.loads((exp / f"{n}_segments.json").read_text(encoding="utf-8")))
+                self.assertEqual(make_retrieval_chunks(segs),
+                                 json.loads((exp / f"{n}_chunks.json").read_text(encoding="utf-8")))
+
+
+if __name__ == "__main__":
+    unittest.main()

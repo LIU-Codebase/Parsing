@@ -1,5 +1,0 @@
-{"parser": "pymupdf", "pdf": "ZURICH-Zurich_Salute-SET_INFORMATIVO-ad05f1.pdf", "pages": 53, "wall_s": 7.2, "parse_s": 7.17, "s_per_page": 0.136, "peak_ram_mb_max_so_far": 381, "peak_gpu_mb": 0}
-{"parser": "pymupdf", "pdf": "Italiana Risparmio&Investimento+.pdf", "pages": 82, "wall_s": 13.4, "parse_s": 13.31, "s_per_page": 0.163, "peak_ram_mb_max_so_far": 436, "peak_gpu_mb": 0}
-{"parser": "pymupdf", "pdf": "Generali-Immagina_Adesso-SET_INFORMATIVO-29a54c.pdf", "pages": 140, "wall_s": 18.9, "parse_s": 18.82, "s_per_page": 0.135, "peak_ram_mb_max_so_far": 436, "peak_gpu_mb": 0}
-{"parser": "pymupdf", "pdf": "ZURICH-Zurich_Impresa-SET_INFORMATIVO-8435ac.pdf", "pages": 188, "wall_s": 24.6, "parse_s": 24.55, "s_per_page": 0.131, "peak_ram_mb_max_so_far": 436, "peak_gpu_mb": 0}
-{"parser": "pymupdf", "pdf": "Allianz Periodical4Life.pdf", "pages": 97, "wall_s": 17.2, "parse_s": 17.1, "s_per_page": 0.177, "peak_ram_mb_max_so_far": 644, "peak_gpu_mb": 0}

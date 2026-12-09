@@ -1,9 +1,0 @@
-docling  groupama_protezione_fabbricati     49 definitions, warn: verbatim_rate definitions_suspect_share
-docling  helvetia_hidrive_box               68 definitions, warn: verbatim_rate
-docling  helvetia_infortuni_cumulativa      22 definitions, warn: -
-docling  itas_active                        28 definitions, warn: -
-docling  itas_impresa_difesa                68 definitions, warn: verbatim_rate clause_sequence_ok definitions_suspect_share
-docling  linear_auto                        127 definitions, warn: clause_sequence_ok definitions_suspect_share
-docling  verti_multisettore                 blocks 0,893 defs 0,000
-docling  vittoria_touring_assistenza        19 definitions, warn: -
-written output/runs/13_table_colon/unseen2/BENCHMARK.md

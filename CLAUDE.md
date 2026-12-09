@@ -4,16 +4,40 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-Parsing of insurance PDFs (Italian policies) into one structured JSON (`code/schema/parsed_document.schema.json`)
-for a downstream segmentation step. Pipeline: Docling (layout: blocks, types, order) + PyMuPDF (the PDF's text
-layer: exact text, recovered text, page check) → rules (`code/config/common.yaml` + optional carrier file) →
-structure labels and links → JSON. Grouping blocks into clauses is **not** done here (headings only get a
-`heading_hint`). The `rules` branch holds only Docling + rules; SLMs and Granite-Docling live at tag `wp2`.
+The whole pipeline from Italian insurance policy PDFs to knowledge-base rows (branch `pipeline`: code, the demo
+database, test samples and silver/gold; the experiment outputs and benchmark reports are only in branch `rules`):
 
-`README.md` is the full reference (every command, every rule, every metric): read the relevant section before
-changing behaviour, and keep it in sync when behaviour changes.
+| Step | Where | |
+|---|---|---|
+| 01 parsing | `code/navisio_parsing/` | PDF → one structured JSON |
+| 02 segmentation + 03 embedding | `segmentation_embedding/` | plain scripts, no package |
+| 04 knowledge base | `knowledge_base/` | two SQLite files in `knowledge_base/db/` (demo: 28 PDFs of run 10) |
 
-## Commands
+`pdf_to_kb.py` links the steps with one command, calling each step's own entry point unchanged
+(`process()`, `run_document`/`write_document`, `KnowledgeBase.add_document`); keep it a thin link, logic belongs
+in the steps:
+
+```bash
+.venv/bin/python pdf_to_kb.py <PDF or folder> [--no-model] [-o out/] [--db knowledge_base/db]
+```
+
+It writes `out/<pdf name>/` (`parsed.json`, `document.json`, `segmentation/`, `embedding/`) and adds the document
+to the knowledge base (default: the demo DB; pass `--db` for a separate one). Parsing also stores its memory
+profile in `output/memory/`. `output/` and `out/` are gitignored, as are the input PDFs (`data/inputs/`, local).
+Outside the repo (`../../`): `PIPELINE_STATUS.md` and the original upstream clones `segmentation/` and
+`embedding/`, never to be modified. Current focus (Dec 2026): segmentation/embedding and end-to-end retrieval;
+parsing is changed only for errors that matter downstream.
+
+**Parsing** (step 01): Docling (layout: blocks, types, order) + PyMuPDF (the PDF's text layer: exact text,
+recovered text, page check) → rules (`code/config/common.yaml` + optional carrier file) → structure labels and
+links → JSON (`code/schema/parsed_document.schema.json`). Grouping blocks into clauses is **not** done there
+(headings only get a `heading_hint`); that is step 02. SLMs and Granite-Docling live at tag `wp2`.
+
+Each part's `README.md` (`README.md` for parsing, `segmentation_embedding/README.md`, `knowledge_base/README.md`)
+is the full reference (every command, rule, metric and the reason for each choice): read the relevant section
+before changing behaviour, and keep it in sync when behaviour changes.
+
+## Parsing: commands
 
 All commands run from the repo root with the venv interpreter directly (no activation):
 
@@ -59,7 +83,7 @@ all three sets (with OCR parts): `output/runs/10_process/<set>/docling/json`.
 (gpt-6.2-sol: unseen definitions F1 0.98, headings 0.64, about 0.0009 $ and 2 s per page). Prices of the models are
 in `code/config/prices.yaml` (gpt-6.2-sol: 2 $ / 10 $ per million tokens input/output, confirmed by the user).
 
-## Architecture
+## Parsing: architecture
 
 - `pipeline.run()` is the core single-pass function: parser (`parsers.PARSERS`) → `text_from_layer` (Docling
   boxes get the PDF layer's exact words, mode `docling.text_from_layer`: bbox/failing/all/off) →
@@ -89,7 +113,7 @@ in `code/config/prices.yaml` (gpt-6.2-sol: 2 $ / 10 $ per million tokens input/o
 - Config: `config.merge` — lists are **appended**, scalars replaced, a key ending in `!` replaces a list. Carrier
   files (`code/config/carriers/<name>.yaml`, start from `_template.yaml`) only hold what differs from common.
 
-## Conventions and constraints
+## Parsing: conventions and constraints
 
 - Text is never rewritten: block text must stay an exact substring of the PDF text (values like amounts/dates are
   added as `values` with spans; definition `term`/`text` are exact substrings). `verbatim_rate` checks this.
@@ -99,13 +123,72 @@ in `code/config/prices.yaml` (gpt-6.2-sol: 2 $ / 10 $ per million tokens input/o
 - `benchmark.py --extra-rules <yaml>` applies a fragment to every PDF: the way to measure a proposal or an
   ablation (e.g. `evidence: {enabled: false}`) without editing `common.yaml`.
 - Each experiment goes in a new `output/runs/<NN>_<step>/{known,unseen}` folder; never overwrite `00_baseline`,
-  `output/wp3` or `output/wp2`. Without `--out`, `benchmark.py` writes to `output/wp3`.
+  `output/wp3` or `output/wp2`. Without `--out`, `benchmark.py` writes to `output/wp3`. In this branch `output/` is
+  not in git: the reports of runs 00-18 and the `compare.py` baselines are committed only in branch `rules`.
 - Synthetic test samples were built for these rules: perfect test scores prove the code works, not that rules
   generalise. Sample builders: `code/tests/make_*.py`.
 - Adding a parser: one function in `parsers.py` returning a `Document`, register in `PARSERS` and in `SYSTEMS` in
   `code/tools/benchmark.py`.
 - Commit messages follow `type(scope): description` (feat, fix, refactoring). `STATO_LAVORI.md` (Italian status
   notes) is gitignored.
-- Next stage (decided Dec 2026): parsing is good enough; work moves to segmentation and embeddings
-  (`../code/segmentation_embedding`, `../knowledge_base`, status in `../PIPELINE_STATUS.md`), then an end-to-end
-  retrieval measurement. Return to parsing only for errors that measurement shows matter.
+
+## segmentation_embedding: commands
+
+No venv of its own; the repo's `.venv` has every dependency (pyyaml, scikit-learn, numpy, sentence-transformers).
+Run from `segmentation_embedding/`:
+
+```bash
+PY=../.venv/bin/python
+
+$PY -m unittest discover -s tests -v                                   # all tests (unittest, not pytest)
+$PY -m unittest tests.test_segmentation.Tests.test_docling_profiles   # a single test
+
+$PY pipeline.py <parser JSON or folder> -o out/<name>                  # both steps, BGE-M3 (GPU if available)
+$PY pipeline.py parsed.json -o out/ --model tfidf --labels wp2         # cheap reference
+$PY segment_auto.py <parser JSON or folder> -o out/                    # step 02 alone, profile chosen/inferred
+$PY segment_parsed.py examples/docling_zurich.json --profile profiles/zurich_impresa.yaml \
+    -o out/segments.json --retrieval-output out/chunks.json            # step 02 with an explicit profile
+$PY embed_auto.py <segment_auto output> -o out/                        # step 03 alone
+```
+
+Parser outputs to feed it: `../output/runs/10_process/<set>/outputs` (local, not in git) (sets: known, unseen, unseen2).
+
+## segmentation_embedding: architecture
+
+- **Engine** `segment_rules.py` (rules, hierarchy stack part > group > article > clause, flags) ←
+  `segment_parsed.py` (reads the parser JSON blocks, validates profiles, builds retrieval chunks ≤1,800 chars,
+  whole paragraphs, tables never split) ← `segment_auto.py` (checks `schema_version`, picks a product profile via
+  its `match` key or **infers** one from parser markers and number depth, audits that every block is in exactly
+  one segment, sets state `safe`/`uncertain`/`failed`).
+- **Profiles** (`profiles/*.yaml`) are per product edition, not per insurer. New product = copy
+  `profiles/_template.yaml`; code does not change. Unknown profile keys are an error. `profiles/wp2/` are the
+  WP2 profiles for the PyMuPDF fixtures `examples/parsed_*.json`. New engine keys must default to off so the WP2
+  results stay identical: `test_same_segments_and_chunks_as_presented_at_wp2` compares against
+  `examples/expected/` exactly, and other tests pin segment/article/clause counts.
+- **Labeling** `labeler.py`: nearest centroid by cosine, nothing trained. Prototype = normalise(mean of the
+  example clauses + description vector). Examples: `labels/*_labelled_v3.csv` (180 clauses); labels:
+  `labels/taxonomy_it.json` (18 Italian labels, each refining one of 11 WP2 labels). The descriptions were fixed
+  before results and must not be tuned on results. BGE-M3 vectors of examples/descriptions are cached in
+  `cache/` (keyed by content hash).
+- `embed_auto.py`: one vector per retrieval chunk from the chunk text only (no headings or document names); a
+  segment's label is the prototype nearest to the mean of its chunk vectors. Output `vectors.npy` +
+  `records.jsonl` (one KB row per chunk).
+- `pipeline.py`: runs both; document state is the worse of the two; a `failed` segmentation is not embedded.
+- Accuracy evaluation was deliberately removed (user's decision, 3 Dec): don't re-add evaluation scripts or
+  accuracy tests unless asked.
+
+## knowledge_base
+
+```bash
+cd knowledge_base; PY=../.venv/bin/python
+$PY kb.py build <pipeline out dir> [--reset]      # add pipeline.py / pdf_to_kb.py output folders
+$PY kb.py stats
+$PY kb.py search "franchigia per il furto" --insurer zurich --label Limiti_Franchigie --type article -k 5
+$PY -m unittest discover -s tests -v              # the Pipeline tests fail (not skip) if ../segmentation_embedding is missing
+```
+
+`db/kb.sqlite` holds the structure (insurers → documents → segments → positions: page and bbox of each parser
+block), `db/vectors.sqlite` the chunk vectors and labels, joined by segment id. Adding a document again (same
+`doc_id`, the PDF's sha256) replaces its rows; all vectors must come from one model and label set (`meta`).
+Search embeds the query with `segmentation_embedding/labeler.py` (path `kb.PIPELINE`) and does brute-force
+cosine over all chunk vectors, best chunk per segment.

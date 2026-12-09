@@ -1,8 +1,0 @@
-{"parser": "docling-ocr", "pdf": "groupama_protezione_fabbricati.pdf", "pages": 59, "wall_s": 17.1, "parse_s": 15.59, "s_per_page": 0.29, "peak_ram_mb_max_so_far": 3820, "peak_gpu_mb": 1760}
-{"parser": "docling-ocr", "pdf": "helvetia_hidrive_box.pdf", "pages": 68, "wall_s": 34.1, "parse_s": 33.15, "s_per_page": 0.502, "peak_ram_mb_max_so_far": 4699, "peak_gpu_mb": 1964}
-{"parser": "docling-ocr", "pdf": "helvetia_infortuni_cumulativa.pdf", "pages": 16, "wall_s": 5.8, "parse_s": 4.94, "s_per_page": 0.364, "peak_ram_mb_max_so_far": 4699, "peak_gpu_mb": 1658}
-{"parser": "docling-ocr", "pdf": "itas_active.pdf", "pages": 21, "wall_s": 8.5, "parse_s": 7.57, "s_per_page": 0.403, "peak_ram_mb_max_so_far": 4699, "peak_gpu_mb": 1732}
-{"parser": "docling-ocr", "pdf": "itas_impresa_difesa.pdf", "pages": 68, "wall_s": 14.5, "parse_s": 13.47, "s_per_page": 0.213, "peak_ram_mb_max_so_far": 4699, "peak_gpu_mb": 1738}
-{"parser": "docling-ocr", "pdf": "linear_auto.pdf", "pages": 109, "wall_s": 74.3, "parse_s": 73.3, "s_per_page": 0.682, "peak_ram_mb_max_so_far": 5572, "peak_gpu_mb": 1732}
-{"parser": "docling-ocr", "pdf": "verti_multisettore.pdf", "pages": 37, "wall_s": 33.5, "parse_s": 32.58, "s_per_page": 0.905, "peak_ram_mb_max_so_far": 5572, "peak_gpu_mb": 1748}
-{"parser": "docling-ocr", "pdf": "vittoria_touring_assistenza.pdf", "pages": 22, "wall_s": 10.2, "parse_s": 9.19, "s_per_page": 0.461, "peak_ram_mb_max_so_far": 5572, "peak_gpu_mb": 1732}

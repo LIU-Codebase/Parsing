@@ -1,0 +1,92 @@
+[
+  {
+    "label": "Oggetto_Garanzia",
+    "wp2": "Coverage",
+    "description": "Oggetto dell'assicurazione e garanzia prestata: che cosa è assicurato, gli eventi, i rischi e i danni coperti, le cose e i beni assicurati, le prestazioni dovute dalla Società. L'assicuratore si obbliga a indennizzare o risarcire i danni materiali e diretti causati da incendio, furto, eventi atmosferici, responsabilità civile verso terzi, infortunio o malattia."
+  },
+  {
+    "label": "Estensioni",
+    "wp2": "Extensions",
+    "description": "Estensioni di garanzia facoltative o aggiuntive: garanzie che valgono solo se richiamate in polizza, attivabili a richiesta del Contraente o con premio aggiuntivo, condizioni particolari e speciali, deroghe alle esclusioni, clausole operanti solo se indicate nella scheda di polizza."
+  },
+  {
+    "label": "Esclusioni",
+    "wp2": "Exclusions",
+    "description": "Esclusioni e rischi esclusi: casi, eventi, cause, beni, persone e danni non coperti dall'assicurazione, per i quali non spetta alcun indennizzo. L'assicurazione non comprende i danni causati da dolo, guerra, terremoto, inquinamento, usura, atti di terrorismo, salvo quanto diversamente previsto."
+  },
+  {
+    "label": "Limiti_Franchigie",
+    "wp2": "Limits_Deductibles",
+    "description": "Limiti di indennizzo, massimali, somme assicurate, sottolimiti, franchigie, scoperti e minimi che riducono o limitano l'importo pagato dall'assicuratore per sinistro o per anno; regola proporzionale, assicurazione parziale, valore a nuovo e compensazione fra partite."
+  },
+  {
+    "label": "Definizioni",
+    "wp2": "Definitions",
+    "description": "Definizioni e glossario: significato dei termini usati in polizza, come Assicurato, Contraente, Società, Sinistro, Indennizzo, Franchigia, Scoperto, Fabbricato, Contenuto, Terzi. Ogni voce è un termine seguito dalla sua definizione."
+  },
+  {
+    "label": "Durata_Recesso",
+    "wp2": "Duration_cancellation",
+    "description": "Durata del contratto, conclusione, scadenza, proroga e tacito rinnovo, disdetta con preavviso, recesso dopo il sinistro, diritto di ripensamento, cessazione e risoluzione del contratto, modifica delle condizioni alla scadenza."
+  },
+  {
+    "label": "Validita_Temporale",
+    "wp2": "Duration_cancellation",
+    "description": "Validità temporale della garanzia: decorrenza della copertura, periodi di carenza, retroattività, garanzia postuma, formula claims made o loss occurrence, insorgenza del caso assicurativo e data del sinistro rilevante per l'operatività della garanzia."
+  },
+  {
+    "label": "Denuncia_Sinistro",
+    "wp2": "Claims",
+    "description": "Obblighi in caso di sinistro: come e entro quanti giorni denunciare il sinistro, a chi darne avviso, denuncia all'Autorità, documenti e mezzi di prova da fornire, obbligo di salvataggio, conservazione delle tracce, gestione delle vertenze e delle spese legali da parte della Società."
+  },
+  {
+    "label": "Liquidazione_Danno",
+    "wp2": "Claims",
+    "description": "Valutazione e liquidazione del danno: determinazione dell'ammontare del danno, procedura con i periti e mandato dei periti, perizia contrattuale, calcolo dell'indennizzo, pagamento dell'indennizzo entro un termine, anticipo indennizzi, esagerazione dolosa del danno, recupero delle cose rubate."
+  },
+  {
+    "label": "Dichiarazioni_Rischio",
+    "wp2": "Obligations",
+    "description": "Dichiarazioni e obblighi del Contraente e dell'Assicurato sul rischio: dichiarazioni inesatte e reticenze, aggravamento e diminuzione del rischio, altre assicurazioni presso diversi assicuratori, buona fede, ispezione delle cose assicurate, caratteristiche del fabbricato e mezzi di chiusura richiesti."
+  },
+  {
+    "label": "Premio",
+    "wp2": "Premium",
+    "description": "Premio: determinazione e pagamento del premio, rate e frazionamento, mezzi di pagamento, mancato pagamento e sospensione della garanzia, regolazione del premio, indicizzazione e adeguamento, oneri fiscali e imposte sul premio a carico del Contraente."
+  },
+  {
+    "label": "Territorialita",
+    "wp2": "Territory",
+    "description": "Estensione territoriale e validità territoriale: ambito geografico in cui l'assicurazione è operante, Paesi e luoghi coperti, Italia, Repubblica di San Marino, Città del Vaticano, Unione Europea o mondo intero."
+  },
+  {
+    "label": "Persone_Assicurate",
+    "wp2": "Coverage",
+    "description": "Persone assicurate e soggetti coperti: chi è assicurato, familiari e addetti, persone considerate e non considerate terzi, limiti di età, persone non assicurabili, condizioni di assicurabilità, assicurazione per conto altrui e pluralità di assicurati."
+  },
+  {
+    "label": "Assistenza",
+    "wp2": "Coverage",
+    "description": "Prestazioni di assistenza erogate dalla Struttura Organizzativa o centrale operativa attiva 24 ore su 24: invio di un idraulico, elettricista o fabbro per interventi di emergenza, consulenza medica telefonica, accesso al network convenzionato, istruzioni e numero verde per richiedere l'assistenza."
+  },
+  {
+    "label": "Rivalsa_Surrogazione",
+    "wp2": "Other",
+    "description": "Rivalsa e surrogazione: diritto della Società di rivalersi verso il responsabile del danno o di surrogarsi nei diritti dell'Assicurato, rinuncia alla rivalsa, recupero delle somme pagate a terzi, rimborso delle prestazioni indebitamente ottenute."
+  },
+  {
+    "label": "Norme_Legali",
+    "wp2": "Other",
+    "description": "Norme generali e legali del contratto: rinvio alle norme di legge, legge applicabile, foro competente, prescrizione dei diritti, forma delle comunicazioni, modifiche dell'assicurazione da provare per iscritto, titolarità dei diritti nascenti dalla polizza, reclami all'IVASS, controversie e arbitrato."
+  },
+  {
+    "label": "Vita_Investimento",
+    "wp2": "Coverage",
+    "description": "Prestazioni delle polizze vita e di investimento: capitale o rendita in caso di vita o di morte dell'Assicurato, designazione dei beneficiari, versamenti, quote del fondo interno, switch tra linee di investimento, riscatto, opzione di conversione in rendita e costi gravanti sul contratto."
+  },
+  {
+    "label": "Altro",
+    "wp2": "Other",
+    "description": "Altro: parti non riconducibili alle altre categorie, come copertina, indice, premesse e istruzioni di lettura, rimandi ad altre sezioni, informativa sulla privacy, recapiti e informazioni sull'impresa di assicurazione, note legali generali."
+  }
+]

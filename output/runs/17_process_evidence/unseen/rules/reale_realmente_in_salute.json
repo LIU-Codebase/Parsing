@@ -1,9 +1,0 @@
-{
- "heading_patterns": [
-  {
-   "marker": "section",
-   "regex": "^(\\d+)\\.\\s+\\S",
-   "max_chars": 120
-  }
- ]
-}

@@ -1,9 +1,0 @@
-{
- "margins": {
-  "top": 0.12,
-  "bottom": 0.1
- },
- "margin_patterns": [
-  "^\\s*#(?:\\.\\d+)+$"
- ]
-}

@@ -1,0 +1,21 @@
+{
+  "doc_id": "3d8f41386174c0a4f8a5ebbc4ad0a9ade7f194a8e35d49236550b29a0a29d993",
+  "carrier": null,
+  "profile": "inferred from the document",
+  "state": "safe",
+  "reasons": [],
+  "parsing_state": "safe",
+  "segments": 52,
+  "types": {
+    "preamble": 10,
+    "table": 3,
+    "toc": 1,
+    "glossary": 1,
+    "definition": 19,
+    "article": 2,
+    "clause": 15,
+    "subheading": 1
+  },
+  "review_segments": 0,
+  "body_start_page": 11
+}

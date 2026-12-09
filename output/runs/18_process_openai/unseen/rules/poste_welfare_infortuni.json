@@ -1,8 +1,0 @@
-{
- "heading_patterns": [
-  {
-   "marker": "article",
-   "regex": "(?i)^([1-7])\\)\\s+(?:Rischio Volo|Rischio Guerra|Anticipo indennizzo|Danni estetici|Rimborso spese mediche da infortunio|Spese funerarie|Rimpatrio della salma)\\s*$"
-  }
- ]
-}

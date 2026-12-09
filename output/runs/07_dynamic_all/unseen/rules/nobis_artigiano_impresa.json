@@ -1,8 +1,0 @@
-{
- "margin_patterns": [
-  "^\\s*INOBIS\\s*$",
-  "^\\s*NOBIS\\s*$",
-  "^\\s*CONTATTI UTILI\\s*$",
-  "^\\s*Documento redatto secondo le linee guida del tavolo tecnico ANIA - Associazioni dei consumatori - As.*$"
- ]
-}

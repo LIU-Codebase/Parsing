@@ -1,0 +1,4 @@
+pyyaml
+scikit-learn
+numpy
+sentence-transformers   # bge-m3 only

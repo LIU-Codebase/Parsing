@@ -1,9 +1,0 @@
-system,doc,block_f1,type_accuracy,heading_f1,definition_f1,term_accuracy,order_kendall_tau,text_similarity,table_cell_accuracy,text_kept,verbatim_rate,margin_residue_share,definitions_suspect_share,key_value_f1,key_accuracy,toc_entry_f1,form_field_f1,notice_f1,example_f1,formula_f1,children_recall,clause_sequence_ok,headings_uncertain_share,ocr_only_share,blocks,headings,definitions,tables,n_warnings,warnings
-Docling + regole,groupama_protezione_fabbricati,,,,,,,,,0.9993,0.9932,0.0,0.0612,,,,,,,,,,0.0186,0.0023,1306,323,49,14,2,verbatim_rate definitions_suspect_share
-Docling + regole,helvetia_hidrive_box,,,,,,,,,0.9996,0.9898,0.0,0.0,,,,,,,,,,0.0036,0.0007,1454,275,68,31,1,verbatim_rate
-Docling + regole,helvetia_infortuni_cumulativa,,,,,,,,,1.0,0.9966,0.0,0.0455,,,,,,,,,,0.0,0.0,276,65,22,0,0,
-Docling + regole,itas_active,,,,,,,,,0.9977,1.0,0.0,0.0,,,,,,,,,,0.0,0.0086,463,98,28,7,0,
-Docling + regole,itas_impresa_difesa,,,,,,,,,0.999,0.985,0.0,0.0746,,,,,,,,,0.875,0.0036,0.0029,1701,279,67,12,3,verbatim_rate clause_sequence_ok definitions_suspect_share
-Docling + regole,linear_auto,,,,,,,,,0.9985,0.9771,0.0013,0.2048,,,,,,,,,0.9125,0.0108,0.0008,2274,465,166,39,3,verbatim_rate clause_sequence_ok definitions_suspect_share
-Docling + regole,verti_multisettore,0.819,0.9767,0.8235,,,1.0,0.9625,,0.9979,0.9904,0.0,0.3182,0.0,,,,,,,,0.7778,0.0207,0.0032,981,193,22,12,3,verbatim_rate clause_sequence_ok definitions_suspect_share
-Docling + regole,vittoria_touring_assistenza,,,,,,,,,1.0,1.0,0.0,0.0,,,,,,,,,1.0,0.0,0.0047,434,57,19,3,0,

@@ -1,0 +1,20 @@
+doc_id: zurich_impresa_cga
+document: Zurich Impresa - Condizioni di Assicurazione, ed. 03.2023
+long_chars: 5000
+pre_note: null
+rules:
+  - {type: glossary, role: part, level: 1, regex: '(?i)^Glossario(?:$| valido\b| giuridico\b)', min_page: 61}
+  - type: section
+    role: part
+    level: 1
+    min_page: 71
+    regex: '^Sezione\s+(\d+)$'
+    title_continuation: {markers: [other], regex: '^.{1,110}$', max_blocks: 1}
+  - {type: question, role: group, level: 2, min_page: 71, regex: '^.{1,135}\?$'}
+  - type: article
+    role: article
+    level: 3
+    min_page: 71
+    regex: '^(\d+\.\d+)\.?\s+(\S.*)$'
+    title_continuation: {markers: [other], heading_regex: '(?i)(?:\b(?:in|di|con|e|per|alla|alle)|\()\s*$', regex: '^.{1,110}$', max_blocks: 1}
+  - {type: clause, role: clause, level: 4, min_page: 71, regex: '^(\d+\.\d+\.\d+)\.?\s+(\S.*)$', parent_by_number: true}

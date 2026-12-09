@@ -1,19 +1,12 @@
 .venv
-# generated: bytecode, parser outputs, page images, review sheet (the benchmark reports of output/wp2, wp3 and runs are kept)
+# generated: bytecode, every output of the parsing runs and of the pipeline (they stay on disk, not in git;
+# the benchmark reports of the experiments are kept in branch `rules`)
 __pycache__/
 *.pyc
-output/*
-!output/wp2/
-!output/wp3/
-!output/runs/
-output/wp*/bench/
-output/wp*/docling/
-output/runs/*/*/bench/
-output/runs/*/*/docling/
+output/
+out/
+segmentation_embedding/cache/
+# input PDFs stay local; the synthetic samples are small and needed by the tests
 *.pdf
-# the synthetic samples are small and needed by the tests
 !data/samples/*.pdf
 STATO_LAVORI.md
-output/runs/*/*/outputs/
-output/runs/*/memory/cache/
-output/runs/*/memory/conversions/

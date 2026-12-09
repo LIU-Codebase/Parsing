@@ -1,0 +1,11 @@
+doc_id: allianz_impresa_sicura_2026
+document: Allianz Impresa Sicura - Condizioni di assicurazione, ed. 07/2026
+long_chars: 5000
+pre_note: '^\((?:Disciplina|Condizione|Valida|Valido)\b.*\)$'
+suspect_heading_regex: '(?:^|\)\s+)Art\.\s*\d+(?:\.\d+)+\s*[-–]'
+rules:
+  - {type: glossary, role: part, level: 1, regex: '^Glossario$', min_page: 13, max_page: 16}
+  - {type: front_matter, role: part, level: 1, regex: '^Indice$', min_page: 17, max_page: 17}
+  - {type: section, role: part, level: 1, regex: '^(\d+)\.\s+([A-ZÀ-Ù][A-ZÀ-Ù ,''’/&\-]+)$', min_page: 18}
+  - {type: clause, role: clause, level: 3, regex: '^Art\.\s*(\d+\.\d+\.\d+)\s*[-–]\s*(\S.*)$', parent_by_number: true, min_page: 18}
+  - {type: article, role: article, level: 2, regex: '^Art\.\s*(\d+(?:\.\d+)+)\s*[-–]\s*(\S.*)$', min_page: 18}

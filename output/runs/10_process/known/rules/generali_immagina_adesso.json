@@ -1,6 +1,0 @@
-{
- "definitions": {
-  "zone_from_headers": true,
-  "table_min_term_rows": 0.4
- }
-}

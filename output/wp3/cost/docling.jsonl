@@ -1,5 +1,0 @@
-{"parser": "docling-ocr", "pdf": "Allianz Periodical4Life.pdf", "pages": 97, "wall_s": 94.4, "parse_s": 93.35, "s_per_page": 0.973, "peak_ram_mb_max_so_far": 6944, "peak_gpu_mb": 1880}
-{"parser": "docling", "pdf": "Generali-Immagina_Adesso-SET_INFORMATIVO-29a54c.pdf", "pages": 140, "wall_s": 16.9, "parse_s": 15.92, "s_per_page": 0.121, "peak_ram_mb_max_so_far": 6944, "peak_gpu_mb": 1732}
-{"parser": "docling", "pdf": "Italiana Risparmio&Investimento+.pdf", "pages": 82, "wall_s": 11.5, "parse_s": 10.58, "s_per_page": 0.14, "peak_ram_mb_max_so_far": 6944, "peak_gpu_mb": 1734}
-{"parser": "docling", "pdf": "ZURICH-Zurich_Impresa-SET_INFORMATIVO-8435ac.pdf", "pages": 188, "wall_s": 17.1, "parse_s": 16.17, "s_per_page": 0.091, "peak_ram_mb_max_so_far": 6944, "peak_gpu_mb": 1732}
-{"parser": "docling", "pdf": "ZURICH-Zurich_Salute-SET_INFORMATIVO-ad05f1.pdf", "pages": 53, "wall_s": 8.1, "parse_s": 7.2, "s_per_page": 0.153, "peak_ram_mb_max_so_far": 6944, "peak_gpu_mb": 1754}

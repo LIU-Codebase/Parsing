@@ -1,0 +1,22 @@
+{
+  "doc_id": "3d8f41386174c0a4f8a5ebbc4ad0a9ade7f194a8e35d49236550b29a0a29d993",
+  "parsed_blocks": 434,
+  "included_blocks": 434,
+  "excluded_header_footer_blocks": [],
+  "unassigned_block_ids": [],
+  "duplicated_block_ids": [],
+  "segment_count": 52,
+  "segment_types": {
+    "preamble": 10,
+    "table": 3,
+    "toc": 1,
+    "glossary": 1,
+    "definition": 19,
+    "article": 2,
+    "clause": 15,
+    "subheading": 1
+  },
+  "review_segments": 0,
+  "complete_block_accounting": true,
+  "note": "Block accounting does not establish correct boundaries or PDF/table fidelity."
+}
