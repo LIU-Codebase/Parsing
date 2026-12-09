@@ -115,6 +115,9 @@ in `parsing/config/prices.yaml` (gpt-6.2-sol: 2 $ / 10 $ per million tokens inpu
   headings (Docling blocks get `layer_font/size/bold` from the PDF spans; kept apart from `size`/`bold` so the
   style rule in `rules.headings()` is unchanged — giving it sizes adds false headings), article references
   (diagnosis). Writes `heading_hint.level/source` and `report.evidence`.
+- Memory in production: each PDF enters once, so the cache and the document's own stored version never apply;
+  what helps is the profiles of similar layouts (new editions, same insurer) and the hint to the model. Measure the
+  pipeline from an empty memory, several runs (`parsing/README.md` → Rules chosen per document).
 - Memory (`profiles.py`): a document's own stored version is always tried first, so a profile is only replaced by
   a better version (`history` keeps the old ones); profiles carry `insurer`. `parsing/tools/promote.py` turns
   settings recurring across products/insurers into proposals in `parsing/output/proposals/` — never into `parsing/config/`.

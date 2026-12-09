@@ -218,6 +218,20 @@ parser output to the next step's gold-free signals; `main.py` gives the segmenta
 already accepted by the aspects above is then rejected if the segmentation's state gets worse, or one of its shares
 (numbering gaps, empty numbered units, segments to review, text under no heading) rises by more than
 `DOWNSTREAM_TOLERANCE` (0.02). Reported per version in `report.process.rules.tried[].downstream`.
+
+**Memory in production** (each PDF enters the pipeline once):
+
+| What the memory does (`profiles.py`, `process.py`) | In production |
+|---|---|
+| cache: same file and same rules → the stored output | not used: the same PDF does not come back |
+| the document's own best version, tried first | not used, for the same reason |
+| profiles of documents with a similar layout (fingerprint: margin lines, fonts; threshold 0.10), tried before the model | **used**: a new edition (similarity near 1) or another product of the same insurer (0.10-0.25); an unseen insurer (< 0.05) goes straight to the model |
+| hint to the model: the settings accepted most often so far | **used** |
+| `tools/promote.py`: settings that win on several products/insurers proposed as carrier files or common rules | outside the pipeline, after human approval: how the rules improve over time |
+
+So each PDF gets one attempt: what the model proposes that time, as the checks choose it. A measurement that
+stands for production starts from an empty memory (or one holding only other documents), and since the proposals
+vary from run to run it is repeated: mean and range, not one run.
 ### Silver standard
 
 ```bash
