@@ -112,6 +112,89 @@ def body_start_page(data):
     return min(starts, default=1)
 
 
+# A glossary term that is a unit number ("NC. 1", "Art. 3", "RCL. 2.1", "1.4"), optionally followed by the title
+NUMBERED_TERM = r"^(?:(?i:art(?:icolo)?)|[A-Z]{1,6})?\.?\s*(\d+(?:\.\d+)*)\.?\s*(?:[-–:]\s*(.+))?$"
+BULLET = r"^[»•▪►■◦]\s*"             # a glossary entry printed as a bulleted heading ("» Assicurato")
+TITLE_CHARS = 150                     # a definition text this short, after a numbered term, is the unit's title
+MINI_INDEX = 3                        # consecutive numbered headings with no text between: a section's own index
+
+
+def repair_parser_blocks(data):
+    """Two parser misreadings that change the structure, undone on a copy of the blocks (inferred profiles only):
+    - a "definition" whose term is a unit number ("NC. 1 - Dichiarazioni…": a glossary the parser never closed)
+      is the heading of an article/clause: one heading block "NC. 1 - Dichiarazioni…", or, when the term already
+      holds the title and the text is the body, a heading (the term) followed by a text block `<id>_body`;
+    - a heading starting with a bullet inside a glossary (after a glossary heading, before the next numbered,
+      capitals or question heading) is a glossary entry: a definition with the bullet-less text as its term.
+    Returns (data copy, counts)."""
+    blocks, counts, glossary = [], collections.Counter(), None
+    for b in data["blocks"]:
+        text = " ".join(b["text"].split())
+        m = re.match(NUMBERED_TERM, " ".join((b.get("term") or "").split())) if b["type"] == "definition" else None
+        if m:
+            hint = dict(marker="article", number=m.group(1), source="repaired_definition")
+            base = {k: v for k, v in b.items() if k not in ("term", "glossary")}
+            first, _, rest = b["text"].strip().partition("\n")
+            if m.group(2) is None and not rest and len(text) <= TITLE_CHARS and text.endswith("."):
+                # a reference inside a sentence ("…articolo NC.4 - Diminuzione del rischio e il premio minimo.")
+                blocks.append({**base, "type": "text", "text": f"{b['term']} - {b['text']}", "heading_hint": None})
+                counts["numbered_definitions_as_text"] += 1
+                continue
+            if m.group(2) is None and rest and len(first) <= TITLE_CHARS:  # "RCL. 8" + "Massimale\na. L'assicurazione…"
+                blocks.append({**base, "type": "heading", "text": f"{b['term']} - {first}", "heading_hint": hint})
+                blocks.append({**base, "id": f"{b['id']}_body", "type": "text", "text": rest, "heading_hint": None,
+                               "flags": list(b.get("flags", [])) + ["split_from_definition"]})
+                counts["numbered_definitions_as_headings"] += 1
+                continue
+            if m.group(2) is None and len(text) <= TITLE_CHARS:          # "NC. 1" + "Dichiarazioni relative…"
+                blocks.append({**base, "type": "heading", "text": f"{b['term']} - {b['text']}", "heading_hint": hint})
+            else:                                                       # "RCL. 1 - Che cosa si assicura" + body
+                blocks.append({**base, "type": "heading", "text": b["term"], "heading_hint": hint})
+                blocks.append({**base, "id": f"{b['id']}_body", "type": "text", "heading_hint": None,
+                               "flags": list(b.get("flags", [])) + ["split_from_definition"]})
+            counts["numbered_definitions_as_headings"] += 1
+            continue
+        if b["type"] == "heading":
+            marker = (b.get("heading_hint") or {}).get("marker")
+            if re.match(GLOSSARY, text):
+                glossary = text
+            elif glossary and re.match(BULLET, text):
+                term = re.sub(BULLET, "", text)
+                blocks.append({**b, "type": "definition", "term": term, "glossary": glossary, "heading_hint": None})
+                counts["bulleted_headings_as_definitions"] += 1
+                continue
+            elif marker in NUMBERED or re.match(CAPITALS, text) or re.match(QUESTION, text):
+                glossary = None
+        blocks.append(b)
+    blocks = _mini_indexes(blocks, counts)
+    return {**data, "blocks": blocks}, dict(counts)
+
+
+def _mini_indexes(blocks, counts):
+    """A section's own index printed under its title (AXA: "1.1 Dichiarazioni…", "1.2 Recesso", … then the
+    articles): a run of MINI_INDEX or more numbered headings with nothing between them, most of whose numbers are
+    headings again later in the document, is a list of index entries (toc_entry), not empty articles."""
+    numbered = lambda b: b["type"] == "heading" and (b.get("heading_hint") or {}).get("marker") in NUMBERED[1:] \
+        and (b.get("heading_hint") or {}).get("number")
+    out, i = list(blocks), 0
+    while i < len(out):
+        j = i
+        while j < len(out) and numbered(out[j]):
+            j += 1
+        nums = [str(out[k]["heading_hint"]["number"]) for k in range(i, j)]
+        end = next((k for k in range(1, len(nums)) if nums[k] in nums[:k]), len(nums))  # a repeated number: the
+        later = lambda e: {str(b["heading_hint"]["number"]) for b in out[i + e:] if numbered(b)}  # real units begin
+        while end and nums[end - 1] not in later(end):          # the first real unit right after the index
+            end -= 1
+        if end >= MINI_INDEX and sum(n in later(end) for n in nums[:end]) >= 0.8 * end:
+            for k in range(i, i + end):
+                out[k] = {**out[k], "type": "toc_entry"}
+            counts["mini_index_entries"] = counts.get("mini_index_entries", 0) + end
+            j = i + end
+        i = max(j, i + 1)
+    return out
+
+
 def infer_profile(data):
     """A profile built from the document: sections from the parser's section marker; articles at the most
     common shallow numbering depth ("Art. 3" or "2.4"), clauses below it by depth; glossaries; IVASS questions
@@ -183,7 +266,9 @@ def segment_auto(data, profiles_dir=PROFILES):
         path, cfg = found
         cfg = {**cfg, "doc_id": data["doc_id"]}               # ids of this PDF, not of the product edition
         source = f"product profile {path.name}"
+        repairs = {}
     else:
+        data, repairs = repair_parser_blocks(data)
         cfg, source = infer_profile(data), "inferred from the document"
     segments, audit = segment_document(data, cfg)
     st, reasons = state(segments, audit, cfg)
@@ -191,7 +276,8 @@ def segment_auto(data, profiles_dir=PROFILES):
         st, reasons = "uncertain", ["the parsing state is failed"]
     report = dict(doc_id=data["doc_id"], carrier=data.get("carrier"), profile=source, state=st, reasons=reasons,
                   parsing_state=_parsing_state(data), segments=len(segments), types=audit["segment_types"],
-                  review_segments=audit["review_segments"], body_start_page=cfg.get("body_start_page", 1))
+                  review_segments=audit["review_segments"], body_start_page=cfg.get("body_start_page", 1),
+                  parser_repairs=repairs)
     return dict(segments=segments, audit=audit, chunks=make_retrieval_chunks(segments), profile=cfg, report=report)
 
 

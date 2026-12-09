@@ -101,6 +101,19 @@ For each parser JSON:
    profile, so two editions of a product never share ids). An inferred profile is the starting point of a product profile: copy
    it to `profiles/`, add `match`, correct it. For a folder, also `summary.csv`.
 
+Before inferring, `repair_parser_blocks` undoes, on a copy of the blocks, three parser misreadings that change
+the structure (counted in `report.json` → `parser_repairs`; a product profile gets the blocks as they are):
+
+- a definition whose **term is a unit number** ("NC. 1", "Art. 3", "RCL. 2.1": a glossary the parser never
+  closed swallows every "code - title" line after it) is an article heading again: "NC. 1 - <text>" when the text
+  is a short title; term + first line as heading and the rest as a text block `<id>_body` when the parser joined
+  title and body; text when it is a short line ending with a period (a reference inside a sentence);
+- a **heading starting with a bullet** ("» Assicurato") inside a glossary, before the next numbered, capitals or
+  question heading, is a glossary entry;
+- a section's **own index**: 3 or more numbered headings with nothing between them, whose numbers are headings
+  again later (the run is cut where a number repeats, and the first real unit right after it is left out), are
+  index entries (`toc`), not empty articles.
+
 The inferred profile uses only what the parser gives and general layout facts, nothing of an insurer:
 
 | What | How |
@@ -139,6 +152,20 @@ one; 25 `safe`, 3 `uncertain` (numbering gaps: Allianz Periodical4Life 17/58, Ve
 numbering restarting per sub-section prefix); no `failed`, every block accounted for. On the two documents
 with a product profile, the inferred profile finds the same start page, sections, articles and clauses
 (Zurich 61 / 10 / 136 / 192, Generali 26 / 8 / 209 / 19); a test checks it.
+
+## Silver set (Dec 2026)
+
+`silver/` is the benchmark of this step: 5 dev + 3 test PDFs, a dozen pages each, units annotated from the PDF
+(conventions and how it was made: `silver/README.md`). `silver_tools.py lines|build` to annotate,
+`silver_bench.py <outputs>` to measure `segment_auto` outputs (article/boundary/definition F1, number and parent
+accuracy). Do not change the gold to fit a result.
+
+Dev split, current parsing (gpt-oss local, 9 Dec): article F1 0.794 → **0.915** with the three repairs above
+(Sara 0.000 → 0.913: the unclosed glossary; AXA 0.767 → 0.885: the section indexes), definitions 0.657 → 0.877,
+boundary 0.674 → 0.829. On the 28 PDFs of run 10 the repairs change 5 documents (Allianz, AXA, Sara, UniSalute,
+Verti; the index entries checked to repeat later as headings); the other 23 give identical segments. Still weak
+(see `silver/README.md` → Results): parts typed as groups (recall 0.48), clauses (F1 0.37), articles the parsing
+never gave as headings (Verti 1.2, 1.13, 1.18; Allianz Art. 10, 22).
 
 ## Layout
 

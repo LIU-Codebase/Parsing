@@ -156,6 +156,42 @@ class Tests(unittest.TestCase):
         self.assertEqual(rs["report"]["state"], "uncertain")
         self.assertTrue(any("with no text" in x for x in rs["report"]["reasons"]))
 
+    def test_parser_misreadings_are_repaired_before_inferring(self):
+        """A glossary the parser never closed turns 'NC. 1 - Title' into definitions: they are articles again (a
+        reference ending a sentence is text); bulleted headings in a glossary are its entries; a section's own
+        index (numbered headings with nothing between, repeated later) is index entries, not empty articles."""
+        h = lambda bid, text, page, marker="other", number=None: block(
+            bid, "heading", text, page, heading_hint=dict(marker=marker, number=number))
+        d = lambda bid, term, text, page: block(bid, "definition", text, page, term=term, glossary="GLOSSARIO")
+        blocks = [h("g", "GLOSSARIO", 1), h("b1", "» Assicurato", 1), block("v1", "text", "Il soggetto assicurato.", 1),
+                  h("b2", "» Polizza", 1), block("v2", "text", "Il documento.", 1), d("t", "Premio", "La somma dovuta.", 1),
+                  h("s", "NORME GENERALI", 2)]
+        blocks += [h(f"i{k}", f"1.{k} Titolo {k}", 2, "article", f"1.{k}") for k in range(1, 4)]   # the mini-index
+        for k in range(1, 6):
+            blocks += [d(f"n{k}", f"NC. {k}", f"Titolo dell'articolo {k}", 2), block(f"x{k}", "text", f"Testo {k}.", 2)]
+        blocks += [h(f"j{k}", f"1.{k} Titolo {k}", 3, "article", f"1.{k}") for k in range(1, 4)]   # the real 1.1-1.3
+        blocks += [block("y", "text", "Testo della sezione, che rinvia all'articolo", 3),
+                   d("r", "NC. 4", "Titolo dell'articolo 4.", 3),
+                   d("m", "NC. 6", "Massimale\na. L'assicurazione è prestata fino al massimale.", 3)]
+        data = {"doc_id": "x", "schema_version": "1.0", "pages": [], "blocks": blocks}
+        r = segment_auto(data, profiles_dir=ROOT / "tests")
+        by = {bid: s for s in r["segments"] for bid in s["heading_block_ids"] + s["source_block_ids"]}
+        for k in range(1, 6):
+            self.assertEqual((by[f"n{k}"]["type"], by[f"n{k}"]["label"]), ("article", f"NC. {k} - Titolo dell'articolo {k}"))
+            self.assertEqual(by[f"n{k}"]["text"], f"Testo {k}.")
+        self.assertEqual(by["r"]["type"], by["y"]["type"])                     # the reference stays in the text
+        self.assertIs(by["r"], by["y"])
+        self.assertEqual((by["m"]["label"], by["m_body"]["text"]), ("NC. 6 - Massimale", "a. L'assicurazione è prestata fino al massimale."))
+        self.assertIs(by["m_body"], by["m"])
+        for b in ("b1", "b2", "t"):
+            self.assertEqual(by[b]["type"], "definition")
+        self.assertEqual((by["b1"]["term"], by["b1"]["text"]), ("Assicurato", "» Assicurato\n\nIl soggetto assicurato."))
+        self.assertEqual({by[f"i{k}"]["type"] for k in range(1, 4)}, {"toc"})
+        self.assertEqual({by[f"j{k}"]["role"] for k in range(1, 4)}, {"clause"})   # real units (below NC. k), not index
+        self.assertEqual(r["report"]["parser_repairs"], dict(bulleted_headings_as_definitions=2, numbered_definitions_as_headings=6,
+                                                             numbered_definitions_as_text=1, mini_index_entries=3))
+        self.assertTrue(r["audit"]["complete_block_accounting"])
+
     def test_auto_chooses_the_product_profile_or_infers_the_same_units(self):
         for n in ("zurich", "generali"):
             with self.subTest(n=n):

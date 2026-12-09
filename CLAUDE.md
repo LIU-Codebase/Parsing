@@ -147,6 +147,7 @@ cd segmentation; PY=../.venv/bin/python
 $PY -m unittest discover -s tests -v
 $PY -m unittest tests.test_segmentation.Tests.test_docling_profiles   # a single test
 $PY segment_auto.py <parser JSON or folder> -o out/                    # profile chosen or inferred
+$PY silver_bench.py <folder of segment_auto/main.py outputs>         # silver set (silver/README.md), dev split
 $PY segment_parsed.py examples/docling_zurich.json --profile profiles/zurich_impresa.yaml \
     -o out/segments.json --retrieval-output out/chunks.json            # with an explicit profile
 
@@ -163,7 +164,8 @@ unseen, unseen2).
 - **Engine** `segmentation/segment_rules.py` (rules, hierarchy stack part > group > article > clause, flags) ←
   `segment_parsed.py` (reads the parser JSON blocks, validates profiles, builds retrieval chunks ≤1,800 chars,
   whole paragraphs, tables never split) ← `segment_auto.py` (checks `schema_version`, picks a product profile via
-  its `match` key or **infers** one from parser markers and number depth, audits that every block is in exactly
+  its `match` key or **infers** one from parser markers and number depth, after `repair_parser_blocks` undoes
+  three parser misreadings (numbered "definitions", bulleted glossary headings, section mini-indexes), audits that every block is in exactly
   one segment, sets state `safe`/`uncertain`/`failed`).
 - **Profiles** (`segmentation/profiles/*.yaml`) are per product edition, not per insurer. New product = copy
   `profiles/_template.yaml`; code does not change. Unknown profile keys are an error. `profiles/wp2/` are the
