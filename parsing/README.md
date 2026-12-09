@@ -212,6 +212,12 @@ This is step 4 of `process` (above): run it on a set with `process_set.py`, with
 
 Without `--carrier` only `parsing/config/common.yaml` applies.
 
+
+**Downstream check** (`process(downstream=...)`, `dynamic.choose_version`): the caller may give a function from a
+parser output to the next step's gold-free signals; `main.py` gives the segmentation's `structure_check`. A version
+already accepted by the aspects above is then rejected if the segmentation's state gets worse, or one of its shares
+(numbering gaps, empty numbered units, segments to review, text under no heading) rises by more than
+`DOWNSTREAM_TOLERANCE` (0.02). Reported per version in `report.process.rules.tried[].downstream`.
 ### Silver standard
 
 ```bash

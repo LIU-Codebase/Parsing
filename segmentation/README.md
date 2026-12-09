@@ -132,6 +132,10 @@ the next block may match and still be taken as the title).
 Index entries (`toc_entry`) are now child segments of type `toc`, kept out of the retrieval chunks; a
 `key_value` block keeps its label in the text.
 
+**Signals.** `structure_signals` gives the same checks as shares (`report.json` → `signals`: `gap_share`,
+`empty_share`, `review_share`, `loose_share`, lower is better); `structure_check(parser JSON)` returns them with the
+state, for the parsing's choice between rule versions (`main.py` passes it as `process(downstream=...)`).
+
 **State.** `failed`: blocks missing or duplicated, or fewer than 5 numbered articles/clauses (no structure
 found). `uncertain`: numbering gaps in over 10% of the articles/clauses (a restart from 1 is a new part, not a
 gap), over 10% of the numbered articles/clauses with no text and no children (a title split from its

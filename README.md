@@ -25,14 +25,26 @@ cd knowledge_base && ../.venv/bin/python kb.py search "entro quanti giorni devo 
 ```
 
 Parsing options: `--carrier`, `--no-model` (only the general rules and the memory; otherwise a model proposes
-rule versions: `OLLAMA_CONTEXT_LENGTH=24576 ollama serve`, or `--provider openai --url ... --model ...`).
+rule versions: by default OpenAI `gpt-6.2-sol`, key `NAVISIO_LLM_API_KEY` taken from `~/.config/navisio/openai.env`
+when not set, no page text sent; `--provider ollama` for the local `gpt-oss:20b`, served with
+`OLLAMA_CONTEXT_LENGTH=24576 ollama serve`), `--no-structure-check` (accept a rule version without checking that the
+segmentation does not get worse: see below).
 Segmentation and embeddings: `--profiles`, `--embed-model bge-m3|tfidf`, `--labels it|wp2`. Knowledge base:
 `--db` (default `knowledge_base/db`, the demo), `--no-kb`.
 
-`main.py` works in stages, each over all the documents: first the parsing of every PDF (the local model,
-`gpt-oss:20b` via Ollama, stays loaded), then the model is unloaded to free the GPU (13 GB: it does not fit next to
-BGE-M3 on a 16 GB card), then segmentation and embeddings of every document (BGE-M3 loaded once), then the
-knowledge base. A PDF whose parsing fails is reported and the others go on.
+`main.py` works in stages, each over all the documents: first the parsing of every PDF (with the local model,
+`gpt-oss:20b` stays loaded, then it is unloaded to free the GPU: 13 GB do not fit next to BGE-M3 on a 16 GB card),
+then segmentation and embeddings of every document (BGE-M3 loaded once), then the knowledge base. A PDF whose
+parsing fails is reported and the others go on.
+
+The parsing chooses its rules per document among versions proposed by the model; `main.py` gives it the
+segmentation's gold-free check (`segment_auto.structure_check`): a version is rejected if the segmentation's state
+or one of its shares (numbering gaps, numbered units with no text, segments to review, text under no heading) gets
+worse by more than 0.02. Since 9 Dec the default model is OpenAI `gpt-6.2-sol` (user's decision): on the
+segmentation silver, dev article F1 0.903 against 0.882 with `gpt-oss:20b` (test 1.000 with both), about 0.52 $ for
+the 8 silver PDFs. Replaying the same proposed versions with the check changed no choice on the 8 silver PDFs (it
+rejected two Sara versions that would have made the segmentation `failed`, not the chosen ones); it is a safety
+net, and it cannot see levels assigned differently from the gold when the structure stays consistent.
 
 For each document `knowledge_base/out/<name>/` (`-o`) gets `parsed.json` (the parser's JSON), `document.json`
 (doc_id, carrier, parser, pages, state, seconds per step), `segmentation/` (`segments.json`,

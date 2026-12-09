@@ -28,10 +28,12 @@ def process(pdf: str | Path, carrier: str | None = None, memory_dir: str | Path 
             use_model: bool = True, model: str = "gpt-oss:20b", provider: str = "ollama",
             url: str = "http://localhost:11434", think: str | None = None, samples: int = 2,
             share_pages: bool | None = None, ocr_engine: str | None = None, refresh: bool = False,
-            doc_id: str | None = None, insurer: str | None = None, log=print) -> dict:
+            doc_id: str | None = None, insurer: str | None = None, downstream=None, log=print) -> dict:
     """Returns the output document (dict) with report["process"]: what each step did.
     insurer: who issued the PDF (default: the carrier), kept in the profile so that the versions that win on several
-    products of one insurer can be proposed as its carrier file (code/tools/promote.py)."""
+    products of one insurer can be proposed as its carrier file (code/tools/promote.py).
+    downstream: a function from a parser output to the next step's gold-free signals; a version that makes them
+    worse is rejected (dynamic.choose_version)."""
     pdf = Path(pdf)
     t0 = time.time()
     mem = Memory(memory_dir)
@@ -80,7 +82,7 @@ def process(pdf: str | Path, carrier: str | None = None, memory_dir: str | Path 
                   "profile": doc_id}] if own.get("overrides") else [])
     versions += [{"overrides": with_base(p["overrides"]), "reason": f"profile of {p['doc_id']} (similarity {s})",
                   "profile": p["doc_id"]} for s, p in similar]
-    res = choose_version(conv, pdf, carrier, versions, qc, base=base_eval) if versions else None
+    res = choose_version(conv, pdf, carrier, versions, qc, base=base_eval, downstream=downstream) if versions else None
     reused = [(v["profile"], res["chosen"] == i + 1) for i, v in enumerate(versions)] if res else []
     source = "memory" if res and res["chosen"] else "general"
     answers = []
@@ -99,7 +101,7 @@ def process(pdf: str | Path, carrier: str | None = None, memory_dir: str | Path 
         if mv:
             log(f"[4] {model} ({provider}) proposed {len(mv)} versions in {time.time() - t:.0f}s")
             res = choose_version(conv, pdf, carrier, versions + [{**v, "overrides": with_base(v["overrides"])}
-                                                                 for v in mv], qc, base=base_eval)
+                                                                 for v in mv], qc, base=base_eval, downstream=downstream)
             reused = [(v["profile"], res["chosen"] == i + 1) for i, v in enumerate(versions)]
             source = ("memory" if res["chosen"] <= len(versions) else "model") if res["chosen"] else "general"
     if res and res["chosen"] and source == "memory" and versions[res["chosen"] - 1]["profile"] == doc_id:
@@ -124,7 +126,9 @@ def process(pdf: str | Path, carrier: str | None = None, memory_dir: str | Path 
         "rules": {"source": source, "overrides": _without(overrides, overrides0),
                   "versions_tried": len(res["tried"]) - 1 if res else 0, "rejected": rejected,
                   "tried": [{"reason": t["reason"][:200], "rejected": t["rejected"], "gain": t["gain"],
-                             "overrides": t["overrides"]} for t in res["tried"][1:]] if res else [],
+                             "overrides": t["overrides"], **({"downstream": t["downstream"]} if "downstream" in t else {})}
+                            for t in res["tried"][1:]] if res else [],
+                  "downstream_base": res["tried"][0].get("downstream") if res else None,
                   "model": model if answers else None, "provider": provider if answers else None,
                   "model_usage": _usage(answers)},
         "state": state, "quality": q["metrics"], "seconds": round(time.time() - t0, 1), "cache": False})

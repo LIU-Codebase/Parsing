@@ -1,7 +1,7 @@
 """One command from a PDF to its rows in the knowledge base: parsing -> segmentation -> embeddings -> knowledge base.
 
     .venv/bin/python main.py <PDF, parser JSON, or a folder of them> [-o knowledge_base/out] [--db knowledge_base/db]
-        [--carrier zurich] [--no-model] [--model gpt-oss:20b] [--provider ollama|openai] [--url ...]
+        [--carrier zurich] [--no-model] [--provider openai|ollama] [--model gpt-6.2-sol] [--url ...] [--no-structure-check]
         [--embed-model bge-m3|tfidf] [--labels it|wp2] [--profiles segmentation/profiles] [--no-kb]
 
 In stages, each over all the documents (each model is loaded once: the parsing model, then the embedding one):
@@ -33,7 +33,7 @@ sys.path[:0] = [str(ROOT / d) for d in ("parsing", "segmentation", "embeddings",
 from embed_auto import embed_document, write_result as write_embedding                # noqa: E402  03
 from kb import DB, KnowledgeBase                                                      # noqa: E402  04
 from labeler import MODELS, Labeler                                                   # noqa: E402  03
-from segment_auto import PROFILES, segment_auto, write_result as write_segmentation   # noqa: E402  02
+from segment_auto import PROFILES, segment_auto, structure_check, write_result as write_segmentation   # noqa: E402  02
 from segment_parsed import load_parsed                                                # noqa: E402  02
 
 STATES = ["safe", "uncertain", "failed"]
@@ -74,11 +74,23 @@ def parse_pdf(pdf, out_dir, args):
     """Step 01: the parser's full pipeline (as `python -m navisio_parsing process`); returns the parsed.json path."""
     from navisio_parsing.process import process
     doc = process(pdf, args.carrier, args.memory, use_model=not args.no_model, model=args.model,
-                  provider=args.provider, url=args.url, refresh=args.refresh)
+                  provider=args.provider, url=args.url, refresh=args.refresh,
+                  downstream=None if args.no_structure_check else structure_check)
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / "parsed.json"
     path.write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
     return path
+
+
+def load_key(path=Path.home() / ".config" / "navisio" / "openai.env"):
+    """NAVISIO_LLM_API_KEY from the user's env file (outside the repo) when it is not set; never printed."""
+    import os
+    if os.environ.get("NAVISIO_LLM_API_KEY") or not path.exists():
+        return
+    for line in path.read_text(encoding="utf-8").splitlines():
+        key, sep, value = line.strip().removeprefix("export ").partition("=")
+        if sep and key.strip() == "NAVISIO_LLM_API_KEY":
+            os.environ["NAVISIO_LLM_API_KEY"] = value.strip().strip("'\"")
 
 
 def unload_ollama(url, model):
@@ -105,9 +117,13 @@ def main():
     p.add_argument("--carrier", default=None)
     p.add_argument("--memory", default=None)
     p.add_argument("--no-model", action="store_true", help="only the general rules and the memory")
-    p.add_argument("--model", default="gpt-oss:20b")
-    p.add_argument("--provider", default="ollama", choices=["ollama", "openai"])
-    p.add_argument("--url", default="http://localhost:11434")
+    p.add_argument("--model", default=None, help="default gpt-6.2-sol (openai), gpt-oss:20b (ollama)")
+    p.add_argument("--provider", default="openai", choices=["ollama", "openai"],
+                   help="openai (default, key NAVISIO_LLM_API_KEY, read from ~/.config/navisio/openai.env when "
+                        "not set; no page text is sent) or ollama (local)")
+    p.add_argument("--url", default=None, help="default https://api.openai.com/v1 (openai), http://localhost:11434 (ollama)")
+    p.add_argument("--no-structure-check", action="store_true",
+                   help="accept a rule version without checking that the segmentation does not get worse")
     p.add_argument("--refresh", action="store_true")
     e = ap.add_argument_group("02 segmentation, 03 embeddings")
     e.add_argument("--profiles", type=Path, default=PROFILES)
@@ -115,6 +131,11 @@ def main():
     e.add_argument("--labels", default="it", choices=["it", "wp2"],
                    help="it: 18 Italian labels with descriptions (default); wp2: the 11 WP2 labels")
     args = ap.parse_args()
+    local = args.provider == "ollama"
+    args.model = args.model or ("gpt-oss:20b" if local else "gpt-6.2-sol")
+    args.url = args.url or ("http://localhost:11434" if local else "https://api.openai.com/v1")
+    if not local and not args.no_model:
+        load_key()
 
     src = args.source
     files = sorted([*src.glob("*.pdf"), *src.glob("*.json")]) if src.is_dir() else [src]

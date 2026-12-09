@@ -968,6 +968,17 @@ def test_capitals_article_only_without_art_headings():
     assert rn._match_heading(doc[0].text) is None
 
 
+def test_a_version_that_worsens_the_next_step_is_rejected():
+    """A rule version better for the parsing is rejected when the segmentation's state or one of its shares gets
+    worse (beyond the tolerance); small changes and better shares pass."""
+    from navisio_parsing.dynamic import _worse_downstream
+    base = {"state": "safe", "gap_share": 0.05, "empty_share": 0.0}
+    assert _worse_downstream({"state": "uncertain", "gap_share": 0.05, "empty_share": 0.0}, base).startswith("worse downstream: state")
+    assert "gap_share" in _worse_downstream({"state": "safe", "gap_share": 0.09, "empty_share": 0.0}, base)
+    assert _worse_downstream({"state": "safe", "gap_share": 0.06, "empty_share": 0.0}, base) is None
+    assert _worse_downstream({"state": "safe", "gap_share": 0.0, "empty_share": 0.0}, base) is None
+
+
 if __name__ == "__main__":
     for name in ("pymupdf", "docling"):
         src, kw = (PDF, {}) if name == "pymupdf" else (DJSON, {"pdf": PDF})

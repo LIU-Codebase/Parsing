@@ -20,14 +20,18 @@ and the reason for each choice): read the relevant section before changing behav
 
 `main.py` chains the steps by calling each one's own entry point (`navisio_parsing.process.process`,
 `segment_auto`, `embed_document`, `KnowledgeBase.add_document`); it also holds `run_document`/`write_document`
-(steps 02+03 on a parser JSON, state = worst of the two, a `failed` segmentation is not embedded). It runs in stages over all
-documents (parse all → `unload_ollama` → segment/embed all → add all to the KB) because gpt-oss:20b (~13 GB) and
+(steps 02+03 on a parser JSON, state = worst of the two, a `failed` segmentation is not embedded). It passes
+`segment_auto.structure_check` to `process(downstream=...)`: a rule version that worsens the segmentation's
+gold-free signals is rejected (`dynamic.choose_version`). Parsing model: OpenAI `gpt-6.2-sol` by default since 9 Dec
+(user's decision; key loaded by `main.load_key` from `~/.config/navisio/openai.env`, never read or print it),
+`--provider ollama` for gpt-oss. It runs in stages over all
+documents (parse all → `unload_ollama` with the local model → segment/embed all → add all to the KB) because gpt-oss:20b (~13 GB) and
 BGE-M3 do not fit together on the 16 GB GPU: keep the Labeler created after the parsing stage. Keep it a thin
 link: logic belongs in the steps. Each folder is put on `sys.path` by whoever imports it (`main.py`, the tests,
 `kb.EMBEDDINGS`), so module names must stay unique across folders.
 
 ```bash
-.venv/bin/python main.py <PDF, parser JSON, or folder> [--no-model] [--no-kb] [-o knowledge_base/out] [--db knowledge_base/db]
+.venv/bin/python main.py <PDF, parser JSON, or folder> [--no-model] [--provider openai|ollama] [--no-structure-check] [--no-kb] [-o knowledge_base/out] [--db knowledge_base/db]
 ```
 
 Without `--db` documents go into the demo DB (same PDF = same `doc_id` = rows replaced). Parsing also stores its

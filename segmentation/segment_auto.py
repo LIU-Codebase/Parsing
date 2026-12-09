@@ -228,30 +228,41 @@ def infer_profile(data):
                               glossary_closes=GLOSSARY_CLOSES, rules=rules))
 
 
-def state(segments, audit, cfg):
-    """safe / uncertain / failed, with the reasons."""
+def structure_signals(segments, audit, cfg):
+    """Gold-free signs of a wrong structure, as shares (lower is better): numbering gaps and numbered units with no
+    text among the numbered articles/clauses, segments to review, conditions' text under no heading."""
     units = [s for s in segments if s["role"] in ("article", "clause") and s["number"]]
-    reasons = []
-    if not audit["complete_block_accounting"]:
-        return "failed", ["blocks missing or duplicated in the segments"]
-    if len(units) < MIN_UNITS:
-        return "failed", [f"{len(units)} numbered articles/clauses found (< {MIN_UNITS})"]
     gaps = sum(any(f.startswith("numbering_gap") for f in s["flags"]) and s["number"].split(".")[-1] != "1"
                for s in units)                    # numbering that restarts from 1 is a new part, not a gap
-    if gaps > MAX_GAP_SHARE * len(units):
-        reasons.append(f"numbering gaps in {gaps}/{len(units)} articles/clauses")
     kids = collections.Counter(s["parent"] for s in segments)
     empty = sum(1 for s in units if not s["text"].strip() and not kids[s["id"]])
-    if empty > MAX_EMPTY_SHARE * len(units):
-        reasons.append(f"{empty}/{len(units)} numbered articles/clauses with no text")
-    if audit["review_segments"] > MAX_REVIEW_SHARE * len(segments):
-        reasons.append(f"{audit['review_segments']}/{len(segments)} segments to review")
     start = cfg.get("body_start_page", 1)
     body = [s for s in segments if s["page"] and s["page"] >= start and s["type"] not in ("toc", "table")]
     chars = sum(len(s["text"]) for s in body)
     loose = sum(len(s["text"]) for s in body if s["type"] == "preamble")
-    if chars and 1 - loose / chars < MIN_BODY_SHARE:
-        reasons.append(f"{loose / chars:.0%} of the conditions' text is under no heading")
+    n = len(units)
+    return dict(units=n, gaps=gaps, empty=empty, review=audit["review_segments"], segments=len(segments),
+                gap_share=gaps / n if n else 1.0, empty_share=empty / n if n else 1.0,
+                review_share=audit["review_segments"] / len(segments) if segments else 1.0,
+                loose_share=loose / chars if chars else 0.0)
+
+
+def state(segments, audit, cfg):
+    """safe / uncertain / failed, with the reasons."""
+    if not audit["complete_block_accounting"]:
+        return "failed", ["blocks missing or duplicated in the segments"]
+    g = structure_signals(segments, audit, cfg)
+    if g["units"] < MIN_UNITS:
+        return "failed", [f"{g['units']} numbered articles/clauses found (< {MIN_UNITS})"]
+    reasons = []
+    if g["gap_share"] > MAX_GAP_SHARE:
+        reasons.append(f"numbering gaps in {g['gaps']}/{g['units']} articles/clauses")
+    if g["empty_share"] > MAX_EMPTY_SHARE:
+        reasons.append(f"{g['empty']}/{g['units']} numbered articles/clauses with no text")
+    if g["review_share"] > MAX_REVIEW_SHARE:
+        reasons.append(f"{g['review']}/{g['segments']} segments to review")
+    if 1 - g["loose_share"] < MIN_BODY_SHARE:
+        reasons.append(f"{g['loose_share']:.0%} of the conditions' text is under no heading")
     return ("uncertain" if reasons else "safe"), reasons
 
 
@@ -277,8 +288,18 @@ def segment_auto(data, profiles_dir=PROFILES):
     report = dict(doc_id=data["doc_id"], carrier=data.get("carrier"), profile=source, state=st, reasons=reasons,
                   parsing_state=_parsing_state(data), segments=len(segments), types=audit["segment_types"],
                   review_segments=audit["review_segments"], body_start_page=cfg.get("body_start_page", 1),
-                  parser_repairs=repairs)
+                  parser_repairs=repairs, signals=structure_signals(segments, audit, cfg))
     return dict(segments=segments, audit=audit, chunks=make_retrieval_chunks(segments), profile=cfg, report=report)
+
+
+def structure_check(data):
+    """For the parsing's choice between rule versions (navisio_parsing.process, downstream=): the segmentation
+    state and signals of a parser output, no gold. Lower shares are better."""
+    r = segment_auto(data)["report"]
+    return dict(state=r["state"], **{k: r["signals"][k] for k in SIGNALS})
+
+
+SIGNALS = ("gap_share", "empty_share", "review_share", "loose_share")
 
 
 def write_result(result, out_dir):

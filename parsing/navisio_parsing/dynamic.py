@@ -21,6 +21,11 @@ Each version runs on the document and is scored without gold, aspect by aspect:
                running header)
 A version is accepted only if no aspect gets worse and one gets better; among those, the largest gain (each
 aspect's gain relative to its size) wins. The rules as they are win when no version is accepted.
+
+downstream (optional, given by the caller, e.g. main.py: segmentation's structure_check): a function from a
+parser output to the next step's gold-free signals {state, <share>: lower is better}. A version whose output makes
+the next step's state worse, or one of its shares worse by more than DOWNSTREAM_TOLERANCE, is rejected: a better
+parse by the parsing's own measures must not leave a worse structure (9 Dec, segmentation silver).
 """
 from __future__ import annotations
 
@@ -46,6 +51,8 @@ MIN_RUN = 5            # terms in alphabetical order to call a run a glossary
 TOLERANCE = 0.002      # largest loss of text kept / verbatim a version may cause
 MARKERS = {"section", "article", "clause"}
 GROUPS = ("margins", "headings", "definitions")
+DOWNSTREAM_TOLERANCE = 0.02   # largest rise of a downstream share (numbering gaps, empty units ...) a version may cause
+STATES = {"safe": 0, "uncertain": 1, "failed": 2}
 
 
 # --------------------------------------------------------------------------- #
@@ -138,14 +145,30 @@ def _lost_headings(doc: dict, base_doc: dict, max_repeats: int = 2) -> list[str]
     return [h for h, n in heads.items() if n <= max_repeats and f" {h} " not in text]
 
 
+def _downstream(downstream, doc: dict) -> dict | None:
+    try:
+        return downstream(doc)
+    except Exception as e:                           # the next step cannot work with this output
+        return {"state": "failed", "error": f"{type(e).__name__}: {e}"[:200]}
+
+
+def _worse_downstream(d: dict, base: dict) -> str | None:
+    if STATES.get(d.get("state"), 2) > STATES.get(base.get("state"), 2):
+        return f"worse downstream: state {base.get('state')} -> {d.get('state')}"
+    worse = [k for k, v in d.items() if k != "state" and isinstance(v, (int, float)) and isinstance(base.get(k), (int, float))
+             and v > base[k] + DOWNSTREAM_TOLERANCE]
+    return f"worse downstream: {', '.join(f'{k} {base[k]:.3f} -> {d[k]:.3f}' for k in worse)}" if worse else None
+
+
 def choose_version(src: Path, pdf: Path, carrier: str | None, versions: list[dict], qc: dict,
-                   base: dict | None = None) -> dict:
+                   base: dict | None = None, downstream=None) -> dict:
     """Run every version on the document and keep the best accepted one (see the module's docstring)."""
     raw, images = page_texts(pdf), page_images(pdf)
     base = base or evaluate(src, pdf, carrier, None, qc, raw, images)
+    base_down = _downstream(downstream, base["doc"]) if downstream else None
     tried = [{"overrides": {}, "reason": "the rules as they are", "rejected": None, "gain": 0.0,
               "text_kept": base["text_kept"], "verbatim_rate": base["verbatim_rate"],
-              **{g: base[g] for g in GROUPS}}]
+              **{g: base[g] for g in GROUPS}, **({"downstream": base_down} if downstream else {})}]
     for v in versions:
         try:
             r = evaluate(src, pdf, carrier, v["overrides"], qc, raw, images)
@@ -162,6 +185,9 @@ def choose_version(src: Path, pdf: Path, carrier: str | None, versions: list[dic
         t["rejected"] = (_loses_text(r, base) or (f"removes {len(lost)} headings: {lost[:3]}" if lost else None)
                          or (f"worse on {', '.join(worse)}" if worse else None)
                          or (None if better else "no aspect better"))
+        if downstream and not t["rejected"]:
+            t["downstream"] = _downstream(downstream, r["doc"])
+            t["rejected"] = _worse_downstream(t["downstream"], base_down)
         tried.append(t)
     best = max((t for t in tried if not t["rejected"]), key=lambda t: (t["gain"], -tried.index(t)))
     return {"overrides": best["overrides"], "chosen": tried.index(best), "tried": tried}
