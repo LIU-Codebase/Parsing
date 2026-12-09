@@ -9,7 +9,7 @@ from docling_core.types.doc import (BoundingBox, CoordOrigin, DocItemLabel, Docl
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from navisio_parsing.parsers import parse_pymupdf  # noqa: E402
 
-samples = Path(__file__).resolve().parents[2] / "data" / "samples"
+samples = Path(__file__).resolve().parents[1] / "data" / "samples"
 raw = parse_pymupdf(samples / "sample_cga.pdf")
 doc = DoclingDocument(name="sample_cga")
 for p, (w, h) in raw.pages.items():

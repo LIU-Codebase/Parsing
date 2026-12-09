@@ -13,7 +13,7 @@ from reportlab.lib.utils import simpleSplit
 from reportlab.pdfbase.pdfmetrics import stringWidth
 from reportlab.pdfgen import canvas
 
-OUT = Path(__file__).resolve().parents[2] / "data" / "samples"
+OUT = Path(__file__).resolve().parents[1] / "data" / "samples"
 W, H = A4
 L, DEF_X = 50, 300
 HEADER = "Condizioni di Assicurazione - Ed. 01/2026 - Compagnia Alfa"

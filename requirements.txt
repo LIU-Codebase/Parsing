@@ -1,7 +1,12 @@
+# parsing/
 pymupdf>=1.24
 docling>=2.0        # layout parser (docling-core alone is enough to read saved Docling JSON)
 rapidfuzz>=3.0
-pyyaml>=6.0
+pyyaml>=6.0         # also segmentation/ (profiles)
 jsonschema>=4.0
+# embeddings/ and knowledge_base/
+numpy
+scikit-learn        # TF-IDF vectors
+sentence-transformers   # BGE-M3 vectors (the default)
 # optional
-reportlab>=4.0      # only to rebuild the synthetic sample in tests/
+reportlab>=4.0      # only to rebuild the synthetic samples in parsing/tests/

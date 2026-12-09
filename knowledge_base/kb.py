@@ -10,7 +10,7 @@ db/vectors.sqlite  labels and embeddings: one row per retrieval chunk (vector, l
                    segment, and the model that made the vectors
 
 The two files are linked by the segment id (and the document id). The input is the output folder of
-segmentation_embedding/pipeline.py: one folder per document with document.json, segmentation/ and embedding/.
+main.py: one folder per document with document.json, segmentation/ and embedding/.
 Adding a document again replaces its rows. A search embeds the query with the same model as the stored vectors,
 compares it with every chunk vector (one matrix product), keeps the best chunk of each segment, and returns the
 segments with their document, insurer, label, pages and boxes.
@@ -25,7 +25,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent
-PIPELINE = ROOT.parent / "segmentation_embedding"     # labeler.py: the query must be embedded like the chunks
+EMBEDDINGS = ROOT.parent / "embeddings"     # labeler.py: the query must be embedded like the chunks
 INSURERS = json.loads((ROOT / "insurers.json").read_text(encoding="utf-8"))
 DB = ROOT / "db"
 
@@ -212,7 +212,7 @@ class KnowledgeBase:
 
     def _embed(self, texts):
         if self._encoder is None:
-            sys.path.insert(0, str(PIPELINE))
+            sys.path.insert(0, str(EMBEDDINGS))
             from labeler import Labeler                  # same model and label set as the stored vectors
             m = self.meta()
             self._encoder = Labeler(m["model"], labels=m["labels"])

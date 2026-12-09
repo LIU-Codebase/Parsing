@@ -7,7 +7,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from kb import PIPELINE, KnowledgeBase, build, insurer_slug  # noqa: E402
+sys.path.insert(0, str(ROOT.parent))
+from kb import KnowledgeBase, build, insurer_slug  # noqa: E402
+
+EXAMPLES = ROOT.parent / "segmentation" / "examples"
 
 
 class Tests(unittest.TestCase):
@@ -17,18 +20,14 @@ class Tests(unittest.TestCase):
 
 
 class Pipeline(unittest.TestCase):
-    """A real parser JSON through segmentation_embedding (TF-IDF), then into the knowledge base."""
+    """A real parser JSON through segmentation and embeddings (TF-IDF, main.run_document), then into the knowledge base."""
 
     @classmethod
     def setUpClass(cls):
-        assert (PIPELINE / "pipeline.py").exists(), f"segmentation_embedding not found at {PIPELINE}"
-        sys.path.insert(0, str(PIPELINE))
-        from labeler import Labeler
-        from pipeline import run_document, write_document
-        from segment_parsed import load_parsed
+        from main import Labeler, load_parsed, run_document, write_document
         cls.tmp = tempfile.TemporaryDirectory()
         out = Path(cls.tmp.name) / "out"
-        cls.result = run_document(load_parsed(PIPELINE / "examples" / "docling_generali.json"), Labeler("tfidf"))
+        cls.result = run_document(load_parsed(EXAMPLES / "docling_generali.json"), Labeler("tfidf"))
         write_document(cls.result, out / "generali_immagina_adesso")
         cls.kb = KnowledgeBase(Path(cls.tmp.name) / "db")
         build(cls.kb, out)

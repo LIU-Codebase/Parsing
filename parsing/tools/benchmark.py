@@ -5,8 +5,8 @@
     .venv/bin/python code/tools/benchmark.py --set known --convert --out output/<run>   # Docling from scratch first
     .venv/bin/python code/tools/benchmark.py --no-run --out output/<run>                # rebuild the report only
 
-Sets: `known` = the 5 PDFs of the silver standard in data/inputs, with their carrier files (accuracy + quality);
-any other name = the PDFs in data/inputs/<name> (unseen, unseen2 ...), no carrier file; accuracy on the PDFs that
+Sets: `known` = the 5 PDFs of the silver standard in input/, with their carrier files (accuracy + quality);
+any other name = the PDFs in input/<name> (unseen, unseen2 ...), no carrier file; accuracy on the PDFs that
 have pages in data/silver_new (silver standard of the unseen PDFs), quality on all.
 
 The rules run on saved Docling conversions: --docling-json picks the folder (default <out>/docling/json), so a run
@@ -90,7 +90,7 @@ def git(*args) -> str:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--set", default="known",
-                    help="known = 5 PDFs with silver and carrier files; any other name = data/inputs/<name>")
+                    help="known = 5 PDFs with silver and carrier files; any other name = input/<name>")
     ap.add_argument("--out", type=Path, default=RUN, help="folder of the run (default output/wp3)")
     ap.add_argument("--docling-json", type=Path, help="saved Docling conversions (default <out>/docling/json)")
     ap.add_argument("--convert", action="store_true", help="convert the PDFs with Docling first (and measure the cost)")

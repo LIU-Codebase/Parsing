@@ -1,12 +1,11 @@
 .venv
-# generated: bytecode, every output of the parsing runs and of the pipeline (they stay on disk, not in git;
-# the benchmark reports of the experiments are kept in branch `rules`)
+# generated (they stay on disk, not in git; the benchmark reports of the parsing experiments are in branch `rules`)
 __pycache__/
 *.pyc
-output/
-out/
-segmentation_embedding/cache/
+parsing/output/
+knowledge_base/out/
+embeddings/cache/
 # input PDFs stay local; the synthetic samples are small and needed by the tests
 *.pdf
-!data/samples/*.pdf
+!parsing/data/samples/*.pdf
 STATO_LAVORI.md

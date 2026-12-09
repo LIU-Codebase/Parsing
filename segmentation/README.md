@@ -1,0 +1,141 @@
+# Segmentation (step 02)
+
+From the parser's JSON (`../parsing`) to logical segments (part > group > article > clause; definitions, tables)
+and retrieval chunks for `../embeddings`. A cleaned copy of
+[LIU-Codebase/segmentation](https://github.com/LIU-Codebase/segmentation) (commit `5e44075`), reduced to what the
+WP2 evidence chose. The whole chain runs with `../main.py`.
+
+```bash
+../.venv/bin/python segment_auto.py <parser JSON or folder> -o out/       # any PDF: profile chosen or inferred
+../.venv/bin/python -m unittest discover -s tests -v
+```
+
+One shared engine, one profile per product (WP2, slides 7-8). With an explicit product profile:
+
+```bash
+python segment_parsed.py examples/docling_zurich.json --profile profiles/zurich_impresa.yaml \
+    -o out/zurich_segments.json --retrieval-output out/zurich_chunks.json
+```
+
+Profiles for the Docling output of `navisio_parsing` (the parser chosen at WP2): `zurich_impresa.yaml` (Zurich
+Impresa, ed. 03.2023) and `generali_immagina_adesso.yaml`. `profiles/wp2/` keeps the three WP2 profiles, written
+for the PyMuPDF fixtures `examples/parsed_*.json` (also `allianz_impresa_sicura.yaml`: its PDF is not in
+`navisio_parsing`, so it has no Docling profile yet). They are profiles of a product edition, not of an insurer.
+A new product: copy `profiles/_template.yaml`; the code does not change. Unknown keys in a profile are an error.
+
+## Output
+
+Each segment: `id`, `type` (the profile's label), `role`, `level`, `parent`, `number`, `label`, `path` (the
+chain of titles), `text`, `pages`, `bbox` (on the first page), `source_block_ids`, `heading_block_ids`,
+`provenance`, `values`, `parser_flags`, `review`, `flags`. Tables keep their `rows`, definitions their `term`.
+`segments_audit.json` checks that every parser block is in exactly one segment (headers and footers are left
+out and listed); it does not check that boundaries are right. Retrieval chunks (at most 1,800 characters, whole
+paragraphs, tables never split) point to their whole logical segment.
+
+## Results (WP2, slide 8)
+
+| Policy | Blocks | Segments | Articles | Clauses | For review |
+|---|---|---|---|---|---|
+| Zurich Impresa | 3,429 | 673 | 136 | 192 | 56 |
+| Allianz Impresa Sicura | 1,750 | 389 | 197 | 47 | 90 |
+| Generali Immagina Adesso | 2,033 | 472 | 209 | 19 | 116 |
+
+`tests/test_segmentation.py` checks that this code with `profiles/wp2/` gives exactly these segments and chunks
+(`examples/expected/`, the output of the original repository).
+
+## What was removed, and why
+
+| Removed | Why |
+|---|---|
+| PDF mode (`segment_rules.py <profile> <pdf>`: reading PyMuPDF lines, header/footer removal by repetition, paragraphs from line gaps, `wrap_title`, `title_lines_min_size`, `first_page`) and `segment_rules_original.py` | the pipeline reads the parser's blocks (slide 7, "Read the blocks"); headers, footers and text come from parsing (Docling + rules, slide 6). The slide-8 numbers come from the JSON mode (`method: rules_json`) |
+| PDF profiles `zurich.yaml`, `allianz.yaml` (Allianz Enterprise Property 2025, another product), `_template.yaml` | only usable in PDF mode |
+| font size / font name / bold filters (`min_size`, `max_size`, `font`, `bold`), `min_x` / `max_x` | the parser's JSON has no style, no profile used them; the JSON profiles use regex, parser markers and pages |
+| mention of an SLM fallback | WP2: the SLMs add cost, not quality; doubts are flagged for review, not sent to a model |
+| `results/` | the same files as `examples/results/`, now `examples/expected/` |
+
+Unchanged: the rules and their order, the hierarchy stack, numbered parents, title continuation, pre-notes,
+tables and definitions as child segments, ids, audit, outline, retrieval chunks.
+
+## Docling profiles
+
+The fixtures in `examples/parsed_*.json` came from the parser's PyMuPDF path; WP2 chose Docling. With the WP2
+profiles, the Docling output of `navisio_parsing` (run 10, `examples/docling_*.json`) already gave the same
+clauses and nearly the same articles, but many more segments to review. The Docling profiles fix that:
+
+| Policy | Parser / profile | Blocks | Segments | Sections | Articles | Clauses | For review |
+|---|---|---|---|---|---|---|---|
+| Zurich Impresa | PyMuPDF / WP2 | 3,429 | 673 | 10 | 136 | 192 | 56 |
+| Zurich Impresa | Docling / WP2 | 4,791 | 601 | 1 | 144 | 192 | 76 |
+| Zurich Impresa | Docling / Docling | 4,791 | 610 | 10 | 136 | 192 | 24 |
+| Generali Immagina Adesso | PyMuPDF / WP2 | 2,033 | 472 | 8 | 209 | 19 | 116 |
+| Generali Immagina Adesso | Docling / WP2 | 3,654 | 401 | 8 | 209 | 19 | 206 |
+| Generali Immagina Adesso | Docling / Docling | 3,654 | 924 | 8 | 209 | 19 | 8 |
+
+Articles and clauses are the same numbers as in the WP2 results; every block is accounted for. What changed:
+
+| Docling output | Profile change |
+|---|---|
+| a title in one block ("Sezione 2 Incendio e Danni ai beni"; PyMuPDF split it) or split elsewhere ("Sezione 6" + title, "CASA START" + "(SEZIONE SEMPRE PRESENTE)") | section regex with an optional title; `title_continuation` for the rest; `title_joiner: " "` |
+| list items that cite articles marked as headings (`2.5 "Eventi assicurati";`) became duplicate articles | an article title does not start with a quote |
+| more lines marked as headings: lead-ins ("Sono esclusi i danni:"), list items ("1. Fabbricato", "h. fumo"), sentences | new key `text_heading_regex`: such headings stay in the current segment, not flagged |
+| headings of the DIP, DIP aggiuntivo and index before the conditions (Zurich pp. 1-60, Generali pp. 1-25) | new key `body_start_page`: front matter is kept (audited) but its headings are not flagged |
+| Zurich: the annex of claim forms | `annex` part and `form` groups |
+| Generali: the IVASS questions inside each article ("Che cosa è assicurato", "Che cosa NON è assicurato", "Ci sono limiti di copertura"), unnumbered headings in the theft sections | child segments of the article (`aspect`, `subheading`, `condition`, `point`): an article is split into what is covered, excluded and limited, hence more segments; glossary groups own their definitions |
+
+The two new keys are off by default, so the WP2 results are unchanged. What is still flagged is a real doubt:
+unnumbered headings no rule knows ("Premessa", "Assicurazione a Primo Rischio assoluto", "Esclusione Cyber
+Risk"), definitions inside an exclusion article (Zurich 2.9), the product name on each claim form.
+`tests/test_segmentation.py` checks these counts.
+
+## Any PDF: `segment_auto.py`
+
+For each parser JSON:
+
+1. **check** it: blocks with provenance, a supported `schema_version` (`SCHEMAS`, now `1.0`);
+2. **choose the profile**: the product profile in `profiles/` whose `match` fits (`text`: a regex searched in
+   the first 3 pages; `carrier`: the parser's carrier), otherwise a profile **inferred from the document**;
+3. **segment**, audit the block accounting, build the retrieval chunks;
+4. **state** `safe` / `uncertain` / `failed` with its reasons;
+5. **write** `<name>/segments.json`, `segments_audit.json`, `segments_outline.txt`, `chunks.json`, `report.json`
+   and `profile.yaml`, the profile used (segment ids start with the parser's `doc_id`, also with a product
+   profile, so two editions of a product never share ids). An inferred profile is the starting point of a product profile: copy
+   it to `profiles/`, add `match`, correct it. For a folder, also `summary.csv`.
+
+The inferred profile uses only what the parser gives and general layout facts, nothing of an insurer:
+
+| What | How |
+|---|---|
+| start of the conditions (`body_start_page`) | the first definition, glossary heading followed by a definition, or run of numbered headings (4 within 3 pages), not on an index page. Index pages: marked by the parser (`toc_entry`), or many numbered headings with almost no text. Earlier pages (cover, DIP, index) are front matter: kept and audited, their headings not flagged |
+| sections | the parser's `section` marker |
+| articles and clauses | the parser's `article` / `clause` markers and the depth of their number: the shallowest depth used by at least 10% of the numbered headings is the article ("Art. 3" or "2.4"), deeper ones are clauses nested by number. A numbered list item citing an article (`2.5 "Eventi assicurati";`) is not one |
+| glossaries | a heading "Glossario" / "Definizioni", the parser's glossary titles, and, with no heading at all, the glossary the parser assigned each definition to (new key `glossary_from_parser`) |
+| groups | titles in capitals; IVASS questions ("Che cosa è assicurato?") |
+| other headings | sub-headings of the unit they are in; lead-ins, list items, sentences and lines over 120 characters stay body text |
+
+New engine keys, off by default (the WP2 results do not change): rule `depth` (the number of parts of the hint
+number), `number_from_hint` also with a regex without groups, profile `match` and `glossary_from_parser`.
+Index entries (`toc_entry`) are now child segments of type `toc`, kept out of the retrieval chunks; a
+`key_value` block keeps its label in the text.
+
+**State.** `failed`: blocks missing or duplicated, or fewer than 5 numbered articles/clauses (no structure
+found). `uncertain`: numbering gaps in over 10% of the articles/clauses (a restart from 1 is a new part, not a
+gap), over 10% of the segments to review, over 20% of the conditions' text under no heading, or a failed
+parsing. Otherwise `safe`. It checks the structure, not that boundaries are right: there is no segmentation
+gold for these PDFs.
+
+**On the 28 PDFs parsed in run 10** (known, unseen, unseen2): 2 with a product profile, 26 with an inferred
+one; 25 `safe`, 3 `uncertain` (numbering gaps: Allianz Periodical4Life 17/58, Verti 7/29, Sara 13/94 with
+numbering restarting per sub-section prefix); no `failed`, every block accounted for. On the two documents
+with a product profile, the inferred profile finds the same start page, sections, articles and clauses
+(Zurich 61 / 10 / 136 / 192, Generali 26 / 8 / 209 / 19); a test checks it.
+
+## Layout
+
+```
+segment_auto.py    any PDF: profile choice or inference, state
+segment_parsed.py  with an explicit profile; reading the parser JSON, retrieval chunks
+segment_rules.py   the engine: rules, hierarchy, flags
+profiles/          product profiles (Docling), profiles/wp2/ (PyMuPDF), _template.yaml
+examples/          parser JSON fixtures and the expected WP2 segments
+tests/             test_segmentation.py
+```

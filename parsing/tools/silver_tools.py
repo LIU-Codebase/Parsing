@@ -3,8 +3,8 @@
 lines <doc> <page>   : print the page's text-layer lines, numbered, with font size/bold when available,
                        and render the page to PNG for visual checking.
 build <doc>          : turn data/silver/specs/<doc>/*.json (one file per page) into data/silver/gold/<doc>.json.
---root <folder>      : another silver set (data/silver_new for the PDFs of data/inputs/unseen, unseen2 ...);
-                       a doc that is not one of the 5 benchmark PDFs is looked up in data/inputs/*/<doc>.pdf.
+--root <folder>      : another silver set (data/silver_new for the PDFs of input/unseen, unseen2 ...);
+                       a doc that is not one of the 5 benchmark PDFs is looked up in input/*/<doc>.pdf.
 
 Spec format (one JSON list per page), each block:
   {"t": "text|heading|list_item|definition|table|caption|footnote|key_value|example|notice|toc_entry|form_field", "l": "3-5,9", "k": "1-2",
@@ -19,7 +19,7 @@ from pathlib import Path
 import pymupdf
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from navisio_parsing.paths import DATA, OUTPUT  # noqa: E402
+from navisio_parsing.paths import DATA, INPUT, OUTPUT  # noqa: E402
 from sets import D, PDF  # noqa: E402
 
 SCRATCH = OUTPUT / "silver_pages"
@@ -29,7 +29,7 @@ ROOT = DATA / "silver"
 def pdf_of(doc) -> str:
     if doc in PDF:
         return D + PDF[doc]
-    hits = sorted((DATA / "inputs").glob(f"*/{doc}.pdf"))
+    hits = sorted(INPUT.glob(f"*/{doc}.pdf"))
     if not hits:
         raise SystemExit(f"no PDF for {doc}")
     return str(hits[0])

@@ -29,7 +29,7 @@ import pymupdf
 
 from .config import CONFIG_DIR
 
-MEMORY_DIR = Path(__file__).resolve().parents[2] / "output" / "memory"
+MEMORY_DIR = Path(__file__).resolve().parents[1] / "output" / "memory"      # parsing/output/memory
 BAND = 0.08            # share of the page height at the top and bottom where running headers and footers sit
 HISTORY = 10           # earlier versions kept in a profile
 MIN_PAGES = 3          # a margin line is part of the layout when it repeats on at least this many pages

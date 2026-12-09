@@ -5,10 +5,10 @@ import sys
 from copy import deepcopy
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent            # code/
+ROOT = Path(__file__).resolve().parent.parent            # parsing/
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tests"))
-SAMPLES = ROOT.parent / "data" / "samples"
+SAMPLES = ROOT / "data" / "samples"
 
 from navisio_parsing import evaluate, run  # noqa: E402
 from navisio_parsing.config import load_config  # noqa: E402

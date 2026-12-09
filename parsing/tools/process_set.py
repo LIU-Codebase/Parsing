@@ -32,7 +32,7 @@ def insurer_of(doc: str) -> str:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--set", required=True, help="known, or a folder of data/inputs (unseen, unseen2 ...)")
+    ap.add_argument("--set", required=True, help="known, or a folder of input/ (unseen, unseen2 ...)")
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--memory", type=Path, required=True, help="memory folder shared by the documents")
     ap.add_argument("--no-model", action="store_true")

@@ -1,6 +1,6 @@
 # Knowledge base (step 04, demo)
 
-The segments and vectors of `segmentation_embedding` in two local SQLite files: no server, no new dependency
+The segments of `../segmentation` and the vectors of `../embeddings` in two local SQLite files: no server, no new dependency
 (Python's `sqlite3` and numpy). Built for a demo: simple, fast, everything on this machine.
 
 ```
@@ -29,19 +29,18 @@ l.segment_id = s.id`).
 ## Run
 
 ```bash
-python ../segmentation_embedding/pipeline.py <parser JSON folder> -o out/     # steps 02 and 03
-python kb.py build out/ --reset             # all documents of out/ (a folder, or a folder of folders)
-python kb.py stats                          # counts, model, documents per insurer
-python kb.py search "entro quanti giorni devo denunciare il sinistro" -k 5
-python kb.py search "franchigia per il furto" --insurer zurich --label Limiti_Franchigie --type article
-python -m unittest discover -s tests -v
+../.venv/bin/python ../main.py <PDF or folder> --no-kb      # steps 01-03 into out/ (without --no-kb: also step 04)
+../.venv/bin/python kb.py build out/ --reset             # all documents of out/ (a folder, or a folder of folders)
+../.venv/bin/python kb.py stats                          # counts, model, documents per insurer
+../.venv/bin/python kb.py search "entro quanti giorni devo denunciare il sinistro" -k 5
+../.venv/bin/python kb.py search "franchigia per il furto" --insurer zurich --label Limiti_Franchigie --type article
+../.venv/bin/python -m unittest discover -s tests -v   # test_main.py: main.run_document (steps 02-03)
 ```
 
 Adding a document again replaces its rows in both files; `--reset` starts from empty files. All the vectors
 must come from the same model and label set (`meta`); otherwise the build stops.
 
-**Search.** The question is embedded with the model of the stored vectors (`labeler.py` of
-`segmentation_embedding`), compared with every chunk vector in one matrix product (the vectors are loaded
+**Search.** The question is embedded with the model of the stored vectors (`../embeddings/labeler.py`), compared with every chunk vector in one matrix product (the vectors are loaded
 in memory at the first search), and the best chunk of each segment decides its score. Filters: insurer (slug
 or name), document (name or id), label (Italian or WP2), segment type. Each hit has the insurer, document,
 path, pages, label, the matching chunk, the whole segment text and its positions.
@@ -73,5 +72,5 @@ measured.
   shown capitalised (Argo, Ca, Piuvera).
 - Brute-force search over all vectors: right for thousands or tens of thousands of chunks. For many more, a
   vector index (sqlite-vec, FAISS, Qdrant) would replace `KnowledgeBase.search` with the same tables.
-- `kb.py build` reads the output folder of `segmentation_embedding/pipeline.py`; from a PDF in one command:
-  `../pdf_to_kb.py` (parsing, segmentation, embedding, then `add_document`).
+- `kb.py build` reads the output folders of `../main.py` (`out/<name>/`); `main.py` without `--no-kb` adds each
+  document itself (`add_document`).
