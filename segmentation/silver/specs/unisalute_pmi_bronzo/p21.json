@@ -1,0 +1,34 @@
+[
+ {
+  "id": "a3",
+  "type": "article",
+  "number": "3",
+  "head": "4",
+  "text": "5",
+  "parent": "g_quando"
+ },
+ {
+  "id": "a4",
+  "type": "article",
+  "number": "4",
+  "head": "7",
+  "text": "8",
+  "parent": "g_quando"
+ },
+ {
+  "id": "a5",
+  "type": "article",
+  "number": "5",
+  "head": "10",
+  "text": "11",
+  "parent": "g_quando"
+ },
+ {
+  "id": "a6",
+  "type": "article",
+  "number": "6",
+  "head": "12",
+  "text": "13",
+  "parent": "g_quando"
+ }
+]

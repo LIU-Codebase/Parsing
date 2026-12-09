@@ -1,0 +1,18 @@
+[
+ {
+  "id": "c6.3B",
+  "type": "clause",
+  "number": "B",
+  "head": "16",
+  "text": null,
+  "parent": "c6.3"
+ },
+ {
+  "id": "c6.3B1",
+  "type": "clause",
+  "number": "1",
+  "head": "17",
+  "text": "18",
+  "parent": "c6.3B"
+ }
+]

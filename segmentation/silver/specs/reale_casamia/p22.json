@@ -1,0 +1,26 @@
+[
+ {
+  "id": "c6.2",
+  "type": "clause",
+  "number": "6.2",
+  "head": "17",
+  "text": "18",
+  "parent": "a6"
+ },
+ {
+  "id": "c6.3",
+  "type": "clause",
+  "number": "6.3",
+  "head": "29",
+  "text": "30",
+  "parent": "a6"
+ },
+ {
+  "id": "c6.3A",
+  "type": "clause",
+  "number": "A",
+  "head": "34",
+  "text": "35",
+  "parent": "c6.3"
+ }
+]

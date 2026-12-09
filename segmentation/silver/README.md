@@ -57,6 +57,14 @@ recall and F1 (a match counts for F1 only with the same type: role `article` for
 the same, ignoring the type among part/group/article/clause; for the matches, number and parent accuracy.
 Thresholds agreed (Dec 2026): article F1 ≥ 0.90.
 
+## Test split
+
+UniSalute PMI Bronzo (63 units), Poste Welfare Infortuni (64), Reale Casamia (52): pages chosen on 9 Dec 2026
+from bookmarks / the printed index / page titles, annotated the same way, before any segmentation output of these
+pages was looked at. Review sample: `review_sample_test.md`, confirmed by the user without changes (9 Dec):
+the test gold is frozen. Measured once, after the review, with the code as
+it stands then; not used to tune anything.
+
 ## Results (dev split)
 
 | Run (9 Dec 2026) | article F1 | boundary F1 | definition F1 | clause F1 | part F1 | number acc. | parent acc. |

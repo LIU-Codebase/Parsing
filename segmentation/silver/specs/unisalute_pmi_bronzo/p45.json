@@ -1,0 +1,26 @@
+[
+ {
+  "id": "sinistri",
+  "type": "part",
+  "number": null,
+  "head": "4",
+  "text": null,
+  "parent": null
+ },
+ {
+  "id": "a32",
+  "type": "article",
+  "number": "32",
+  "head": "5",
+  "text": "6",
+  "parent": "sinistri"
+ },
+ {
+  "id": "a33",
+  "type": "article",
+  "number": "33",
+  "head": "25",
+  "text": "26",
+  "parent": "sinistri"
+ }
+]

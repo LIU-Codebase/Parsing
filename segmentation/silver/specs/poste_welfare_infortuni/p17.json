@@ -1,0 +1,50 @@
+[
+ {
+  "id": "agg",
+  "type": "part",
+  "number": null,
+  "head": "2",
+  "text": null,
+  "parent": null
+ },
+ {
+  "id": "ga1",
+  "type": "article",
+  "number": "1",
+  "head": "3",
+  "text": "4",
+  "parent": "agg"
+ },
+ {
+  "id": "ga2",
+  "type": "article",
+  "number": "2",
+  "head": "11",
+  "text": "12",
+  "parent": "agg"
+ },
+ {
+  "id": "ga3",
+  "type": "article",
+  "number": "3",
+  "head": "17",
+  "text": "18",
+  "parent": "agg"
+ },
+ {
+  "id": "ga4",
+  "type": "article",
+  "number": "4",
+  "head": "25",
+  "text": "26",
+  "parent": "agg"
+ },
+ {
+  "id": "ga5",
+  "type": "article",
+  "number": "5",
+  "head": "30",
+  "text": "31",
+  "parent": "agg"
+ }
+]

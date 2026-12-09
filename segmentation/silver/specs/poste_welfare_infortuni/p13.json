@@ -1,0 +1,42 @@
+[
+ {
+  "id": "a23",
+  "type": "article",
+  "number": "23",
+  "head": "2",
+  "text": null,
+  "parent": "gar"
+ },
+ {
+  "id": "c23.1",
+  "type": "clause",
+  "number": "23.1",
+  "head": "3",
+  "text": "4",
+  "parent": "a23"
+ },
+ {
+  "id": "t23.1",
+  "type": "table",
+  "number": null,
+  "head": "5",
+  "text": null,
+  "parent": "c23.1"
+ },
+ {
+  "id": "c23.2",
+  "type": "clause",
+  "number": "23.2",
+  "head": "23",
+  "text": "24",
+  "parent": "a23"
+ },
+ {
+  "id": "a24",
+  "type": "article",
+  "number": "24",
+  "head": "30",
+  "text": "31",
+  "parent": "gar"
+ }
+]

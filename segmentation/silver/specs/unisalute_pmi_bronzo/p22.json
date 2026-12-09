@@ -1,0 +1,42 @@
+[
+ {
+  "id": "g_pagare",
+  "type": "group",
+  "number": null,
+  "head": "4",
+  "text": null,
+  "parent": "norme"
+ },
+ {
+  "id": "a7",
+  "type": "article",
+  "number": "7",
+  "head": "5",
+  "text": "6",
+  "parent": "g_pagare"
+ },
+ {
+  "id": "g_obblighi",
+  "type": "group",
+  "number": null,
+  "head": "10",
+  "text": null,
+  "parent": "norme"
+ },
+ {
+  "id": "a8",
+  "type": "article",
+  "number": "8",
+  "head": "11",
+  "text": "12",
+  "parent": "g_obblighi"
+ },
+ {
+  "id": "a9",
+  "type": "article",
+  "number": "9",
+  "head": "22",
+  "text": "23",
+  "parent": "g_obblighi"
+ }
+]

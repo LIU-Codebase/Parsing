@@ -1,0 +1,170 @@
+[
+ {
+  "id": "g",
+  "type": "part",
+  "number": null,
+  "head": "2",
+  "text": null,
+  "parent": null
+ },
+ {
+  "id": "gdef",
+  "type": "group",
+  "number": null,
+  "head": "3",
+  "text": "4",
+  "parent": "g"
+ },
+ {
+  "id": "d_assicurato",
+  "type": "definition",
+  "number": null,
+  "head": "=Assicurato",
+  "text": "5",
+  "parent": "gdef"
+ },
+ {
+  "id": "d_atto_terroristico_o_sabotagg",
+  "type": "definition",
+  "number": null,
+  "head": "=Atto terroristico o sabotaggio",
+  "text": "6",
+  "parent": "gdef"
+ },
+ {
+  "id": "d_beneficiari",
+  "type": "definition",
+  "number": null,
+  "head": "=Beneficiari",
+  "text": "11",
+  "parent": "gdef"
+ },
+ {
+  "id": "d_contraente",
+  "type": "definition",
+  "number": null,
+  "head": "=Contraente",
+  "text": "14",
+  "parent": "gdef"
+ },
+ {
+  "id": "d_franchigia_scoperto",
+  "type": "definition",
+  "number": null,
+  "head": "=Franchigia/Scoperto",
+  "text": "15",
+  "parent": "gdef"
+ },
+ {
+  "id": "d_evento",
+  "type": "definition",
+  "number": null,
+  "head": "=Evento",
+  "text": "16",
+  "parent": "gdef"
+ },
+ {
+  "id": "d_indennizzo",
+  "type": "definition",
+  "number": null,
+  "head": "=Indennizzo",
+  "text": "18",
+  "parent": "gdef"
+ },
+ {
+  "id": "d_infortunio",
+  "type": "definition",
+  "number": null,
+  "head": "=Infortunio",
+  "text": "19",
+  "parent": "gdef"
+ },
+ {
+  "id": "d_intermediario",
+  "type": "definition",
+  "number": null,
+  "head": "=Intermediario",
+  "text": "21",
+  "parent": "gdef"
+ },
+ {
+  "id": "d_invalidità_permanente",
+  "type": "definition",
+  "number": null,
+  "head": "=Invalidità permanente",
+  "text": "22",
+  "parent": "gdef"
+ },
+ {
+  "id": "d_istituto_di_cura",
+  "type": "definition",
+  "number": null,
+  "head": "=Istituto di Cura",
+  "text": "25",
+  "parent": "gdef"
+ },
+ {
+  "id": "d_malattia",
+  "type": "definition",
+  "number": null,
+  "head": "=Malattia",
+  "text": "30",
+  "parent": "gdef"
+ },
+ {
+  "id": "d_massimale",
+  "type": "definition",
+  "number": null,
+  "head": "=Massimale",
+  "text": "31",
+  "parent": "gdef"
+ },
+ {
+  "id": "d_parti",
+  "type": "definition",
+  "number": null,
+  "head": "=Parti",
+  "text": "32",
+  "parent": "gdef"
+ },
+ {
+  "id": "d_polizza",
+  "type": "definition",
+  "number": null,
+  "head": "=Polizza",
+  "text": "33",
+  "parent": "gdef"
+ },
+ {
+  "id": "d_premio",
+  "type": "definition",
+  "number": null,
+  "head": "=Premio",
+  "text": "34",
+  "parent": "gdef"
+ },
+ {
+  "id": "d_ricovero",
+  "type": "definition",
+  "number": null,
+  "head": "=Ricovero",
+  "text": "35",
+  "parent": "gdef"
+ },
+ {
+  "id": "d_rischio",
+  "type": "definition",
+  "number": null,
+  "head": "=Rischio",
+  "text": "37",
+  "parent": "gdef"
+ },
+ {
+  "id": "d_rischio_professionale",
+  "type": "definition",
+  "number": null,
+  "head": "=Rischio professionale",
+  "text": "38",
+  "parent": "gdef"
+ }
+]

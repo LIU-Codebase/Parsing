@@ -24,12 +24,16 @@ documents:
     pdf: input/unseen/axa_valore_azienda.pdf
     split: dev
     pages: {glossary: [2, 3], general: [4, 5, 6], cover: [7, 8, 9, 10], claims: [11, 12]}
+  # test: pages chosen on 9 Dec 2026 the same way (bookmarks, printed index, page titles), before any output
   unisalute_pmi_bronzo:
     pdf: input/unseen/unisalute_pmi_bronzo.pdf
     split: test
-  poste_welfare_infortuni:
+    pages: {glossary: [14, 16], general: [20, 21, 22], cover: [27, 28, 29, 30], claims: [45, 46], annex: [51]}
+  poste_welfare_infortuni:     # short: conditions on pp. 4-18
     pdf: input/unseen/poste_welfare_infortuni.pdf
     split: test
-  reale_casamia:
+    pages: {glossary: [4, 5], general: [6, 7, 8], cover: [11, 12, 13, 14], claims: [15, 16], annex: [17]}
+  reale_casamia:               # no annex: the summary table of the fire section instead
     pdf: input/unseen/reale_casamia.pdf
     split: test
+    pages: {glossary: [7, 10], general: [16, 17, 18], cover: [20, 21, 22, 23], claims: [34, 35], annex: [31]}

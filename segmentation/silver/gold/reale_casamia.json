@@ -1,0 +1,489 @@
+{
+ "doc": "reale_casamia",
+ "split": "test",
+ "pages": [
+  7,
+  10,
+  16,
+  17,
+  18,
+  20,
+  21,
+  22,
+  23,
+  31,
+  34,
+  35
+ ],
+ "context": [],
+ "units": [
+  {
+   "id": "glo",
+   "type": "part",
+   "number": null,
+   "title": "GLOSSARIO",
+   "page": 7,
+   "start": "I termini, il cui significato è riportato di seguito, nel testo contrattuale son",
+   "parent": null
+  },
+  {
+   "id": "d_alberi_ad_alto_fusto",
+   "type": "definition",
+   "number": null,
+   "title": "ALBERI AD ALTO FUSTO",
+   "page": 7,
+   "start": "Alberi caratterizzati da almeno uno dei seguenti requisiti:",
+   "parent": "glo"
+  },
+  {
+   "id": "d_animali_domestici",
+   "type": "definition",
+   "number": null,
+   "title": "ANIMALI DOMESTICI",
+   "page": 7,
+   "start": "Tutti gli animali posseduti a scopo di affezione e di utilizzo nell’ambito del p",
+   "parent": "glo"
+  },
+  {
+   "id": "d_anno_periodo_di_costruzione_ri",
+   "type": "definition",
+   "number": null,
+   "title": "ANNO/PERIODO DI COSTRUZIONE/RISTRUTTURAZIONE INTEGRALE",
+   "page": 7,
+   "start": "Anno oppure periodo (es. “dal 1960 al 1969”) in cui sono stati ultimati i lavori",
+   "parent": "glo"
+  },
+  {
+   "id": "d_annualità_assicurativa",
+   "type": "definition",
+   "number": null,
+   "title": "ANNUALITÀ ASSICURATIVA",
+   "page": 7,
+   "start": "Il periodo compreso tra la data di effetto dell’assicurazione e la data di prima",
+   "parent": "glo"
+  },
+  {
+   "id": "d_apparecchiature_elettroniche",
+   "type": "definition",
+   "number": null,
+   "title": "APPARECCHIATURE ELETTRONICHE",
+   "page": 7,
+   "start": "Personal computer, notebook, tablet, smartphone, fax, apparecchiature per la dom",
+   "parent": "glo"
+  },
+  {
+   "id": "d_assicurato",
+   "type": "definition",
+   "number": null,
+   "title": "ASSICURATO",
+   "page": 7,
+   "start": "La persona protetta dall’assicurazione. Resta inteso che:",
+   "parent": "glo"
+  },
+  {
+   "id": "d_assicurazione",
+   "type": "definition",
+   "number": null,
+   "title": "ASSICURAZIONE",
+   "page": 7,
+   "start": "Il presente contratto di assicurazione che si conclude mediante la sottoscrizion",
+   "parent": "glo"
+  },
+  {
+   "id": "d_assistenza",
+   "type": "definition",
+   "number": null,
+   "title": "ASSISTENZA",
+   "page": 7,
+   "start": "Le prestazioni di immediato aiuto che Reale Mutua si impegna a fornire all’Assic",
+   "parent": "glo"
+  },
+  {
+   "id": "d_fenomeno_elettrico",
+   "type": "definition",
+   "number": null,
+   "title": "FENOMENO ELETTRICO",
+   "page": 10,
+   "start": "Azione elettrica del fulmine, corto circuito, variazione di corrente o tensione,",
+   "parent": "glo"
+  },
+  {
+   "id": "d_fissi_e_infissi",
+   "type": "definition",
+   "number": null,
+   "title": "FISSI E INFISSI",
+   "page": 10,
+   "start": "Manufatti per la chiusura dei vani e in genere quanto è stabilmente ancorato all",
+   "parent": "glo"
+  },
+  {
+   "id": "d_franchigia",
+   "type": "definition",
+   "number": null,
+   "title": "FRANCHIGIA",
+   "page": 10,
+   "start": "Parte del danno, stabilita contrattualmente ed espressa in cifra fissa sull’ammo",
+   "parent": "glo"
+  },
+  {
+   "id": "d_furto",
+   "type": "definition",
+   "number": null,
+   "title": "FURTO",
+   "page": 10,
+   "start": "Impossessamento di cosa mobile altrui sottraendola a chi la detiene al fine di t",
+   "parent": "glo"
+  },
+  {
+   "id": "d_furto_con_destrezza",
+   "type": "definition",
+   "number": null,
+   "title": "FURTO CON DESTREZZA",
+   "page": 10,
+   "start": "Furto commesso con particolare abilità in modo da eludere l’attenzione del derub",
+   "parent": "glo"
+  },
+  {
+   "id": "d_furto_di_identità",
+   "type": "definition",
+   "number": null,
+   "title": "FURTO DI IDENTITÀ",
+   "page": 10,
+   "start": "Sottrazione ed utilizzo illecito di dati personali del Contraente (quali, ad ese",
+   "parent": "glo"
+  },
+  {
+   "id": "d_impianto_fotovoltaico",
+   "type": "definition",
+   "number": null,
+   "title": "IMPIANTO FOTOVOLTAICO",
+   "page": 10,
+   "start": "Macchinario comprensivo di supporti, staffe, moduli fotovoltaici, inverter, appa",
+   "parent": "glo"
+  },
+  {
+   "id": "d_impianto_solare_termico",
+   "type": "definition",
+   "number": null,
+   "title": "IMPIANTO SOLARE TERMICO",
+   "page": 10,
+   "start": "Macchinario comprensivo di supporti, staffe, moduli di scambiatori di calore, ap",
+   "parent": "glo"
+  },
+  {
+   "id": "d_implosione",
+   "type": "definition",
+   "number": null,
+   "title": "IMPLOSIONE",
+   "page": 10,
+   "start": "Repentino cedimento di contenitori per carenza di pressione interna di fluidi o ",
+   "parent": "glo"
+  },
+  {
+   "id": "d_incendio",
+   "type": "definition",
+   "number": null,
+   "title": "INCENDIO",
+   "page": 10,
+   "start": "Combustione, con fiamma che può autoestendersi e propagarsi, di beni assicurati ",
+   "parent": "glo"
+  },
+  {
+   "id": "d_indennizzo",
+   "type": "definition",
+   "number": null,
+   "title": "INDENNIZZO",
+   "page": 10,
+   "start": "La somma dovuta da Reale Mutua in caso di sinistro.",
+   "parent": "glo"
+  },
+  {
+   "id": "d_infortunio",
+   "type": "definition",
+   "number": null,
+   "title": "INFORTUNIO",
+   "page": 10,
+   "start": "Evento dovuto a causa fortuita, violenta ed esterna, che produce lesioni corpora",
+   "parent": "glo"
+  },
+  {
+   "id": "d_inverter",
+   "type": "definition",
+   "number": null,
+   "title": "INVERTER",
+   "page": 10,
+   "start": "Dispositivo elettronico per la conversione da corrente continua a corrente alter",
+   "parent": "glo"
+  },
+  {
+   "id": "norme",
+   "type": "part",
+   "number": null,
+   "title": "NORME COMUNI A TUTTE LE GARANZIE",
+   "page": 16,
+   "start": "Norme valide per tutte le garanzie prestate dall’assicurazione",
+   "parent": null
+  },
+  {
+   "id": "a1",
+   "type": "article",
+   "number": "1",
+   "title": "1. OBBLIGHI DEL CONTRAENTE/ASSICURATO",
+   "page": 16,
+   "start": null,
+   "parent": "norme"
+  },
+  {
+   "id": "c1.1",
+   "type": "clause",
+   "number": "1.1",
+   "title": "1.1 DICHIARAZIONI RELATIVE ALLE CIRCOSTANZE INFLUENTI SULLA VALUTAZIONE DEL RISCHIO",
+   "page": 16,
+   "start": "Le dichiarazioni inesatte o le reticenze del Contraente relative a circostanze c",
+   "parent": "a1"
+  },
+  {
+   "id": "c1.2",
+   "type": "clause",
+   "number": "1.2",
+   "title": "1.2 DIMINUZIONE E AGGRAVAMENTO DEL RISCHIO",
+   "page": 16,
+   "start": "Nel caso di diminuzione del rischio Reale Mutua:",
+   "parent": "a1"
+  },
+  {
+   "id": "a2",
+   "type": "article",
+   "number": "2",
+   "title": "2. DURATA DELLA COPERTURA",
+   "page": 16,
+   "start": null,
+   "parent": "norme"
+  },
+  {
+   "id": "c2.1",
+   "type": "clause",
+   "number": "2.1",
+   "title": "2.1 DURATA DELLA COPERTURA",
+   "page": 16,
+   "start": "L’assicurazione ha effetto dalle ore 24 del giorno indicato sul modulo di polizz",
+   "parent": "a2"
+  },
+  {
+   "id": "c2.2",
+   "type": "clause",
+   "number": "2.2",
+   "title": "2.2 PROROGA DELL’ASSICURAZIONE",
+   "page": 17,
+   "start": "Qualora nella casella “tacito rinnovo” del modulo di polizza sia riportata l’ind",
+   "parent": "a2"
+  },
+  {
+   "id": "a3",
+   "type": "article",
+   "number": "3",
+   "title": "3. DISDETTA E RECESSO",
+   "page": 17,
+   "start": null,
+   "parent": "norme"
+  },
+  {
+   "id": "c3.1",
+   "type": "clause",
+   "number": "3.1",
+   "title": "3.1 DISDETTA DELL’ASSICURAZIONE",
+   "page": 17,
+   "start": "È possibile disdire l’assicurazione inviando una lettera raccomandata, o una com",
+   "parent": "a3"
+  },
+  {
+   "id": "c3.2",
+   "type": "clause",
+   "number": "3.2",
+   "title": "3.2 ASSICURAZIONE CONNESSA A MUTUO O ALTRO CONTRATTO DI FINANZIAMENTO - PREMIO UNICO",
+   "page": 17,
+   "start": "Qualora l’assicurazione possegga le seguenti caratteristiche:",
+   "parent": "a3"
+  },
+  {
+   "id": "a4",
+   "type": "article",
+   "number": "4",
+   "title": "4. INFORMAZIONI SUL PREMIO",
+   "page": 18,
+   "start": null,
+   "parent": "norme"
+  },
+  {
+   "id": "c4.1",
+   "type": "clause",
+   "number": "4.1",
+   "title": "4.1 INFORMAZIONI SUL PREMIO",
+   "page": 18,
+   "start": "Il premio deve essere pagato al rilascio della polizza. Può essere richiesto un ",
+   "parent": "a4"
+  },
+  {
+   "id": "c4.2",
+   "type": "clause",
+   "number": "4.2",
+   "title": "4.2 ONERI FISCALI",
+   "page": 18,
+   "start": "Gli oneri fiscali relativi all’assicurazione sono a carico del Contraente.",
+   "parent": "a4"
+  },
+  {
+   "id": "incendio",
+   "type": "part",
+   "number": null,
+   "title": "SEZIONE INCENDIO E COMPLEMENTARI",
+   "page": 20,
+   "start": "Le garanzie della presente Sezione sono operanti solo se espressamente richiamat",
+   "parent": null
+  },
+  {
+   "id": "a6",
+   "type": "article",
+   "number": "6",
+   "title": "6. CHE COSA POSSO ASSICURARE",
+   "page": 20,
+   "start": null,
+   "parent": "incendio"
+  },
+  {
+   "id": "c6.1",
+   "type": "clause",
+   "number": "6.1",
+   "title": "6.1 RISCHIO ASSICURATO",
+   "page": 20,
+   "start": "A Reale Mutua indennizza, nei limiti delle somme assicurate, i danni materiali e",
+   "parent": "a6"
+  },
+  {
+   "id": "c6.2",
+   "type": "clause",
+   "number": "6.2",
+   "title": "6.2 RISCHIO LOCATIVO DEL FABBRICATO",
+   "page": 22,
+   "start": "(questa garanzia è alternativa al punto 6.1.A “Rischio assicurato”)",
+   "parent": "a6"
+  },
+  {
+   "id": "c6.3",
+   "type": "clause",
+   "number": "6.3",
+   "title": "6.3 CONDIZIONI FACOLTATIVE",
+   "page": 22,
+   "start": "Le Condizioni facoltative della presente Sezione sono operanti solo se espressam",
+   "parent": "a6"
+  },
+  {
+   "id": "c6.3A",
+   "type": "clause",
+   "number": "A",
+   "title": "A EVENTI SOCIO-POLITICI",
+   "page": 22,
+   "start": "Reale Mutua indennizza, nei limiti delle somme assicurate, i danni materiali e d",
+   "parent": "c6.3"
+  },
+  {
+   "id": "c6.3B",
+   "type": "clause",
+   "number": "B",
+   "title": "B EVENTI ATMOSFERICI",
+   "page": 23,
+   "start": null,
+   "parent": "c6.3"
+  },
+  {
+   "id": "c6.3B1",
+   "type": "clause",
+   "number": "1",
+   "title": "1 VENTO E GRANDINE",
+   "page": 23,
+   "start": "Reale Mutua indennizza, nei limiti delle somme assicurate, i danni materiali e d",
+   "parent": "c6.3B"
+  },
+  {
+   "id": "a9",
+   "type": "article",
+   "number": "9",
+   "title": "9. TABELLA RIASSUNTIVA DI LIMITI, FRANCHIGIE E/O SCOPERTI",
+   "page": 31,
+   "start": null,
+   "parent": "incendio"
+  },
+  {
+   "id": "c9.1",
+   "type": "clause",
+   "number": "9.1",
+   "title": "9.1 RIEPILOGO DI FRANCHIGIE, SCOPERTI, LIMITI DI INDENNIZZO",
+   "page": 31,
+   "start": "Si riporta nella seguente tabella il riepilogo di franchigie, scoperti e limiti ",
+   "parent": "a9"
+  },
+  {
+   "id": "t9.1a",
+   "type": "table",
+   "number": null,
+   "title": "PUNTO 6.1 “RISCHIO ASSICURATO”",
+   "page": 31,
+   "start": null,
+   "parent": "c9.1"
+  },
+  {
+   "id": "t9.1b",
+   "type": "table",
+   "number": null,
+   "title": "PUNTO 6.3 \"CONDIZIONI FACOLTATIVE\"",
+   "page": 34,
+   "start": null,
+   "parent": "c9.1"
+  },
+  {
+   "id": "a10",
+   "type": "article",
+   "number": "10",
+   "title": "10. CHE COSA FARE IN CASO DI SINISTRO",
+   "page": 34,
+   "start": null,
+   "parent": "incendio"
+  },
+  {
+   "id": "c10.1",
+   "type": "clause",
+   "number": "10.1",
+   "title": "10.1 TITOLARITÀ DEI DIRITTI NASCENTI DALLA POLIZZA",
+   "page": 34,
+   "start": "Le azioni, le ragioni e i diritti nascenti dalla polizza non possono essere eser",
+   "parent": "a10"
+  },
+  {
+   "id": "c10.2",
+   "type": "clause",
+   "number": "10.2",
+   "title": "10.2 OBBLIGHI IN CASO DI SINISTRO",
+   "page": 34,
+   "start": "In caso di sinistro il Contraente o l’Assicurato devono:",
+   "parent": "a10"
+  },
+  {
+   "id": "c10.3",
+   "type": "clause",
+   "number": "10.3",
+   "title": "10.3 PROCEDURA PER LA VALUTAZIONE DEL DANNO",
+   "page": 35,
+   "start": "L’ammontare del danno è concordato con le seguenti modalità:",
+   "parent": "a10"
+  },
+  {
+   "id": "c10.4",
+   "type": "clause",
+   "number": "10.4",
+   "title": "10.4 MANDATO DEI PERITI",
+   "page": 35,
+   "start": "I Periti nell’assolvimento del loro mandato devono:",
+   "parent": "a10"
+  }
+ ]
+}

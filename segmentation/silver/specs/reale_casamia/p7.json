@@ -1,0 +1,74 @@
+[
+ {
+  "id": "glo",
+  "type": "part",
+  "number": null,
+  "head": "4",
+  "text": "5",
+  "parent": null
+ },
+ {
+  "id": "d_alberi_ad_alto_fusto",
+  "type": "definition",
+  "number": null,
+  "head": "7",
+  "text": "8",
+  "parent": "glo"
+ },
+ {
+  "id": "d_animali_domestici",
+  "type": "definition",
+  "number": null,
+  "head": "11",
+  "text": "12",
+  "parent": "glo"
+ },
+ {
+  "id": "d_anno_periodo_di_costruzione_ri",
+  "type": "definition",
+  "number": null,
+  "head": "18",
+  "text": "19",
+  "parent": "glo"
+ },
+ {
+  "id": "d_annualità_assicurativa",
+  "type": "definition",
+  "number": null,
+  "head": "22",
+  "text": "23",
+  "parent": "glo"
+ },
+ {
+  "id": "d_apparecchiature_elettroniche",
+  "type": "definition",
+  "number": null,
+  "head": "26",
+  "text": "27",
+  "parent": "glo"
+ },
+ {
+  "id": "d_assicurato",
+  "type": "definition",
+  "number": null,
+  "head": "30",
+  "text": "31",
+  "parent": "glo"
+ },
+ {
+  "id": "d_assicurazione",
+  "type": "definition",
+  "number": null,
+  "head": "34",
+  "text": "35",
+  "parent": "glo"
+ },
+ {
+  "id": "d_assistenza",
+  "type": "definition",
+  "number": null,
+  "head": "36",
+  "text": "37",
+  "parent": "glo"
+ }
+]

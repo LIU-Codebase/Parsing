@@ -1,0 +1,34 @@
+[
+ {
+  "id": "sin",
+  "type": "part",
+  "number": null,
+  "head": "2",
+  "text": null,
+  "parent": null
+ },
+ {
+  "id": "a27",
+  "type": "article",
+  "number": "27",
+  "head": "3",
+  "text": "4",
+  "parent": "sin"
+ },
+ {
+  "id": "a28",
+  "type": "article",
+  "number": "28",
+  "head": "28",
+  "text": "29",
+  "parent": "sin"
+ },
+ {
+  "id": "a29",
+  "type": "article",
+  "number": "29",
+  "head": "35",
+  "text": "36",
+  "parent": "sin"
+ }
+]

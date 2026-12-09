@@ -1,0 +1,90 @@
+[
+ {
+  "id": "spese",
+  "type": "part",
+  "number": null,
+  "head": "4",
+  "text": null,
+  "parent": null
+ },
+ {
+  "id": "g_cosa1",
+  "type": "group",
+  "number": null,
+  "head": "5",
+  "text": null,
+  "parent": "spese"
+ },
+ {
+  "id": "g_ricovero",
+  "type": "group",
+  "number": null,
+  "head": "6",
+  "text": null,
+  "parent": "g_cosa1"
+ },
+ {
+  "id": "a19",
+  "type": "article",
+  "number": "19",
+  "head": "7",
+  "text": "8",
+  "parent": "g_ricovero"
+ },
+ {
+  "id": "a20",
+  "type": "article",
+  "number": "20",
+  "head": "15",
+  "text": null,
+  "parent": "g_ricovero"
+ },
+ {
+  "id": "c20.1",
+  "type": "clause",
+  "number": "20.1",
+  "head": "16",
+  "text": "17",
+  "parent": "a20"
+ },
+ {
+  "id": "c20.1a",
+  "type": "clause",
+  "number": "a",
+  "head": "18",
+  "text": "19",
+  "parent": "c20.1"
+ },
+ {
+  "id": "c20.1b",
+  "type": "clause",
+  "number": "b",
+  "head": "23",
+  "text": "24",
+  "parent": "c20.1"
+ },
+ {
+  "id": "c20.1c",
+  "type": "clause",
+  "number": "c",
+  "head": "27",
+  "text": "28",
+  "parent": "c20.1"
+ },
+ {
+  "id": "c20.1d",
+  "type": "clause",
+  "number": "d",
+  "head": "31",
+  "text": "32",
+  "parent": "c20.1"
+ },
+ {
+  "id": "c20.1e",
+  "type": "clause",
+  "number": "e",
+  "head": "33",
+  "text": "34",
+  "parent": "c20.1"
+ }
+]
