@@ -1,0 +1,41 @@
+{
+ "doc_id": "itas_impresa_difesa",
+ "sha256": "b5e5af97be144507e3dc8e40d7fa044329ffbe4a90d104e376d3152323ac2c61",
+ "fingerprint": [
+  "m:agina # di #",
+  "m:condizioni di assicurazione",
+  "m:dip aggiuntivo danni “impresa difesa” pag. # di #",
+  "m:dip “impresa difesa” / ed. #/# - pag. # di #",
+  "m:glossario",
+  "m:impresa difesa",
+  "m:norme di carattere generale",
+  "m:pagina # di #",
+  "m:sezione cosa fare in caso di sinistro",
+  "m:sezione elettronica e guasti macchine",
+  "m:sezione furto",
+  "m:sezione incendio e altri eventi",
+  "m:sezione responsabilità civile",
+  "m:sezione tutela legale",
+  "f:CIDFont+F4@9"
+ ],
+ "overrides": {
+  "margins": {
+   "top": 0.12
+  },
+  "heading_patterns": [
+   {
+    "marker": "section",
+    "regex": "^([0-9]+)\\.\\s+(?:SEZIONE|Sezione|CAPITOLO|Capitolo|PARTE|Parte)\\b"
+   },
+   {
+    "marker": "article",
+    "regex": "^(?:ART\\.|Art\\.|ARTICOLO|Articolo|Art\\s*)\\s*(\\d+(?:[.\\/\\-]\\d+)*(?:\\s*(?:bis|ter|quater))?)"
+   }
+  ]
+ },
+ "source": "model",
+ "state": "uncertain",
+ "date": "2026-12-01",
+ "wins": 0,
+ "losses": 0
+}

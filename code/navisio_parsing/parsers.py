@@ -103,6 +103,11 @@ def _body_size(blocks) -> float:
     return Counter(sizes).most_common(1)[0][0] if sizes else 0.0
 
 
+def _font_name(font: str) -> str:
+    """Font name without the subset prefix ("ABCDEF+Arial-Bold" -> "Arial-Bold")."""
+    return re.sub(r"^[A-Z]{6}\+", "", font or "")
+
+
 def _is_bold(span) -> bool:
     return bool(span["flags"] & 16 or "bold" in span["font"].lower())
 
@@ -170,7 +175,7 @@ def parse_pymupdf(pdf_path: str | Path, find_tables: bool = True, min_text_share
             box = list(b["bbox"])
             if any(_overlap(box, tb) > 0.5 for tb in table_boxes):
                 continue
-            lines, sizes, bold_chars, all_chars = [], [], 0, 0
+            lines, sizes, bold_chars, all_chars, fonts = [], [], 0, 0, Counter()
             for line in b["lines"]:
                 txt = "".join(s["text"] for s in line["spans"])
                 if txt.strip():
@@ -179,6 +184,7 @@ def parse_pymupdf(pdf_path: str | Path, find_tables: bool = True, min_text_share
                     k = len(s["text"].strip())
                     all_chars += k
                     sizes.append(s["size"])
+                    fonts[_font_name(s["font"])] += k
                     if _is_bold(s):
                         bold_chars += k
             text = "\n".join(lines).strip()
@@ -190,7 +196,8 @@ def parse_pymupdf(pdf_path: str | Path, find_tables: bool = True, min_text_share
                 style={"size": max(sizes) if sizes else 0,
                        "bold": all_chars > 0 and bold_chars / all_chars > 0.6,
                        "n_lines": len(lines),
-                       "bold_prefix": _bold_prefix(b["lines"])},
+                       "bold_prefix": _bold_prefix(b["lines"]),
+                       "font": fonts.most_common(1)[0][0] if fonts else ""},
             ))
     # keep page order; within a page sort top-down as a neutral starting order
     blocks.sort(key=lambda b: (b.page, b.bbox[1], b.bbox[0]))
@@ -213,25 +220,147 @@ def page_images(pdf_path: str | Path) -> dict[int, list[list[float]]]:
 
 # Docling
 
-def _load_docling(source: str | Path, ocr: bool = True):
-    """Docling's standard pipeline (layout model + text cells from the PDF); a saved JSON is loaded as is."""
+# OCR engines Docling can use, and the pages that need OCR (pipeline step 2)
+OCR_ENGINES = ("rapidocr", "rapidocr_full_page", "easyocr", "tesseract")
+
+
+def ocr_engines_available() -> list[str]:
+    """The engines installed here: RapidOCR (with Docling), EasyOCR and Tesseract only if present."""
+    import importlib.util
+    import shutil
+    out = ["rapidocr", "rapidocr_full_page"] if importlib.util.find_spec("rapidocr") else []
+    if importlib.util.find_spec("easyocr"):
+        out.append("easyocr")
+    if shutil.which("tesseract"):
+        out.append("tesseract")
+    return out
+
+
+def pages_needing_ocr(pdf_path: str | Path, min_text_share: float = 0.9) -> dict[int, str]:
+    """Page -> why it needs OCR: no text layer (a scan), text drawn as images over an invisible layer (the
+    font-aware extraction keeps less than min_text_share of the plain text), or a page mostly covered by
+    pictures with little text. Pages with a reliable layer need none."""
+    import pymupdf
+    out = {}
+    with pymupdf.open(pdf_path) as doc:
+        for page in doc:
+            plain = len("".join(page.get_text().split()))
+            area = page.rect.width * page.rect.height or 1
+            cover = sum((i["bbox"][2] - i["bbox"][0]) * (i["bbox"][3] - i["bbox"][1]) for i in page.get_image_info()) / area
+            if plain < 50:
+                out[page.number + 1] = "no text layer"
+            elif _span_chars(page.get_text("dict")["blocks"]) / plain < min_text_share:
+                out[page.number + 1] = "text drawn as images over an invisible layer"
+            elif cover >= 0.4 and plain < 200:
+                out[page.number + 1] = "mostly pictures"
+    return out
+
+
+_WORD = re.compile(r"(?:[^\W\d_]{2,}|\d+(?:[.,/]\d+)*[%€]?|[^\W\d_])[.,;:!?)]*$")
+_LINK = re.compile(r"^(?:https?://|www\.)\S+$|^[\w.+-]+@[\w-]+\.[\w.]+$", re.I)
+
+
+def ocr_text_quality(text: str) -> float | None:
+    """Share of the tokens of an OCR text that look like words or numbers: letters with at least one vowel, or
+    digits with separators. Broken OCR gives mixed letters, digits and symbols ("l1x#q", "rn0d"). None if empty."""
+    toks = [t.strip("(\"'«»") for t in text.split()]
+    toks = [t for t in toks if t and not (len(t) <= 2 and not any(c.isalnum() for c in t))]   # "€", "-", "%"
+    if not toks:
+        return None
+    def ok(t):
+        if _LINK.match(t):
+            return True
+        return bool(_WORD.match(t)) and (not t[0].isalpha() or len(t) < 3 or any(c in "aeiouàèéìòùAEIOUÀÈÉÌÒÙyY" for c in t))
+    return round(sum(map(ok, toks)) / len(toks), 3)
+
+
+def _runs(pages) -> list[tuple[int, int]]:
+    runs = []
+    for p in sorted(pages):
+        if runs and p == runs[-1][1] + 1:
+            runs[-1][1] = p
+        else:
+            runs.append([p, p])
+    return [tuple(r) for r in runs]
+
+
+_CONVERTERS: dict = {}
+
+
+def _converter(ocr: bool, engine: str = "rapidocr"):
+    """One Docling converter per OCR setting, kept for the whole run (the models load once)."""
+    key = (ocr, engine)
+    if key not in _CONVERTERS:
+        from docling.datamodel.base_models import InputFormat
+        from docling.datamodel import pipeline_options as po
+        from docling.document_converter import DocumentConverter, PdfFormatOption
+        opts = {"rapidocr": lambda: po.RapidOcrOptions(), "rapidocr_full_page": lambda: po.RapidOcrOptions(force_full_page_ocr=True),
+                "easyocr": lambda: po.EasyOcrOptions(), "tesseract": lambda: po.TesseractCliOcrOptions()}
+        pipe = po.PdfPipelineOptions(do_ocr=ocr, **({"ocr_options": opts[engine]()} if ocr and engine in opts else {}))
+        _CONVERTERS[key] = DocumentConverter(format_options={InputFormat.PDF: PdfFormatOption(pipeline_options=pipe)})
+    return _CONVERTERS[key]
+
+
+def convert_pdf(pdf_path: str | Path, ocr="auto", engine: str = "rapidocr", min_text_share: float = 0.9):
+    """Docling conversion. ocr True/False: one pass with or without OCR. ocr "auto" (step 2): the whole PDF
+    without OCR, then only the pages that need it (pages_needing_ocr) with OCR, run by run of pages.
+    Returns the main DoclingDocument and a list of (page range, DoclingDocument) for the OCR pages."""
+    if ocr != "auto":
+        return _converter(bool(ocr), engine).convert(str(pdf_path)).document, []
+    base = _converter(False).convert(str(pdf_path)).document
+    parts = [((a, b), _converter(True, engine).convert(str(pdf_path), page_range=(a, b)).document)
+             for a, b in _runs(pages_needing_ocr(pdf_path, min_text_share))]
+    return base, parts
+
+
+def ocr_sidecars(json_path: Path) -> list[tuple[tuple[int, int], Path]]:
+    """The OCR conversions saved next to a Docling JSON: <stem>.ocr_<a>-<b>.json."""
+    out = []
+    for f in sorted(json_path.parent.glob(f"{json_path.stem}.ocr_*.json")):
+        a, b = f.stem.rsplit(".ocr_", 1)[1].split("-")
+        out.append(((int(a), int(b)), f))
+    return out
+
+
+def save_conversion(base, parts, out: Path):
+    """The main conversion as <stem>.json and each OCR run as <stem>.ocr_<a>-<b>.json."""
+    out.parent.mkdir(parents=True, exist_ok=True)
+    for _, old in ocr_sidecars(out):
+        old.unlink()
+    base.save_as_json(out)
+    for (a, b), d in parts:
+        d.save_as_json(out.with_name(f"{out.stem}.ocr_{a}-{b}.json"))
+
+
+def _load_docling(source: str | Path, ocr=True):
+    """Docling's standard pipeline (layout model + text cells from the PDF); a saved JSON is loaded as is, with
+    its OCR sidecars. Returns the main DoclingDocument and the OCR parts."""
     source = Path(source)
     if source.suffix.lower() == ".json":
         from docling_core.types.doc import DoclingDocument
-        return DoclingDocument.load_from_json(source)
-    from docling.datamodel.base_models import InputFormat
-    from docling.datamodel.pipeline_options import PdfPipelineOptions
-    from docling.document_converter import DocumentConverter, PdfFormatOption
-    fmt = PdfFormatOption(pipeline_options=PdfPipelineOptions(do_ocr=ocr))
-    conv = DocumentConverter(format_options={InputFormat.PDF: fmt})
-    return conv.convert(str(source)).document
+        return DoclingDocument.load_from_json(source), [(r, DoclingDocument.load_from_json(f))
+                                                        for r, f in ocr_sidecars(source)]
+    return convert_pdf(source, ocr)
 
 
-def parse_docling(source: str | Path, doc_id: str | None = None, ocr: bool = True) -> Document:
-    """ocr: run Docling's OCR on a PDF source (off for PDFs with a text layer: faster, fewer models)."""
+def parse_docling(source: str | Path, doc_id: str | None = None, ocr=True) -> Document:
+    """ocr: True/False runs Docling's OCR on a PDF source or not; "auto" only on the pages that need it.
+    The blocks of an OCR part replace the main conversion's blocks of its pages (flag "ocr_page")."""
+    base, parts = _load_docling(source, ocr)
+    doc = _docling_blocks(base, doc_id or Path(source).stem)
+    for (a, b), d in parts:
+        part = _docling_blocks(d, doc.doc_id, prefix=f"o{a}_")
+        for blk in part.blocks:
+            blk.flags.append("ocr_page")
+        doc.blocks = [blk for blk in doc.blocks if not a <= blk.page <= b] + \
+                     [blk for blk in part.blocks if a <= blk.page <= b]
+    doc.blocks.sort(key=lambda blk: blk.page)            # stable: keeps Docling's order inside a page
+    return doc
+
+
+def _docling_blocks(ddoc, doc_id: str, prefix: str = "r") -> Document:
     from docling_core.types.doc import ContentLayer
 
-    ddoc = _load_docling(source, ocr)
     pages = {int(no): (p.size.width, p.size.height) for no, p in ddoc.pages.items()}
     blocks, n = [], 0
     layers = {ContentLayer.BODY, ContentLayer.FURNITURE}
@@ -260,8 +389,8 @@ def parse_docling(source: str | Path, doc_id: str | None = None, ocr: bool = Tru
             style["bold"] = True
         if str(label.value) == "document_index":          # a table of contents: its rows become toc entries
             style["document_index"] = True
-        blocks.append(Block(f"r{n}", btype, text.strip(), provs, rows=rows, style=style))
-    return Document(doc_id=doc_id or Path(source).stem, parser="docling", pages=pages, blocks=blocks)
+        blocks.append(Block(f"{prefix}{n}", btype, text.strip(), provs, rows=rows, style=style))
+    return Document(doc_id=doc_id, parser="docling", pages=pages, blocks=blocks)
 
 
 # Structure from one parser, text from the PDF's text layer

@@ -353,7 +353,11 @@ def test_model_answers_are_checked_and_titles_scored():
     doc = {"blocks": [_qb(i, "heading", "t", heading_hint=hint(m, n)) for i, (m, n) in
                       enumerate([("article", "1"), ("article", "2"), ("article", "3"), ("article", "1"), ("section", "II"), ("section", "III")])]}
     q = {"details": {"clause_sequence_ok": {"n_document_gaps": 0}}}
-    assert headings_score(doc, q) == {"titles": 6, "in_sequence": 3, "out_of_sequence": 1, "score": 1}
+    assert headings_score(doc, q) == {"titles": 6, "in_sequence": 3, "out_of_sequence": 1, "listed_titles": 0,
+                                      "listed_found": 0, "score": 1}
+    # the titles the document lists itself (bookmarks, printed toc): found ones count, missing ones count against
+    doc["report"] = {"evidence": {"bookmarks": 4, "toc_titles": 3, "toc_offset": None, "matched": {"bookmark": 3}}}
+    assert headings_score(doc, q)["score"] == 1 + 3 - 1
 
 
 def test_quality_margin_residue_definitions_and_tables():
@@ -727,6 +731,270 @@ def test_carrier_meta_block_is_not_counted_as_rule_lines():
     text = "# comment\nmeta:\n  name: X\n  notes: y\n\nmargins:\n  repeat_min_ratio: 0.1\ndocling: {ocr: false}\n"
     assert _rule_lines(text) == 3
     assert "meta" not in load_config("zurich") and load_config("zurich")["_meta"]["products"]
+
+
+def test_ocr_only_on_the_pages_that_need_it_and_broken_ocr_text_is_flagged(tmp_path=None):
+    import shutil
+    import tempfile
+    import pymupdf
+    from navisio_parsing.parsers import ocr_text_quality, pages_needing_ocr, parse_docling
+    from navisio_parsing.quality import quality_state
+    assert ocr_text_quality("Il contratto è stipulato per 1.000,00 € (art. 5).") == 1.0
+    assert ocr_text_quality("l1x#q rn0d qwrtp zzk 3a4b") < 0.5 and ocr_text_quality("  ") is None
+    tmp = Path(tmp_path or tempfile.mkdtemp())
+    assert pages_needing_ocr(PDF) == {}                      # a text layer on every page
+    with pymupdf.open(PDF) as d:
+        d.new_page()                                         # a page without a text layer, like a scan
+        d.save(tmp / "scan.pdf")
+        n = len(d)
+    assert pages_needing_ocr(tmp / "scan.pdf") == {n: "no text layer"}
+    # an OCR part (here the same conversion saved as <stem>.ocr_1-1.json) replaces the blocks of its pages
+    shutil.copy(DJSON, tmp / "s.json")
+    shutil.copy(DJSON, tmp / "s.ocr_1-1.json")
+    base = parse_docling(DJSON)
+    doc = parse_docling(tmp / "s.json")
+    assert len(doc.blocks) == len(base.blocks)
+    assert all(("ocr_page" in b.flags) == (b.page == 1) for b in doc.blocks)
+    rep = run(tmp / "s.json", "docling", pdf=PDF).report
+    assert rep["ocr_pages"][1]["text_quality"] > 0.85 and not rep["ocr_pages"][1]["flagged"]
+    q = {"metrics": {"text_kept": 1.0}, "details": {}}
+    st = quality_state(q, None, {"doubtful_pages_max_share": 0.5}, 4, {2: {"flagged": True}, 3: {"flagged": False}})
+    assert st["doubtful_pages"] == [2] and st["state"] == "safe"
+
+
+def test_memory_cache_fingerprint_profiles_and_statistics(tmp_path=None):
+    import tempfile
+    from navisio_parsing.profiles import Memory, _keys, fingerprint, similarity
+    fp = fingerprint(PDF)
+    assert fp and fp[-1].startswith("f:")
+    a = ["m:zeta assicurazioni", "m:pagina # di #", "f:Arial@10"]
+    assert similarity(a, a) == 1.0 and similarity(a, ["f:Arial@10"]) == 0.0     # the font alone is not a layout
+    assert _keys({"headings": {"patterns": ["x"]}, "definitions": {"end_markers!": []}}) == \
+        ["headings.patterns", "definitions.end_markers"]
+    mem = Memory(tempfile.mkdtemp())
+    mem.remember("old", "s1", a, {"margins": {"repeat_min_run": 3}}, "model", "safe")
+    mem.remember("other", "s2", ["m:altro", "f:Arial@10"], {"headings": {"patterns": ["^x(\\d)"]}}, "model", "safe")
+    new_edition = ["m:zeta assicurazioni", "m:pagina # di #", "m:edizione #/#", "f:Arial@10"]
+    assert [p["doc_id"] for _, p in mem.similar(new_edition)] == ["old"]
+    mem.remember("new", "s3", new_edition, {}, "general", "safe", reused=[("old", False)])
+    assert Memory(mem.dir).profiles["old"]["losses"] == 1                       # stored on disk
+    assert dict(mem.key_stats()) == {"margins.repeat_min_run": 1, "headings.patterns": 1}
+    assert "margins.repeat_min_run" in mem.hint()
+    mem.store_output("s3", "r1", {"x": 1})
+    assert mem.cached("s3", "r1") == {"x": 1} and mem.cached("s3", "r2") is None   # other rules: no cache
+
+
+def test_process_runs_every_step_and_returns_the_cached_output_the_second_time():
+    import shutil
+    import tempfile
+    from navisio_parsing.process import process
+    from navisio_parsing.profiles import Memory, file_hash, fingerprint
+    mem = Memory(tempfile.mkdtemp())
+    sha = file_hash(PDF)
+    mem.conversion(sha).parent.mkdir(parents=True)
+    shutil.copy(DJSON, mem.conversion(sha))                  # the Docling conversion, done once per file
+    mem.remember("same_layout", "x", fingerprint(PDF), {"margins": {"repeat_min_run": 4}}, "model", "safe")
+    logs = []
+    doc = process(PDF, memory_dir=mem.dir, use_model=False, log=logs.append)
+    pr = doc["report"]["process"]
+    assert pr["signature"]["similar"][0]["doc_id"] == "same_layout"
+    assert pr["rules"]["versions_tried"] == 1 and pr["rules"]["source"] in ("memory", "general")
+    assert pr["state"]["state"] in ("safe", "uncertain", "failed") and not pr["cache"]
+    assert Memory(mem.dir).profiles["sample_cga"]["sha256"] == sha
+    again = process(PDF, memory_dir=mem.dir, use_model=False, log=logs.append)
+    assert again["report"]["process"]["cache"] and again["blocks"] == doc["blocks"]
+
+
+def test_model_regex_escaped_twice_is_repaired_and_a_version_may_not_remove_real_headings():
+    from navisio_parsing.dynamic import _lost_headings, _unescape
+    assert _unescape({"p": ["^Art\\\\.\\\\s*(\\\\d+)", "[^\\\\n]"]}) == {"p": ["^Art\\.\\s*(\\d+)", "[^\\n]"]}
+    h = lambda t, p: {"type": "heading", "text": t, "prov": [{"page": p}]}   # noqa: E731
+    base = {"blocks": [h("Come presentare reclami?", 3)] + [h("Polizza Casa", p) for p in range(1, 6)]}
+    assert _lost_headings({"blocks": []}, base) == ["come presentare reclami"]    # the running title may go
+    assert _lost_headings({"blocks": [{"type": "definition", "term": "Come presentare reclami?", "text": "x"}]},
+                          base) == []
+
+
+def test_prompt_shows_glossaries_and_tables_as_read():
+    from navisio_parsing.dynamic import glossary_lines, table_lines
+    terms = ["Assicurato", "Contraente", "Franchigia", "Indennizzo", "Polizza", "Sinistro"]
+    doc = {"blocks": [_qb(0, "heading", "GLOSSARIO", page=2),
+                      _qb(1, "heading", "Definizioni", page=9),
+                      *[_qb(i + 2, "definition", f"il significato di {t.lower()} nel contratto", page=9, term=t,
+                            glossary="Definizioni", flags=["definition_stacked"]) for i, t in enumerate(terms)],
+                      *[_qb(i + 20, "text", f"{t}: il significato di {t.lower()}", page=3) for i, t in enumerate(terms)],
+                      _qb(40, "table", "", page=4, rows=[[t + ":", "il significato"] for t in terms]),
+                      _qb(41, "table", "", page=5, rows=[["10%", "500 euro"], ["20%", "1.000 euro"]])]}
+    cfg = load_config()
+    found, titles, entries = glossary_lines(doc, cfg)
+    assert "6 definitions, 6 in alphabetical order, read as stacked 6" in found, found
+    assert "p2 \"GLOSSARIO\": 0 definitions" in titles and "p9 \"Definizioni\": 6 definitions" in titles, titles
+    assert "page 3: 6 lines, mostly 'Term: text'" in entries, entries
+    tables = table_lines(doc, cfg).splitlines()
+    assert tables[0].startswith("- page 4: 6x2") and "100% (6 in alphabetical order)" in tables[0], tables
+    assert tables[1].startswith("- page 5: 2x2") and "0%" in tables[1], tables
+    assert "il significato" not in glossary_lines(doc, cfg, texts=False)[0]       # no definition text to the cloud
+
+
+def test_glossary_table_terms_and_why_a_table_was_not_read_and_the_prompt_shows_that_page():
+    from navisio_parsing.dynamic import problem_pages
+    from navisio_parsing.rules import RuleNormalizer
+    terms = ["Assicurato", "Contraente", "Franchigia", "Indennizzo", "Polizza", "Sinistro"]
+    table = lambda first: [Block("h", "heading", "GLOSSARIO", [Prov(1, [50, 50, 200, 60])]),
+                           Block("t", "table", "", [Prov(1, [50, 80, 500, 400])],
+                                 rows=[[first(t), f"il soggetto o la cosa che il contratto chiama {t.lower()}"]
+                                       for t in terms]),
+                           Block("a", "text", "Art. 1 - Oggetto", [Prov(2, [50, 50, 200, 60])])]
+    pages_wh = {1: (595, 842), 2: (595, 842)}
+    # "Term:" in the first cell of a glossary table is a term: the colon is its separator
+    out = RuleNormalizer(load_config()).definitions(table(lambda t: t + ":"), pages_wh)
+    assert [b.term for b in out if b.type == "definition"] == terms
+    # first cells in lower case are no terms: the table stays a table, and the rules say why
+    rn = RuleNormalizer(load_config())
+    out = rn.definitions(table(str.lower), pages_wh)
+    assert not [b for b in out if b.type == "definition"]
+    why = {t["what"]: t["why"] for t in rn.trace}
+    assert 'opened by "GLOSSARIO", closed on page 2 by a article heading' in why["glossary zone"], why
+    assert ("0 of 6 rows have a term" in why["table in a glossary zone"]
+            and "does not start with a capital 6" in why["table in a glossary zone"]), why
+    assert rn._term_problem("Assicurato:", load_config()["definitions"]).startswith("ends with ':' (fixed in the code")
+    assert rn._term_problem("Assicurato", load_config()["definitions"]) is None
+    doc = {"blocks": [b.to_dict() for b in out], "report": {"rules_trace": rn.trace}}
+    pages = problem_pages(doc, load_config())
+    assert pages.startswith("--- page 1 (glossary title \"GLOSSARIO\" with no definitions after it)"), pages
+    assert "table 6x2: [assicurato |" in pages and "0 of 6 rows have a term" in pages, pages
+    assert "assicurato" not in problem_pages(doc, load_config(), texts=False)    # no document text to the cloud
+
+
+def test_cloud_model_needs_the_users_key_in_the_environment():
+    import os
+    from navisio_parsing.dynamic import API_KEY_ENV, ask_model
+    old = os.environ.pop(API_KEY_ENV, None)
+    try:
+        ask_model("x", model="m", url="https://example.invalid/v1", provider="openai")
+        raise AssertionError("no key: the call must not start")
+    except RuntimeError as e:
+        assert API_KEY_ENV in str(e)
+    finally:
+        if old is not None:
+            os.environ[API_KEY_ENV] = old
+
+
+# --------------------------------------------------------------------------- #
+# The document's own evidence (evidence.py)
+# --------------------------------------------------------------------------- #
+def _evidence_pdf(path):
+    """Index on page 1; articles in a bold 14 pt font; two titles with no number in the same font; bookmarks."""
+    import pymupdf
+    body = ("Il presente contratto disciplina le condizioni di assicurazione, le garanzie prestate e gli obblighi "
+            "delle parti, come richiamato all'art. 7 e ai sensi dell'art. 1341 c.c. per le clausole vessatorie.")
+    pages = [
+        [("Indice", "hebo", 14), ("Art. 1 Oggetto dell'assicurazione ........ 2", "helv", 10),
+         ("Premessa generale ........ 2", "helv", 10), ("Art. 3 Esclusioni ........ 3", "helv", 10),
+         ("Note finali ........ 3", "helv", 10)],
+        [("Art. 1 Oggetto dell'assicurazione", "hebo", 14), (body, "helv", 10), ("Art. 2 Durata del contratto", "hebo", 14),
+         (body, "helv", 10), ("Premessa generale", "hebo", 14), (body, "helv", 10)],
+        [("Art. 3 Esclusioni", "hebo", 14), (body, "helv", 10), ("Art. 4 Denuncia del sinistro", "hebo", 14),
+         (body, "helv", 10), ("Art. 5 Pagamento del premio", "hebo", 14), (body, "helv", 10),
+         ("Note finali", "hebo", 14), (body, "helv", 10)],
+    ]
+    d = pymupdf.open()
+    for lines in pages:
+        page, y = d.new_page(), 80
+        for text, font, size in lines:
+            if len(text) > 80:
+                page.insert_textbox(pymupdf.Rect(60, y, 535, y + 60), text, fontname=font, fontsize=size)
+                y += 80
+            else:
+                page.insert_text((60, y), text, fontname=font, fontsize=size)
+                y += 40
+    d.set_toc([[1, "Art. 1 Oggetto dell'assicurazione", 2], [1, "Art. 2 Durata del contratto", 2],
+               [2, "Premessa generale", 2], [1, "Art. 3 Esclusioni", 3], [1, "Note finali", 3]])
+    d.save(path)
+
+
+def test_document_evidence_bookmarks_toc_typography_and_references():
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        pdf = Path(tmp) / "ev.pdf"
+        _evidence_pdf(pdf)
+        doc = run(pdf, "pymupdf")
+        heads = {b.text.split("\n")[0]: b for b in doc.blocks if b.type == "heading"}
+        assert {"Premessa generale", "Note finali", "Art. 4 Denuncia del sinistro"} <= set(heads), list(heads)
+        # a bookmark gives its title the level of its depth, placed against the numbered articles (level 2)
+        assert heads["Premessa generale"].heading_hint.get("source") == "bookmark", heads["Premessa generale"].heading_hint
+        assert heads["Premessa generale"].heading_hint.get("level") == 3
+        assert heads["Note finali"].heading_hint.get("level") == 2
+        assert heads["Art. 1 Oggetto dell'assicurazione"].heading_hint["marker"] == "article"   # the number stays
+        ev = doc.report["evidence"]
+        assert ev["bookmarks"] == 5 and ev["matched"]["bookmark"] == 5 and ev["agreement"] == 1.0, ev
+        assert ev["toc_titles"] == 4 and ev["toc_offset"] == 0, ev
+        # art. 7 is cited and missing; art. 1341 c.c. is a law
+        assert [r["number"] for r in ev["missing_refs"]] == ["7"], ev["missing_refs"]
+        assert "Premessa generale" in (heads["Art. 2 Durata del contratto"].section_path or "") or \
+            (next(b for b in doc.blocks if b.type == "text" and b.page == 2 and b.bbox[1] > heads["Premessa generale"].bbox[1])
+             .section_path.endswith("Premessa generale"))
+        # without bookmarks and toc, the signature of the articles still finds the titles with no number
+        doc2 = run(pdf, "pymupdf", cfg_overrides={"evidence": {"bookmarks": False, "printed_toc": False},
+                                                   "heading_style": {"size_ratio": 9.0}})
+        h2 = {b.text.split("\n")[0]: b for b in doc2.blocks if b.type == "heading"}
+        sig = doc2.report["evidence"]["signatures"]
+        assert sig and sig[0]["bold"] and sig[0]["size"] == 14.0, sig
+        assert h2["Note finali"].heading_hint.get("source") == "typography", h2.get("Note finali")
+        doc3 = run(pdf, "pymupdf", cfg_overrides={"evidence": {"enabled": False}})
+        assert "evidence" not in doc3.report
+
+
+def test_memory_keeps_the_documents_best_version_and_proposes_recurring_settings():
+    import tempfile
+    sys.path.insert(0, str(ROOT / "tools"))
+    from promote import carriers, collect, common
+    from navisio_parsing.profiles import Memory
+    with tempfile.TemporaryDirectory() as tmp:
+        mem = Memory(tmp)
+        fp = ["m:x"]
+        pat = {"margin_patterns": ["^Pagina \\d+ di \\d+ Modello X$"]}
+        mem.remember("axa_a", "s1", fp, pat, "model", "safe", insurer="axa", gain=0.3)
+        mem.remember("axa_a", "s1", fp, {}, "general", "safe", insurer="axa")
+        p = Memory(tmp).profiles["axa_a"]
+        assert p["insurer"] == "axa" and p["history"][-1]["overrides"] == pat, p
+        mem.remember("axa_a", "s1", fp, pat, "own", "safe", insurer="axa", gain=0.3)
+        mem.remember("axa_b", "s2", fp, {**pat, "definitions": {"enabled": True}}, "model", "safe", insurer="axa")
+        mem.remember("reale_c", "s3", fp, pat, "model", "uncertain", insurer="reale")
+        mem.remember("sara_d", "s4", fp, pat, "model", "failed", insurer="sara")       # failed: left out
+        found = collect(Path(tmp))
+        assert all(v != "true" for (_, v) in found), found          # definitions.enabled is already in common.yaml
+        out = carriers(found, 2, Path(tmp) / "prop")
+        assert [o.name for o in out] == ["axa.yaml"]
+        from navisio_parsing.carrier_check import check_carrier
+        assert check_carrier(out[0])[0] == []
+        assert common(found, 3, Path(tmp) / "prop") is None          # 2 insurers only (sara failed)
+        assert common(found, 2, Path(tmp) / "prop").exists()
+
+
+def test_model_tokens_are_recorded_and_priced_per_page():
+    sys.path.insert(0, str(ROOT / "tools"))
+    from run_cost import page_cost, totals
+    from navisio_parsing.dynamic import usage_openai
+    from navisio_parsing.process import _usage
+    u = usage_openai({"prompt_tokens": 20000, "completion_tokens": 3000,
+                      "prompt_tokens_details": {"cached_tokens": 10000},
+                      "completion_tokens_details": {"reasoning_tokens": 2000}})
+    assert u == {"input_tokens": 20000, "output_tokens": 3000, "cached_tokens": 10000, "reasoning_tokens": 2000}
+    usage = _usage([{**u, "seconds": 10.0}, {**u, "seconds": 5.0}])
+    assert usage == {"calls": 2, "input_tokens": 40000, "cached_tokens": 20000, "output_tokens": 6000, "seconds": 15.0}
+    out = lambda model, usage, secs: {"report": {"n_pages": 100, "process": {    # noqa: E731
+        "seconds": secs, "rules": {"model": model, "source": "model", "model_usage": usage}}}}
+    prices = {"m": {"input": 1.0, "cached_input": 0.5, "output": 10.0}, "gpt-oss:20b": {"local": True}}
+    rows = page_cost([("a", out("m", usage, 40.0)), ("b", out("gpt-oss:20b", {**usage, "seconds": 36.0}, 60.0))],
+                     prices, conversions={"a": 20.0, "b": 30.0}, gpu_watt=1000, eur_kwh=1.0)
+    # 20000 fresh x 1 + 20000 cached x 0.5 + 6000 x 10 = 90000 per million = 0.09 $
+    assert abs(rows[0]["usd"] - 0.09) < 1e-9 and rows[0]["rules_s"] == 25.0 and rows[0]["model_s"] == 15.0
+    assert rows[1]["usd"] == 0.0 and abs(rows[1]["eur_electricity"] - 0.01) < 1e-9     # 36 s x 1 kW = 0.01 kWh
+    t = totals(rows)
+    assert abs(t["usd_per_page"] - 0.09 / 200) < 1e-12 and abs(t["s_per_page"] - (50 + 49 + 51) / 200) < 1e-9, t
+    # a cloud model with no price: the money is unknown, not zero
+    assert page_cost([("c", out("x", usage, 40.0))], prices)[0]["usd"] is None
 
 
 if __name__ == "__main__":

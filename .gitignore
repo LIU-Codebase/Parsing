@@ -14,3 +14,6 @@ output/runs/*/*/docling/
 # the synthetic samples are small and needed by the tests
 !data/samples/*.pdf
 STATO_LAVORI.md
+output/runs/*/*/outputs/
+output/runs/*/memory/cache/
+output/runs/*/memory/conversions/

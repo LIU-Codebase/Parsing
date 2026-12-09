@@ -118,6 +118,17 @@
                   "string",
                   "null"
                 ]
+              },
+              "level": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "source": {
+                "enum": [
+                  "bookmark",
+                  "toc",
+                  "typography"
+                ]
               }
             }
           },

@@ -1,0 +1,182 @@
+{
+ "doc_id": "reale_realmente_protetti",
+ "parser": "docling",
+ "mode": "rules",
+ "carrier": null,
+ "metrics": {
+  "schema_valid": 1.0,
+  "text_kept": 0.9993,
+  "verbatim_rate": 0.9993,
+  "ocr_only_share": 0.0026,
+  "clause_sequence_ok": 0.9504,
+  "headings_uncertain_share": 0.0,
+  "definitions_suspect_share": 0.0,
+  "margin_residue_share": 0.0,
+  "table_empty_cell_share": 0.1516,
+  "sec_per_page": 0.01
+ },
+ "status": {
+  "schema_valid": "ok",
+  "text_kept": "ok",
+  "verbatim_rate": "ok",
+  "clause_sequence_ok": "warn",
+  "headings_uncertain_share": "ok",
+  "definitions_suspect_share": "ok",
+  "margin_residue_share": "ok",
+  "table_empty_cell_share": "ok"
+ },
+ "details": {
+  "schema_valid": {},
+  "text_kept": {
+   "pages_below_threshold": []
+  },
+  "verbatim_rate": {
+   "not_found": [
+    {
+     "id": "b396",
+     "pages": [
+      22
+     ],
+     "text": "Esempio di infortuni avvenuti durante la pratica di sport\nMarco stipula Realment",
+     "part": "Esempio di infortuni avvenuti durante la pratica di sport\nMarco stipula Realmente Protetti Start&Stop scegliendo la limitazione dei rischi sportivi in fase di sottoscrizione. Durante una vacanza in montagna, mentre sta sciando, perde il controllo e cade, riportando una frattura alla gamba. Reale Mutua, in questo caso, paga gli indennizzi derivanti dall’infortunio ridotti del 30%.\nCondizioni di assicurazione REALMENTE PROTETTI - Start&Stop 20 / 48"
+    }
+   ],
+   "n_not_found": 1,
+   "ocr_only": [
+    {
+     "id": "b760",
+     "pages": [
+      49
+     ],
+     "text": "NOTE"
+    },
+    {
+     "id": "b762",
+     "pages": [
+      49
+     ],
+     "text": "MUTUA"
+    },
+    {
+     "id": "b1619",
+     "pages": [
+      99
+     ],
+     "text": "NOTES"
+    },
+    {
+     "id": "b1621",
+     "pages": [
+      99
+     ],
+     "text": "MUTUA"
+    }
+   ],
+   "n_ocr_only": 4,
+   "ocr_only_share": 0.0026
+  },
+  "clause_sequence_ok": {
+   "n_clauses": 142,
+   "out_of_sequence": [
+    {
+     "page": 37,
+     "id": "b610",
+     "after": "16.1.1",
+     "found": "1",
+     "after_id": "b604"
+    },
+    {
+     "page": 37,
+     "id": "b612",
+     "after": "1",
+     "found": "3",
+     "after_id": "b610"
+    },
+    {
+     "page": 38,
+     "id": "b621",
+     "after": "4",
+     "found": "17",
+     "after_id": "b613"
+    },
+    {
+     "page": 63,
+     "id": "b1022",
+     "after": "20.4",
+     "found": "1",
+     "after_id": "b706"
+    },
+    {
+     "page": 87,
+     "id": "b1472",
+     "after": "16.1.1",
+     "found": "1",
+     "after_id": "b1466"
+    },
+    {
+     "page": 87,
+     "id": "b1474",
+     "after": "1",
+     "found": "3",
+     "after_id": "b1472"
+    },
+    {
+     "page": 88,
+     "id": "b1483",
+     "after": "4",
+     "found": "17",
+     "after_id": "b1475"
+    }
+   ],
+   "n_out_of_sequence": 7,
+   "document_gaps": [],
+   "n_document_gaps": 0
+  },
+  "headings_uncertain_share": {
+   "n_headings": 361,
+   "n_style_only": 0
+  },
+  "definitions_suspect_share": {
+   "n_definitions": 52,
+   "n_suspect": 0,
+   "suspect": [],
+   "definitions_per_page": {
+    "9": 14,
+    "10": 7,
+    "11": 13,
+    "12": 3,
+    "14": 1,
+    "15": 1,
+    "17": 1,
+    "19": 1,
+    "20": 1,
+    "21": 1,
+    "23": 2,
+    "25": 1,
+    "26": 3,
+    "27": 2,
+    "31": 1
+   }
+  },
+  "margin_residue_share": {
+   "n_margin_kept": 19,
+   "n_repeated": 0,
+   "repeated_patterns": []
+  },
+  "table_empty_cell_share": {
+   "n_tables": 16,
+   "mostly_empty_tables": []
+  }
+ },
+ "warnings": [
+  "clause_sequence_ok"
+ ],
+ "state": {
+  "state": "safe",
+  "reasons": [],
+  "doubtful_pages": [
+   49,
+   99
+  ]
+ }
+}

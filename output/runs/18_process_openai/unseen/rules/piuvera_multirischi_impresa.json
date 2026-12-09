@@ -1,0 +1,7 @@
+{
+ "definitions": {
+  "section_patterns": [
+   "^\\s*MODULO MULTIRISCHI\\s*$"
+  ]
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "doc_id": "sara_professionista",
+ "insurer": "sara",
+ "sha256": "12aa3b2af2660e02d609bb30ce7cac5eda7a707dd5630f2bad141441a91165b6",
+ "fingerprint": [
+  "m:(da conservare insieme al set informativo)",
+  "m:come e con quali condizioni operative mi assicuro",
+  "m:copia per il cliente",
+  "m:del gruppo assicurativo sara, iscritto all'albo dei gruppi assicurativi al n.#",
+  "m:dipa#prof ed. #/#",
+  "m:iscritta al n.#.# nell'albo delle imprese assicurative. capogruppo",
+  "m:modello: ca#prof edizione: #/#",
+  "m:pag. # di #",
+  "m:registro imprese roma e c.f.# rea roma n.# p.iva #",
+  "m:sara assicurazioni spa - assicuratrice ufficiale dell'automobile club d'italia",
+  "m:sede legale: via po,# - # roma capitale sociale euro #.#.# (i.v.)",
+  "f:Helvetica-Bold@9"
+ ],
+ "overrides": {
+  "heading_patterns": [
+   {
+    "marker": "section",
+    "regex": "^\\s*(RCL|SXFR|SXEL|SXIFE|SXDPP|SXINF|SXTL|SXAS)\\s*[-–—]\\s*(?:(?i:sezione)\\s+\\S|Norme di liquidazione comuni\\b)"
+   },
+   {
+    "marker": "article",
+    "regex": "^\\s*(?:NC|RCL|RCF|RCBC|RCS|RCCG|INC|FR|EL|DPP|INF|TL|AS|SXINC|SXFR|SXEL|SXIFE|SXDPP|SXINF|SXTL|SXAS)\\.\\s*(\\d{1,2})\\s*[-–—]\\s*[A-ZÀ-ÖØ-Þ]"
+   },
+   {
+    "marker": "article",
+    "regex": "^\\s*DPP\\.\\s*(9)\\s+Qualifica di terzi\\b"
+   },
+   {
+    "marker": "clause",
+    "regex": "^\\s*(?:RCL|SXEL|SXINF)\\.\\s*(\\d{1,2}(?:\\.\\d{1,2})+)\\s*[-–—]\\s*[A-ZÀ-ÖØ-Þ]"
+   }
+  ]
+ },
+ "source": "model",
+ "gain": 2.206,
+ "state": "uncertain",
+ "date": "2026-12-09",
+ "wins": 0,
+ "losses": 0,
+ "history": []
+}

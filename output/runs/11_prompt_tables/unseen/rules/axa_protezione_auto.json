@@ -1,0 +1,8 @@
+{
+ "heading_patterns": [
+  {
+   "marker": "section",
+   "regex": "^\\d+\\.\\s+(?:SEZIONE|Capitolo|PARTE|C\\.?)\\s*(.*)"
+  }
+ ]
+}

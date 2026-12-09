@@ -1,0 +1,8 @@
+{
+ "heading_patterns": [
+  {
+   "marker": "article",
+   "regex": "^(1|2|3)\\s*[-–—]\\s*(?:Fase stragiudiziale|Autorizzazione all['’]azione in giudizio|Fase giudiziale)\\s*$"
+  }
+ ]
+}

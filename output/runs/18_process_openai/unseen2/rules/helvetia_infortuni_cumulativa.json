@@ -1,0 +1,10 @@
+{
+ "definitions": {
+  "section_patterns": [
+   "(?i)^art\\.\\s*26\\s*[-–—]\\s*richiamo\\s+definizioni\\s*$"
+  ],
+  "end_patterns": [
+   "(?i)^condizioni\\s+di\\s+assicurazione\\s*$"
+  ]
+ }
+}

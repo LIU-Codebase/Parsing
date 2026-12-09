@@ -1,0 +1,8 @@
+{
+ "boilerplate_patterns": [
+  "^Abbiamo\\s+classificato\\s+questo\\s+prodotto\\s+a\\s+livello\\s+da\\s+\\d+\\s+a\\s+\\d+\\s+su\\s+\\d+,.*$",
+  "^\\s*Come\\s+presentare\\s+reclami?\\s*$",
+  "^\\s*In\\s+caso\\s+di\\s+uscita\\s+dopo\\s+\\d+\\s+anni\\s*$",
+  "^\\s*Composizione\\s+dei\\s+costi\\s*$"
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "heading_patterns!": [
+  {
+   "marker": "section",
+   "regex": "^(?:SEZIONE|Sezione|SEZ\\.|Sez\\.|CAPITOLO|Capitolo|PARTE|Parte)\\s+([IVXLC]+|\\d+|[A-Z])\\b"
+  },
+  {
+   "marker": "section",
+   "regex": "^(\\d+)\\.\\s*(?:SEZIONE|Sezione|CAPITOLO|Capitolo|PARTE|Parte)\\b"
+  },
+  {
+   "marker": "clause",
+   "regex": "^(?:ART\\.|Art\\.|ARTICOLO|Articolo)\\s*(\\d+(?:\\.\\d+)+)\\s*[-–—]\\s*\\S"
+  },
+  {
+   "marker": "article",
+   "regex": "^(?:ART\\.|Art\\.|ARTICOLO|Articolo)\\s*(\\d+)\\s*[-–—]\\s*\\S"
+  },
+  {
+   "marker": "clause",
+   "regex": "^(\\d+\\.\\d+\\.\\d+(?:\\.\\d+)*)(?:\\s*[-–—]\\s*|\\s+)(?=[A-ZÀ-ÖØ-Þ])",
+   "max_chars": 120
+  }
+ ],
+ "definitions": {
+  "end_patterns": [
+   "(?i)^\\s*FAC[-–—]SIMILE\\s+DA\\s+FOTOCOPIARE\\s+PRIMA\\s+DELLA\\s+COMPILAZIONE\\b",
+   "(?i)^\\s*Modulo\\s+di\\s+Denuncia\\s+Sinistro\\b"
+  ]
+ }
+}

@@ -176,5 +176,13 @@
  "warnings": [
   "verbatim_rate",
   "clause_sequence_ok"
- ]
+ ],
+ "state": {
+  "state": "safe",
+  "reasons": [],
+  "doubtful_pages": [
+   8,
+   33
+  ]
+ }
 }

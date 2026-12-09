@@ -1,0 +1,154 @@
+{
+ "doc_id": "axa_valore_azienda",
+ "parser": "docling",
+ "mode": "rules",
+ "carrier": null,
+ "metrics": {
+  "schema_valid": 1.0,
+  "text_kept": 0.9996,
+  "verbatim_rate": 0.9913,
+  "ocr_only_share": 0.0,
+  "clause_sequence_ok": 0.8611,
+  "headings_uncertain_share": 0.0,
+  "definitions_suspect_share": null,
+  "margin_residue_share": 0.0,
+  "table_empty_cell_share": 0.0,
+  "sec_per_page": 0.008
+ },
+ "status": {
+  "schema_valid": "ok",
+  "text_kept": "ok",
+  "verbatim_rate": "warn",
+  "clause_sequence_ok": "warn",
+  "headings_uncertain_share": "ok",
+  "definitions_suspect_share": "n/a",
+  "margin_residue_share": "ok",
+  "table_empty_cell_share": "ok"
+ },
+ "details": {
+  "schema_valid": {},
+  "text_kept": {
+   "pages_below_threshold": []
+  },
+  "verbatim_rate": {
+   "not_found": [
+    {
+     "id": "b32",
+     "pages": [
+      1
+     ],
+     "text": "Informativa A) 3 3 4 4 4 4 4 5 5 6 6 6 6 6 6 7 7 7 8 8 8 9 9 10 generale sul tra",
+     "part": "Informativa A) 3 3 4 4 4 4 4 5 5 6 6 6 6 6 6 7 7 7 8 8 8 9 9 10 generale sul trattamento dei dati Personali ......................... Errore. Il segnalibro non è definito. Trattamento dei suoi dati personali per finalità assicurative ...... Errore. Il segnalibro non è definito."
+    },
+    {
+     "id": "b313",
+     "pages": [
+      17
+     ],
+     "text": "Internal 8 Il trattamento può comportare le operazioni di raccolta, registrazion",
+     "part": "Internal 8 Il trattamento può comportare le operazioni di raccolta, registrazione, organizzazione, conservazione, elaborazione, modificazione, selezione, estrazione, raffronto, utilizzo, interconnessione, blocco, comunicazione, cancellazione, distruzione di dati; è invece esclusa l'operazione di diffusione di dati."
+    },
+    {
+     "id": "b358",
+     "pages": [
+      20
+     ],
+     "text": "Internal 9 Provvedimento generale prescrittivo in tema di biometria, emesso dal ",
+     "part": "Internal 9 Provvedimento generale prescrittivo in tema di biometria, emesso dal Garante per la protezione dei dati personali il 12 novembre 2014."
+    }
+   ],
+   "n_not_found": 3,
+   "ocr_only": [],
+   "n_ocr_only": 0,
+   "ocr_only_share": 0.0
+  },
+  "clause_sequence_ok": {
+   "n_clauses": 39,
+   "out_of_sequence": [
+    {
+     "page": 4,
+     "id": "b49",
+     "after": "1.1",
+     "found": "1.3",
+     "after_id": "b47"
+    },
+    {
+     "page": 4,
+     "id": "b56",
+     "after": "1.3",
+     "found": "1.1",
+     "after_id": "b49"
+    },
+    {
+     "page": 7,
+     "id": "b116",
+     "after": "2.2",
+     "found": "2.4",
+     "after_id": "b114"
+    },
+    {
+     "page": 7,
+     "id": "b122",
+     "after": "2.5.1",
+     "found": "2.1",
+     "after_id": "b118"
+    },
+    {
+     "page": 11,
+     "id": "b198",
+     "after": "3.4",
+     "found": "4.2",
+     "after_id": "b190"
+    }
+   ],
+   "n_out_of_sequence": 5,
+   "document_gaps": [
+    {
+     "page": 9,
+     "id": "b160",
+     "after": "3.4",
+     "found": "3.1",
+     "after_id": "b159"
+    },
+    {
+     "page": 11,
+     "id": "b202",
+     "after": "4.5",
+     "found": "4.1",
+     "after_id": "b201"
+    }
+   ],
+   "n_document_gaps": 2
+  },
+  "headings_uncertain_share": {
+   "n_headings": 65,
+   "n_style_only": 0
+  },
+  "definitions_suspect_share": {
+   "n_definitions": 0,
+   "n_suspect": 0,
+   "suspect": [],
+   "definitions_per_page": {}
+  },
+  "margin_residue_share": {
+   "n_margin_kept": 2,
+   "n_repeated": 0,
+   "repeated_patterns": []
+  },
+  "table_empty_cell_share": {
+   "n_tables": 5,
+   "mostly_empty_tables": []
+  }
+ },
+ "warnings": [
+  "verbatim_rate",
+  "clause_sequence_ok"
+ ],
+ "state": {
+  "state": "uncertain",
+  "reasons": [
+   "clause_sequence_ok 0.8611 < 0.9"
+  ],
+  "doubtful_pages": []
+ }
+}

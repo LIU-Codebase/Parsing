@@ -337,5 +337,23 @@
  "warnings": [
   "verbatim_rate",
   "definitions_suspect_share"
- ]
+ ],
+ "state": {
+  "state": "uncertain",
+  "reasons": [
+   "verbatim_rate 0.9681 < 0.98",
+   "doubtful pages 9 of 72"
+  ],
+  "doubtful_pages": [
+   2,
+   3,
+   11,
+   12,
+   13,
+   14,
+   20,
+   27,
+   28
+  ]
+ }
 }

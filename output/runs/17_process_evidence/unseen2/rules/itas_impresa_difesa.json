@@ -1,0 +1,11 @@
+{
+ "margins": {
+  "top": 0.1,
+  "bottom": 0.1
+ },
+ "margin_patterns": [
+  "^SEZIONE.*$",
+  "^GLOSSARIO.*$",
+  "^Glossario.*$"
+ ]
+}

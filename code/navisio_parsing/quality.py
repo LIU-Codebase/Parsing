@@ -259,6 +259,8 @@ def quality(doc: dict, raw_pages: dict[int, str] | None = None, qc: dict | None 
 
     # information (no limit): cost, and above the share of text only OCR could read
     m["sec_per_page"] = rep.get("seconds_per_page")
+    # share of the titles the document lists itself (bookmarks, printed toc) found as headings (evidence.py)
+    m["evidence_agreement"] = (rep.get("evidence") or {}).get("agreement")
 
     status = {}
     for name, (direction, key) in LIMITS.items():
@@ -267,14 +269,63 @@ def quality(doc: dict, raw_pages: dict[int, str] | None = None, qc: dict | None 
             status[name] = "n/a"
         else:
             status[name] = "warn" if (v < lim if direction == "min" else v > lim) else "ok"
-    return {"doc_id": doc.get("doc_id"), "parser": doc.get("parser"), "mode": doc.get("mode"),
-            "carrier": doc.get("carrier"), "metrics": m, "status": status, "details": det,
-            "warnings": [k for k, s in status.items() if s == "warn"]}
+    out = {"doc_id": doc.get("doc_id"), "parser": doc.get("parser"), "mode": doc.get("mode"),
+           "carrier": doc.get("carrier"), "metrics": m, "status": status, "details": det,
+           "warnings": [k for k, s in status.items() if s == "warn"]}
+    if qc.get("state"):                       # the quality_state group, passed by the caller
+        out["state"] = quality_state(out, pc, qc["state"], rep.get("n_pages"), rep.get("ocr_pages"))
+    return out
+
+
+_STATE_KEYS = {"min_text_kept": ("text_kept", "min"), "min_verbatim": ("verbatim_rate", "min"),
+               "min_clause_sequence": ("clause_sequence_ok", "min"),
+               "max_suspect_definitions": ("definitions_suspect_share", "max"),
+               "max_margin_residue": ("margin_residue_share", "max"), "max_ocr_only_share": ("ocr_only_share", "max")}
+
+
+def quality_state(q: dict, page_check: dict | None, sc: dict, n_pages: int | None = None,
+                  ocr_pages: dict | None = None) -> dict:
+    """Pipeline step 6: "safe" (enters the knowledge base), "uncertain" (enters, its doubtful pages flagged) or
+    "failed" (not without a review), from the scorecard and the thresholds of the quality_state group.
+    Doubtful pages: below the page check, with several blocks not found verbatim, read only by OCR, holding
+    suspect definitions, or read by an OCR whose text looks broken (report ocr_pages, flagged). They are always listed; they make the document uncertain when they are more than
+    doubtful_pages_max_share of its pages."""
+    m, det = q["metrics"], q["details"]
+
+    def crossed(limits):
+        out = []
+        for key, lim in (limits or {}).items():
+            metric, kind = _STATE_KEYS[key]
+            v = m.get(metric)
+            if v is not None and (v < lim if kind == "min" else v > lim):
+                out.append(f"{metric} {v} {'<' if kind == 'min' else '>'} {lim}")
+        return out
+    if m.get("schema_valid") == 0.0:
+        failed = ["schema not valid"]
+    else:
+        failed = crossed(sc.get("failed"))
+    uncertain = crossed(sc.get("uncertain"))
+    pages = Counter()
+    for x in det.get("verbatim_rate", {}).get("not_found", []):
+        pages[x["pages"][0]] += 1
+    doubtful = {p for p, n in pages.items() if n >= sc.get("doubtful_page_min_not_found", 2)}
+    doubtful |= set((page_check or {}).get("pages_below_threshold", []))
+    doubtful |= {x["pages"][0] for x in det.get("verbatim_rate", {}).get("ocr_only", [])}
+    doubtful |= {x["page"] for x in det.get("definitions_suspect_share", {}).get("suspect", [])}
+    doubtful |= {int(p) for p, x in (ocr_pages or {}).items() if x.get("flagged")}
+    if n_pages and len(doubtful) > sc.get("doubtful_pages_max_share", 0.05) * n_pages:
+        uncertain.append(f"doubtful pages {len(doubtful)} of {n_pages}")
+    state = "failed" if failed else "uncertain" if uncertain else "safe"
+    return {"state": state, "reasons": failed or uncertain, "doubtful_pages": sorted(int(p) for p in doubtful)}
 
 
 def format_scorecard(q: dict) -> str:
     """Plain-text table of a scorecard."""
     lines = [f"{q['doc_id']}  parser={q['parser']} mode={q['mode']} carrier={q['carrier']}"]
+    if q.get("state"):
+        st = q["state"]
+        lines.append(f"  state: {st['state']}" + (f" ({'; '.join(st['reasons'])})" if st["reasons"] else "")
+                     + (f", doubtful pages {st['doubtful_pages']}" if st["doubtful_pages"] else ""))
     for name in LIMITS:
         v = q["metrics"].get(name)
         lines.append(f"  {name:28s} {'-' if v is None else v:>8}  {q['status'][name]}")

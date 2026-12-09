@@ -1,0 +1,26 @@
+{
+ "doc_id": "unisalute_pmi_bronzo",
+ "insurer": "unisalute",
+ "sha256": "931c319de1c6c4b1d5e952e8e1c92dc97c96c3f172ebd6d87fc15b0704f8c5c9",
+ "fingerprint": [
+  "m:condizioni di assicurazione - contratto di assicurazione sanitaria",
+  "m:pag. # di #",
+  "m:unisalute pmi - bronzo",
+  "f:Calibri@11"
+ ],
+ "overrides": {
+  "heading_patterns": [
+   {
+    "marker": "article",
+    "regex": "^\\s*(\\d+)\\.\\s+[A-Z][^0-9]*$"
+   }
+  ]
+ },
+ "source": "model",
+ "gain": 0.376,
+ "state": "safe",
+ "date": "2026-12-09",
+ "wins": 0,
+ "losses": 0,
+ "history": []
+}

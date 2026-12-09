@@ -1,0 +1,30 @@
+{
+ "doc_id": "groupama_protezione_fabbricati",
+ "insurer": "groupama",
+ "sha256": "9728b2a07dc8efaf4a7677b781640227883f87908037c852061f15ca25649e6c",
+ "fingerprint": [
+  "m:articoli del codice civile",
+  "m:cosa fare in caso di sinistro:",
+  "m:glossario",
+  "m:groupama protezione",
+  "m:indice",
+  "m:mod. #da ed. #/# # di #",
+  "m:norme che regolano l’assicurazione in generale",
+  "m:settore a - incendio",
+  "m:settore b - responsabilità civile",
+  "m:settore c - danni da acqua condotta",
+  "m:settore e - tutela legale",
+  "m:settore f - assistenza",
+  "m:settori a – incendio, b – responsabilità",
+  "m:torna all’inizio",
+  "f:Gotham-Book@10"
+ ],
+ "overrides": {},
+ "source": "general",
+ "gain": null,
+ "state": "uncertain",
+ "date": "2026-12-09",
+ "wins": 0,
+ "losses": 0,
+ "history": []
+}

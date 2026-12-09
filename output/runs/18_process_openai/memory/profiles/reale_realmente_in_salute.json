@@ -1,0 +1,29 @@
+{
+ "doc_id": "reale_realmente_in_salute",
+ "insurer": "reale",
+ "sha256": "060fa761c8366b3dc6e3304c9c913fd477d033074eeb914998350e44bdcb0362",
+ "fingerprint": [
+  "m:condizioni di assicurazione",
+  "m:realmenteinsalute daybyday",
+  "f:Titillium-RegularUpright@11"
+ ],
+ "overrides": {
+  "heading_patterns": [
+   {
+    "marker": "article",
+    "regex": "^([1-9]|1[0-5])\\.\\s+(?:OBBLIGHI DEL CONTRAENTE/ASSICURATO|DURATA DELLA COPERTURA|DISDETTA E RECESSO|INFORMAZIONI SUL PREMIO|DOVE VALE LA COPERTURA|ALTRE INFORMAZIONI|CHE COSA È ASSICURATO|CHE COSA NON È ASSICURATO|CHE COSA FARE IN CASO DI SINISTRO)\\s*$"
+   },
+   {
+    "marker": "section",
+    "regex": "^APPENDICE\\s+([12])\\s*[-–]\\s*(?:GUIDA AL RIMBORSO|GLOSSARIO GIURIDICO)\\s*$"
+   }
+  ]
+ },
+ "source": "model",
+ "gain": 0.295,
+ "state": "safe",
+ "date": "2026-12-09",
+ "wins": 0,
+ "losses": 2,
+ "history": []
+}

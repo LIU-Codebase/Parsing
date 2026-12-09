@@ -1,0 +1,41 @@
+{
+ "doc_id": "reale_casamia",
+ "insurer": "reale",
+ "sha256": "b19a711ef832cfb65735e2ebea5d9bb7b4b4f7ae2e23bf1431b033836e3e944b",
+ "fingerprint": [
+  "m:casamia",
+  "m:condizioni di assicurazione",
+  "f:Titillium-RegularUpright@11"
+ ],
+ "overrides": {
+  "heading_patterns": [
+   {
+    "marker": "article",
+    "regex": "^(20|1[0-9]|[1-9])\\.[ \\t]+(?:CHE OBBLIGHI HO IN QUALITÀ DI CONTRAENTE[ \\t]*/[ \\t]*ASSICURATO|QUANDO COMINCIA LA COPERTURA E QUANDO FINISCE|COME POSSO DISDIRE E RECEDERE DALLA POLIZZA|QUANDO E COME DEVO PAGARE|DOVE VALE LA COPERTURA|ALTRE INFORMAZIONI|CHE COSA È ASSICURATO|COME E CON QUALI CONDIZIONI OPERATIVE MI ASSICURO|CHE COSA NON È ASSICURATO|TABELLA RIASSUNTIVA DI LIMITI, FRANCHIGIE E/O SCOPERTI|CHE COSA FARE IN CASO DI SINISTRO|WHAT IS INSURED|WHAT IS NOT INSURED|SUMMARY TABLE OF COMPENSATION LIMITS AND POLICY LIMITS|WHAT SHOULD I DO IN THE EVENT OF A CLAIM|HOW AND UNDER WHICH TERMS AM I INSURED|SUMMARY TABLE OF EXCESSES, DEDUCTIBLES OR COMPENSATION LIMITS)[ \\t]*$"
+   }
+  ],
+  "definitions": {
+   "section_patterns": [
+    "^GLOSSARY[ \\t]*$"
+   ],
+   "end_patterns": [
+    "^(?:NORME COMUNI A TUTTE LE GARANZIE|GENERAL TERMS OF ALL COVER)[ \\t]*$"
+   ]
+  }
+ },
+ "source": "memory",
+ "gain": 0.021,
+ "state": "safe",
+ "date": "2026-12-09",
+ "wins": 0,
+ "losses": 0,
+ "history": [
+  {
+   "date": "2026-12-09",
+   "source": "general",
+   "overrides": {},
+   "gain": null,
+   "state": "safe"
+  }
+ ]
+}

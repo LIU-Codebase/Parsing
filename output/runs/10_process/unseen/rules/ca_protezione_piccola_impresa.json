@@ -1,0 +1,8 @@
+{
+ "heading_patterns": [
+  {
+   "marker": "section",
+   "regex": "^(\\d+(?:\\.\\d+)*)\\s+[A-Z][^\\n]*$"
+  }
+ ]
+}

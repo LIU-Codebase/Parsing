@@ -1,0 +1,203 @@
+{
+ "doc_id": "helvetia_hidrive_box",
+ "parser": "docling",
+ "mode": "rules",
+ "carrier": null,
+ "metrics": {
+  "schema_valid": 1.0,
+  "text_kept": 0.9996,
+  "verbatim_rate": 0.9898,
+  "ocr_only_share": 0.0,
+  "clause_sequence_ok": null,
+  "headings_uncertain_share": 0.0036,
+  "definitions_suspect_share": 0.0,
+  "margin_residue_share": 0.0,
+  "table_empty_cell_share": 0.042,
+  "sec_per_page": 0.03
+ },
+ "status": {
+  "schema_valid": "ok",
+  "text_kept": "ok",
+  "verbatim_rate": "warn",
+  "clause_sequence_ok": "n/a",
+  "headings_uncertain_share": "ok",
+  "definitions_suspect_share": "ok",
+  "margin_residue_share": "ok",
+  "table_empty_cell_share": "ok"
+ },
+ "details": {
+  "schema_valid": {},
+  "text_kept": {
+   "pages_below_threshold": []
+  },
+  "verbatim_rate": {
+   "not_found": [
+    {
+     "id": "b393",
+     "pages": [
+      28
+     ],
+     "text": "CONDIZIONI GENERALI DI ASSICURAZIONE (VALIDE PER TUTTE LE SEZIONI)..............",
+     "part": "CONDIZIONI GENERALI DI ASSICURAZIONE (VALIDE PER TUTTE LE SEZIONI)................................................. ART. 17 - OGGETTO DELL'ASSICURAZIONE .......................................................................................................................... 4"
+    },
+    {
+     "id": "b411",
+     "pages": [
+      28
+     ],
+     "text": "Art. 14.3 - COMUNICAZIONI ......................................................",
+     "part": "Art. 14.3 - COMUNICAZIONI ...................................................................................................................................................................... 8 ........................................................................................................ 8"
+    },
+    {
+     "id": "b412",
+     "pages": [
+      28
+     ],
+     "text": "Art. 14.4 - RICOSTRUZIONE DELLA DINAMICA DELL'INCIDENTE Art. 14.5 - MODALITÀ DI ",
+     "part": "Art. 14.4 - RICOSTRUZIONE DELLA DINAMICA DELL'INCIDENTE Art. 14.5 - MODALITÀ DI CALCOLO DEL PREMIO AL RINNOVO ........................................................................................................... 8"
+    },
+    {
+     "id": "b414",
+     "pages": [
+      28
+     ],
+     "text": "ART. 15 - CONTRATTO CONCLUSO PER CONTO ALTRUI ..................................",
+     "part": "ART. 15 - CONTRATTO CONCLUSO PER CONTO ALTRUI ..................................................................................................... 8 16 - DIRITTO DI RIPENSAMENTO (SOLO PER LE POLIZZE COLLOCATE TRAMITE VENDITA A DISTANZA) .................................... 8"
+    },
+    {
+     "id": "b421",
+     "pages": [
+      28
+     ],
+     "text": "ART. ART. 23 - ATTESTAZIONE DI RISCHIO .........................................",
+     "part": "ART. ART. 23 - ATTESTAZIONE DI RISCHIO ................................................................................................................................... 11"
+    },
+    {
+     "id": "b425",
+     "pages": [
+      28
+     ],
+     "text": "SEZIONE ART. 25 - FURTO/INCENDIO ...............................................",
+     "part": "SEZIONE ART. 25 - FURTO/INCENDIO .................................................................................................................................................... 19 Art. 25.1 - OGGETTO DELL'ASSICURAZIONE ....................................................................................................................................... 19"
+    },
+    {
+     "id": "b430",
+     "pages": [
+      28
+     ],
+     "text": "26.3 - SEMPRERAGIONE EASY- OGGETTO DELL'ASSICURAZIONE ..........................",
+     "part": "26.3 - SEMPRERAGIONE EASY- OGGETTO DELL'ASSICURAZIONE ........................................................................................... 20 27 - ESCLUSIONI ............................................................................................................................................................. 20"
+    },
+    {
+     "id": "b435",
+     "pages": [
+      28
+     ],
+     "text": "ART. ART. 31 - RIPARAZIONI - SOSTITUZIONE IN NATURA DELLE COSE RUBATE O DANNEGGI",
+     "part": "ART. ART. 31 - RIPARAZIONI - SOSTITUZIONE IN NATURA DELLE COSE RUBATE O DANNEGGIATE .................................... 20 ART. 32 - NOMINA DEI PERITI ................................................................................................................................................. 21"
+    },
+    {
+     "id": "b439",
+     "pages": [
+      28
+     ],
+     "text": "Art. 33.1.C - APPARECCHI AUDIOFONOVISIVI .......................................",
+     "part": "Art. 33.1.C - APPARECCHI AUDIOFONOVISIVI ..................................................................................................................................... 21 33.2 - LIQUIDAZIONE DEL DANNO KASKO .................................................................................................................................... 22"
+    },
+    {
+     "id": "b440",
+     "pages": [
+      28
+     ],
+     "text": "33.2.A - DANNO PARZIALE ........................................................",
+     "part": "33.2.A - DANNO PARZIALE ............................................................................................................................................................. 22 33.2.B - DANNO TOTALE ................................................................................................................................................................. 22"
+    },
+    {
+     "id": "b441",
+     "pages": [
+      28
+     ],
+     "text": "Art. Art. Art. Art. 33.2.C - APPARECCHI AUDIOFONOVISIVI ........................",
+     "part": "Art. Art. Art. Art. 33.2.C - APPARECCHI AUDIOFONOVISIVI ..................................................................................................................................... 22"
+    },
+    {
+     "id": "b443",
+     "pages": [
+      28
+     ],
+     "text": "22 35 - GARANZIE ACCESSORIE ....................................................",
+     "part": "22 35 - GARANZIE ACCESSORIE ....................................................................................................................................... 22"
+    },
+    {
+     "id": "b444",
+     "pages": [
+      28
+     ],
+     "text": "ART. ART. Art. 35.1 - CRISTALLI ................................................",
+     "part": "ART. ART. Art. 35.1 - CRISTALLI .............................................................................................................................................................................. 22"
+    },
+    {
+     "id": "b692",
+     "pages": [
+      38,
+      38
+     ],
+     "text": "La Compagnia assicura, in conformità alle norme della Legge e del Regolamento, i",
+     "part": "La Compagnia assicura, in conformità alle norme della Legge e del Regolamento, i rischi della responsabilità civile per i quali è obbligatoria l'assicurazione impegnandosi a corrispondere, entro i limiti convenuti in polizza, le somme che, per capitale, interessi e spese, siano dovute a titolo di risarcimento di danni involontariamente cagionati a terzi dalla circolazione del veicolo descritto in polizza. assicurato, responsabile del sinistro, e limitatamente ai danni a cose, i soggetti sottoindicati: veicolo concesso in leasing; mantenimento; rapporti di cui al punto 2. eccezione delle zone private aeroportuali. sulla base delle “estensioni di garanzia”."
+    },
+    {
+     "id": "b794",
+     "pages": [
+      41
+     ],
+     "text": "telematica, purché si sia concluso il periodo di osservazione. 2. L’attestato di",
+     "part": "telematica, purché si sia concluso il periodo di osservazione. 2. L’attestato di rischio è consegnato almeno trenta giorni prima della scadenza del contratto; richiesta del Contraente. proprio sito internet. assicurazione. medesime modalità di consegna previste per il Contraente. cui la Compagnia dovrà mantenere evidenza."
+    }
+   ],
+   "n_not_found": 15,
+   "ocr_only": [],
+   "n_ocr_only": 0,
+   "ocr_only_share": 0.0
+  },
+  "clause_sequence_ok": {
+   "n_clauses": 0,
+   "out_of_sequence": [],
+   "n_out_of_sequence": 0,
+   "document_gaps": [],
+   "n_document_gaps": 0
+  },
+  "headings_uncertain_share": {
+   "n_headings": 275,
+   "n_style_only": 1
+  },
+  "definitions_suspect_share": {
+   "n_definitions": 68,
+   "n_suspect": 0,
+   "suspect": [],
+   "definitions_per_page": {
+    "30": 32,
+    "31": 21,
+    "32": 15
+   }
+  },
+  "margin_residue_share": {
+   "n_margin_kept": 19,
+   "n_repeated": 0,
+   "repeated_patterns": []
+  },
+  "table_empty_cell_share": {
+   "n_tables": 31,
+   "mostly_empty_tables": []
+  }
+ },
+ "warnings": [
+  "verbatim_rate"
+ ],
+ "state": {
+  "state": "safe",
+  "reasons": [],
+  "doubtful_pages": [
+   28
+  ]
+ }
+}

@@ -1,0 +1,345 @@
+{
+ "doc_id": "linear_auto",
+ "parser": "docling",
+ "mode": "rules",
+ "carrier": null,
+ "metrics": {
+  "schema_valid": 1.0,
+  "text_kept": 0.9985,
+  "verbatim_rate": 0.9992,
+  "ocr_only_share": 0.0,
+  "clause_sequence_ok": 0.9125,
+  "headings_uncertain_share": 0.01,
+  "definitions_suspect_share": 0.1575,
+  "margin_residue_share": 0.0038,
+  "table_empty_cell_share": 0.0221,
+  "sec_per_page": 0.031
+ },
+ "status": {
+  "schema_valid": "ok",
+  "text_kept": "ok",
+  "verbatim_rate": "ok",
+  "clause_sequence_ok": "warn",
+  "headings_uncertain_share": "ok",
+  "definitions_suspect_share": "warn",
+  "margin_residue_share": "ok",
+  "table_empty_cell_share": "ok"
+ },
+ "details": {
+  "schema_valid": {},
+  "text_kept": {
+   "pages_below_threshold": [
+    17
+   ]
+  },
+  "verbatim_rate": {
+   "not_found": [
+    {
+     "id": "b281",
+     "pages": [
+      15
+     ],
+     "text": "Centrale operativa UnipolAssistance (per la garanzia Assistenza stradale) origin",
+     "part": "origine alla legislazione in vigore negli altri Paesi aderenti alla convenzione, qualora tale legislazione preveda una maggior tutela a favore dei danneggiati. Parte della Struttura organizzativa di UnipolAssistance S.c.r.l. costituita da medici, tecnici, operatori, in funzione 24 ore su 24, tutti i giorni dell'anno, che, in base a specifica convenzione con Linear, è deputata a ricevere le richieste di assistenza, organizzare le prestazioni previste in polizza ed erogarne direttamente alcune."
+    },
+    {
+     "id": "b2141",
+     "pages": [
+      97
+     ],
+     "text": "Collisione causata dal conducente dell'autoveicolo assicurato con altro veicolo ",
+     "part": "servizi sanitari da esse erogate.\" L'incidente stradale causato dal conducente dell'autoveicolo assicurato alla guida dello stesso in cui la sua responsabilità sia riconosciuta."
+    }
+   ],
+   "n_not_found": 2,
+   "ocr_only": [],
+   "n_ocr_only": 0,
+   "ocr_only_share": 0.0
+  },
+  "clause_sequence_ok": {
+   "n_clauses": 84,
+   "out_of_sequence": [
+    {
+     "page": 41,
+     "id": "b851",
+     "after": "4.4.3",
+     "found": "4.4.5",
+     "after_id": "b831"
+    },
+    {
+     "page": 45,
+     "id": "b972",
+     "after": "4.5.3",
+     "found": "6.1.1",
+     "after_id": "b878"
+    },
+    {
+     "page": 62,
+     "id": "b1369",
+     "after": "6.1.1",
+     "found": "15.2.1",
+     "after_id": "b972"
+    },
+    {
+     "page": 64,
+     "id": "b1412",
+     "after": "15.2.2",
+     "found": "16.2.1",
+     "after_id": "b1372"
+    },
+    {
+     "page": 67,
+     "id": "b1500",
+     "after": "16.5.2",
+     "found": "17.2.1",
+     "after_id": "b1465"
+    },
+    {
+     "page": 74,
+     "id": "b1683",
+     "after": "17.2.2",
+     "found": "20.1.1",
+     "after_id": "b1508"
+    },
+    {
+     "page": 80,
+     "id": "b1836",
+     "after": "20.3.4.2",
+     "found": "20.3.4.4",
+     "after_id": "b1827"
+    }
+   ],
+   "n_out_of_sequence": 7,
+   "document_gaps": [
+    {
+     "page": 29,
+     "id": "b566",
+     "after": "1.7.5",
+     "found": "2.9.1",
+     "after_id": "b411"
+    },
+    {
+     "page": 37,
+     "id": "b726",
+     "after": "2.9.4",
+     "found": "4.3.1",
+     "after_id": "b629"
+    },
+    {
+     "page": 65,
+     "id": "b1457",
+     "after": "16.2.3",
+     "found": "16.5.1",
+     "after_id": "b1421"
+    }
+   ],
+   "n_document_gaps": 3
+  },
+  "headings_uncertain_share": {
+   "n_headings": 501,
+   "n_style_only": 5
+  },
+  "definitions_suspect_share": {
+   "n_definitions": 127,
+   "n_suspect": 20,
+   "suspect": [
+    {
+     "id": "b274",
+     "page": 15,
+     "term": "Assicurato",
+     "why": "repeated term"
+    },
+    {
+     "id": "b276",
+     "page": 15,
+     "term": "Assicurazione",
+     "why": "repeated term"
+    },
+    {
+     "id": "b286",
+     "page": 16,
+     "term": "Contraente",
+     "why": "repeated term"
+    },
+    {
+     "id": "b305",
+     "page": 17,
+     "term": "Infortunio",
+     "why": "repeated term"
+    },
+    {
+     "id": "b310",
+     "page": 17,
+     "term": "L",
+     "why": "no words in the definition"
+    },
+    {
+     "id": "b340",
+     "page": 18,
+     "term": "Sinistro",
+     "why": "repeated term"
+    },
+    {
+     "id": "b390",
+     "page": 21,
+     "term": "Pagamento del premio in 12 rate",
+     "why": "no words in the definition"
+    },
+    {
+     "id": "b711",
+     "page": 36,
+     "term": "Responsabilità civile dei trasportati",
+     "why": "no words in the definition"
+    },
+    {
+     "id": "b712",
+     "page": 36,
+     "term": "Responsabilità civile per fatto di minori",
+     "why": "no words in the definition"
+    },
+    {
+     "id": "b1594",
+     "page": 70,
+     "term": "Condizioni di assicurazione",
+     "why": "repeated term"
+    },
+    {
+     "id": "b1647",
+     "page": 72,
+     "term": "Condizioni di assicurazione",
+     "why": "repeated term"
+    },
+    {
+     "id": "b2032",
+     "page": 92,
+     "term": "Compagnia",
+     "why": "repeated term"
+    },
+    {
+     "id": "b2033",
+     "page": 92,
+     "term": "Prodotto",
+     "why": "repeated term"
+    },
+    {
+     "id": "b2089",
+     "page": 94,
+     "term": "Compagnia",
+     "why": "repeated term"
+    },
+    {
+     "id": "b2090",
+     "page": 94,
+     "term": "Prodotto",
+     "why": "repeated term"
+    },
+    {
+     "id": "b2136",
+     "page": 97,
+     "term": "Assicurato",
+     "why": "repeated term"
+    },
+    {
+     "id": "b2137",
+     "page": 97,
+     "term": "Assicurazione",
+     "why": "repeated term"
+    },
+    {
+     "id": "b2143",
+     "page": 97,
+     "term": "Contraente",
+     "why": "repeated term"
+    },
+    {
+     "id": "b2147",
+     "page": 97,
+     "term": "Infortunio",
+     "why": "repeated term"
+    },
+    {
+     "id": "b2157",
+     "page": 97,
+     "term": "Sinistro",
+     "why": "repeated term"
+    }
+   ],
+   "definitions_per_page": {
+    "15": 14,
+    "16": 16,
+    "17": 10,
+    "18": 18,
+    "19": 3,
+    "21": 1,
+    "29": 1,
+    "31": 1,
+    "32": 3,
+    "36": 5,
+    "41": 1,
+    "49": 1,
+    "54": 1,
+    "68": 1,
+    "70": 1,
+    "71": 1,
+    "72": 1,
+    "79": 1,
+    "80": 2,
+    "81": 1,
+    "83": 1,
+    "92": 7,
+    "94": 6,
+    "95": 8,
+    "97": 22
+   }
+  },
+  "margin_residue_share": {
+   "n_margin_kept": 33,
+   "n_repeated": 9,
+   "repeated_patterns": [
+    {
+     "pattern": "# art. # del codice civile.",
+     "count": 3,
+     "example_page": 17
+    },
+    {
+     "pattern": "# art. # del codice delle assicurazioni private.",
+     "count": 3,
+     "example_page": 23
+    },
+    {
+     "pattern": "# art. # codice civile.",
+     "count": 3,
+     "example_page": 57
+    }
+   ]
+  },
+  "table_empty_cell_share": {
+   "n_tables": 40,
+   "mostly_empty_tables": []
+  }
+ },
+ "warnings": [
+  "clause_sequence_ok",
+  "definitions_suspect_share"
+ ],
+ "state": {
+  "state": "uncertain",
+  "reasons": [
+   "definitions_suspect_share 0.1575 > 0.1",
+   "doubtful pages 11 of 109"
+  ],
+  "doubtful_pages": [
+   15,
+   16,
+   17,
+   18,
+   21,
+   36,
+   70,
+   72,
+   92,
+   94,
+   97
+  ]
+ }
+}

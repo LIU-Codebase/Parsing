@@ -256,5 +256,18 @@
  },
  "warnings": [
   "verbatim_rate"
- ]
+ ],
+ "state": {
+  "state": "uncertain",
+  "reasons": [
+   "doubtful pages 5 of 56"
+  ],
+  "doubtful_pages": [
+   17,
+   49,
+   50,
+   51,
+   52
+  ]
+ }
 }

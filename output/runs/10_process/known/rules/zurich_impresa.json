@@ -1,0 +1,10 @@
+{
+ "definitions": {
+  "enabled": true,
+  "entry_patterns": [
+   "^•\\s*(?P<term>[^:\\n]*?)\\s*[:–-]\\s+(?=\\S)",
+   "^-?\\s*(?P<term>[^:\\n]*?)\\s*[:–-]\\s+(?=\\S)"
+  ],
+  "table_min_term_rows": 1
+ }
+}

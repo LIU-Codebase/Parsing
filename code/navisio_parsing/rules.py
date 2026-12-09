@@ -18,6 +18,7 @@ from datetime import date
 
 from rapidfuzz import fuzz
 
+from . import evidence
 from .checks import _tokens
 from .models import Block, Document, Prov
 
@@ -54,6 +55,7 @@ def clean_text(text: str, space_hyphen: bool = False) -> str:
 
 
 _SEP = " :–—-"   # what may sit between a glossary term and its definition
+TRACE_MAX = 200  # entries of RuleNormalizer.trace
 
 
 # --------------------------------------------------------------------------- #
@@ -109,6 +111,13 @@ class RuleNormalizer:
         self.removed_margin_tokens: dict[int, Counter] = defaultdict(Counter)   # page -> words removed there
         self.removed_margin_blocks: list[Block] = []      # the headers/footers themselves (a glossary may be named there)
         self.zone_titles: dict[tuple, str] = {}       # glossary zone start -> title of its opening block
+        self.trace: list[dict] = []        # why a rule left something out (glossary zones, tables), for the model
+        self.bookmarks: list[tuple] = []   # the PDF outline (level, title, page), set by pipeline.run
+        self.evidence_report: dict = {}    # what the document's own evidence did (evidence.apply)
+
+    def _trace(self, page: int, what: str, why: str):
+        if len(self.trace) < TRACE_MAX:
+            self.trace.append({"page": page, "what": what, "why": why})
 
     # ---------------- helpers ----------------
     def note_removed(self, text: str, page: int | None = None, block: Block | None = None):
@@ -342,6 +351,10 @@ class RuleNormalizer:
                 first = b.text.strip().split("\n", 1)[0].strip()
                 if (hit and hit[0] in ends and len(hit[2]) <= max_head) or any(rx.match(first) for rx in end_rx):
                     zones.append((start, self._pos(b)))
+                    self._trace(start[0], "glossary zone",
+                                f"opened by \"{self.zone_titles[start][:60]}\", closed on page {b.page} by "
+                                + (f"a {hit[0]} heading (definitions.end_markers)" if hit and hit[0] in ends
+                                   else "definitions.end_patterns") + f": \"{first[:60]}\"")
                     start = None
             first = b.text.strip().split("\n", 1)[0].strip()
             if len(b.text.strip()) <= dc["section_max_chars"] \
@@ -349,10 +362,14 @@ class RuleNormalizer:
                     and not (skip_margins and self._in_margin(b, pages)):
                 if start is not None:          # another glossary title inside a zone starts a zone of its own
                     zones.append((start, self._pos(b)))
+                    self._trace(start[0], "glossary zone", f"opened by \"{self.zone_titles[start][:60]}\", "
+                                f"closed on page {b.page} by another glossary title: \"{first[:60]}\"")
                 start = self._pos(b)
                 self.zone_titles[start] = clean_text(b.text)
         if start is not None:
             zones.append((start, None))
+            self._trace(start[0], "glossary zone",
+                        f"opened by \"{self.zone_titles[start][:60]}\", runs to the end of the document")
         if dc.get("zone_from_headers"):
             zones += self._header_zones(zones, open_rx, dc)
         return zones
@@ -452,11 +469,28 @@ class RuleNormalizer:
 
     def _is_term(self, text: str, dc: dict) -> bool:
         """A standalone glossary term: short, one line, not a sentence, a question or a list opener."""
+        return self._term_problem(text, dc) is None
+
+    def _term_problem(self, text: str, dc: dict) -> str | None:
+        """Why `text` is not a standalone glossary term (None: it is one)."""
         t = clean_text(text)
-        return (self._valid_term(t, dc["term_max_chars"]) and "\n" not in text.strip()
-                and not t.endswith((".", ":", "?", "!")) and t[:1].isupper()
-                and not any(re.match(p, t) for p in dc.get("term_stoplist", []))
-                and not self._match_heading(t))
+        if not t:
+            return "empty"
+        if len(t) > dc["term_max_chars"]:
+            return "longer than definitions.term_max_chars"
+        if not self._valid_term(t, dc["term_max_chars"]):
+            return f"ends with '{t[-1]}'"
+        if "\n" in text.strip():
+            return "more than one line"
+        if t.endswith((".", ":", "?", "!")):
+            return f"ends with '{t[-1]}' (fixed in the code: a list opener or a sentence)"
+        if not t[:1].isupper():
+            return "does not start with a capital"
+        if any(re.match(p, t) for p in dc.get("term_stoplist", [])):
+            return "in definitions.term_stoplist"
+        if self._match_heading(t):
+            return "matches a heading pattern"
+        return None
 
     def _term_lines(self, zb: list[Block], dc: dict) -> list[tuple]:
         """"TERM\\ndefinition..." in one block: the first line is a term when it is in capitals or clearly
@@ -510,12 +544,24 @@ class RuleNormalizer:
     def _glossary_table(self, t: Block, dc: dict) -> list[Block] | None:
         """A two-column glossary read as a table (term | definition): one definition block per row.
         A row with an empty term continues the previous definition. The bbox is cut by row."""
-        rows = [[clean_text(c) for c in r] for r in (t.rows or []) if any(c.strip() for c in r)]
+        # in a cell the term may end with its separator ("Anno assicurativo:" | "periodo di un anno ..."): the colon
+        # belongs to the term cell, not to a list opener as on a line of its own, so it is dropped
+        rows = [[re.sub(r"\s*:$", "", c) if j == 0 else c for j, c in enumerate(clean_text(c) for c in r)]
+                for r in (t.rows or []) if any(c.strip() for c in r)]
         if not rows or any(len(r) != 2 for r in rows):
+            if rows:
+                self._trace(t.page, "table in a glossary zone", "not read as a glossary: rows with "
+                            + ", ".join(sorted({str(len(r)) for r in rows})) + " columns, a glossary table has 2")
             return None
         # a definition is a sentence: tables of amounts, age bands or fund names in the zone are not glossaries
         terms = [r for r in rows if r[0] and self._is_term(r[0], dc) and len(re.findall(r"[^\W\d_]{3,}", r[1])) >= 3]
         if len(terms) < max(2, dc["table_min_term_rows"] * len(rows)):
+            why = Counter(self._term_problem(r[0], dc) or "definition with fewer than 3 words"
+                          for r in rows if r not in terms)
+            self._trace(t.page, "table in a glossary zone",
+                        f"not read as a glossary: {len(terms)} of {len(rows)} rows have a term in the first column "
+                        f"(definitions.table_min_term_rows {dc['table_min_term_rows']}); the others: "
+                        + ", ".join(f"{k} {n}" for k, n in why.most_common(4)))
             return None
         x0, y0, x1, y1 = t.bbox
         h, out = (y1 - y0) / len(rows), []
@@ -660,7 +706,12 @@ class RuleNormalizer:
                     self._pair(*item, consumed, how="stacked")
             for t, rows in tables:          # a table is kept whole when most of its rows are in order
                 idx = [i for i, s in enumerate(seq) if s[2] == "table" and s[3] is t]
-                if sum(i in ok for i in idx) >= dc["table_min_term_rows"] * len(idx):
+                if sum(i in ok for i in idx) < dc["table_min_term_rows"] * len(idx):
+                    self._trace(t.page, "table in a glossary zone",
+                                f"not read as a glossary: {sum(i in ok for i in idx)} of {len(idx)} terms in "
+                                f"alphabetical order (definitions.table_min_term_rows {dc['table_min_term_rows']}, "
+                                f"runs of definitions.alphabetical_min_run {dc['alphabetical_min_run']})")
+                else:
                     splits[t.id] = rows
                     self.report["definitions_from_table"] += len(idx)
                     self.report["definitions_found"] += len(idx)
@@ -845,6 +896,7 @@ class RuleNormalizer:
         self._forms(blocks, pages, sc)
         blocks = self._notices_examples(blocks, sc)
         blocks = self._key_values(blocks, pages, sc)
+        blocks = evidence.apply(self, blocks)    # bookmarks, printed toc, typography of the sure headings
         self._definition_extras(blocks, sc)
         self._legal_emphasis(blocks, raw_doc, sc)
         self._section_paths(blocks, sc)
@@ -1192,11 +1244,10 @@ class RuleNormalizer:
 
     def _section_paths(self, blocks, sc):
         """section_path of every block: the titles of the headings above it. Level: section 1, article 2, clause
-        2 + its depth (4.1 -> 3), any other heading 4 (a sub-title that the next numbered heading closes)."""
+        2 + its depth (4.1 -> 3), any other heading 4 (a sub-title that the next numbered heading closes), or the
+        level the document's own evidence gave it (evidence.heading_level)."""
         def level(h):
-            hint = h.heading_hint or {}
-            m, num = hint.get("marker"), str(hint.get("number") or "")
-            return {"section": 1, "article": 2}.get(m, 2 + num.count(".") if m == "clause" else 4)
+            return evidence.heading_level(h.heading_hint)
         stack, cut = [], sc["path_title_chars"]
         for b in blocks:
             if b.type == "heading":

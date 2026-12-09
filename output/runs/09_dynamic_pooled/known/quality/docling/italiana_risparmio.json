@@ -112,5 +112,12 @@
    ]
   }
  },
- "warnings": []
+ "warnings": [],
+ "state": {
+  "state": "safe",
+  "reasons": [],
+  "doubtful_pages": [
+   1
+  ]
+ }
 }

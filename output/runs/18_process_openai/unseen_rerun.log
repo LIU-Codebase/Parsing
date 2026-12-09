@@ -1,0 +1,33 @@
+--- reale_casamia
+    [1] new file; similar documents in memory: [{'doc_id': 'reale_realmente_in_salute', 'similarity': 0.178}, {'doc_id': 'reale_realmente_protetti', 'similarity': 0.126}]
+    [2] Docling conversion of this file reused (0 OCR parts)
+    [3] general rules: margins 0, headings 141, definitions 8
+    [5] rules: memory (profile of reale_realmente_protetti (similarity 0.126)); 2 versions tried, 1 rejected
+    [6] state: safe
+    [8] profile stored in output/runs/18_process_openai/memory/profiles
+    7s
+--- unisalute_pmi_bronzo
+    [1] new file; similar documents in memory: none
+    [2] Docling conversion of this file reused (0 OCR parts)
+    [3] general rules: margins 0, headings 137, definitions 47
+    [4] gpt-6.2-sol (openai) proposed 5 versions in 66s
+    [5] rules: model (Recognise the uppercase, single-number policy headings as articles, including 17 bis. The pattern excludes dotted index entries and mixed-case privacy list items, and leaves 20.1–20.8 to the clause rule.); 5 versions tried, 0 rejected
+    [6] state: safe
+    [8] profile stored in output/runs/18_process_openai/memory/profiles
+    75s
+docling  argo_easy_office                   39 definitions, warn: verbatim_rate
+docling  axa_protezione_auto                blocks 1,000 defs 1,000
+docling  axa_valore_azienda                 17 definitions, warn: verbatim_rate clause_sequence_ok
+docling  ca_protezione_piccola_impresa      blocks 0,698 defs –
+docling  nobis_artigiano_impresa            blocks 0,881 defs –
+docling  piuvera_multirischi_impresa        blocks 0,983 defs 0,964
+docling  poste_protezione_piccola_impresa   35 definitions, warn: verbatim_rate
+docling  poste_welfare_infortuni            24 definitions, warn: -
+docling  quixa_auto                         blocks 0,890 defs –
+docling  reale_casamia                      blocks 0,833 defs 1,000
+docling  reale_realmente_in_salute          blocks 0,933 defs 0,960
+docling  reale_realmente_protetti           blocks 0,957 defs –
+docling  sara_professionista                blocks 0,756 defs –
+docling  unisalute_pmi_bronzo               blocks 0,966 defs –
+docling  zurich_professioni_sanitarie       blocks 0,975 defs –
+written output/runs/18_process_openai/unseen/BENCHMARK.md

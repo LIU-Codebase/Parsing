@@ -1,0 +1,9 @@
+{
+ "margin_patterns": [
+  "^ *INDICE *$",
+  "^ *GLOSSARIO *$",
+  "^ *CONDIZIONI DI ASSICURAZIONE *$",
+  "^Mod\\. #.*$",
+  "^ *\\d{3,5} *$"
+ ]
+}

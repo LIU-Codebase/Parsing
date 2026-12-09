@@ -1,0 +1,202 @@
+--- allianz_periodical4life
+    [1] new file; similar documents in memory: none
+    [2] Docling conversion of this file reused (0 OCR parts)
+    [3] general rules: margins 0, headings -55, definitions 97
+    [4] gpt-oss:20b (ollama) proposed 4 versions in 51s
+    [5] rules: general; 4 versions tried, 4 rejected
+    [6] state: uncertain (verbatim_rate 0.9728 < 0.98; clause_sequence_ok 0.2778 < 0.9; doubtful pages 19 of 97), doubtful pages [1, 2, 3, 4, 5, 7, 8, 10, 13, 18, 54, 55, 56, 57, 58, 59, 60, 61, 89]
+    [8] profile stored in output/runs/11_prompt_tables/memory/profiles
+    106s
+--- generali_immagina_adesso
+    [1] new file; similar documents in memory: none
+    [2] Docling conversion of this file reused (0 OCR parts)
+    [3] general rules: margins 0, headings 177, definitions 75
+    [4] gpt-oss:20b (ollama) proposed 8 versions in 57s
+    [5] rules: model (Some glossary entries use a colon or dash with no surrounding spaces, and others have the separator immediately after the term. The added patterns catch these variations. Lowering the minimum proportion of term rows in a table from 60 % to 50 % allows tables that are almost entirely terms (e.g., pages 80, 99) to be recognised as glossaries.); 8 versions tried, 5 rejected
+    [6] state: safe, doubtful pages [2, 11, 16, 17, 18, 26, 28]
+    [8] profile stored in output/runs/11_prompt_tables/memory/profiles
+    89s
+--- italiana_risparmio
+    [1] new file; similar documents in memory: none
+    [2] Docling conversion of this file reused (0 OCR parts)
+    [3] general rules: margins -6, headings 51, definitions 105
+    [4] gpt-oss:20b (ollama) proposed 3 versions in 65s
+    [5] rules: general; 3 versions tried, 3 rejected
+    [6] state: safe, doubtful pages [1]
+    [8] profile stored in output/runs/11_prompt_tables/memory/profiles
+    81s
+--- zurich_impresa
+    [1] new file; similar documents in memory: none
+    [2] Docling conversion of this file reused (0 OCR parts)
+    [3] general rules: margins 0, headings 327, definitions 105
+    [4] gpt-oss:20b (ollama) proposed 6 versions in 59s
+    [5] rules: general; 6 versions tried, 6 rejected
+    [6] state: safe, doubtful pages [24]
+    [8] profile stored in output/runs/11_prompt_tables/memory/profiles
+    122s
+--- zurich_salute
+    [1] new file; similar documents in memory: none
+    [2] Docling conversion of this file reused (0 OCR parts)
+    [3] general rules: margins 0, headings 79, definitions 63
+    [4] gpt-oss:20b (ollama) proposed 4 versions in 88s
+    [5] rules: general; 4 versions tried, 4 rejected
+    [6] state: safe, doubtful pages [35]
+    [8] profile stored in output/runs/11_prompt_tables/memory/profiles
+    97s
+docling  allianz_periodical4life            blocks 0,800 defs 0,976
+docling  generali_immagina_adesso           blocks 0,892 defs 1,000
+docling  italiana_risparmio                 blocks 0,842 defs 0,966
+docling  zurich_impresa                     blocks 0,961 defs 0,970
+docling  zurich_salute                      blocks 0,889 defs 0,921
+written output/runs/11_prompt_tables/known/BENCHMARK.md
+--- argo_easy_office
+    [1] new file; similar documents in memory: none
+    [2] Docling conversion of this file reused (1 OCR parts)
+    [3] general rules: margins 0, headings 9, definitions 39
+    [4] gpt-oss:20b (ollama) proposed 5 versions in 50s
+    [5] rules: general; 5 versions tried, 5 rejected
+    [6] state: uncertain (doubtful pages 5 of 56), doubtful pages [17, 49, 50, 51, 52]
+        OCR pages to check: [49, 51]; other engines: ['rapidocr_full_page'] (--ocr-engine)
+    [8] profile stored in output/runs/11_prompt_tables/memory/profiles
+    63s
+--- axa_protezione_auto
+    [1] new file; similar documents in memory: none
+    [2] Docling conversion of this file reused (0 OCR parts)
+    [3] general rules: margins 0, headings 42, definitions -3
+    [4] gpt-oss:20b (ollama) proposed 6 versions in 70s
+    [5] rules: model (Adds a heading pattern that recognises the "1. SEZIONE …" style section headings which were previously missed. The new rule captures the leading number and dot, then the section keyword (SEZIONE/Capitolo/PARTE/C.). This improves the detection of all numbered section titles such as "1. SEZIONE GARANZIE PER I DANNI AL VEICOLO", "2. SEZIONE GARANZIA ASSISTENZA IN VIAGGIO" and similar lines.); 6 versions tried, 5 rejected
+    [6] state: safe, doubtful pages [2, 9]
+    [8] profile stored in output/runs/11_prompt_tables/memory/profiles
+    81s
+--- axa_valore_azienda
+    [1] new file; similar documents in memory: none
+    [2] Docling conversion of this file reused (0 OCR parts)
+    [3] general rules: margins 0, headings 24, definitions 0
+    [4] gpt-oss:20b (ollama) proposed 5 versions in 66s
+    [5] rules: general; 5 versions tried, 5 rejected
+    [6] state: uncertain (clause_sequence_ok 0.8611 < 0.9)
+    [8] profile stored in output/runs/11_prompt_tables/memory/profiles
+    68s
+--- ca_protezione_piccola_impresa
+    [1] new file; similar documents in memory: none
+    [2] Docling conversion of this file reused (1 OCR parts)
+    [3] general rules: margins 0, headings 393, definitions -17
+    [4] gpt-oss:20b (ollama) proposed 5 versions in 46s
+    [5] rules: general; 5 versions tried, 5 rejected
+    [6] state: uncertain (definitions_suspect_share 0.2041 > 0.1; doubtful pages 16 of 190), doubtful pages [11, 14, 15, 17, 20, 21, 24, 28, 30, 32, 36, 38, 45, 51, 55, 190]
+    [8] profile stored in output/runs/11_prompt_tables/memory/profiles
+    71s
+--- nobis_artigiano_impresa
+    [1] new file; similar documents in memory: none
+    [2] Docling conversion of this file reused (1 OCR parts)
+    [3] general rules: margins 0, headings 65, definitions -55
+    [4] gpt-oss:20b (ollama) proposed 2 versions in 55s
+    [5] rules: general; 2 versions tried, 2 rejected
+    [6] state: uncertain (verbatim_rate 0.9683 < 0.98; definitions_suspect_share 0.2432 > 0.1; doubtful pages 8 of 72), doubtful pages [2, 11, 12, 13, 14, 20, 27, 28]
+    [8] profile stored in output/runs/11_prompt_tables/memory/profiles
+    63s
+--- piuvera_multirischi_impresa
+    [1] new file; similar documents in memory: none
+    [2] Docling conversion of this file reused (0 OCR parts)
+    [3] general rules: margins 0, headings 233, definitions 0
+    [4] gpt-oss:20b (ollama) proposed 4 versions in 59s
+    [5] rules: general; 4 versions tried, 4 rejected
+    [6] state: safe, doubtful pages [2, 10, 13, 14]
+    [8] profile stored in output/runs/11_prompt_tables/memory/profiles
+    78s
+--- poste_protezione_piccola_impresa
+    [1] new file; similar documents in memory: none
+    [2] Docling conversion of this file reused (0 OCR parts)
+    [3] general rules: margins 0, headings 66, definitions 27
+    [4] gpt-oss:20b (ollama) proposed 5 versions in 72s
+    [5] rules: general; 5 versions tried, 5 rejected
+    [6] state: uncertain (verbatim_rate 0.9561 < 0.98; doubtful pages 2 of 28), doubtful pages [2, 26]
+    [8] profile stored in output/runs/11_prompt_tables/memory/profiles
+    75s
+--- poste_welfare_infortuni
+    [1] new file; similar documents in memory: none
+    [2] Docling conversion of this file reused (0 OCR parts)
+    [3] general rules: margins -3, headings 30, definitions 24
+    [4] gpt-oss:20b (ollama) proposed 4 versions in 82s
+    [5] rules: general; 4 versions tried, 4 rejected
+    [6] state: safe
+    [8] profile stored in output/runs/11_prompt_tables/memory/profiles
+    84s
+--- quixa_auto
+    [1] new file; similar documents in memory: none
+    [2] Docling conversion of this file reused (0 OCR parts)
+    [3] general rules: margins 0, headings 116, definitions 45
+    [4] gpt-oss:20b (ollama) proposed 3 versions in 64s
+    [5] rules: general; 3 versions tried, 3 rejected
+    [6] state: uncertain (doubtful pages 4 of 51), doubtful pages [1, 7, 8, 43]
+    [8] profile stored in output/runs/11_prompt_tables/memory/profiles
+    74s
+--- reale_casamia
+    [1] new file; similar documents in memory: none
+    [2] Docling conversion of this file reused (0 OCR parts)
+    [3] general rules: margins 0, headings 141, definitions 0
+    [4] gpt-oss:20b (ollama) proposed 8 versions in 41s
+    [5] rules: model (Enable glossary zones on pages whose running header is "GLOSSARIO" (`zone_from_headers`). Add a new entry pattern that matches all‑caps lines without a separator, which are the actual glossary terms in this document (e.g. "ALBERI AD ALTO FUSTO"). Increase the vertical gap tolerance for stacked layouts to 25 points and relax the term line ratio so that short definitions still qualify.); 8 versions tried, 5 rejected
+    [6] state: safe
+    [8] profile stored in output/runs/11_prompt_tables/memory/profiles
+    54s
+--- reale_realmente_in_salute
+    [1] new file; similar documents in memory: [{'doc_id': 'reale_casamia', 'similarity': 0.259}]
+    [2] Docling conversion of this file reused (0 OCR parts)
+    [3] general rules: margins 0, headings 29, definitions 0
+    [5] rules: memory (profile of reale_casamia (similarity 0.259)); 1 versions tried, 0 rejected
+    [6] state: safe
+    [8] profile stored in output/runs/11_prompt_tables/memory/profiles
+    3s
+--- reale_realmente_protetti
+    [1] new file; similar documents in memory: [{'doc_id': 'reale_casamia', 'similarity': 0.143}, {'doc_id': 'reale_realmente_in_salute', 'similarity': 0.143}]
+    [2] Docling conversion of this file reused (2 OCR parts)
+    [3] general rules: margins 0, headings 58, definitions 32
+    [4] gpt-oss:20b (ollama) proposed 2 versions in 52s
+    [5] rules: model (Many glossary tables were not being classified because the original table_min_term_rows (0.6) and alphabetical_min_run (3) excluded them. Lowering these thresholds allows more tables to be considered glossaries while still filtering out non‑alphabetical content via the stoplist.); 4 versions tried, 3 rejected
+    [6] state: safe, doubtful pages [49, 99]
+    [8] profile stored in output/runs/11_prompt_tables/memory/profiles
+    64s
+--- sara_professionista
+    [1] new file; similar documents in memory: none
+    [2] Docling conversion of this file reused (2 OCR parts)
+    [3] general rules: margins 0, headings 0, definitions 145
+    [4] gpt-oss:20b (ollama) proposed 5 versions in 75s
+    [5] rules: model (Enabling `zone_from_headers` lets the parser open glossary zones on pages whose running header matches a glossary title. Lowering `table_min_term_rows`, raising `term_line_max_ratio`, and widening `stacked_max_gap` increase detection of table‑, term‑line‑, and stacked glossaries. The refined `entry_patterns` exclude dot‑containing terms (e.g., RCL.) and the stoplist removes common non‑glossary lines such as "Copia per il Cliente".); 5 versions tried, 3 rejected
+    [6] state: uncertain (verbatim_rate 0.9626 < 0.98; definitions_suspect_share 0.1327 > 0.1; doubtful pages 14 of 153), doubtful pages [2, 4, 5, 42, 46, 60, 62, 67, 69, 74, 78, 79, 85, 87]
+    [8] profile stored in output/runs/11_prompt_tables/memory/profiles
+    238s
+--- unisalute_pmi_bronzo
+    [1] new file; similar documents in memory: none
+    [2] Docling conversion of this file reused (0 OCR parts)
+    [3] general rules: margins 0, headings 7, definitions 47
+    [4] gpt-oss:20b (ollama) proposed 5 versions in 62s
+    [5] rules: general; 5 versions tried, 5 rejected
+    [6] state: safe, doubtful pages [23, 53]
+    [8] profile stored in output/runs/11_prompt_tables/memory/profiles
+    69s
+--- zurich_professioni_sanitarie
+    [1] new file; similar documents in memory: none
+    [2] Docling conversion of this file reused (0 OCR parts)
+    [3] general rules: margins 0, headings 80, definitions 46
+    [4] gpt-oss:20b (ollama) proposed 4 versions in 54s
+    [5] rules: general; 4 versions tried, 4 rejected
+    [6] state: safe, doubtful pages [8]
+    [8] profile stored in output/runs/11_prompt_tables/memory/profiles
+    63s
+docling  argo_easy_office                   39 definitions, warn: verbatim_rate
+docling  axa_protezione_auto                blocks 0,825 defs 0,000
+docling  axa_valore_azienda                 0 definitions, warn: verbatim_rate clause_sequence_ok
+docling  ca_protezione_piccola_impresa      blocks 0,734 defs 0,000
+docling  nobis_artigiano_impresa            blocks 0,833 defs 0,000
+docling  piuvera_multirischi_impresa        blocks 0,614 defs 0,000
+docling  poste_protezione_piccola_impresa   39 definitions, warn: verbatim_rate definitions_suspect_share
+docling  poste_welfare_infortuni            24 definitions, warn: -
+docling  quixa_auto                         blocks 0,890 defs –
+docling  reale_casamia                      blocks 0,833 defs 1,000
+docling  reale_realmente_in_salute          blocks 0,933 defs 0,960
+docling  reale_realmente_protetti           blocks 0,957 defs –
+docling  sara_professionista                blocks 0,688 defs 0,000
+docling  unisalute_pmi_bronzo               blocks 0,943 defs 0,000
+docling  zurich_professioni_sanitarie       blocks 0,975 defs –
+written output/runs/11_prompt_tables/unseen/BENCHMARK.md

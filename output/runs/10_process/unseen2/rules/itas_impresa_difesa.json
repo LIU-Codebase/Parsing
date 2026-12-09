@@ -1,0 +1,15 @@
+{
+ "margins": {
+  "top": 0.12
+ },
+ "heading_patterns": [
+  {
+   "marker": "section",
+   "regex": "^([0-9]+)\\.\\s+(?:SEZIONE|Sezione|CAPITOLO|Capitolo|PARTE|Parte)\\b"
+  },
+  {
+   "marker": "article",
+   "regex": "^(?:ART\\.|Art\\.|ARTICOLO|Articolo|Art\\s*)\\s*(\\d+(?:[.\\/\\-]\\d+)*(?:\\s*(?:bis|ter|quater))?)"
+  }
+ ]
+}

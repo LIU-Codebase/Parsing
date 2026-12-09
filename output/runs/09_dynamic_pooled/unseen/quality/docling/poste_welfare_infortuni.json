@@ -98,5 +98,10 @@
    "mostly_empty_tables": []
   }
  },
- "warnings": []
+ "warnings": [],
+ "state": {
+  "state": "safe",
+  "reasons": [],
+  "doubtful_pages": []
+ }
 }

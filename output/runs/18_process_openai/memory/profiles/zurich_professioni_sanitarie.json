@@ -1,0 +1,27 @@
+{
+ "doc_id": "zurich_professioni_sanitarie",
+ "insurer": "zurich",
+ "sha256": "cd2a86ca8ce3a77606f611fd2dbb119b7bcb2a9f88dfe9823306946d40909dfa",
+ "fingerprint": [
+  "m:p.#.cga - ed. #.# - pag. # di #",
+  "m:p.#.dpa - ed. #.#",
+  "m:sezione #",
+  "m:ultimo aggiornamento: giugno #",
+  "f:ZurichSans-Light@10"
+ ],
+ "overrides": {
+  "heading_patterns": [
+   {
+    "marker": "article",
+    "regex": "^(1|2|3)\\s*[-–—]\\s*(?:Fase stragiudiziale|Autorizzazione all['’]azione in giudizio|Fase giudiziale)\\s*$"
+   }
+  ]
+ },
+ "source": "model",
+ "gain": 0.025,
+ "state": "safe",
+ "date": "2026-12-09",
+ "wins": 0,
+ "losses": 0,
+ "history": []
+}

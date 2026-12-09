@@ -1,0 +1,16 @@
+{
+ "doc_id": "axa_valore_azienda",
+ "sha256": "d96902db722ac73ba50a7cd18ac4bb76d31b8a2c6b44950a37ad189154a03601",
+ "fingerprint": [
+  "m:condizioni di assicurazione",
+  "m:pagina # di #",
+  "m:valore azienda – (condizioni di assicurazione – ed. #/#)",
+  "f:FranklinGothic-Book@11"
+ ],
+ "overrides": {},
+ "source": "general",
+ "state": "uncertain",
+ "date": "2026-12-03",
+ "wins": 0,
+ "losses": 0
+}

@@ -2,7 +2,7 @@
 
     .venv/bin/python code/tools/parser_cost.py pymupdf doc1.pdf doc2.pdf ...
     .venv/bin/python code/tools/parser_cost.py docling doc1.pdf ...       (CUDA_VISIBLE_DEVICES= for CPU only)
-    parsers: pymupdf | docling | docling-ocr
+    parsers: pymupdf | docling | docling-ocr | docling-auto (OCR only on the pages that need it)
 
 Each PDF runs in a fresh process (cold start included, as in a batch job) while nvidia-smi is polled for that
 process's GPU memory. Prints one JSON line per PDF. With SAVE_JSON_DIR set, the Docling conversion is
@@ -30,13 +30,13 @@ if parser == "pymupdf":
 else:
     import os
     from pathlib import Path
-    from navisio_parsing.parsers import _load_docling
-    d = _load_docling(pdf, ocr=parser == "docling-ocr")
+    from navisio_parsing.parsers import convert_pdf, save_conversion
+    ocr = {"docling-ocr": True, "docling-auto": "auto"}.get(parser, False)
+    d, parts = convert_pdf(pdf, ocr, os.environ.get("OCR_ENGINE", "rapidocr"))
     pages = len(d.pages)
     if os.environ.get("SAVE_JSON_DIR"):        # keep the conversion: the rules can then run on the JSON
         out = Path(os.environ["SAVE_JSON_DIR"]) / os.environ.get("SAVE_JSON_NAME", Path(pdf).stem + ".json")
-        out.parent.mkdir(parents=True, exist_ok=True)
-        d.save_as_json(out)
+        save_conversion(d, parts, out)         # OCR pages of "auto" next to it as <stem>.ocr_<a>-<b>.json
 t1 = time.time()
 print(f"{pages} {t1 - t0:.2f}")
 """

@@ -19,7 +19,10 @@ pymupdf:
                          # is read with the plain extraction instead (full text, no font size/bold)
 
 docling:
-  ocr: true              # OCR when Docling reads a PDF (a carrier whose PDFs have a text layer can turn it off)
+  ocr: auto              # OCR when Docling reads a PDF: auto = only on the pages that need it (no text layer, text
+                         # drawn as images, mostly pictures; parsers.pages_needing_ocr); true = every page; false = none
+  ocr_engine: rapidocr   # rapidocr | rapidocr_full_page | easyocr | tesseract (the last two only if installed)
+  ocr_min_quality: 0.85  # an OCR page whose text looks less like words than this is flagged, with the other engines
   text_from_layer: bbox  # keep Docling's blocks but take their text from the PDF's text layer: bbox = every page,
                          # word by word in each block's box (exact text; the parser's text stays where the words differ),
                          # and line alignment on the pages where PyMuPDF's font extraction fails (text drawn as images
@@ -33,6 +36,7 @@ reading_order:
 
 heading_patterns:
   - {marker: section, regex: '^(?:SEZIONE|Sezione|SEZ\.|Sez\.|CAPITOLO|Capitolo|PARTE|Parte)\s+([IVXLC]+|\d+|[A-Z])\b'}
+  - {marker: section, regex: '^(\d+)\.\s*(?:SEZIONE|Sezione|CAPITOLO|Capitolo|PARTE|Parte)\b'}   # "1. SEZIONE GARANZIE ..."
   - {marker: article, regex: '^(?:ART\.|Art\.|ARTICOLO|Articolo)\s*(\d+(?:[.\-/]\d+)*(?:\s*(?:bis|ter|quater))?)'}
   - {marker: clause,  regex: '^(\d+\.\d+(?:\.\d+)*)\.?\s+\S', max_chars: 120}
 pre_note_patterns:       # a note in brackets right before a section/article heading in the same block
@@ -41,6 +45,25 @@ heading_style:
   size_ratio: 1.15       # font size vs page body median to count as heading
   max_chars: 160         # longer blocks are never headings
   style_only_confidence: 0.6   # headings found only by style are "uncertain"
+
+evidence:                # the document's own structure, no model (evidence.py; runs after the toc and form labels)
+  enabled: true
+  typography_from_layer: true  # Docling blocks get font, size and bold from the PDF spans inside their box
+  bookmarks: true        # the PDF outline: a bookmark title matched to a block on its page makes it a heading, with its level
+  printed_toc: true      # toc entries "title .... page" matched the same way (offset printed -> PDF page learnt from them)
+  typography: true       # signatures (font, size, bold, capitals) of the sure headings find the other headings and their level
+  match_min_ratio: 0.85  # similarity of a title and a block (0-1)
+  page_tolerance: 1      # pages around the given one where the block may be
+  toc_offset_min_share: 0.2   # an offset counts when this share of the toc entries (at least 2) agree on it
+  min_sure_headings: 5   # fewer sure headings than this: no signature is learnt
+  min_signature_support: 3     # a signature needs this many sure headings...
+  min_signature_precision: 0.5 # ...this share of the short blocks written that way being sure headings...
+  max_body_share: 0.02   # ...and at most this share of the long (body) blocks written that way
+  demote_style_only: false     # a heading found only by style whose signature is not a title signature goes back to text
+  ref_patterns:          # article references in the text (group 1 = the number), reported when no heading has it
+    - '(?i)\bart(?:icol[oi]|t)?\.?\s*(\d{1,2}(?:\.\d{1,2}){0,3})(?![\d.,]*\d)'
+  ref_exclude_patterns:  # what follows a reference to a law, not to the document
+    - '(?i)^[\s,.]*(?:e\s+\d+\s*)?(?:(?:del|della|dello|dei|delle|cod\.|c\.)\s*)?(?:c\.?\s?c\b|c\.?\s?p\b|cod|codice|d\.?\s?lgs|decreto|legge|l\.|d\.?\s?p\.?\s?r|regolamento|reg\.|tuf|cap\b|dlgs|n\.\s*\d|comma|lett)'
 
 definitions:             # glossary ("Definizioni") entries -> blocks of type "definition"
   enabled: true
@@ -51,7 +74,8 @@ definitions:             # glossary ("Definizioni") entries -> blocks of type "d
   section_max_chars: 80  # the opening heading is a short block
   end_markers: [section, article]  # heading_patterns markers that close the glossary (a carrier can add: clause)
   end_patterns: []       # blocks (first line) that also close it, for glossaries followed by something that is no heading
-  zone_from_headers: false  # also open a zone on the pages whose running header (removed with the margins) is a glossary title
+  zone_from_headers: true   # also open a zone on the pages whose running header (removed with the margins) is a glossary title
+                            # (a glossary named only by its running header; the alphabetical order still confirms the entries)
   entry_patterns:        # "Term: definition" / "Term – definition" at block start; group "term" = the term
     - '^(?P<term>[A-ZÀ-ÖØ-Þ][^:\n]*?)\s*:\s+(?=\S)'
     - '^(?P<term>[A-ZÀ-ÖØ-Þ][^\n]*?)\s+[–—-]\s+(?=\S)'
@@ -101,6 +125,21 @@ quality:                 # scorecard without gold (quality.py): a metric crossin
   max_empty_cells: 0.30            # empty cells in tables
   agreement_min_score: 90          # fuzzy score (0-100) to call two blocks the same in agreement()
   details_limit: 20                # entries per list in the details
+
+quality_state:           # pipeline step 6: the document's state from its scorecard (quality.quality_state)
+  failed:                # any of these: the document does not enter the knowledge base without a review
+    min_text_kept: 0.97              # text lost
+    min_verbatim: 0.94               # text that is not the PDF's
+    max_suspect_definitions: 0.35    # a glossary leaked into the conditions
+    max_ocr_only_share: 0.5          # read almost entirely by OCR (a scan): nothing to check it against
+  uncertain:             # any of these (and no failure): it enters, with its doubtful pages flagged
+    min_text_kept: 0.99
+    min_verbatim: 0.98
+    min_clause_sequence: 0.9
+    max_suspect_definitions: 0.1
+    max_margin_residue: 0.01
+  doubtful_page_min_not_found: 2     # a page with this many blocks not found verbatim is doubtful
+  doubtful_pages_max_share: 0.05     # more doubtful pages than this share of the document: uncertain
 
 structure:               # insurance labels added last, in every mode (rules.structure)
   enabled: true

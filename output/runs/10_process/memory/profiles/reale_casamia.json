@@ -1,0 +1,19 @@
+{
+ "doc_id": "reale_casamia",
+ "sha256": "b19a711ef832cfb65735e2ebea5d9bb7b4b4f7ae2e23bf1431b033836e3e944b",
+ "fingerprint": [
+  "m:casamia",
+  "m:condizioni di assicurazione",
+  "f:Titillium-RegularUpright@11"
+ ],
+ "overrides": {
+  "definitions": {
+   "zone_from_headers": true
+  }
+ },
+ "source": "model",
+ "state": "safe",
+ "date": "2026-12-01",
+ "wins": 1,
+ "losses": 0
+}

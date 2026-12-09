@@ -1,0 +1,11 @@
+{
+ "heading_patterns": [
+  {
+   "marker": "section",
+   "regex": "^\\d+\\.\\s*(SEZIONE|CAPITOLO|PARTE)\\b.*"
+  }
+ ],
+ "definitions": {
+  "table_min_term_rows": 0.4
+ }
+}

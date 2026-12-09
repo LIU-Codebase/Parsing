@@ -1,0 +1,24 @@
+{
+ "doc_id": "reale_realmente_protetti",
+ "sha256": "b200105fda6bc634897d3751b9d6a26e7d28e7ac3e2a3e78e044d721ee2a7f8f",
+ "fingerprint": [
+  "m:conditions of insurance",
+  "m:condizioni di assicurazione",
+  "m:realmente protetti - start&stop",
+  "f:Titillium-RegularUpright@11"
+ ],
+ "overrides": {
+  "heading_patterns": [
+   {
+    "marker": "clause",
+    "regex": "^(\\d+)\\.\\s+\\S",
+    "max_chars": 120
+   }
+  ]
+ },
+ "source": "model",
+ "state": "safe",
+ "date": "2026-12-03",
+ "wins": 0,
+ "losses": 0
+}

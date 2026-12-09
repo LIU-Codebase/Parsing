@@ -1,0 +1,48 @@
+{
+ "doc_id": "itas_active",
+ "insurer": "itas",
+ "sha256": "f06628f71c6af42a5887478ab5f388c4e068df5077a3867d5ae6875f52fe764d",
+ "fingerprint": [
+  "m:condizioni di assicurazione",
+  "m:itas active",
+  "m:pagina # di #",
+  "f:CIDFont+F1@9"
+ ],
+ "overrides": {
+  "heading_patterns!": [
+   {
+    "marker": "section",
+    "regex": "^(?:SEZIONE|Sezione|SEZ\\.|Sez\\.|CAPITOLO|Capitolo|PARTE|Parte)\\s+([IVXLC]+|\\d+|[A-Z])\\b"
+   },
+   {
+    "marker": "section",
+    "regex": "^(\\d+)\\.\\s*(?:SEZIONE|Sezione|CAPITOLO|Capitolo|PARTE|Parte)\\b"
+   },
+   {
+    "marker": "clause",
+    "regex": "(?i)^(?:art\\.|art\\s+|articolo\\s+)\\s*(\\d+(?:\\.\\d+)+)\\s*[-–—]\\s+\\S"
+   },
+   {
+    "marker": "article",
+    "regex": "(?i)^(?:art\\.|art\\s+|articolo\\s+)\\s*(\\d+(?:\\s*(?:bis|ter|quater))?)\\s*[-–—]\\s+\\S"
+   },
+   {
+    "marker": "clause",
+    "regex": "^(\\d+\\.\\d+(?:\\.\\d+)*)\\.?\\s+\\S",
+    "max_chars": 120
+   }
+  ],
+  "definitions": {
+   "end_markers": [
+    "clause"
+   ]
+  }
+ },
+ "source": "model",
+ "gain": 0.073,
+ "state": "safe",
+ "date": "2026-12-09",
+ "wins": 0,
+ "losses": 0,
+ "history": []
+}

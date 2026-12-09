@@ -1,0 +1,12 @@
+{
+ "heading_patterns": [
+  {
+   "marker": "article",
+   "regex": "^(?:RCL|RCF|RCBC|RCS|RCCG|INF|TL|AS|SXINC|SXFR|SXEL|SXIFE|SXDPP|SXINF|SXTL|SXAS)\\.?\\s*(\\d+)\\s*-\\s*"
+  },
+  {
+   "marker": "article",
+   "regex": "^(?:NC|NC\\.?)\\.?\\s*(\\d+)\\s*-\\s*"
+  }
+ ]
+}

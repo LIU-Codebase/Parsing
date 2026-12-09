@@ -1,10 +1,10 @@
 {
- "date": "2026-12-01T19:16",
- "commit": "8464983",
+ "date": "2026-12-01T19:25",
+ "commit": "744e840",
  "local_changes": true,
  "set": "known",
  "n_docs": 5,
- "docling_json": "output/wp3/docling/json",
+ "docling_json": "output/runs/09_dynamic_pooled/known/docling/json",
  "convert": false,
- "rules_dir": "output/runs/09_dynamic_pooled/known/rules"
+ "rules_dir": null
 }

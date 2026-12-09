@@ -1,0 +1,34 @@
+{
+ "heading_patterns!": [
+  {
+   "marker": "section",
+   "regex": "^(?:SEZIONE|Sezione|SEZ\\.|Sez\\.|CAPITOLO|Capitolo|PARTE|Parte)\\s+([IVXLC]+|\\d+|[A-Z])\\b"
+  },
+  {
+   "marker": "section",
+   "regex": "^(\\d+)\\.\\s*(?:SEZIONE|Sezione|CAPITOLO|Capitolo|PARTE|Parte)\\b"
+  },
+  {
+   "marker": "section",
+   "regex": "^(\\d+)\\.\\s*(?:NORME DI CARATTERE GENERALE|COSA FARE IN CASO DI SINISTRO)\\s*$"
+  },
+  {
+   "marker": "article",
+   "regex": "^(?:Art\\.|ART\\.|Art\\s+|ART\\s+|Articolo\\s+|ARTICOLO\\s+)\\s*(\\d+(?:\\s*(?:bis|ter|quater))?)\\s*[-–—]\\s*\\S"
+  },
+  {
+   "marker": "clause",
+   "regex": "^(?:Art\\.|ART\\.|Art\\s+|ART\\s+|Articolo\\s+|ARTICOLO\\s+)\\s*(\\d+(?:\\.\\d+)+)\\s*[-–—]\\s*\\S"
+  },
+  {
+   "marker": "clause",
+   "regex": "^(\\d+(?:\\.\\d+)+)\\.?\\s+[-–—]\\s*[A-ZÀ-ÖØ-Þ]",
+   "max_chars": 120
+  },
+  {
+   "marker": "clause",
+   "regex": "^(7\\.[1-5])\\s+PER SINISTRI\\b",
+   "max_chars": 120
+  }
+ ]
+}

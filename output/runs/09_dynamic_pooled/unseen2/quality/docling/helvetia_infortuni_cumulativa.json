@@ -94,5 +94,15 @@
  },
  "warnings": [
   "definitions_suspect_share"
- ]
+ ],
+ "state": {
+  "state": "uncertain",
+  "reasons": [
+   "doubtful pages 2 of 16"
+  ],
+  "doubtful_pages": [
+   8,
+   16
+  ]
+ }
 }

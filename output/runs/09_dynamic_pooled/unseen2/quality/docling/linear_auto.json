@@ -498,5 +498,35 @@
   "verbatim_rate",
   "clause_sequence_ok",
   "definitions_suspect_share"
- ]
+ ],
+ "state": {
+  "state": "uncertain",
+  "reasons": [
+   "verbatim_rate 0.9766 < 0.98",
+   "definitions_suspect_share 0.1868 > 0.1",
+   "doubtful pages 20 of 109"
+  ],
+  "doubtful_pages": [
+   1,
+   15,
+   16,
+   17,
+   18,
+   21,
+   28,
+   34,
+   35,
+   36,
+   42,
+   45,
+   47,
+   50,
+   51,
+   60,
+   63,
+   66,
+   68,
+   91
+  ]
+ }
 }

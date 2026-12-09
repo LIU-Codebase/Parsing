@@ -1,5 +1,7 @@
 """Command line interface.
 
+  python -m navisio_parsing process doc.pdf -o out.json [--carrier x] [--no-model] [--provider openai ...]
+                                   (every step: cache, OCR per page, memory, model, state; see process.py)
   python -m navisio_parsing parse  doc.pdf -o out.json [--parser pymupdf] [--carrier x]
   python -m navisio_parsing gold   doc.pdf --pages 3,4,12 -o gold/doc.json
   python -m navisio_parsing eval   out.json gold/doc.json
@@ -44,6 +46,15 @@ def cmd_parse(a):
     print(json.dumps(doc.report, ensure_ascii=False, indent=2))
 
 
+def cmd_process(a):
+    from .process import process
+    doc = process(a.pdf_file, a.carrier, a.memory, use_model=not a.no_model, model=a.model, provider=a.provider,
+                  url=a.url, think=a.think, samples=a.samples, share_pages=a.share_pages, ocr_engine=a.ocr_engine,
+                  refresh=a.refresh, insurer=a.insurer)
+    _write(doc, a.output)
+    print(f"Output written to {a.output}")
+
+
 def cmd_gold(a):
     """Write a gold template from the rules output, limited to some pages, to correct by hand."""
     doc = run(a.source, a.parser, a.carrier, a.pdf, config_dir=a.config_dir).to_dict()
@@ -83,7 +94,8 @@ def cmd_eval(a):
 
 def cmd_quality(a):
     doc = json.loads(Path(a.output_json).read_text(encoding="utf-8"))
-    qc = load_config(doc.get("carrier"), a.config_dir).get("quality", {})
+    cfg = load_config(doc.get("carrier"), a.config_dir)
+    qc = {**cfg.get("quality", {}), "state": cfg.get("quality_state")}
     q = quality(doc, page_texts(a.pdf) if a.pdf else None, qc, page_images(a.pdf) if a.pdf else None)
     print(format_scorecard(q))
     result = {"quality": q}
@@ -189,6 +201,25 @@ def main(argv=None):
     p.add_argument("-o", "--output", required=True)
     _add_common(p)
     p.set_defaults(func=cmd_parse)
+
+    p = sub.add_parser("process", help="one PDF to its JSON with every step of the pipeline")
+    p.add_argument("pdf_file")
+    p.add_argument("-o", "--output", required=True)
+    p.add_argument("--carrier", default=None, help="name of config/carriers/<name>.yaml (optional)")
+    p.add_argument("--memory", default=None, help="memory folder (default output/memory)")
+    p.add_argument("--no-model", action="store_true", help="only the general rules and the memory")
+    p.add_argument("--model", default="gpt-oss:20b")
+    p.add_argument("--provider", default="ollama", choices=["ollama", "openai"],
+                   help="openai = any OpenAI-compatible endpoint (--url), key in the env var NAVISIO_LLM_API_KEY")
+    p.add_argument("--url", default="http://localhost:11434", help="Ollama server, or the endpoint's base URL")
+    p.add_argument("--think", default=None, help="reasoning effort (default medium for Ollama, none for the cloud)")
+    p.add_argument("--samples", type=int, default=2, help="answers of the model (versions are pooled)")
+    p.add_argument("--share-pages", action=argparse.BooleanOptionalAction, default=None,
+                   help="send a few pages of text to the model (default: yes locally, no to the cloud)")
+    p.add_argument("--ocr-engine", default=None, help="convert again with this OCR engine (see the flagged pages)")
+    p.add_argument("--refresh", action="store_true", help="ignore the cache and the saved conversion")
+    p.add_argument("--insurer", default=None, help="who issued the PDF, kept in the memory (default: --carrier)")
+    p.set_defaults(func=cmd_process)
 
     p = sub.add_parser("gold", help="write a gold template to correct by hand")
     p.add_argument("source")

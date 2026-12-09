@@ -1,0 +1,273 @@
+{
+ "doc_id": "argo_easy_office",
+ "parser": "docling",
+ "mode": "rules",
+ "carrier": null,
+ "metrics": {
+  "schema_valid": 1.0,
+  "text_kept": 0.9987,
+  "verbatim_rate": 0.9936,
+  "ocr_only_share": 0.1153,
+  "clause_sequence_ok": null,
+  "headings_uncertain_share": 0.0,
+  "definitions_suspect_share": 0.0,
+  "margin_residue_share": 0.0,
+  "table_empty_cell_share": 0.0901,
+  "sec_per_page": 0.033
+ },
+ "status": {
+  "schema_valid": "ok",
+  "text_kept": "ok",
+  "verbatim_rate": "warn",
+  "clause_sequence_ok": "n/a",
+  "headings_uncertain_share": "ok",
+  "definitions_suspect_share": "ok",
+  "margin_residue_share": "ok",
+  "table_empty_cell_share": "ok"
+ },
+ "details": {
+  "schema_valid": {},
+  "text_kept": {
+   "pages_below_threshold": []
+  },
+  "verbatim_rate": {
+   "not_found": [
+    {
+     "id": "b110",
+     "pages": [
+      4
+     ],
+     "text": "Data di realizzazione del DIP aggiuntivo Danni: 08/04/2019",
+     "part": "Data di realizzazione del DIP aggiuntivo Danni: 08/04/2019"
+    },
+    {
+     "id": "b384",
+     "pages": [
+      17
+     ],
+     "text": "SEZIONE III) CAPITOLO 1 CHE COSA E' ASSICURATO - OGGETTO DELL'ASSICURAZIONE Art.",
+     "part": "SEZIONE III) CAPITOLO 1 CHE COSA E' ASSICURATO - OGGETTO DELL'ASSICURAZIONE Art. 34 - APPARECCHIATURE AD IMPIEGO MOBILE"
+    },
+    {
+     "id": "b385",
+     "pages": [
+      17
+     ],
+     "text": "Art. 32 - OGGETTO DELL'ASSICURAZIONE Art. 33 - CONSERVAZIONE DEI BENI ASSICURATI",
+     "part": "Art. 32 - OGGETTO DELL'ASSICURAZIONE Art. 33 - CONSERVAZIONE DEI BENI ASSICURATI Art. 35 - DANNI DA FURTO"
+    },
+    {
+     "id": "b652",
+     "pages": [
+      36,
+      36,
+      36
+     ],
+     "text": "3) Danni da interruzioni o sospensioni di attività responsabilità civile dell’As",
+     "part": "3) Danni da interruzioni o sospensioni di attività responsabilità civile dell’Assicurato: per i danni derivanti da interruzioni o sospensioni, totali o parziali, di attività industriali, commerciali, artigianali, agricole o di servizi, purché conseguenti a Sinistro indennizzabile in base alla presente Polizza; 4) Cose in consegna e custodia: responsabilità civile dell'Assicurato per i danni alle cose di terzi, consegnate o non consegnate, per le quali l'Assicurato è tenuto a rispondere in caso di sottrazione, marche, titoli di credito, valori, animali, motoveicoli, veicoli a motore beni in Leasing e cose in essi distruzione o deterioramento. L'Assicurazione non vale per gli oggetti preziosi, denaro, valori bollati, contenute;"
+    },
+    {
+     "id": "b659",
+     "pages": [
+      37,
+      37
+     ],
+     "text": "8) Danni da Incendio: la garanzia comprende le responsabilità derivanti all'Assi",
+     "part": "8) Danni da Incendio: la garanzia comprende le responsabilità derivanti all'Assicurato per danni a cose garanzia viene prestata in eccedenza ad eventuali analoghe coperture previste da esistenti polizze di terzi causati da incendio di cose dell'Assicurato o da esso detenute a qualsiasi titolo. La presente incendio, purché valide ed operanti. Art. 42 - ESTENSIONE TERRITORIALE"
+    }
+   ],
+   "n_not_found": 5,
+   "ocr_only": [
+    {
+     "id": "b779",
+     "pages": [
+      49
+     ],
+     "text": "35/42"
+    },
+    {
+     "id": "b780",
+     "pages": [
+      50
+     ],
+     "text": "DICHIARAZIONI DEL CONTRAENTE"
+    },
+    {
+     "id": "b781",
+     "pages": [
+      50
+     ],
+     "text": "Ai sensi e agli effetti degli artt. 1892, 1893 e 1894 del Codice Civile il Contr"
+    },
+    {
+     "id": "b782",
+     "pages": [
+      50
+     ],
+     "text": "non ha in corso con altre Società polizze per gli stessi rischi garantiti dalla "
+    },
+    {
+     "id": "b783",
+     "pages": [
+      50
+     ],
+     "text": "nell'ultimo triennio non gli sono state annullate da altre Socíetà polizze a gar"
+    },
+    {
+     "id": "b784",
+     "pages": [
+      50
+     ],
+     "text": "i fabbricati hanno le caratteristiche costruttive previste nelle Condizioni gene"
+    },
+    {
+     "id": "b785",
+     "pages": [
+      50
+     ],
+     "text": "i mezzi di protezione e chiusura delle abitazioni sono conformi a quanto previst"
+    },
+    {
+     "id": "b786",
+     "pages": [
+      50
+     ],
+     "text": "nel ultimo triennio si sono verificati i seguenti sinistri:"
+    },
+    {
+     "id": "b787",
+     "pages": [
+      50
+     ],
+     "text": "L'Assicurazione è regolata dalle condizioni di polizza \"EASY OFFICE edizione set"
+    },
+    {
+     "id": "b788",
+     "pages": [
+      50
+     ],
+     "text": "IL CONTRAENTE"
+    },
+    {
+     "id": "b789",
+     "pages": [
+      50
+     ],
+     "text": "Agli effetti degli artt. 1341 e 1342 C.C. il sottoscritto dichiara di approvare "
+    },
+    {
+     "id": "b790",
+     "pages": [
+      50
+     ],
+     "text": "La presente polizza è stata redatta in TRE originali ad un solo effetto ed è com"
+    },
+    {
+     "id": "b791",
+     "pages": [
+      50
+     ],
+     "text": "IL CONTRAENTE"
+    },
+    {
+     "id": "b792",
+     "pages": [
+      50
+     ],
+     "text": "LA SOCIETA'"
+    },
+    {
+     "id": "b793",
+     "pages": [
+      50
+     ],
+     "text": "ArgoGlobal"
+    },
+    {
+     "id": "b794",
+     "pages": [
+      50
+     ],
+     "text": "Assicurazioni S.p.A."
+    },
+    {
+     "id": "b795",
+     "pages": [
+      50
+     ],
+     "text": "Il Contraente dichiara di aver ricevuto il \"Set Informativo\", di cui al Regolame"
+    },
+    {
+     "id": "b796",
+     "pages": [
+      50
+     ],
+     "text": "IL CONTRAENTE"
+    },
+    {
+     "id": "b797",
+     "pages": [
+      51
+     ],
+     "text": "ALLEGATO CATASTROFALI"
+    },
+    {
+     "id": "b799",
+     "pages": [
+      52
+     ],
+     "text": "INFORMATIVA SCRITTA PER L'ACCESSO ALL'AREA RISERVATA:"
+    }
+   ],
+   "n_ocr_only": 102,
+   "ocr_only_share": 0.1153
+  },
+  "clause_sequence_ok": {
+   "n_clauses": 0,
+   "out_of_sequence": [],
+   "n_out_of_sequence": 0,
+   "document_gaps": [],
+   "n_document_gaps": 0
+  },
+  "headings_uncertain_share": {
+   "n_headings": 171,
+   "n_style_only": 0
+  },
+  "definitions_suspect_share": {
+   "n_definitions": 39,
+   "n_suspect": 0,
+   "suspect": [],
+   "definitions_per_page": {
+    "18": 9,
+    "19": 11,
+    "20": 16,
+    "21": 3
+   }
+  },
+  "margin_residue_share": {
+   "n_margin_kept": 12,
+   "n_repeated": 0,
+   "repeated_patterns": []
+  },
+  "table_empty_cell_share": {
+   "n_tables": 7,
+   "mostly_empty_tables": []
+  }
+ },
+ "warnings": [
+  "verbatim_rate"
+ ],
+ "state": {
+  "state": "uncertain",
+  "reasons": [
+   "doubtful pages 5 of 56"
+  ],
+  "doubtful_pages": [
+   17,
+   49,
+   50,
+   51,
+   52
+  ]
+ }
+}

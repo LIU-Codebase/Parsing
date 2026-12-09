@@ -1,0 +1,32 @@
+{
+ "doc_id": "ca_protezione_piccola_impresa",
+ "insurer": "ca",
+ "sha256": "fd3438cdfa1d1462c61d6e4b02f842f871cfdfa1c441224c9bee092bff7b34ba",
+ "fingerprint": [
+  "m:#.#.# limiti di indennizzo, franchigie e scoperti",
+  "m:attività",
+  "m:codice",
+  "m:condizioni di assicurazione",
+  "m:dip – protezione piccola impresa",
+  "m:macro",
+  "m:protezione infortuni più",
+  "m:protezione piccola impresa",
+  "f:HelveticaNeue@10"
+ ],
+ "overrides": {
+  "margins": {
+   "top": 0.12,
+   "bottom": 0.1
+  },
+  "margin_patterns": [
+   "^\\s*#(?:\\.\\d+)+$"
+  ]
+ },
+ "source": "model",
+ "gain": 0.588,
+ "state": "uncertain",
+ "date": "2026-12-09",
+ "wins": 0,
+ "losses": 0,
+ "history": []
+}

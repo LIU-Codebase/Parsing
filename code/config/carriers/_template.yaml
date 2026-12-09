@@ -10,14 +10,14 @@ meta:                                  # required; ignored by the pipeline, read
   name: Example Assicurazioni S.p.A.   # legal name as printed in the PDFs
   products: [Example Casa]             # products whose PDFs were used to write this file
   documents: [example_casa_set_informativo.pdf]  # files checked with check-carrier --pdf
-  text_layer: true                     # false if the PDFs are scans (then parsers.docling.ocr: true)
+  text_layer: true                     # false if the PDFs are scans (then docling.ocr: true or auto)
   onboarded: 2026-11-10                # date of the first version
   effort_minutes: 30                   # time spent writing and checking the file (economics of onboarding)
   notes: ""                            # layout quirks worth knowing (two-column glossary, KID footer ...)
 
 # 1. Parsers ------------------------------------------------------------------------------------------
 docling:
-  ocr: false                           # true only for scanned PDFs (slower)
+  ocr: auto                            # auto = OCR only on the pages without a usable text layer; true = all
 pymupdf:
   min_text_share: 0.9                  # lower only if the plain-text fallback triggers on good pages
 

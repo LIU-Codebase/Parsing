@@ -1,0 +1,152 @@
+{
+ "doc_id": "zurich_impresa",
+ "parser": "docling",
+ "mode": "rules",
+ "carrier": "zurich",
+ "metrics": {
+  "schema_valid": 1.0,
+  "text_kept": 0.9969,
+  "verbatim_rate": 0.9998,
+  "ocr_only_share": 0.0,
+  "clause_sequence_ok": 0.985,
+  "headings_uncertain_share": 0.0032,
+  "definitions_suspect_share": 0.0,
+  "margin_residue_share": 0.0,
+  "table_empty_cell_share": 0.0697,
+  "sec_per_page": 0.04,
+  "evidence_agreement": 0.132
+ },
+ "status": {
+  "schema_valid": "ok",
+  "text_kept": "ok",
+  "verbatim_rate": "ok",
+  "clause_sequence_ok": "warn",
+  "headings_uncertain_share": "ok",
+  "definitions_suspect_share": "ok",
+  "margin_residue_share": "ok",
+  "table_empty_cell_share": "ok"
+ },
+ "details": {
+  "schema_valid": {},
+  "text_kept": {
+   "pages_below_threshold": [
+    24
+   ]
+  },
+  "verbatim_rate": {
+   "not_found": [
+    {
+     "id": "b2282",
+     "pages": [
+      99
+     ],
+     "text": "Esempi di calcolo dell’Indennizzo\nCaso A: bene rimpiazzato/ricostruito con uno n",
+     "part": "Esempi di calcolo dell’Indennizzo\nCaso A: bene rimpiazzato/ricostruito con uno nuovo senza applicazione della tolleranza\nSomma assicurata: 100.000,00 Euro\nValore al momento del Sinistro (valore di preesistenza): 110.000,00 Euro\nDanno: 50.000,00 Euro\n100.000,00 Euro 50.000,00 Euro x ---------------------- = 45.454,00 Euro\n110.000,00 Euro\nCon applicazione della tolleranza del 10%:\n100.000,00 Euro + (100.000,00 Euro x 10%)\n50.000,00 x -------------------------------------------------------- = 50.000,00 Euro Euro\n110.000,00 Euro\nIn questo caso verranno erogati 50.000,00 Euro poiché nelle Polizza è prevista una tolleranza del 10%.\nCaso B: bene non rimpiazzato/non ricostruito\nSomma assicurata: 100.000,00 Euro\nValore al momento del Sinistro (valore di preesistenza a nuovo): 110.000,00 Euro"
+    }
+   ],
+   "n_not_found": 1,
+   "ocr_only": [],
+   "n_ocr_only": 0,
+   "ocr_only_share": 0.0
+  },
+  "clause_sequence_ok": {
+   "n_clauses": 336,
+   "out_of_sequence": [
+    {
+     "page": 77,
+     "id": "b1613",
+     "after": "2.6.1",
+     "found": "2.5",
+     "after_id": "b1611"
+    },
+    {
+     "page": 77,
+     "id": "b1623",
+     "after": "2.8",
+     "found": "2.6.2",
+     "after_id": "b1617"
+    },
+    {
+     "page": 78,
+     "id": "b1650",
+     "after": "2.6.5",
+     "found": "2.5",
+     "after_id": "b1648"
+    },
+    {
+     "page": 79,
+     "id": "b1659",
+     "after": "2.8",
+     "found": "2.6.6",
+     "after_id": "b1654"
+    },
+    {
+     "page": 131,
+     "id": "b3200",
+     "after": "6.5.18",
+     "found": "6.5.20",
+     "after_id": "b3189"
+    }
+   ],
+   "n_out_of_sequence": 5,
+   "document_gaps": [
+    {
+     "page": 175,
+     "id": "b4420",
+     "after": "9.6",
+     "found": "9.61",
+     "after_id": "b4413"
+    },
+    {
+     "page": 175,
+     "id": "b4426",
+     "after": "9.61",
+     "found": "9.6.2",
+     "after_id": "b4420"
+    }
+   ],
+   "n_document_gaps": 2
+  },
+  "headings_uncertain_share": {
+   "n_headings": 624,
+   "n_style_only": 2
+  },
+  "definitions_suspect_share": {
+   "n_definitions": 143,
+   "n_suspect": 0,
+   "suspect": [],
+   "definitions_per_page": {
+    "61": 16,
+    "62": 17,
+    "63": 16,
+    "64": 15,
+    "65": 17,
+    "66": 17,
+    "67": 20,
+    "68": 10,
+    "69": 7,
+    "70": 2,
+    "95": 6
+   }
+  },
+  "margin_residue_share": {
+   "n_margin_kept": 177,
+   "n_repeated": 0,
+   "repeated_patterns": []
+  },
+  "table_empty_cell_share": {
+   "n_tables": 23,
+   "mostly_empty_tables": []
+  }
+ },
+ "warnings": [
+  "clause_sequence_ok"
+ ],
+ "state": {
+  "state": "safe",
+  "reasons": [],
+  "doubtful_pages": [
+   24
+  ]
+ }
+}

@@ -1,0 +1,8 @@
+{
+ "definitions": {
+  "table_min_term_rows": 0.5,
+  "entry_patterns": [
+   "^(?P<term>[a-zà-öø-þ][^:\\n]*?)\\s*:\\s+(?=\\S)"
+  ]
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "doc_id": "vittoria_touring_assistenza",
+ "insurer": "vittoria",
+ "sha256": "3d8f41386174c0a4f8a5ebbc4ad0a9ade7f194a8e35d49236550b29a0a29d993",
+ "fingerprint": [
+  "m:daa#-edz-#",
+  "f:ArialMT@9"
+ ],
+ "overrides": {},
+ "source": "general",
+ "gain": null,
+ "state": "safe",
+ "date": "2026-12-09",
+ "wins": 0,
+ "losses": 0,
+ "history": []
+}

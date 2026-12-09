@@ -1,0 +1,251 @@
+{
+ "doc_id": "quixa_auto",
+ "parser": "docling",
+ "mode": "rules",
+ "carrier": null,
+ "metrics": {
+  "schema_valid": 1.0,
+  "text_kept": 0.9987,
+  "verbatim_rate": 0.9874,
+  "ocr_only_share": 0.0007,
+  "clause_sequence_ok": null,
+  "headings_uncertain_share": 0.1345,
+  "definitions_suspect_share": 0.0,
+  "margin_residue_share": 0.0,
+  "table_empty_cell_share": 0.0012,
+  "sec_per_page": 0.051,
+  "evidence_agreement": 0.926
+ },
+ "status": {
+  "schema_valid": "ok",
+  "text_kept": "ok",
+  "verbatim_rate": "warn",
+  "clause_sequence_ok": "n/a",
+  "headings_uncertain_share": "ok",
+  "definitions_suspect_share": "ok",
+  "margin_residue_share": "ok",
+  "table_empty_cell_share": "ok"
+ },
+ "details": {
+  "schema_valid": {},
+  "text_kept": {
+   "pages_below_threshold": [
+    1,
+    43
+   ]
+  },
+  "verbatim_rate": {
+   "not_found": [
+    {
+     "id": "b172",
+     "pages": [
+      7
+     ],
+     "text": "Art. 1.6 COSA SUCCEDE SE TRASFERISCO LA PROPRIETÀ DELLA MIA AUTO (SE LA VENDO, L",
+     "part": "Art. 1.6 COSA SUCCEDE SE TRASFERISCO LA PROPRIETÀ DELLA MIA AUTO (SE LA VENDO, LA CEDO IN CONTO 5"
+    },
+    {
+     "id": "b207",
+     "pages": [
+      7
+     ],
+     "text": "Art. 3.8.1 Ci sono delle esclusioni/limitazioni specifiche della garanzia Kasko ",
+     "part": "Art. 3.8.1 Ci sono delle esclusioni/limitazioni specifiche della garanzia Kasko 13 13"
+    },
+    {
+     "id": "b232",
+     "pages": [
+      8
+     ],
+     "text": "Art. 5.3.1 Spese di albergo e Rientro al domicilio/ prosecuzione del viaggio (pr",
+     "part": "Art. 5.3.1 Spese di albergo e Rientro al domicilio/ prosecuzione del viaggio (prestazioni valide ad oltre 100 km dal 18"
+    },
+    {
+     "id": "b233",
+     "pages": [
+      8
+     ],
+     "text": "domicilio dell'Assicurato) Art. 5.3.2 Recupero del veicolo riparato (prestazione",
+     "part": "domicilio dell'Assicurato) Art. 5.3.2 Recupero del veicolo riparato (prestazione valida ad oltre 100 km dal domicilio dell'Assicurato) 19"
+    },
+    {
+     "id": "b234",
+     "pages": [
+      8
+     ],
+     "text": "Art. 5.3.3 Recupero del veicolo ritrovato dopo il furto (prestazione valida ad o",
+     "part": "Art. 5.3.3 Recupero del veicolo ritrovato dopo il furto (prestazione valida ad oltre 100 km dal domicilio dellAssicurato) Art. 5.3.4 Invio pezzi di ricambio all'estero 19 19"
+    },
+    {
+     "id": "b240",
+     "pages": [
+      8
+     ],
+     "text": "Art. 5.3.10 Auto Sostitutiva 20 21",
+     "part": "Art. 5.3.10 Auto Sostitutiva 20 21"
+    },
+    {
+     "id": "b244",
+     "pages": [
+      8
+     ],
+     "text": "Art. 5.5.1 Ricarica del veicolo sul luogo dell'immobilizzo 21 21",
+     "part": "Art. 5.5.1 Ricarica del veicolo sul luogo dell'immobilizzo 21 21"
+    },
+    {
+     "id": "b246",
+     "pages": [
+      8
+     ],
+     "text": "Art. 5.5.3 Trasporto veicolo Art. 5.6 PRODOTTO TOP E-GREEN 21",
+     "part": "Art. 5.5.3 Trasporto veicolo Art. 5.6 PRODOTTO TOP E-GREEN 21"
+    },
+    {
+     "id": "b249",
+     "pages": [
+      8
+     ],
+     "text": "Art. 5.6.2 Servizio di accompagnamento Art. 5.6.3 Trasporto alternativo in caso ",
+     "part": "Art. 5.6.2 Servizio di accompagnamento Art. 5.6.3 Trasporto alternativo in caso di guasto della Wall Box 22"
+    },
+    {
+     "id": "b254",
+     "pages": [
+      8
+     ],
+     "text": "Art. 5.9 SERVIZI OFFERTI 22 22",
+     "part": "Art. 5.9 SERVIZI OFFERTI 22 22"
+    },
+    {
+     "id": "b255",
+     "pages": [
+      8
+     ],
+     "text": "Art. 5.9.1 Richiesta di soccorso 23",
+     "part": "Art. 5.9.1 Richiesta di soccorso 23"
+    },
+    {
+     "id": "b256",
+     "pages": [
+      8
+     ],
+     "text": "Art. 5.9.2 Consulto medico telefonico 23 23",
+     "part": "Art. 5.9.2 Consulto medico telefonico 23 23"
+    },
+    {
+     "id": "b257",
+     "pages": [
+      8
+     ],
+     "text": "Art. 5.9.3 Assistenza infermieristica Art. 5.9.4 Prolungamento soggiorno dei per",
+     "part": "Art. 5.9.3 Assistenza infermieristica Art. 5.9.4 Prolungamento soggiorno dei per ricovero dell'Assicurato"
+    },
+    {
+     "id": "b258",
+     "pages": [
+      8
+     ],
+     "text": "familiari Art. 5.9.5 Informazioni generiche 23",
+     "part": "familiari Art. 5.9.5 Informazioni generiche 23"
+    },
+    {
+     "id": "b261",
+     "pages": [
+      8
+     ],
+     "text": "Art. 24",
+     "part": "Art. 24"
+    },
+    {
+     "id": "b264",
+     "pages": [
+      8
+     ],
+     "text": "Art. 6.2 CASI COPERTI DALL'ASSICURAZIONE Art. 6.3 DELIMITAZIONE DELL'OGGETTO 24",
+     "part": "Art. 6.2 CASI COPERTI DALL'ASSICURAZIONE Art. 6.3 DELIMITAZIONE DELL'OGGETTO 24"
+    },
+    {
+     "id": "b265",
+     "pages": [
+      8
+     ],
+     "text": "DELL'ASSICURAZIONE Art. 6.4 ESTENSIONE DELLA GARANZIA AD ALTRE FATTISPECIE DI 24",
+     "part": "DELL'ASSICURAZIONE Art. 6.4 ESTENSIONE DELLA GARANZIA AD ALTRE FATTISPECIE DI 24"
+    },
+    {
+     "id": "b266",
+     "pages": [
+      8
+     ],
+     "text": "CIRCOLAZIONE Art. 6.5 ESCLUSIONI 25",
+     "part": "CIRCOLAZIONE Art. 6.5 ESCLUSIONI 25"
+    },
+    {
+     "id": "b269",
+     "pages": [
+      9
+     ],
+     "text": "Art. 6.8 FORNITURA DEI MEZZI DI PROVA E DEI DOCUMENTI OCCORRENTI ALLA PRESTAZION",
+     "part": "Art. 6.8 FORNITURA DEI MEZZI DI PROVA E DEI DOCUMENTI OCCORRENTI ALLA PRESTAZIONE DELLA GARANZIA 25"
+    }
+   ],
+   "n_not_found": 19,
+   "ocr_only": [
+    {
+     "id": "b247",
+     "pages": [
+      8
+     ],
+     "text": "22 22"
+    }
+   ],
+   "n_ocr_only": 1,
+   "ocr_only_share": 0.0007
+  },
+  "clause_sequence_ok": {
+   "n_clauses": 0,
+   "out_of_sequence": [],
+   "n_out_of_sequence": 0,
+   "document_gaps": [],
+   "n_document_gaps": 0
+  },
+  "headings_uncertain_share": {
+   "n_headings": 238,
+   "n_style_only": 32
+  },
+  "definitions_suspect_share": {
+   "n_definitions": 45,
+   "n_suspect": 0,
+   "suspect": [],
+   "definitions_per_page": {
+    "11": 23,
+    "12": 16,
+    "25": 6
+   }
+  },
+  "margin_residue_share": {
+   "n_margin_kept": 69,
+   "n_repeated": 0,
+   "repeated_patterns": []
+  },
+  "table_empty_cell_share": {
+   "n_tables": 8,
+   "mostly_empty_tables": []
+  }
+ },
+ "warnings": [
+  "verbatim_rate"
+ ],
+ "state": {
+  "state": "uncertain",
+  "reasons": [
+   "doubtful pages 4 of 51"
+  ],
+  "doubtful_pages": [
+   1,
+   7,
+   8,
+   43
+  ]
+ }
+}

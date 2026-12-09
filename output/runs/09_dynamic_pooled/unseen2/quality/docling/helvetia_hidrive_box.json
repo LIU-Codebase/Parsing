@@ -200,5 +200,13 @@
  },
  "warnings": [
   "verbatim_rate"
- ]
+ ],
+ "state": {
+  "state": "safe",
+  "reasons": [],
+  "doubtful_pages": [
+   1,
+   28
+  ]
+ }
 }

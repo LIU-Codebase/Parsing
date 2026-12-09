@@ -35,6 +35,9 @@ ROOT = Path(__file__).resolve().parent.parent            # code/
 from parser_cost import measure  # noqa: E402
 from silver_tools import D, PDF  # noqa: E402
 
+import yaml  # noqa: E402
+
+from navisio_parsing.carrier_check import check_overrides  # noqa: E402
 from navisio_parsing.config import _merge, load_config  # noqa: E402
 from navisio_parsing.evaluate import evaluate  # noqa: E402
 from navisio_parsing.parsers import page_images, page_texts  # noqa: E402
@@ -58,7 +61,7 @@ STRUCT = [("key_value_f1", "key_value F1"), ("key_accuracy", "Chiavi"), ("toc_en
 QUAL = [("text_kept", "Testo conservato"), ("verbatim_rate", "Verbatim"), ("margin_residue_share", "Margini residui"),
         ("definitions_suspect_share", "Definizioni sospette")]
 QUAL_MORE = [("clause_sequence_ok", "Numerazione"), ("headings_uncertain_share", "Titoli incerti"),
-             ("ocr_only_share", "Solo OCR")]
+             ("ocr_only_share", "Solo OCR"), ("evidence_agreement", "Titoli dell'indice trovati")]
 COUNTS = [("blocks", "Blocchi"), ("headings", "Titoli"), ("definitions", "Definizioni"), ("tables", "Tabelle"),
           ("n_warnings", "Avvisi")]
 
@@ -111,15 +114,23 @@ def main():
     ap.add_argument("--no-run", action="store_true", help="use the outputs already in <out>/bench/")
     ap.add_argument("--rules-dir", type=Path, help="per-document overrides, a carrier-file fragment "
                                                    "(<doc>.json, written by dynamic_rules.py)")
+    ap.add_argument("--extra-rules", type=Path, help="a carrier-file fragment (YAML) applied to every PDF on top of "
+                                                     "the rules: to measure a proposal before merging it into common.yaml")
     a = ap.parse_args()
     docs = documents(a.set)
+    extra = yaml.safe_load(a.extra_rules.read_text(encoding="utf-8")) if a.extra_rules else None
+    if extra:
+        errors, _ = check_overrides(extra)
+        if errors:
+            raise SystemExit(f"{a.extra_rules}: {errors}")
     conv_dir = a.out / "docling" / "json" if a.convert else (a.docling_json or a.out / "docling" / "json")
     cost_dir = conv_dir.parent.parent / "cost"          # parser_cost.py output next to the conversions
     if a.convert:
         costs = []
         for doc, pdf, carrier, _ in docs:
             ocr = load_config(carrier).get("docling", {}).get("ocr", True)
-            costs.append(measure("docling-ocr" if ocr else "docling", str(pdf), save_json=conv_dir / f"{doc}.json"))
+            parser = "docling-auto" if ocr == "auto" else "docling-ocr" if ocr else "docling"
+            costs.append(measure(parser, str(pdf), save_json=conv_dir / f"{doc}.json"))
             print(f"converted {doc}: {costs[-1]['pages']} pages, {costs[-1]['s_per_page']} s/page")
         cost_dir.mkdir(parents=True, exist_ok=True)
         (cost_dir / "docling.jsonl").write_text("".join(json.dumps(c) + "\n" for c in costs))
@@ -134,7 +145,7 @@ def main():
                     print(f"skip {slug}/{doc}: no {src}")
                     continue
                 out.parent.mkdir(parents=True, exist_ok=True)
-                ov = overrides
+                ov = _merge(copy.deepcopy(overrides or {}), copy.deepcopy(extra)) if extra else overrides
                 rf = a.rules_dir / f"{doc}.json" if a.rules_dir else None
                 if rf and rf.exists() and (chosen := json.loads(rf.read_text())):
                     # a carrier-file fragment; the first runs of dynamic_rules.py wrote the definitions group alone
@@ -147,7 +158,9 @@ def main():
                 continue
             pred = json.loads(out.read_text(encoding="utf-8"))
             ev = evaluate(pred, json.loads(gold.read_text(encoding="utf-8"))) if gold else {}
-            scorecard = quality(pred, page_texts(pdf), load_config(carrier).get("quality", {}), page_images(pdf))
+            cfg = load_config(carrier)
+            scorecard = quality(pred, page_texts(pdf), {**cfg.get("quality", {}), "state": cfg.get("quality_state")},
+                                page_images(pdf))
             q = scorecard["metrics"]
             qf = a.out / "quality" / slug / f"{doc}.json"      # full scorecard (metrics + warnings)
             qf.parent.mkdir(parents=True, exist_ok=True)
@@ -158,7 +171,8 @@ def main():
                       "n_warnings": len(scorecard["warnings"])}
             rows.append({"system": label, "doc": doc, **{k: ev.get(k) for k, _ in ACC}, **{k: q.get(k) for k, _ in QUAL},
                          **{k: ev.get(k) for k, _ in STRUCT}, **{k: q.get(k) for k, _ in QUAL_MORE}, **counts,
-                         "warnings": " ".join(scorecard["warnings"])})
+                         "warnings": " ".join(scorecard["warnings"]), "state": scorecard["state"]["state"],
+                         "doubtful_pages": " ".join(map(str, scorecard["state"]["doubtful_pages"]))})
             acc = f"blocks {fmt(ev['block_f1'])} defs {fmt(ev['definition_f1'])}" if gold else \
                 f"{counts['definitions']} definitions, warn: {' '.join(scorecard['warnings']) or '-'}"
             print(f"{slug:8} {doc:34} {acc}")
@@ -174,7 +188,8 @@ def main():
     (bdir / "run.json").write_text(json.dumps({
         "date": datetime.now().isoformat(timespec="minutes"), "commit": commit, "local_changes": dirty,
         "set": a.set, "n_docs": len(rows), "docling_json": str(conv_dir), "convert": a.convert,
-        "rules_dir": str(a.rules_dir) if a.rules_dir else None}, indent=1))
+        "rules_dir": str(a.rules_dir) if a.rules_dir else None,
+        "extra_rules": extra}, indent=1))
     labels = [s[0] for s in SYSTEMS if any(r["system"] == s[0] for r in rows)]
     by = lambda s, d=None: [r for r in rows if r["system"] == s and (d is None or r["doc"] == d)]
     names = [d for d, *_ in docs if any(r["doc"] == d for r in rows)]
@@ -203,12 +218,12 @@ def main():
     for s in labels:
         L.append(f"| {s} | " + " | ".join(fmt(mean([r[k] for r in by(s)])) for k, _ in QUAL + QUAL_MORE) + " |")
     L += ["", "## Qualità per PDF", "",
-          "| PDF | " + " | ".join(h for _, h in QUAL + QUAL_MORE + COUNTS) + " | Avvisi su |",
-          "|---" * (len(QUAL + QUAL_MORE + COUNTS) + 2) + "|"]
+          "| PDF | " + " | ".join(h for _, h in QUAL + QUAL_MORE + COUNTS) + " | Avvisi su | Stato |",
+          "|---" * (len(QUAL + QUAL_MORE + COUNTS) + 3) + "|"]
     for s in labels[:1]:
         for r in by(s):
             L.append(f"| {r['doc']} | " + " | ".join(fmt(r[k]) for k, _ in QUAL + QUAL_MORE)
-                     + " | " + " | ".join(str(r[k]) for k, _ in COUNTS) + f" | {r['warnings'] or '–'} |")
+                     + " | " + " | ".join(str(r[k]) for k, _ in COUNTS) + f" | {r['warnings'] or '–'} | {r['state']} |")
     if has_gold:
         L += ["", "## Etichette strutturali sul silver standard (media sui PDF che le contengono)", "",
               "Nel gold (dopo la revisione umana di 5 pagine): key_value 21 (4 PDF), toc_entry 26 e form_field 129 "

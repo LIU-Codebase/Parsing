@@ -1,0 +1,10 @@
+{
+ "definitions": {
+  "enabled": true,
+  "zone_from_headers": true,
+  "table_min_term_rows": 0.4,
+  "entry_patterns": [
+   "^(?P<term>[A-ZÀ-ÖØ-Þ]+(?:\\s+[A-ZÀ-ÖØ-Þ]+)*)$"
+  ]
+ }
+}

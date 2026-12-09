@@ -1,0 +1,14 @@
+{
+ "doc_id": "nobis_artigiano_impresa",
+ "sha256": "e6d43fa45b8555edd26bc24a248f038108d5a0f51eea1396957ca17d4c98d605",
+ "fingerprint": [
+  "m:notes",
+  "f:OpenSans@9"
+ ],
+ "overrides": {},
+ "source": "general",
+ "state": "uncertain",
+ "date": "2026-12-03",
+ "wins": 0,
+ "losses": 0
+}

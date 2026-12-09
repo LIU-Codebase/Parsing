@@ -34,7 +34,8 @@ def _walk(extra, base, path, errors):
         if k not in base:
             errors.append(f"unknown key '{where}' (not in common.yaml: typo?)")
             continue
-        if base[k] is not None and v is not None and _kind(v) != _kind(base[k]):
+        mode_switch = isinstance(v, bool) and isinstance(base[k], str)     # a mode ("auto", "bbox") also takes on/off
+        if base[k] is not None and v is not None and _kind(v) != _kind(base[k]) and not mode_switch:
             errors.append(f"'{where}' is a {_kind(v)}, common.yaml has a {_kind(base[k])}")
         elif isinstance(v, dict) and isinstance(base[k], dict):
             _walk(v, base[k], path + [k], errors)
@@ -87,8 +88,8 @@ def check_carrier(path: str | Path, config_dir: str | Path | None = None) -> tup
         errors += [f"meta.{k} is missing" for k in META_REQUIRED if meta.get(k) in (None, "", [])]
         warnings += [f"meta.{k} is missing" for k in META_OPTIONAL if k not in meta]
         errors += [f"unknown key 'meta.{k}'" for k in meta if k not in META_REQUIRED + META_OPTIONAL]
-        if meta.get("text_layer") is False and not _get(data, ["docling", "ocr"]):
-            warnings.append("meta.text_layer is false but docling.ocr is not true: scanned pages will be empty")
+        if meta.get("text_layer") is False and _get(data, ["docling", "ocr"]) is False:
+            warnings.append("meta.text_layer is false but docling.ocr is false: scanned pages will be empty")
 
     return _check_rules(data, common, errors, warnings)
 

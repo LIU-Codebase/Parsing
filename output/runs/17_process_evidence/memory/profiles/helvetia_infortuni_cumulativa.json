@@ -1,0 +1,19 @@
+{
+ "doc_id": "helvetia_infortuni_cumulativa",
+ "insurer": "helvetia",
+ "sha256": "3831ea14052d2141fa7c43268223c6285fd51680edec25db1558e84876eb6eca",
+ "fingerprint": [
+  "m:condizioni di assicurazione",
+  "m:nota informativa pagina # di #",
+  "m:pagina # di #",
+  "f:Helvetica-Bold@7"
+ ],
+ "overrides": {},
+ "source": "general",
+ "gain": null,
+ "state": "uncertain",
+ "date": "2026-12-09",
+ "wins": 0,
+ "losses": 0,
+ "history": []
+}

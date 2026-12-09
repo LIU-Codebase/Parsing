@@ -1,0 +1,317 @@
+{
+ "doc_id": "sara_professionista",
+ "parser": "docling",
+ "mode": "rules",
+ "carrier": null,
+ "metrics": {
+  "schema_valid": 1.0,
+  "text_kept": 0.9996,
+  "verbatim_rate": 0.9607,
+  "ocr_only_share": 0.0011,
+  "clause_sequence_ok": 0.25,
+  "headings_uncertain_share": 0.0015,
+  "definitions_suspect_share": 0.0,
+  "margin_residue_share": 0.0,
+  "table_empty_cell_share": 0.0358,
+  "sec_per_page": 0.09,
+  "evidence_agreement": 0.625
+ },
+ "status": {
+  "schema_valid": "ok",
+  "text_kept": "ok",
+  "verbatim_rate": "warn",
+  "clause_sequence_ok": "warn",
+  "headings_uncertain_share": "ok",
+  "definitions_suspect_share": "ok",
+  "margin_residue_share": "ok",
+  "table_empty_cell_share": "ok"
+ },
+ "details": {
+  "schema_valid": {},
+  "text_kept": {
+   "pages_below_threshold": []
+  },
+  "verbatim_rate": {
+   "not_found": [
+    {
+     "id": "b76",
+     "pages": [
+      5
+     ],
+     "text": "û il coniuge, i genitori, i figli dell'Assicurato, il convivente more uxorio, e ",
+     "part": "û il coniuge, i genitori, i figli dell'Assicurato, il convivente more uxorio, e qualsiasi altro parente o affine con lui convivente;"
+    },
+    {
+     "id": "b77",
+     "pages": [
+      5
+     ],
+     "text": "û le persone fisiche, le società, il legale rappresentante, gli amministratori, ",
+     "part": "û le persone fisiche, le società, il legale rappresentante, gli amministratori, i soci a responsabilità illimitata delle società controllanti, controllate e/o collegate all'Assicurato ai sensi dell'Art. 2359 C.C."
+    },
+    {
+     "id": "b1254",
+     "pages": [
+      42
+     ],
+     "text": "NC. 9 - Ripensamento dopo la stipulazione 23 23",
+     "part": "NC. 9 - Ripensamento dopo la stipulazione 23 23"
+    },
+    {
+     "id": "b1255",
+     "pages": [
+      42
+     ],
+     "text": "NC. 10 - Recesso in caso di sinistro obbligatoria",
+     "part": "NC. 10 - Recesso in caso di sinistro obbligatoria"
+    },
+    {
+     "id": "b1256",
+     "pages": [
+      42
+     ],
+     "text": "NC. 11 - Mediazione 23",
+     "part": "NC. 11 - Mediazione 23"
+    },
+    {
+     "id": "b1258",
+     "pages": [
+      42
+     ],
+     "text": "NC. 13 - Modifiche dell'assicurazione NC. 14 - Oneri fiscali 24",
+     "part": "NC. 13 - Modifiche dell'assicurazione NC. 14 - Oneri fiscali 24"
+    },
+    {
+     "id": "b1261",
+     "pages": [
+      42
+     ],
+     "text": "RCL - SEZIONE RESPONSABILITÀ CIVILE PROFESSIONI LIBERALI 25 25",
+     "part": "RCL - SEZIONE RESPONSABILITÀ CIVILE PROFESSIONI LIBERALI 25 25"
+    },
+    {
+     "id": "b1266",
+     "pages": [
+      42
+     ],
+     "text": "RCL. 2.1 - Assicurazione responsabilità civile 25",
+     "part": "RCL. 2.1 - Assicurazione responsabilità civile 25"
+    },
+    {
+     "id": "b1267",
+     "pages": [
+      42
+     ],
+     "text": "professionale RCL. 3 - Condizioni aggiuntive (operanti solo se espressamente 25",
+     "part": "professionale RCL. 3 - Condizioni aggiuntive (operanti solo se espressamente 25"
+    },
+    {
+     "id": "b1268",
+     "pages": [
+      42
+     ],
+     "text": "richiamate nella Scheda di Polizza) - Inizio e termine della garanzia (retroatti",
+     "part": "richiamate nella Scheda di Polizza) - Inizio e termine della garanzia (retroattività della garanzia a 10 anni)"
+    },
+    {
+     "id": "b1269",
+     "pages": [
+      42
+     ],
+     "text": "25 - Curatore fallimentare, commissario giudiziale nelle procedure di concordato",
+     "part": "25 - Curatore fallimentare, commissario giudiziale nelle procedure di concordato preventivo e di amministrazione coatta amministrativa, curatore dell'eredità"
+    },
+    {
+     "id": "b1270",
+     "pages": [
+      42
+     ],
+     "text": "controllata, commissario liquidatore nelle procedure di liquidazione giacente, d",
+     "part": "controllata, commissario liquidatore nelle procedure di liquidazione giacente, delegato alle operazioni di vendita ex art. 591 bis c.p.c., sovraindebitamento ex 25"
+    },
+    {
+     "id": "b1271",
+     "pages": [
+      42
+     ],
+     "text": "27/1/2012 n. 3 e successive modifiche 26",
+     "part": "27/1/2012 n. 3 e successive modifiche 26"
+    },
+    {
+     "id": "b1272",
+     "pages": [
+      42
+     ],
+     "text": "- Attività sindacale - Rilascio di asseverazione e visto 26",
+     "part": "- Attività sindacale - Rilascio di asseverazione e visto 26"
+    },
+    {
+     "id": "b1279",
+     "pages": [
+      42
+     ],
+     "text": "RCL. 5 - Rischi esclusi dall'assicurazione 27 28",
+     "part": "RCL. 5 - Rischi esclusi dall'assicurazione 27 28"
+    },
+    {
+     "id": "b1283",
+     "pages": [
+      42
+     ],
+     "text": "Tabella 30",
+     "part": "Tabella 30"
+    },
+    {
+     "id": "b1284",
+     "pages": [
+      42
+     ],
+     "text": "- SEZIONE RESPONSABILITÀ PROFESSIONALE FORENSE 31",
+     "part": "- SEZIONE RESPONSABILITÀ PROFESSIONALE FORENSE 31"
+    },
+    {
+     "id": "b1285",
+     "pages": [
+      42
+     ],
+     "text": "Che cosa posso 31",
+     "part": "Che cosa posso 31"
+    },
+    {
+     "id": "b1293",
+     "pages": [
+      42
+     ],
+     "text": "- Attività sindacale - Rilascio di asseverazione e visto di conformità 32",
+     "part": "- Attività sindacale - Rilascio di asseverazione e visto di conformità 32"
+    },
+    {
+     "id": "b1297",
+     "pages": [
+      42
+     ],
+     "text": "- Professionisti iscritti ad albo professionale o che esercitano attività profes",
+     "part": "- Professionisti iscritti ad albo professionale o che esercitano attività professionale 33 33"
+    }
+   ],
+   "n_not_found": 176,
+   "ocr_only": [
+    {
+     "id": "b17",
+     "pages": [
+      2
+     ],
+     "text": "Pagina lasciata intenzionalmente in bianco"
+    },
+    {
+     "id": "b32",
+     "pages": [
+      4
+     ],
+     "text": "Pagina lasciata intenzionalmente in bianco"
+    },
+    {
+     "id": "b1259",
+     "pages": [
+      42
+     ],
+     "text": "24 24"
+    },
+    {
+     "id": "b1632",
+     "pages": [
+      46
+     ],
+     "text": "109 109"
+    },
+    {
+     "id": "b1638",
+     "pages": [
+      46
+     ],
+     "text": "108 108"
+    }
+   ],
+   "n_ocr_only": 5,
+   "ocr_only_share": 0.0011
+  },
+  "clause_sequence_ok": {
+   "n_clauses": 5,
+   "out_of_sequence": [
+    {
+     "page": 145,
+     "id": "b4156",
+     "after": "2.1",
+     "found": "4.1",
+     "after_id": "b2036"
+    },
+    {
+     "page": 148,
+     "id": "b4238",
+     "after": "4.2",
+     "found": "2.1",
+     "after_id": "b4158"
+    },
+    {
+     "page": 148,
+     "id": "b4256",
+     "after": "2.1",
+     "found": "1.2",
+     "after_id": "b4238"
+    }
+   ],
+   "n_out_of_sequence": 3,
+   "document_gaps": [],
+   "n_document_gaps": 0
+  },
+  "headings_uncertain_share": {
+   "n_headings": 688,
+   "n_style_only": 1
+  },
+  "definitions_suspect_share": {
+   "n_definitions": 186,
+   "n_suspect": 0,
+   "suspect": [],
+   "definitions_per_page": {
+    "48": 14,
+    "49": 23,
+    "50": 19,
+    "51": 15,
+    "52": 21,
+    "53": 21,
+    "54": 23,
+    "55": 10,
+    "56": 18,
+    "57": 16,
+    "58": 6
+   }
+  },
+  "margin_residue_share": {
+   "n_margin_kept": 70,
+   "n_repeated": 0,
+   "repeated_patterns": []
+  },
+  "table_empty_cell_share": {
+   "n_tables": 31,
+   "mostly_empty_tables": []
+  }
+ },
+ "warnings": [
+  "verbatim_rate",
+  "clause_sequence_ok"
+ ],
+ "state": {
+  "state": "uncertain",
+  "reasons": [
+   "verbatim_rate 0.9607 < 0.98",
+   "clause_sequence_ok 0.25 < 0.9"
+  ],
+  "doubtful_pages": [
+   2,
+   4,
+   5,
+   42,
+   46
+  ]
+ }
+}

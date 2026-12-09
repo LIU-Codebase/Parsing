@@ -143,5 +143,12 @@
  "warnings": [
   "verbatim_rate",
   "clause_sequence_ok"
- ]
+ ],
+ "state": {
+  "state": "uncertain",
+  "reasons": [
+   "clause_sequence_ok 0.8611 < 0.9"
+  ],
+  "doubtful_pages": []
+ }
 }

@@ -144,5 +144,15 @@
    "mostly_empty_tables": []
   }
  },
- "warnings": []
+ "warnings": [],
+ "state": {
+  "state": "safe",
+  "reasons": [],
+  "doubtful_pages": [
+   2,
+   9,
+   20,
+   94
+  ]
+ }
 }

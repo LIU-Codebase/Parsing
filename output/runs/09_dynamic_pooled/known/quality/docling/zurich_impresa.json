@@ -140,5 +140,12 @@
  },
  "warnings": [
   "clause_sequence_ok"
- ]
+ ],
+ "state": {
+  "state": "safe",
+  "reasons": [],
+  "doubtful_pages": [
+   24
+  ]
+ }
 }

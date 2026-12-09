@@ -41,6 +41,49 @@ standard, with the file names listed in `code/tools/silver_tools.py`.
 
 ## 2. Run everything: from the PDFs to the results
 
+### One PDF to its JSON
+
+```bash
+OLLAMA_CONTEXT_LENGTH=24576 ollama serve        # once, in another terminal (without it: the rules without the model)
+.venv/bin/python -m navisio_parsing process doc.pdf -o doc.json [--carrier <name>]
+```
+
+Every step of the pipeline (`code/navisio_parsing/process.py`), with a line per step on the terminal and
+`report.process` in the JSON:
+
+| Step | What happens |
+|---|---|
+| 1 signature | the same file (sha256) with the same rules: the output kept in the cache, at once. Otherwise its layout fingerprint (running headers and footers with digits masked, body font) is compared with the documents already processed: a new edition of a known document is close to it |
+| 2 conversion | Docling once per file (kept in the memory); OCR only on the pages that need it (`docling.ocr: auto`: no text layer, text drawn as images, mostly pictures). Each OCR page gets a score (share of tokens that look like words); below `docling.ocr_min_quality` it is flagged with the other OCR engines installed, to convert again with `--ocr-engine <name>` |
+| 3 rules | the general rules (`common.yaml` + carrier file) |
+| 4 versions | first the memory: this document's best version so far (the version to beat) and the rules accepted for similar documents; only if none is accepted, the model proposes versions (see "Rules chosen per document") |
+| 5 choice | every version runs on the PDF; the best one the document confirms is kept |
+| 6 state | `safe` / `uncertain` / `failed` with the doubtful pages (see "Quality state") |
+| 7 output | the standard JSON |
+| 8 memory | the document's profile (insurer, fingerprint, rules chosen, gain, state; the versions it replaced in `history`): since its own version is always tried, it is replaced only by a better one; each profile counts how often it was accepted (wins) or rejected (losses) when reused, and the settings changed most often by accepted versions are given to the model as a hint |
+
+The memory is `output/memory/` (`--memory <folder>` for another one): `profiles/<doc>.json`, `cache/<sha256>.json`,
+`conversions/<sha256>.json`. Options: `--no-model` (rules and memory only), `--samples` (answers of the model),
+`--refresh` (ignore the cache and the saved conversion).
+
+**A model in the cloud** instead of the local one, once per PDF: any OpenAI-compatible endpoint. The API key is
+read from the environment variable `NAVISIO_LLM_API_KEY`, which you set (it is never written to a file). By
+default the cloud model gets only the outline, the titles and the margin lines, not the text of the pages
+(`--share-pages` to send a few pages too):
+
+```bash
+export NAVISIO_LLM_API_KEY=...                   # your key
+.venv/bin/python -m navisio_parsing process doc.pdf -o doc.json --provider openai --url https://api.openai.com/v1 --model <model>
+```
+
+A whole set with one memory, so each PDF can reuse what the earlier ones taught, then the benchmark report:
+
+```bash
+.venv/bin/python code/tools/process_set.py --set unseen --out output/runs/<NN>_<step>/unseen --memory output/runs/<NN>_<step>/memory
+```
+
+### The benchmark
+
 ```bash
 .venv/bin/python code/tools/benchmark.py --set known --convert --out output/<run>
 ```
@@ -81,6 +124,38 @@ Each step of the work is a run of both sets in `output/runs/<NN>_<step>/`, compa
 `compare.py` prints the means of each run, the change per PDF and the regressions (a PDF worse by more than the
 tolerance: 0.02 on the silver accuracy). `--progress` rebuilds `output/runs/PROGRESS.md`, one row per run. A change
 is kept when the target metric improves on `unseen` and the silver accuracy of `known` does not drop beyond 0.02.
+
+`--extra-rules <fragment.yaml>` applies a carrier-file fragment to every PDF on top of the rules (checked like a
+model's fragment): the way to measure a setting before it goes into `common.yaml`, e.g. a proposal of `promote.py`.
+
+### Cost per page (money and time)
+
+```bash
+.venv/bin/python code/tools/run_cost.py output/runs/<NN>_<step>/unseen [output/runs/<NN>_<step>/unseen2] \
+    [--conversion-cost output/unseen/baseline/cost/docling.jsonl] [--project 100] [--gpu-watt 300 --eur-kwh 0.30]
+```
+
+For a run of `process_set.py`: seconds per page split into conversion (from a `parser_cost.py` file, since the runs
+reuse saved conversions), rules and versions, and model; dollars per page from the model's tokens
+(`report.process.rules.model_usage`, recorded for every call) at the prices of `code/config/prices.yaml` (update
+them from the provider's price list); a local model costs only its electricity. `--project` gives hours and dollars
+for N PDFs of the same mean size. `process_set.py` takes the provider options of `process` (`--provider openai
+--url https://api.openai.com/v1 --model <model>`), with the key in `NAVISIO_LLM_API_KEY`.
+
+### Recurring findings proposed for approval
+
+```bash
+.venv/bin/python code/tools/promote.py carriers --memory output/runs/<NN>_<step>/memory [--min-products 2]
+.venv/bin/python code/tools/promote.py common   --memory output/runs/<NN>_<step>/memory [--min-insurers 3]
+```
+
+The winning versions stored in the memory are split into settings (a scalar with its value, one entry of a list).
+A setting that won on several products of one insurer becomes `output/proposals/carriers/<insurer>.yaml` (a
+carrier file with `meta`, checked with `check-carrier`); one that won on documents of several insurers becomes
+`output/proposals/common.yaml`, to measure with `--extra-rules` on both sets. Each proposal has a
+`.evidence.json` with the documents and gains behind every setting. Nothing is written into `code/config/` by the
+tool: a person approves and copies. Settings `common.yaml` already has are left out. The insurer of a profile
+comes from `--carrier`, `process --insurer`, or for `process_set.py` the file name (`<insurer>_<product>.pdf`).
 
 ### Rules chosen per document
 
@@ -197,7 +272,7 @@ entry in the carrier file.
 
 | Folder | Content |
 |---|---|
-| `code/navisio_parsing/` | the package: `parsers.py` (Docling, PyMuPDF), `rules.py`, `pipeline.py`, `quality.py`, `checks.py`, `evaluate.py`, `dynamic.py` (rules chosen per document), `cli.py` |
+| `code/navisio_parsing/` | the package: `parsers.py` (Docling, PyMuPDF), `rules.py`, `pipeline.py`, `quality.py`, `checks.py`, `evaluate.py`, `evidence.py` (the document's own structure), `dynamic.py` (rules chosen per document), `profiles.py` (memory: cache, fingerprints, profiles), `process.py` (every step for one PDF), `cli.py` |
 | `code/config/` | `common.yaml` (rules for every PDF) and `carriers/<name>.yaml` (one per insurer, `_template.yaml` to start) |
 | `code/schema/` | JSON schema of the output |
 | `code/tools/` | benchmark, parsing cost, silver standard, review sheet, term references check |
@@ -208,6 +283,7 @@ entry in the carrier file.
 | `data/samples/` | synthetic PDFs and gold files of the tests |
 | `data/silver_new/` | silver standard of the unseen PDFs: 22 pages of 12 PDFs, where the general rules and the model's rules differ (see its README) |
 | `output/runs/` | one folder per step of the work (`<NN>_<step>/known`, `/unseen`) and `PROGRESS.md`; `00_baseline` is the reference |
+| `output/memory/` | memory of `process`: profiles of the documents, cache of the outputs, Docling conversions (ignored by git) |
 | `output/wp3/` | WP3 baseline of the 5 PDFs, with the Docling conversions reused by the runs |
 | `output/unseen/baseline/` | first run on the 15 unseen PDFs, with their Docling conversions and `NOTE.md` |
 | `output/wp2/` | results presented at WP2, including the PyMuPDF + rules baseline |
@@ -233,10 +309,31 @@ entry in the carrier file.
 | Headings | block type and heading hint; an amount or a decimal ("50.000 €", "2.05") is never a clause number |
 | Merges | paragraphs and tables split across pages or columns |
 | Values | amounts, %, dates, days (`values`, with spans) |
-| Structure | toc entries, form fields, notices, examples, formulas, key/value, links, section paths |
+| Structure | toc entries, form fields, notices, examples, formulas, key/value, then the document's own evidence (below), links, section paths |
 
 Text is never rewritten: amounts and dates are added as `values` with their character span, so citations stay
 exact. The report of each output gives `rules_fired` (how many times each rule acted) and `page_check`.
+
+### The document's own evidence (evidence.py)
+
+A deterministic step, with no model and no string of a specific PDF: the document's structure is read from what the
+document says about itself (group `evidence` of `common.yaml`; it runs in the structure step, after the toc and
+form labels).
+
+| Evidence | What it does |
+|---|---|
+| bookmarks | each title of the PDF outline is matched to a short block on its page (± `page_tolerance`, similarity ≥ `match_min_ratio`); the block becomes a heading with `heading_hint.source: bookmark` and a `level` (the bookmark depth placed against the numbered headings matched at the same depth) |
+| printed toc | the `toc_entry` blocks are split into title and printed page; the offset between printed and PDF pages is learnt from the entries that match a block anywhere, then they are matched the same way (`source: toc`) |
+| typography | Docling blocks get font, size and bold from the PDF spans in their box (`layer_*` style keys, not used by the style rule of `headings`); the sure headings (numbering pattern, bookmark, toc) give signatures (font, size, bold, capitals). A signature counts when it has ≥ `min_signature_support` sure headings, ≥ `min_signature_precision` of the short blocks written that way are sure headings, and ≤ `max_body_share` of the body blocks use it; other short title-like blocks with it become headings (`source: typography`, the signature's level) |
+| references | "art. 3.2" in the text (`ref_patterns`, references to laws excluded by `ref_exclude_patterns`): an article cited but never found as a heading goes to `report.evidence.missing_refs` (diagnosis only) |
+
+A list item or a bulleted line never becomes a heading this way (a bookmark may point at a bullet), nor text written
+sideways in the margin. `report.evidence` holds the counts per source, the listed titles found and not found
+(`agreement`: the share found, also the quality metric `evidence_agreement`), the signatures and the missing
+references; the headings score of `dynamic.py` counts the listed titles found, and the model's prompt gets this
+diagnosis. `demote_style_only` (off: on run 16 it helped unseen2 by +0.058 heading F1 but cost Zurich Impresa
+0.024) turns back to text the headings found only by style whose signature is no title signature. PDF structure tags
+are not read yet.
 
 ### Common rules and carrier files
 
@@ -250,8 +347,12 @@ and Docling's OCR on or off (`docling.ocr`).
 
 ### Docling, OCR and the PDF's text layer
 
-Docling's OCR is on in `common.yaml`, so a PDF without carrier file is read with OCR (slower, safe on scans);
-the carrier files turn it off for PDFs with a text layer, so among the 5 PDFs only Allianz uses it. On Allianz pages 50-84 the
+Docling's OCR is `auto` in `common.yaml`: the PDF is converted without OCR, then only the pages that need it
+(`parsers.pages_needing_ocr`: no text layer, text drawn as images over an invisible layer, mostly pictures) are
+converted again with OCR, run by run of pages, and their blocks replace the others (flag `ocr_page`; saved as
+`<doc>.ocr_<a>-<b>.json` next to the conversion). `true` reads every page with OCR, `false` none; among the 5
+PDFs only the Allianz carrier file keeps `true`. The engine is `docling.ocr_engine` (RapidOCR; EasyOCR and
+Tesseract when installed). On Allianz pages 50-84 the
 text is drawn as images over an invisible text layer: Docling without OCR sees nothing there, with OCR it finds
 the layout (each glossary term a heading, its definition below) but part of the recognised text is garbage.
 
@@ -361,11 +462,21 @@ not whether a type is right. A metric past its limit is `warn`; limits are in th
 | `margin_residue_share` | kept margin blocks that repeat once digits are ignored | ≤ 0.01 |
 | `table_empty_cell_share` | empty cells in tables | ≤ 0.30 |
 
-Information only: `ocr_only_share`, `sec_per_page`.
+Information only: `ocr_only_share`, `sec_per_page`, `evidence_agreement` (share of the titles listed by the
+bookmarks and the printed toc found as headings).
 
 How often the checks are right is measured on a sample of alarms judged by hand (`data/alarms/`):
 `code/tools/alarm_sheet.py build` writes the sheet, `score` gives the false-alarm share per check, `recheck` tells
 which judged alarms a new run still raises (the true ones must all stay).
+
+### Quality state
+
+From the scorecard, each output gets a state (`quality.quality_state`, thresholds in the `quality_state` group of
+`common.yaml`, calibrated on the known and unseen sets): `failed` (text lost, many blocks not verbatim, a leaking
+glossary or mostly OCR text: not without a review), `uncertain` (enters the knowledge base with its doubtful pages
+flagged) or `safe`. Doubtful pages: below the page check, with several blocks not found verbatim, read only by
+OCR, holding suspect definitions, or read by an OCR flagged as broken. They are always listed; they make the
+document `uncertain` when they are more than 5% of its pages.
 
 `--compare` adds the agreement with another output of the same PDF: block overlap, type, heading, definition and
 order agreement, plus the blocks that differ (the best ones to label by hand).

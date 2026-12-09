@@ -1,0 +1,24 @@
+{
+ "doc_id": "reale_realmente_in_salute",
+ "sha256": "060fa761c8366b3dc6e3304c9c913fd477d033074eeb914998350e44bdcb0362",
+ "fingerprint": [
+  "m:condizioni di assicurazione",
+  "m:realmenteinsalute daybyday",
+  "f:Titillium-RegularUpright@11"
+ ],
+ "overrides": {
+  "definitions": {
+   "zone_from_headers": true,
+   "entry_patterns": [
+    "^(?P<term>[A-ZÀ-ÖØ-Þ][^:\\n]*?)$"
+   ],
+   "stacked_max_gap": 25,
+   "term_line_max_ratio": 0.8
+  }
+ },
+ "source": "memory",
+ "state": "safe",
+ "date": "2026-12-03",
+ "wins": 0,
+ "losses": 1
+}

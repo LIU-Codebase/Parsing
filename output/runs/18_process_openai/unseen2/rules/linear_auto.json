@@ -1,0 +1,10 @@
+{
+ "margin_patterns": [
+  "(?i)^\\s*condizioni di assicurazione\\s*[-–]\\s*copertina\\s+pagina\\s+\\d+\\s+di\\s+\\d+\\s*$",
+  "(?i)^\\s*\\d+\\s*art\\.\\s*\\d+(?:\\s+(?:comma\\s+\\d+|\\d+\\s*[°º]))?\\s+(?:(?:del\\s+)?codice civile|(?:del\\s+codice delle|della) assicurazioni private(?:\\s+e\\s+D\\.?P\\.?R\\.?\\s*(?:n\\.\\s*)?\\d+\\s*/\\s*\\d+)?|del regolamento IVASS\\s+n\\s*[°º.]\\s*\\d+\\s*/\\s*\\d+)\\.?\\s*$",
+  "(?i)^\\s*\\d+\\s*articoli\\s+\\d+\\s+o\\s+\\d+\\s+del nuovo codice della strada,\\s+relativo regolamento e successive modifiche\\.?\\s*$",
+  "(?i)^\\s*\\d+\\s*articoli\\s+\\d+\\s+e\\s+\\d+\\s+del codice delle assicurazioni private\\s+e\\s+D\\.?P\\.?R\\.?\\s*\\d+\\s*/\\s*\\d+\\.?\\s*$",
+  "(?i)^\\s*\\d+\\s*artt\\.\\s*\\d+\\s+e\\s+\\d+\\s+del codice delle assicurazioni private\\s+e\\s+regolamento emanato con D\\.?P\\.?R\\.?\\s*n\\.\\s*\\d+\\s*/\\s*\\d+\\.?\\s*$",
+  "(?i)^\\s*\\d+\\s*provvedimento IVASS\\s+n\\.\\s*\\d+\\s*/\\s*\\d+,\\s*art\\.\\s*\\d+\\.?\\s*$"
+ ]
+}

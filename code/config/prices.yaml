@@ -1,0 +1,11 @@
+# Prices of the models that write rules (code/tools/run_cost.py): US dollars per million tokens.
+# Price lists change: copy the current ones from the provider's pricing page before measuring.
+#   input         tokens sent (the prompt)
+#   cached_input  tokens sent that the provider served from its cache (cheaper; leave out = same as input)
+#   output        tokens received, reasoning tokens included
+# A model run on this machine costs nothing per token: its cost is the electricity (run_cost.py --gpu-watt --eur-kwh).
+models:
+  gpt-oss:20b: {local: true}
+  # an OpenAI model, e.g.:
+  # <model name>: {input: 0.0, cached_input: 0.0, output: 0.0}
+  gpt-6.2-sol: {input: 2.0, output: 10.0}   # confirmed by the user (Dec 2026); cached input not known yet (counted at the input price)

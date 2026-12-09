@@ -157,5 +157,20 @@
    "mostly_empty_tables": []
   }
  },
- "warnings": []
+ "warnings": [],
+ "state": {
+  "state": "uncertain",
+  "reasons": [
+   "doubtful pages 7 of 98"
+  ],
+  "doubtful_pages": [
+   4,
+   30,
+   47,
+   56,
+   68,
+   85,
+   94
+  ]
+ }
 }

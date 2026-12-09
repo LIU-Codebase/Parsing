@@ -1,0 +1,13 @@
+{
+ "heading_patterns": [
+  {
+   "marker": "section",
+   "regex": "^([BCEFH])\\s*[-–—]\\s*(?:Presentazione|Oggetto del Contratto|Cosa fare in caso di Sinistro|Allegato\\s+1|Contatti)\\s*$"
+  },
+  {
+   "marker": "article",
+   "regex": "^(\\d{1,2})\\.?\\s+(?:Quadro generale\\s*$|Cyber\\s*$|Sezione\\s+[A-ZÀ-ÖØ-Þ]|Assicurazione presso più assicuratori\\s*$|Antiterrorismo e sanzioni internazionali\\s*$|Imposte e tasse\\s*$|Legge applicabile\\s*$|Clausola arbitrale\\s*$|Obblighi e diritti derivanti dal contratto\\s*$|Disposizioni comuni a tutte le Sezioni\\s*$|Sinistri (?:delle Sezioni\\b|della Sezione\\b))",
+   "max_chars": 160
+  }
+ ]
+}
