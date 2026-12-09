@@ -14,7 +14,7 @@ from navisio_parsing import evaluate, run  # noqa: E402
 from navisio_parsing.config import load_config  # noqa: E402
 from navisio_parsing.models import Block, Document, Prov  # noqa: E402
 from navisio_parsing.parsers import page_texts  # noqa: E402
-from navisio_parsing.quality import _next_clause, agreement, quality  # noqa: E402
+from navisio_parsing.quality import _next_clause, quality  # noqa: E402
 from navisio_parsing.rules import RuleNormalizer  # noqa: E402
 
 PDF = SAMPLES / "sample_cga.pdf"
@@ -212,7 +212,7 @@ def test_glossary_term_and_verb_without_separator():
     assert got["x4"] == ("definition", "Franchigia", "parte del danno.")
 
 
-# ---- quality scorecard (no gold) and agreement between systems ----
+# ---- quality scorecard (no gold) ----
 def _qd(pdf):
     d = run(pdf, "pymupdf").to_dict()
     return d, quality(d, page_texts(pdf), load_config()["quality"])
@@ -373,32 +373,15 @@ def test_quality_margin_residue_definitions_and_tables():
     assert q["metrics"]["table_empty_cell_share"] == 0.75
 
 
-def test_agreement_between_systems():
-    d, _ = _qd(GPDF)
-    same = agreement(d, deepcopy(d), load_config()["quality"])
-    assert all(v == 1.0 for v in same["metrics"].values()), same["metrics"]
-    other = deepcopy(d)
-    victim = next(b for b in other["blocks"] if b["type"] == "definition")
-    victim["type"] = "text"
-    victim["text"] = victim.pop("term") + " " + victim["text"]
-    ag = agreement(d, other, load_config()["quality"])
-    assert ag["metrics"]["type_agreement"] < 1.0 and ag["metrics"]["definition_agreement"] < 1.0
-    assert ag["n_disagreements"] == 1 and ag["disagreements"][0]["type_a"] == "definition"
-    assert agreement(d, d)["metrics"]["order_agreement"] == 1.0
-
-
-def test_quality_cli_and_bench_columns():
+def test_quality_cli():
     import tempfile
     from navisio_parsing.cli import main
     with tempfile.TemporaryDirectory() as tmp:
         out = Path(tmp) / "g.json"
         out.write_text(json.dumps(run(GPDF, "pymupdf").to_dict()), encoding="utf-8")
-        main(["quality", str(out), "--pdf", str(GPDF), "--compare", str(out), "-o", str(Path(tmp) / "q.json")])
+        main(["quality", str(out), "--pdf", str(GPDF), "-o", str(Path(tmp) / "q.json")])
         res = json.loads((Path(tmp) / "q.json").read_text(encoding="utf-8"))
-        assert res["agreement"]["metrics"]["type_agreement"] == 1.0 and "details" in res["quality"]
-        main(["bench", str(SAMPLES), "--out", str(Path(tmp) / "b")])
-        header = (Path(tmp) / "b" / "results.csv").read_text(encoding="utf-8").splitlines()[0]
-        assert "verbatim_rate" in header and "quality_warnings" in header
+        assert "verbatim_rate" in res["quality"]["metrics"] and "details" in res["quality"]
 
 
 def test_zurich_carrier_removes_the_numbered_footer_and_the_page_check_does_not_count_it_as_lost():
@@ -410,33 +393,6 @@ def test_zurich_carrier_removes_the_numbered_footer_and_the_page_check_does_not_
     out = rules.remove_margins([foot(1, 1, 1), foot(2, 2, 2), body], pages)           # only 2 of 3 pages: not "repeated"
     assert [b.id for b in out] == ["x9"] and rules.report["margin_removed_pattern"] == 2
     assert "ultimo aggiornamento: marzo #" in rules.removed_margin_keys                 # its second line too
-
-
-def test_gold_template_from_the_disagreement_between_systems():
-    import tempfile
-    from navisio_parsing.cli import main
-    from navisio_parsing.quality import label, votes
-    base = run(GPDF, "pymupdf").to_dict()
-    other = deepcopy(base)
-    other["parser"] = "docling"
-    victim = next(b for b in other["blocks"] if b["prov"][0]["page"] == 2 and b["type"] == "definition")
-    victim["type"] = "text"
-    gone = next(b for b in other["blocks"] if b["prov"][0]["page"] == 3 and b["type"] == "text")
-    other["blocks"].remove(gone)
-    v = votes(base, [other])
-    assert label(other) == "docling" and sum(x["disagree"] for x in v) == 2
-    assert {t for x in v if x["disagree"] for t in x["types"].values()} == {"text", "(gone)"}
-    with tempfile.TemporaryDirectory() as tmp:
-        f, g = Path(tmp) / "other.json", Path(tmp) / "gold.json"
-        f.write_text(json.dumps(other), encoding="utf-8")
-        main(["gold", str(GPDF), "--parser", "pymupdf", "-o", str(g), "--compare", str(f), "--top-pages", "1"])
-        out = json.loads(g.read_text(encoding="utf-8"))
-        assert all(2 in {x["page"] for x in b["prov"]} for b in out["blocks"])            # only the page in dispute (tie: the first)
-        cand = [b for b in out["blocks"] if "candidates" in b]
-        assert len(cand) >= 1 and cand[0]["candidates"]["rules"] != cand[0]["candidates"]["docling"]
-        main(["gold", str(GPDF), "--parser", "pymupdf", "-o", str(g), "--compare", str(f), "--pages", "1"])    # explicit pages win
-        assert all(1 in {x["page"] for x in b["prov"]} for b in json.loads(g.read_text(encoding="utf-8"))["blocks"])
-        assert evaluate(base, json.loads(g.read_text(encoding="utf-8")))["block_recall"] == 1.0   # extra keys are ignored by eval
 
 
 def test_glossary_end_patterns_close_the_zone_on_a_block_that_is_no_heading():

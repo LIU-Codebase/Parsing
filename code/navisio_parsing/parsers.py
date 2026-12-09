@@ -221,9 +221,6 @@ def page_images(pdf_path: str | Path) -> dict[int, list[list[float]]]:
 # Docling
 
 # OCR engines Docling can use, and the pages that need OCR (pipeline step 2)
-OCR_ENGINES = ("rapidocr", "rapidocr_full_page", "easyocr", "tesseract")
-
-
 def ocr_engines_available() -> list[str]:
     """The engines installed here: RapidOCR (with Docling), EasyOCR and Tesseract only if present."""
     import importlib.util

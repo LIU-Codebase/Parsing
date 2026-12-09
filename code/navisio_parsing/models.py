@@ -9,17 +9,6 @@ from typing import Any
 
 SCHEMA_VERSION = "1.0"
 
-# Block types of the standard (parser-independent) format.
-BLOCK_TYPES = [
-    "heading", "text", "list_item", "table", "caption", "footnote",
-    "figure", "page_header", "page_footer", "definition",
-    "key_value", "example", "notice", "toc_entry", "form_field", "formula",
-]
-# Types added by the structure step (rules.structure), the last one.
-STRUCTURE_TYPES = ["key_value", "example", "notice", "toc_entry", "form_field", "formula"]
-# Heading markers: hints for the segmentation step, which rebuilds the hierarchy.
-HEADING_MARKERS = ["section", "article", "clause", "other"]
-
 
 @dataclass
 class Prov:

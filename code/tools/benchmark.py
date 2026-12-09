@@ -113,7 +113,7 @@ def main():
     ap.add_argument("--convert", action="store_true", help="convert the PDFs with Docling first (and measure the cost)")
     ap.add_argument("--no-run", action="store_true", help="use the outputs already in <out>/bench/")
     ap.add_argument("--rules-dir", type=Path, help="per-document overrides, a carrier-file fragment "
-                                                   "(<doc>.json, written by dynamic_rules.py)")
+                                                   "(<doc>.json, written by process_set.py)")
     ap.add_argument("--extra-rules", type=Path, help="a carrier-file fragment (YAML) applied to every PDF on top of "
                                                      "the rules: to measure a proposal before merging it into common.yaml")
     a = ap.parse_args()
@@ -147,10 +147,7 @@ def main():
                 out.parent.mkdir(parents=True, exist_ok=True)
                 ov = _merge(copy.deepcopy(overrides or {}), copy.deepcopy(extra)) if extra else overrides
                 rf = a.rules_dir / f"{doc}.json" if a.rules_dir else None
-                if rf and rf.exists() and (chosen := json.loads(rf.read_text())):
-                    # a carrier-file fragment; the first runs of dynamic_rules.py wrote the definitions group alone
-                    if set(chosen) & {"section_patterns", "end_markers", "end_patterns", "zone_from_headers"}:
-                        chosen = {"definitions": chosen}
+                if rf and rf.exists() and (chosen := json.loads(rf.read_text())):     # a carrier-file fragment
                     ov = _merge(copy.deepcopy(overrides or {}), chosen)
                 out.write_text(json.dumps(run(src, parser, carrier, pdf=str(pdf), cfg_overrides=ov).to_dict(),
                                            ensure_ascii=False))

@@ -179,16 +179,9 @@ Each version is scored without gold, aspect by aspect:
 A version is accepted only if **no aspect gets worse and one gets better**; among those the largest gain wins
 (each aspect's gain relative to its size). With no accepted version the rules stay as they are.
 
-```bash
-OLLAMA_CONTEXT_LENGTH=24576 ollama serve        # once, in another terminal
-.venv/bin/python code/tools/dynamic_rules.py --set unseen --docling-json output/unseen/baseline/docling/json --out output/runs/<NN>_<step>/unseen
-```
-
-A few minutes per PDF. The run folder gets `rules/<doc>.json` (the chosen fragment) and `variants/<doc>.json`
-(every version tried with its scores and why it was rejected, and the model's answers: the data a later bandit or
-RL step learns from), then the usual benchmark report (`benchmark.py --rules-dir`). `--samples` sets the answers
-per PDF, `--model-cache <run> [<run> ...]` reuses the answers of earlier runs (several runs: all their versions
-are tried, as in `output/runs/09_dynamic_pooled`, the reference run).
+This is step 4 of `process` (above): run it on a set with `process_set.py`, with gpt-oss via Ollama (run
+`17_process_evidence`) or a cloud model (`--provider openai`, run `18_process_openai`). The run folder gets
+`rules/<doc>.json` (the chosen fragment), then the usual benchmark report (`benchmark.py --rules-dir`).
 
 ## 3. Run the steps separately
 
@@ -199,18 +192,14 @@ are tried, as in `output/runs/09_dynamic_pooled`, the reference run).
 # parse a saved Docling conversion: seconds instead of minutes, the PDF is still needed for the text layer
 .venv/bin/python -m navisio_parsing parse output/wp3/docling/json/doc.json --pdf data/inputs/doc.pdf --carrier zurich -o output/doc.json
 
-# quality scorecard without gold (--compare: agreement with another output of the same PDF)
-.venv/bin/python -m navisio_parsing quality output/doc.json --pdf data/inputs/doc.pdf [--compare output/other.json] [-o output/doc_quality.json]
+# quality scorecard without gold
+.venv/bin/python -m navisio_parsing quality output/doc.json --pdf data/inputs/doc.pdf [-o output/doc_quality.json]
 
 # score against a gold file
 .venv/bin/python -m navisio_parsing eval output/doc.json data/silver/gold/doc.json
 
 # check a carrier file (keys, types, regexes) and print the scorecard of sample PDFs
 .venv/bin/python -m navisio_parsing check-carrier zurich --pdf data/inputs/doc.pdf
-
-# parse a whole folder of PDFs (also new ones, without carrier file), one results.csv with the scorecards;
-# --gold <folder> adds the accuracy when gold files are named <pdf stem>.json
-.venv/bin/python -m navisio_parsing bench data/inputs --parsers docling --out output/<folder>
 
 # cost of the parsing step alone, one fresh process per PDF (docling | docling-ocr | pymupdf)
 .venv/bin/python code/tools/parser_cost.py docling data/inputs/doc.pdf
@@ -221,24 +210,12 @@ are tried, as in `output/runs/09_dynamic_pooled`, the reference run).
 
 Without `--carrier` only `code/config/common.yaml` applies.
 
-### Gold files and silver standard
+### Silver standard
 
 ```bash
-# gold template from the rules output, to correct by hand
-.venv/bin/python -m navisio_parsing gold data/inputs/doc.pdf --pages 3,4,12 -o gold/doc.json
-
-# pick the pages where other outputs of the same PDF disagree most with the rules
-.venv/bin/python -m navisio_parsing gold data/inputs/doc.pdf --compare output/a.json output/b.json --top-pages 6 --min-votes 2 -o gold/doc.json
-
 # silver standard: print a page's text-layer lines; rebuild data/silver/gold/<doc>.json from the page specs
 .venv/bin/python code/tools/silver_tools.py lines <doc> <page>
 .venv/bin/python code/tools/silver_tools.py build <doc>
-
-# review sheet (xlsx + page images) for a human check of the silver standard, in output/revisione/
-.venv/bin/python code/tools/make_review_sheet.py
-
-# term references (term_refs) checked against the italics of the PDF, no gold
-.venv/bin/python code/tools/term_refs_check.py
 ```
 
 ### Inspect an output JSON
@@ -275,7 +252,7 @@ entry in the carrier file.
 | `code/navisio_parsing/` | the package: `parsers.py` (Docling, PyMuPDF), `rules.py`, `pipeline.py`, `quality.py`, `checks.py`, `evaluate.py`, `evidence.py` (the document's own structure), `dynamic.py` (rules chosen per document), `profiles.py` (memory: cache, fingerprints, profiles), `process.py` (every step for one PDF), `cli.py` |
 | `code/config/` | `common.yaml` (rules for every PDF) and `carriers/<name>.yaml` (one per insurer, `_template.yaml` to start) |
 | `code/schema/` | JSON schema of the output |
-| `code/tools/` | benchmark, parsing cost, silver standard, review sheet, term references check |
+| `code/tools/` | benchmark, set runs of `process` (`process_set.py`), cost per page, run comparison, proposals from the memory, silver standard |
 | `code/tests/` | tests and the scripts that build the synthetic samples |
 | `data/inputs/` | the PDFs to parse (ignored by git) |
 | `data/silver/` | silver standard: 40 pages, 8 per PDF, reviewed by hand (`specs/` per page, `gold/` per PDF) |
@@ -465,10 +442,6 @@ not whether a type is right. A metric past its limit is `warn`; limits are in th
 Information only: `ocr_only_share`, `sec_per_page`, `evidence_agreement` (share of the titles listed by the
 bookmarks and the printed toc found as headings).
 
-How often the checks are right is measured on a sample of alarms judged by hand (`data/alarms/`):
-`code/tools/alarm_sheet.py build` writes the sheet, `score` gives the false-alarm share per check, `recheck` tells
-which judged alarms a new run still raises (the true ones must all stay).
-
 ### Quality state
 
 From the scorecard, each output gets a state (`quality.quality_state`, thresholds in the `quality_state` group of
@@ -477,9 +450,6 @@ glossary or mostly OCR text: not without a review), `uncertain` (enters the know
 flagged) or `safe`. Doubtful pages: below the page check, with several blocks not found verbatim, read only by
 OCR, holding suspect definitions, or read by an OCR flagged as broken. They are always listed; they make the
 document `uncertain` when they are more than 5% of its pages.
-
-`--compare` adds the agreement with another output of the same PDF: block overlap, type, heading, definition and
-order agreement, plus the blocks that differ (the best ones to label by hand).
 
 ### With a gold file (evaluate.py)
 

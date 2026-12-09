@@ -1,9 +1,9 @@
-"""Quality scorecard without a gold file, and agreement between two outputs of the same PDF.
+"""Quality scorecard without a gold file.
 
 Everything here works on the output JSON (plus the PDF's raw text layer when given): no model,
 no hand labels. It catches failures (lost or invented text, incoherent numbering, leftover
 headers/footers, broken tables, a glossary that leaks), not whether a type is "right":
-that needs the gold set (evaluate.py) or the agreement between two systems (agreement()).
+that needs the gold set (evaluate.py).
 
 Each metric is a number in 0..1 (or a count/time) with a limit from the `quality` group of
 config/common.yaml; `status` is "ok", "warn" (limit crossed) or "n/a" (not computable).
@@ -15,10 +15,6 @@ import re
 import unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
-
-from rapidfuzz import fuzz, process
-
-from .evaluate import _kendall
 
 SCHEMA = Path(__file__).resolve().parent.parent / "schema" / "parsed_document.schema.json"
 
@@ -333,92 +329,3 @@ def format_scorecard(q: dict) -> str:
     if cost:
         lines.append("  info: " + ", ".join(f"{k}={v}" for k, v in cost.items()))
     return "\n".join(lines)
-
-
-# --------------------------------------------------------------------------- #
-# Agreement between two outputs of the same PDF
-# --------------------------------------------------------------------------- #
-def _align(A: list[dict], B: list[dict], min_score: float) -> list[tuple[int, int]]:
-    """Pairs (i, j) of blocks with the same text: exact key first, then fuzzy on a shared page."""
-    key = lambda b: _norm(_text(b) if b["type"] != "table" else " ".join(" ".join(r) for r in b.get("rows") or []))
-    by_key = defaultdict(list)
-    for j, b in enumerate(B):
-        by_key[key(b)].append(j)
-    pairs, used, rest = [], set(), []
-    for i, a in enumerate(A):
-        js = [j for j in by_key.get(key(a), []) if j not in used]
-        if js and key(a):
-            pairs.append((i, js[0]))
-            used.add(js[0])
-        else:
-            rest.append(i)
-    by_page = defaultdict(list)
-    for j, b in enumerate(B):
-        if j not in used:
-            for p in {x["page"] for x in b["prov"]}:
-                by_page[p].append(j)
-    for i in rest:
-        ka = key(A[i])
-        cand = {j for p in {x["page"] for x in A[i]["prov"]} for j in by_page.get(p, []) if j not in used}
-        if not ka or not cand:
-            continue
-        hit = process.extractOne(ka, {j: key(B[j]) for j in cand}, scorer=fuzz.ratio, score_cutoff=min_score)
-        if hit:
-            pairs.append((i, hit[2]))
-            used.add(hit[2])
-    return sorted(pairs)
-
-
-def label(doc: dict) -> str:
-    """Short name of a system: its parser."""
-    return str(doc.get("parser"))
-
-
-def votes(base: dict, others: list[dict], qc: dict | None = None, min_votes: int = 1) -> list[dict]:
-    """For each block of `base`, the type every other system gives to the same block ("(gone)" if it has none).
-    A block is in disagreement when at least `min_votes` systems differ from base. Used to pick what to label."""
-    qc = qc or {}
-    out = [{"types": {}, "disagree": False} for _ in base["blocks"]]
-    for o in others:
-        matched = dict(_align(base["blocks"], o["blocks"], qc.get("agreement_min_score", 90)))
-        name = label(o)
-        for i, b in enumerate(base["blocks"]):
-            t = o["blocks"][matched[i]]["type"] if i in matched else "(gone)"
-            out[i]["types"][name] = t
-    for b, v in zip(base["blocks"], out):
-        v["disagree"] = sum(t != b["type"] for t in v["types"].values()) >= min_votes
-    return out
-
-
-def agreement(a: dict, b: dict, qc: dict | None = None) -> dict:
-    """How much two systems agree on the same PDF: coverage of each other's blocks, types, headings,
-    definitions and order. The blocks they disagree on are the best candidates to label by hand."""
-    qc = qc or {}
-    A, B = a["blocks"], b["blocks"]
-    pairs = _align(A, B, qc.get("agreement_min_score", 90))
-    n = len(pairs)
-    same_type = [(i, j) for i, j in pairs if A[i]["type"] == B[j]["type"]]
-    head = lambda blk: blk["type"] == "heading"
-    h_both = sum(1 for i, j in pairs if head(A[i]) and head(B[j]))
-    h_any = sum(1 for i, j in pairs if head(A[i]) or head(B[j]))
-    d_both = sum(1 for i, j in pairs if A[i]["type"] == B[j]["type"] == "definition"
-                 and _norm(A[i].get("term")) == _norm(B[j].get("term")))
-    d_any = sum(1 for i, j in pairs if "definition" in (A[i]["type"], B[j]["type"]))
-    tau = _kendall([j for _, j in pairs])
-    prec, rec = _share(n, len(A)), _share(n, len(B))
-    limit = qc.get("details_limit", 20)
-    diff = [{"page": A[i]["prov"][0]["page"], "text": _text(A[i])[:70], "type_a": A[i]["type"],
-             "type_b": B[j]["type"]} for i, j in pairs if A[i]["type"] != B[j]["type"]]
-    in_a, in_b = {i for i, _ in pairs}, {j for _, j in pairs}
-    metrics = {
-        "block_overlap_f1": round(2 * prec * rec / (prec + rec), 4) if prec and rec else 0.0,
-        "type_agreement": _share(len(same_type), n),
-        "heading_agreement": _share(h_both, h_any),
-        "definition_agreement": _share(d_both, d_any),
-        "order_agreement": None if tau is None else round((tau + 1) / 2, 4),
-    }
-    return {"a": f"{a.get('parser')}/{a.get('mode')}", "b": f"{b.get('parser')}/{b.get('mode')}",
-            "n_a": len(A), "n_b": len(B), "n_matched": n, "metrics": metrics,
-            "disagreements": diff[:limit], "n_disagreements": len(diff),
-            "only_in_a": [_text(A[i])[:70] for i in range(len(A)) if i not in in_a][:limit],
-            "only_in_b": [_text(B[j])[:70] for j in range(len(B)) if j not in in_b][:limit]}

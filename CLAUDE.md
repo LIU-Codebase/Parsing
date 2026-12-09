@@ -49,7 +49,7 @@ set -a; . ~/.config/navisio/openai.env; set +a           # NAVISIO_LLM_API_KEY, 
     --conversion-cost output/unseen/baseline/cost/docling.jsonl output/runs/05_text_bbox/unseen2/cost/docling.jsonl
 ```
 
-Other subcommands of `cli.py`: `quality`, `eval`, `gold`, `bench`. PDFs are in `data/inputs/` (gitignored;
+Other subcommands of `cli.py`: `quality`, `eval`. PDFs are in `data/inputs/` (gitignored;
 `NAVISIO_PDF_DIR` overrides): `known` = 5 PDFs with silver standard + carrier files; `unseen` (15) and `unseen2` (8)
 = `data/inputs/unseen*/`, no carrier, silver of a few pages each in `data/silver_new/`. Saved Docling conversions of
 all three sets (with OCR parts): `output/runs/10_process/<set>/docling/json`.
