@@ -31,23 +31,19 @@ import subprocess
 from datetime import datetime
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent            # code/
-from parser_cost import measure  # noqa: E402
-from silver_tools import D, PDF  # noqa: E402
+import yaml
 
-import yaml  # noqa: E402
+from parser_cost import measure
+from sets import documents  # also puts code/ on sys.path
 
 from navisio_parsing.carrier_check import check_overrides  # noqa: E402
-from navisio_parsing.config import _merge, load_config  # noqa: E402
+from navisio_parsing.config import load_config, merge  # noqa: E402
 from navisio_parsing.evaluate import evaluate  # noqa: E402
 from navisio_parsing.parsers import page_images, page_texts  # noqa: E402
-from navisio_parsing.paths import DATA, RUN  # noqa: E402
+from navisio_parsing.paths import CODE, RUN  # noqa: E402
 from navisio_parsing.pipeline import run  # noqa: E402
 from navisio_parsing.quality import quality  # noqa: E402
 
-CARRIER = {"allianz_periodical4life": "allianz", "generali_immagina_adesso": "generali",
-           "italiana_risparmio": "italiana", "zurich_impresa": "zurich", "zurich_salute": "zurich"}
-INPUTS = DATA / "inputs"
 # (label, slug, parser, cost file, config overrides)
 SYSTEMS = [
     ("Docling + regole", "docling", "docling", "docling", None),
@@ -64,19 +60,6 @@ QUAL_MORE = [("clause_sequence_ok", "Numerazione"), ("headings_uncertain_share",
              ("ocr_only_share", "Solo OCR"), ("evidence_agreement", "Titoli dell'indice trovati")]
 COUNTS = [("blocks", "Blocchi"), ("headings", "Titoli"), ("definitions", "Definizioni"), ("tables", "Tabelle"),
           ("n_warnings", "Avvisi")]
-
-
-def documents(name: str) -> list[tuple]:
-    """(doc, pdf path, carrier or None, gold path or None) for each PDF of the set."""
-    if name == "known":
-        return [(doc, Path(D + PDF[doc]), carrier, DATA / "silver" / "gold" / f"{doc}.json")
-                for doc, carrier in CARRIER.items()]
-    folder = INPUTS / name
-    if not folder.is_dir():
-        raise SystemExit(f"no folder {folder}")
-    # the silver standard of the unseen PDFs (data/silver_new, a few pages each) where there is one
-    gold = lambda stem: g if (g := DATA / "silver_new" / "gold" / f"{stem}.json").exists() else None
-    return [(p.stem, p, None, gold(p.stem)) for p in sorted(folder.glob("*.pdf"))]
 
 
 def mean(xs):
@@ -101,7 +84,7 @@ def cost(cost_dir, name):
 
 
 def git(*args) -> str:
-    return subprocess.run(["git", *args], capture_output=True, text=True, cwd=ROOT).stdout.strip()
+    return subprocess.run(["git", *args], capture_output=True, text=True, cwd=CODE).stdout.strip()
 
 
 def main():
@@ -145,10 +128,10 @@ def main():
                     print(f"skip {slug}/{doc}: no {src}")
                     continue
                 out.parent.mkdir(parents=True, exist_ok=True)
-                ov = _merge(copy.deepcopy(overrides or {}), copy.deepcopy(extra)) if extra else overrides
+                ov = merge(copy.deepcopy(overrides or {}), copy.deepcopy(extra)) if extra else overrides
                 rf = a.rules_dir / f"{doc}.json" if a.rules_dir else None
                 if rf and rf.exists() and (chosen := json.loads(rf.read_text())):     # a carrier-file fragment
-                    ov = _merge(copy.deepcopy(overrides or {}), chosen)
+                    ov = merge(copy.deepcopy(overrides or {}), chosen)
                 out.write_text(json.dumps(run(src, parser, carrier, pdf=str(pdf), cfg_overrides=ov).to_dict(),
                                            ensure_ascii=False))
             if not out.exists():

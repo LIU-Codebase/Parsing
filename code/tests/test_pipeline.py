@@ -14,8 +14,9 @@ from navisio_parsing import evaluate, run  # noqa: E402
 from navisio_parsing.config import load_config  # noqa: E402
 from navisio_parsing.models import Block, Document, Prov  # noqa: E402
 from navisio_parsing.parsers import page_texts  # noqa: E402
-from navisio_parsing.quality import _next_clause, quality  # noqa: E402
+from navisio_parsing.quality import quality  # noqa: E402
 from navisio_parsing.rules import RuleNormalizer  # noqa: E402
+from navisio_parsing.text import next_clause  # noqa: E402
 
 PDF = SAMPLES / "sample_cga.pdf"
 DJSON = SAMPLES / "docling_json" / "sample_cga.json"
@@ -244,7 +245,7 @@ def test_quality_verbatim_catches_invented_text_and_bad_schema():
 def test_quality_clause_sequence():
     ok = [((1, 22), (2, 1)), ((5, 9, 2), (6, 1)), ((1, 2), (1, 2, 1)), ((1, 2), (1, 3)), ((6, 10, 2), (6, 11))]
     bad = [((6, 5, 18), (6, 5, 20)), ((9, 6), (9, 61)), ((1, 2), (1, 2)), ((1, 2), (3, 1))]
-    assert all(_next_clause(a, b) for a, b in ok) and not any(_next_clause(a, b) for a, b in bad)
+    assert all(next_clause(a, b) for a, b in ok) and not any(next_clause(a, b) for a, b in bad)
     hint = lambda n: {"marker": "clause", "number": n}
     blocks = [_qb(i, "heading", f"{n} Titolo", heading_hint=hint(n)) for i, n in enumerate(["3.1", "3.2", "3.4", "3.5"])]
     q = quality({"blocks": blocks}, None, {})
@@ -291,10 +292,10 @@ def test_page_check_ignores_soft_hyphens_removed_footers_and_empty_pages():
 
 
 def test_general_rules_for_new_layouts():
-    from navisio_parsing.rules import _not_a_clause
+    from navisio_parsing.text import not_a_clause
     # an amount or a decimal is not a clause number; 2.10 and 9.61 are
-    assert _not_a_clause("50.000", " € per danni") and _not_a_clause("2.05", " Titolo") and _not_a_clause("6.5", " % annuo")
-    assert not _not_a_clause("2.10", " Oggetto") and not _not_a_clause("9.61", " Contatti")
+    assert not_a_clause("50.000", " € per danni") and not_a_clause("2.05", " Titolo") and not_a_clause("6.5", " % annuo")
+    assert not not_a_clause("2.10", " Oggetto") and not not_a_clause("9.61", " Contatti")
     rn = RuleNormalizer(load_config())
     # a table split over two pages: each toc entry keeps its page; a spanning cell repeated is kept once
     t1 = Block("t", "table", "", [Prov(13, [50, 100, 500, 700])], rows=[["Art. 1 Oggetto", "3", "3"], ["Art. 2 Durata", "4", "4"]])

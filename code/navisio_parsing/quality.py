@@ -16,6 +16,8 @@ import unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from .text import next_clause
+
 SCHEMA = Path(__file__).resolve().parent.parent / "schema" / "parsed_document.schema.json"
 
 # metric -> (direction, config key of its limit); "min": warn below, "max": warn above
@@ -134,16 +136,6 @@ def _verbatim(blocks: list[dict], raw_pages: dict[int, str], limit: int, images:
                                              "ocr_only_share": _share(len(ocr), n_all)}
 
 
-def _next_clause(prev: tuple, cur: tuple) -> bool:
-    """cur follows prev: first child (1.2 -> 1.2.1), next sibling (1.2 -> 1.3) or the next sibling of an
-    ancestor, possibly followed by first children (1.22 -> 2.1, 5.9.2 -> 6.1)."""
-    for k in range(len(prev), 0, -1):
-        head = prev[:k - 1] + (prev[k - 1] + 1,)
-        if cur[:k] == head and all(x == 1 for x in cur[k:]):
-            return True
-    return cur[:len(prev)] == prev and all(x == 1 for x in cur[len(prev):]) and len(cur) > len(prev)
-
-
 def _clause_sequence(blocks: list[dict], limit: int, raw_pages: dict[int, str] | None = None):
     """Clause headings must follow each other. With the PDF's text, a jump that the document makes too (the
     same two numbers one after the other at the start of lines: 7.1 -> 7.1.2, or a typo like 9.61 -> 9.6.2)
@@ -159,7 +151,7 @@ def _clause_sequence(blocks: list[dict], limit: int, raw_pages: dict[int, str] |
     pairs = set(zip(starts, starts[1:]))
     bad, gaps = [], []
     for a, c in zip(seq, seq[1:]):
-        if _next_clause(a[0], c[0]):
+        if next_clause(a[0], c[0]):
             continue
         # numbers as written in the text ("50.000", not the parsed 50.0)
         item = {"page": c[1], "id": c[2], "after": a[3], "found": c[3], "after_id": a[2]}
@@ -177,7 +169,7 @@ def _uncertain_headings(blocks: list[dict]):
     return _share(len(unc), len(heads)), {"n_headings": len(heads), "n_style_only": len(unc)}
 
 
-def _suspect_definitions(blocks: list[dict], limit: int):
+def suspect_definitions(blocks: list[dict], limit: int):
     """A glossary that leaked into worked examples shows repeated terms and numeric "definitions".
     A term repeated in different glossaries of the document is normal (Allianz, Sara): only a repeat inside the
     same glossary counts."""
@@ -248,7 +240,7 @@ def quality(doc: dict, raw_pages: dict[int, str] | None = None, qc: dict | None 
         m["verbatim_rate"], det["verbatim_rate"] = None, {"note": "needs the PDF"}
     m["clause_sequence_ok"], det["clause_sequence_ok"] = _clause_sequence(blocks, limit, raw_pages)
     m["headings_uncertain_share"], det["headings_uncertain_share"] = _uncertain_headings(blocks)
-    m["definitions_suspect_share"], det["definitions_suspect_share"] = _suspect_definitions(blocks, limit)
+    m["definitions_suspect_share"], det["definitions_suspect_share"] = suspect_definitions(blocks, limit)
     m["margin_residue_share"], det["margin_residue_share"] = _margin_residue(
         blocks, qc.get("margin_residue_min_repeat", 3), limit)
     m["table_empty_cell_share"], det["table_empty_cell_share"] = _tables(blocks, limit)

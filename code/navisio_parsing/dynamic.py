@@ -25,15 +25,22 @@ aspect's gain relative to its size) wins. The rules as they are win when no vers
 from __future__ import annotations
 
 import json
+import os
 import re
+import time
 import urllib.request
 from collections import Counter, defaultdict
 from pathlib import Path
 
+import yaml
+
+from .carrier_check import check_overrides
+from .config import CONFIG_DIR, load_config
 from .parsers import page_images, page_texts
 from .pipeline import run
-from .quality import _next_clause, quality
-from .rules import RuleNormalizer, _not_a_clause
+from .quality import quality, suspect_definitions
+from .rules import RuleNormalizer
+from .text import next_clause, not_a_clause
 
 MIN_RUN = 5            # terms in alphabetical order to call a run a glossary
 TOLERANCE = 0.002      # largest loss of text kept / verbatim a version may cause
@@ -81,7 +88,7 @@ def headings_score(doc: dict, q: dict) -> dict:
     good = bad = 0
     for s in seqs.values():
         for a, c in zip(s, s[1:]):
-            if _next_clause(a, c):
+            if next_clause(a, c):
                 good += 1
             else:
                 bad += 1
@@ -212,7 +219,7 @@ def _title_reason(rn: RuleNormalizer, text: str) -> str:
         if max_chars is not None and len(first) > max_chars:
             return f"matches the {marker} pattern but the line is longer than its max_chars {max_chars}"
         number = m.group(1).strip() if m.groups() else None
-        if marker == "clause" and number and _not_a_clause(number, first[m.end(1):]):
+        if marker == "clause" and number and not_a_clause(number, first[m.end(1):]):
             return "matches the clause pattern but the number looks like an amount or a decimal"
         if len(text) > rn.cfg["heading_style"]["max_chars"]:
             return f"matches the {marker} pattern but the block is longer than heading_style.max_chars"
@@ -257,7 +264,6 @@ def glossary_lines(doc: dict, cfg: dict, texts: bool = True, limit: int = 8) -> 
     """What the rules made of the glossaries: (definitions found per glossary, glossary titles with the
     definitions after them, runs of pages with lines shaped like entries that are not definitions).
     texts False: terms and titles only, no definition text (for a model in the cloud)."""
-    from .quality import _suspect_definitions
     dc = cfg.get("definitions", {})
     blocks = doc["blocks"]
     page = lambda b: b["prov"][0]["page"]                       # noqa: E731
@@ -276,7 +282,7 @@ def glossary_lines(doc: dict, cfg: dict, texts: bool = True, limit: int = 8) -> 
         found.append(f"- glossary \"{_short(gl, 60) if gl else '(no title)'}\" {_pages([page(b) for b in ds])}: "
                      f"{len(ds)} definitions, {in_run} in alphabetical order, read as "
                      + ", ".join(f"{k} {n}" for k, n in how.most_common()) + f"; e.g. {ex}")
-    _, sus = _suspect_definitions(blocks, 5)
+    _, sus = suspect_definitions(blocks, 5)
     if sus["n_suspect"]:
         found.append(f"- suspect definitions: {sus['n_suspect']}, e.g. "
                      + " | ".join(f"p{x['page']} \"{_short(x['term'], 40)}\" ({x['why']})" for x in sus["suspect"][:5]))
@@ -550,8 +556,6 @@ def _unescape(x):
 
 def parse_answer(content: str, k: int = 4) -> tuple[list[dict], list[dict]]:
     """Valid, distinct versions of one answer, and the discarded ones with the reason."""
-    import yaml
-    from .carrier_check import check_overrides
     try:
         data = json.loads(content or "{}")
     except json.JSONDecodeError:
@@ -608,8 +612,6 @@ def build_prompt(docling_json: Path, base_doc: dict, carrier: str | None, k: int
                  memory_hint: str = "", share_pages: bool = True) -> str:
     """share_pages False: no page text and no definition or table text, only the outline, titles, terms and
     margin lines (for a model in the cloud)."""
-    from .config import CONFIG_DIR
-    from .config import load_config
     cfg = load_config(carrier)
     titles, unrec = title_lines(base_doc, cfg=cfg)
     glossaries, gl_titles, entries = glossary_lines(base_doc, cfg, texts=share_pages)
@@ -650,8 +652,6 @@ def ask_model(prompt: str, model: str = "gpt-oss:20b", url: str = "http://localh
 
 
 def _ask_openai(prompt: str, model: str, url: str, think: str) -> dict:
-    import os
-    import time
     key = os.environ.get(API_KEY_ENV)
     if not key:
         raise RuntimeError(f"set {API_KEY_ENV} to the API key of the endpoint to use a model in the cloud")

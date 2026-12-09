@@ -12,10 +12,11 @@
 """
 from __future__ import annotations
 
+import copy
 import time
 from pathlib import Path
 
-from .config import load_config
+from .config import load_config, merge
 from .dynamic import GROUPS, choose_version, evaluate, model_versions
 from .parsers import convert_pdf, ocr_sidecars, page_images, page_texts, save_conversion
 from .pipeline import run
@@ -145,9 +146,7 @@ def _usage(answers: list[dict]) -> dict:
 
 
 def _merge_overrides(a: dict | None, b: dict) -> dict:
-    from .config import _merge
-    import copy
-    return _merge(copy.deepcopy(a), copy.deepcopy(b)) if a else b
+    return merge(copy.deepcopy(a), copy.deepcopy(b)) if a else b
 
 
 def _without(overrides: dict, extra: dict | None) -> dict:

@@ -37,7 +37,7 @@ All commands below call `.venv/bin/python` directly, so the environment never ne
 Docling downloads its models from Hugging Face on first use (about 500 MB).
 
 Put the PDFs to parse in `data/inputs/` (git ignores them). For the benchmark these are the 5 PDFs of the silver
-standard, with the file names listed in `code/tools/silver_tools.py`.
+standard, with the file names listed in `code/tools/sets.py`.
 
 ## 2. Run everything: from the PDFs to the results
 
@@ -249,10 +249,10 @@ entry in the carrier file.
 
 | Folder | Content |
 |---|---|
-| `code/navisio_parsing/` | the package: `parsers.py` (Docling, PyMuPDF), `rules.py`, `pipeline.py`, `quality.py`, `checks.py`, `evaluate.py`, `evidence.py` (the document's own structure), `dynamic.py` (rules chosen per document), `profiles.py` (memory: cache, fingerprints, profiles), `process.py` (every step for one PDF), `cli.py` |
+| `code/navisio_parsing/` | the package: `parsers.py` (Docling, PyMuPDF), `rules.py`, `pipeline.py`, `quality.py`, `checks.py` (page check), `text.py` (text helpers shared by the modules), `evaluate.py`, `evidence.py` (the document's own structure), `dynamic.py` (rules chosen per document), `profiles.py` (memory: cache, fingerprints, profiles), `process.py` (every step for one PDF), `cli.py` |
 | `code/config/` | `common.yaml` (rules for every PDF) and `carriers/<name>.yaml` (one per insurer, `_template.yaml` to start) |
 | `code/schema/` | JSON schema of the output |
-| `code/tools/` | benchmark, set runs of `process` (`process_set.py`), cost per page, run comparison, proposals from the memory, silver standard |
+| `code/tools/` | benchmark (sets of PDFs in `sets.py`), set runs of `process` (`process_set.py`), cost per page, run comparison, proposals from the memory, silver standard |
 | `code/tests/` | tests and the scripts that build the synthetic samples |
 | `data/inputs/` | the PDFs to parse (ignored by git) |
 | `data/silver/` | silver standard: 40 pages, 8 per PDF, reviewed by hand (`specs/` per page, `gold/` per PDF) |

@@ -9,14 +9,14 @@ import yaml
 CONFIG_DIR = Path(__file__).resolve().parent.parent / "config"
 
 
-def _merge(base, extra):
+def merge(base, extra):
     """Lists are appended, scalars replaced; a key ending with "!" replaces whatever is there
     ("end_markers!": [section] drops the common list instead of adding to it)."""
     for k, v in (extra or {}).items():
         if isinstance(k, str) and k.endswith("!") and isinstance(v, list):
             base[k[:-1]] = v
         elif isinstance(v, dict) and isinstance(base.get(k), dict):
-            _merge(base[k], v)
+            merge(base[k], v)
         elif isinstance(v, list) and isinstance(base.get(k), list):
             base[k] = base[k] + v          # lists are appended
         else:
@@ -35,7 +35,7 @@ def load_config(carrier: str | None = None, config_dir: str | Path | None = None
         text = path.read_text(encoding="utf-8")
         data = yaml.safe_load(text) or {}
         meta = data.pop("meta", None)          # descriptive only (see carriers/_template.yaml)
-        cfg = _merge(copy.deepcopy(cfg), data)
+        cfg = merge(copy.deepcopy(cfg), data)
         cfg["_meta"] = meta
         cfg["_carrier_lines"] = _rule_lines(text)
     return cfg

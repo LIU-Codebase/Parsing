@@ -15,7 +15,7 @@ from pathlib import Path
 
 from . import evidence
 from .checks import page_coverage
-from .config import _merge, load_config
+from .config import load_config, merge
 from .models import Document
 from .parsers import (PARSERS, ocr_engines_available, ocr_text_quality, page_images, page_texts, pages_needing_ocr,
                       parse_pymupdf, text_from_layer)
@@ -30,7 +30,7 @@ def run(source: str | Path, parser: str = "docling", carrier: str | None = None,
     pdf = Path(pdf) if pdf else (source if source.suffix.lower() == ".pdf" else None)
     cfg = load_config(carrier, config_dir)
     if cfg_overrides:                          # e.g. a benchmark variant: {"docling": {"text_from_layer": "off"}}
-        cfg = _merge(cfg, copy.deepcopy(cfg_overrides))
+        cfg = merge(cfg, copy.deepcopy(cfg_overrides))
     timings = {}
 
     t = time.perf_counter()

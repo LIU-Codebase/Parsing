@@ -19,28 +19,12 @@ from datetime import date
 from rapidfuzz import fuzz
 
 from . import evidence
-from .checks import _tokens
 from .models import Block, Document, Prov
-
-
-def _key(text: str) -> str:
-    """Normalised key used to spot repeated headers/footers (digits ignored)."""
-    t = re.sub(r"\d+", "#", text.lower())
-    return re.sub(r"\s+", " ", t).strip()
+from .text import margin_key, not_a_clause, tokens
 
 
 def _norm_for_match(text: str) -> str:
     return re.sub(r"\W+", "", text.lower())
-
-
-# a clause number has no zero-padded part and no part of three digits: "50.000", "2.05" are amounts or decimals,
-# and so is any number followed by a unit ("6.5 €", "2.5 %")
-_UNIT = re.compile(r"^\s*(?:€|%|euro\b|eur\b|kg\b|mq\b|m2\b|anni\b|mesi\b|giorni\b)", re.I)
-
-
-def _not_a_clause(number: str, rest: str) -> bool:
-    parts = number.split(".")[1:]
-    return any(len(x) >= 3 or (len(x) > 1 and x.startswith("0")) for x in parts) or bool(_UNIT.match(rest))
 
 
 def clean_text(text: str, space_hyphen: bool = False) -> str:
@@ -124,10 +108,10 @@ class RuleNormalizer:
         """Remember a removed header/footer, whole and line by line: the page checker compares raw text lines,
         and a footer of two lines must not count as lost text. Its words are kept per page too, for the raw
         layers that split it into other lines ("Pagina 22 di" / "122")."""
-        self.removed_margin_keys.add(_key(text))
-        self.removed_margin_keys.update(_key(l) for l in text.splitlines() if l.strip())
+        self.removed_margin_keys.add(margin_key(text))
+        self.removed_margin_keys.update(margin_key(l) for l in text.splitlines() if l.strip())
         if page is not None:
-            self.removed_margin_tokens[page] += _tokens(text)
+            self.removed_margin_tokens[page] += tokens(text)
         if block is not None:
             self.removed_margin_blocks.append(block)
 
@@ -142,7 +126,7 @@ class RuleNormalizer:
             m = rx.match(first)
             if m and (max_chars is None or len(first) <= max_chars):
                 number = m.group(1).strip() if m.groups() else None
-                if marker == "clause" and number and _not_a_clause(number, first[m.end(1):]):
+                if marker == "clause" and number and not_a_clause(number, first[m.end(1):]):
                     continue
                 return marker, number, first
         return None
@@ -222,7 +206,7 @@ class RuleNormalizer:
         # a header/footer repeats with its digits changing ("Pagina 3 di 140", a footer glued to the page number):
         # repetition is counted with digits masked. It is repeated when it is on enough of the document, or on a
         # run of consecutive pages (the running header of one section is on few pages of a long document)
-        mask = lambda t: re.sub(r"\d+", "#", _key(t))
+        mask = lambda t: re.sub(r"\d+", "#", margin_key(t))
         seen = defaultdict(set)
         for b in blocks:
             if b.type not in ("table", "figure") and b.text and self._in_margin(b, pages):
@@ -279,7 +263,7 @@ class RuleNormalizer:
             if rb.type != "text" or len(rb.text) < rc["min_chars"]:
                 continue
             if self._in_margin(rb, pages) and (
-                    _key(rb.text) in self.removed_margin_keys
+                    margin_key(rb.text) in self.removed_margin_keys
                     or any(rx.search(rb.text.strip()) for rx in self.margin_rx)):
                 continue
             page_text = " ".join(
@@ -885,6 +869,21 @@ class RuleNormalizer:
             self.report["values_found"] += len(b.values)
         return blocks
 
+    # ---------------- steps 1-9 in order ----------------
+    def normalise(self, doc: Document, raw_doc: Document | None = None) -> list[Block]:
+        """Every normalisation rule, in order (the structure step runs after, see pipeline.run)."""
+        blocks = self.split_inline_headings(doc.blocks)
+        blocks = self.remove_margins(blocks, doc.pages)
+        blocks = self.recover_missing_text(blocks, raw_doc, doc.pages)
+        blocks = self.drop_ocr_symbols(blocks, raw_doc)
+        blocks = self.definitions(blocks, doc.pages)
+        blocks = self.reading_order(blocks, doc.pages, doc.parser)
+        blocks = self.clean(blocks)
+        blocks = self.headings(blocks)
+        blocks = self.merge_paragraphs(blocks)
+        blocks = self.merge_tables(blocks)
+        return self.values(blocks)
+
     # ---------------- 10. structure: toc, forms, notices, examples, key/value, glossary extras, emphasis, path ----
     def structure(self, blocks: list[Block], pages, raw_doc: Document | None = None) -> list[Block]:
         """Insurance-specific labels on top of the generic types; runs last. Links to other blocks are kept as objects in style["_children"] and become ids once the
@@ -902,87 +901,6 @@ class RuleNormalizer:
         self._section_paths(blocks, sc)
         self._term_refs(blocks, sc)
         return blocks
-
-    @staticmethod
-    def _term_pattern(term: str) -> str:
-        """Regex for a term and its plural / gender forms: the last vowel of each word may change
-        (Sinistro/Sinistri, Franchigia/Franchigie, Intervento chirurgico/Interventi chirurgici, Premio/Premi)."""
-        words = []
-        for k, w in enumerate(term.split()):
-            if len(w) >= 4 and w.isalpha() and w[-1].lower() in "aeio":
-                stem = w[:-1]
-                body = (re.escape(stem) + ("h?" if stem[-1].lower() in "cg" else "")
-                        + ("[aeio]?" if stem[-1].lower() == "i" else "[aeio]"))
-            else:
-                stem, body = w, re.escape(w)
-            # the initial of the term keeps its case; the rest does not ("Limite di indennizzo" / "Limite di Indennizzo")
-            if k == 0 and stem[:1].isalpha():
-                n = len(re.escape(stem[:1]))
-                words.append(body[:n] + (f"(?i:{body[n:]})" if body[n:] else ""))
-            else:
-                words.append(f"(?i:{body})")
-        return r"(?<!\w)" + r"\s+".join(words) + r"(?!\w)"
-
-    def _term_refs(self, blocks, sc):
-        """Defined terms used in the text of every block (and of other definitions: cross-references).
-        A term written with a capital in the glossary must appear with it; a glossary in capitals (ADEGUATEZZA)
-        matches any case. When several glossaries define the term, the one whose title names the block's section
-        ("Glossario valido per la sezione Assistenza") wins, else the first. Links are kept as objects in
-        style["_term_refs"] until the pipeline numbers the blocks."""
-        tc = sc.get("term_refs") or {}
-        if not tc.get("enabled"):
-            return
-        stop = {x.casefold() for x in tc.get("stoplist", [])}
-        entries = defaultdict(list)                    # surface (term or alias) -> definitions, in document order
-        for b in blocks:
-            if b.type == "definition" and b.term:
-                for name in [b.term] + list(b.aliases):
-                    name = clean_text(name)
-                    if len(name) >= tc["min_chars"] and name.casefold() not in stop:
-                        entries[name].append(b)
-        if not entries:
-            return
-        names = sorted(entries, key=len, reverse=True)              # longest first: "Intervento chirurgico ambulatoriale"
-        groups = {}
-        for upper in (False, True):
-            part = [n for n in names if n.isupper() == upper]
-            if part:
-                rx = "|".join(f"(?P<t{names.index(n)}>{self._term_pattern(n)})" for n in part)
-                groups[upper] = re.compile(rx, re.I if upper else 0)
-
-        def scope(d: Block) -> str | None:
-            m = re.search(r"(?i)\bsezione\s+(.+)$", d.glossary or "")
-            return m.group(1).strip().casefold() if m else None
-
-        def find(b: Block, text: str) -> list[tuple]:
-            hits = []
-            for rx in groups.values():
-                for m in rx.finditer(text):
-                    hits.append((m.start(), m.end(), names[int(m.lastgroup[1:])]))
-            refs, last = [], -1
-            path = (b.section_path or "").casefold()
-            for start, end, name in sorted(hits, key=lambda h: (h[0], -(h[1] - h[0]))):
-                cands = [d for d in entries[name] if d is not b]
-                if start < last or not cands:
-                    continue
-                d = next((d for d in cands if scope(d) and scope(d) in path), None) \
-                    or next((d for d in cands if not scope(d)), cands[0])
-                refs.append((d.term, d, start, end))
-                last = end
-            return refs
-
-        for b in blocks:
-            if b.type in ("heading", "toc_entry", "form_field", "figure"):
-                continue
-            if b.rows:                                 # tables: per cell, with its row and column (like values)
-                refs = [(*ref, i, j) for i, row in enumerate(b.rows) for j, cell in enumerate(row)
-                        for ref in find(b, cell)]
-            else:
-                refs = [(*ref, None, None) for ref in find(b, b.text or "")]
-            if refs:
-                b.style["_term_refs"] = refs
-                self.report["term_refs"] += len(refs)
-                self.report["blocks_with_term_refs"] += 1
 
     @staticmethod
     def _first_line(b: Block) -> str:
@@ -1258,17 +1176,83 @@ class RuleNormalizer:
             else:
                 b.section_path = " > ".join(t for _, t in stack) or None
 
-    # ---------------- full chain ----------------
-    def normalise(self, doc: Document, raw_doc: Document | None = None) -> list[Block]:
-        """Every normalisation rule, in order (the structure step runs after, see pipeline.run)."""
-        blocks = self.split_inline_headings(doc.blocks)
-        blocks = self.remove_margins(blocks, doc.pages)
-        blocks = self.recover_missing_text(blocks, raw_doc, doc.pages)
-        blocks = self.drop_ocr_symbols(blocks, raw_doc)
-        blocks = self.definitions(blocks, doc.pages)
-        blocks = self.reading_order(blocks, doc.pages, doc.parser)
-        blocks = self.clean(blocks)
-        blocks = self.headings(blocks)
-        blocks = self.merge_paragraphs(blocks)
-        blocks = self.merge_tables(blocks)
-        return self.values(blocks)
+    @staticmethod
+    def _term_pattern(term: str) -> str:
+        """Regex for a term and its plural / gender forms: the last vowel of each word may change
+        (Sinistro/Sinistri, Franchigia/Franchigie, Intervento chirurgico/Interventi chirurgici, Premio/Premi)."""
+        words = []
+        for k, w in enumerate(term.split()):
+            if len(w) >= 4 and w.isalpha() and w[-1].lower() in "aeio":
+                stem = w[:-1]
+                body = (re.escape(stem) + ("h?" if stem[-1].lower() in "cg" else "")
+                        + ("[aeio]?" if stem[-1].lower() == "i" else "[aeio]"))
+            else:
+                stem, body = w, re.escape(w)
+            # the initial of the term keeps its case; the rest does not ("Limite di indennizzo" / "Limite di Indennizzo")
+            if k == 0 and stem[:1].isalpha():
+                n = len(re.escape(stem[:1]))
+                words.append(body[:n] + (f"(?i:{body[n:]})" if body[n:] else ""))
+            else:
+                words.append(f"(?i:{body})")
+        return r"(?<!\w)" + r"\s+".join(words) + r"(?!\w)"
+
+    def _term_refs(self, blocks, sc):
+        """Defined terms used in the text of every block (and of other definitions: cross-references).
+        A term written with a capital in the glossary must appear with it; a glossary in capitals (ADEGUATEZZA)
+        matches any case. When several glossaries define the term, the one whose title names the block's section
+        ("Glossario valido per la sezione Assistenza") wins, else the first. Links are kept as objects in
+        style["_term_refs"] until the pipeline numbers the blocks."""
+        tc = sc.get("term_refs") or {}
+        if not tc.get("enabled"):
+            return
+        stop = {x.casefold() for x in tc.get("stoplist", [])}
+        entries = defaultdict(list)                    # surface (term or alias) -> definitions, in document order
+        for b in blocks:
+            if b.type == "definition" and b.term:
+                for name in [b.term] + list(b.aliases):
+                    name = clean_text(name)
+                    if len(name) >= tc["min_chars"] and name.casefold() not in stop:
+                        entries[name].append(b)
+        if not entries:
+            return
+        names = sorted(entries, key=len, reverse=True)              # longest first: "Intervento chirurgico ambulatoriale"
+        groups = {}
+        for upper in (False, True):
+            part = [n for n in names if n.isupper() == upper]
+            if part:
+                rx = "|".join(f"(?P<t{names.index(n)}>{self._term_pattern(n)})" for n in part)
+                groups[upper] = re.compile(rx, re.I if upper else 0)
+
+        def scope(d: Block) -> str | None:
+            m = re.search(r"(?i)\bsezione\s+(.+)$", d.glossary or "")
+            return m.group(1).strip().casefold() if m else None
+
+        def find(b: Block, text: str) -> list[tuple]:
+            hits = []
+            for rx in groups.values():
+                for m in rx.finditer(text):
+                    hits.append((m.start(), m.end(), names[int(m.lastgroup[1:])]))
+            refs, last = [], -1
+            path = (b.section_path or "").casefold()
+            for start, end, name in sorted(hits, key=lambda h: (h[0], -(h[1] - h[0]))):
+                cands = [d for d in entries[name] if d is not b]
+                if start < last or not cands:
+                    continue
+                d = next((d for d in cands if scope(d) and scope(d) in path), None) \
+                    or next((d for d in cands if not scope(d)), cands[0])
+                refs.append((d.term, d, start, end))
+                last = end
+            return refs
+
+        for b in blocks:
+            if b.type in ("heading", "toc_entry", "form_field", "figure"):
+                continue
+            if b.rows:                                 # tables: per cell, with its row and column (like values)
+                refs = [(*ref, i, j) for i, row in enumerate(b.rows) for j, cell in enumerate(row)
+                        for ref in find(b, cell)]
+            else:
+                refs = [(*ref, None, None) for ref in find(b, b.text or "")]
+            if refs:
+                b.style["_term_refs"] = refs
+                self.report["term_refs"] += len(refs)
+                self.report["blocks_with_term_refs"] += 1

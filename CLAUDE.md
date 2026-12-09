@@ -86,7 +86,7 @@ in `code/config/prices.yaml` (gpt-6.2-sol: 2 $ / 10 $ per million tokens input/o
   settings recurring across products/insurers into proposals in `output/proposals/` — never into `code/config/`.
 - `quality.py`: gold-free scorecard (limits in the `quality` group of `common.yaml`) and `quality_state`
   (safe/uncertain/failed). Deliberately no composite score. `evaluate.py`: scoring against gold files.
-- Config: `config._merge` — lists are **appended**, scalars replaced, a key ending in `!` replaces a list. Carrier
+- Config: `config.merge` — lists are **appended**, scalars replaced, a key ending in `!` replaces a list. Carrier
   files (`code/config/carriers/<name>.yaml`, start from `_template.yaml`) only hold what differs from common.
 
 ## Conventions and constraints

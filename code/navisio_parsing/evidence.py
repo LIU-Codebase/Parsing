@@ -22,6 +22,7 @@ from collections import Counter, defaultdict
 from rapidfuzz import fuzz
 
 from .models import Block
+from .parsers import font_name, is_bold
 
 SOURCES = ("bookmark", "toc", "typography")
 
@@ -51,7 +52,6 @@ def attach_typography(blocks: list[Block], pdf) -> int:
     font and size, bold when most characters are bold). Only blocks with no size of their own (Docling) and not read
     by OCR. Returns how many blocks got them."""
     import pymupdf
-    from .parsers import _font_name, _is_bold
 
     by_page = defaultdict(list)
     for b in blocks:
@@ -71,15 +71,15 @@ def attach_typography(blocks: list[Block], pdf) -> int:
                         if k:
                             x0, y0, x1, y1 = s["bbox"]
                             spans.append(((x0 + x1) / 2, (y0 + y1) / 2, k, round(s["size"] * 2) / 2,
-                                          _font_name(s["font"]), _is_bold(s)))
+                                          font_name(s["font"]), is_bold(s)))
             for b in bl:
                 x0, y0, x1, y1 = b.bbox
                 sizes, fonts, bold, chars = Counter(), Counter(), 0, 0
-                for cx, cy, k, size, font, is_bold in spans:
+                for cx, cy, k, size, font, span_bold in spans:
                     if x0 - 1 <= cx <= x1 + 1 and y0 - 1 <= cy <= y1 + 1:
                         sizes[size] += k
                         fonts[font] += k
-                        bold += k * is_bold
+                        bold += k * span_bold
                         chars += k
                 if not chars:
                     continue

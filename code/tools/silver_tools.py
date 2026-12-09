@@ -19,14 +19,9 @@ from pathlib import Path
 import pymupdf
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from navisio_parsing.paths import DATA, OUTPUT, PDF_DIR  # noqa: E402
+from navisio_parsing.paths import DATA, OUTPUT  # noqa: E402
+from sets import D, PDF  # noqa: E402
 
-D = str(PDF_DIR) + "/"
-PDF = {"allianz_periodical4life": "Allianz Periodical4Life.pdf",
-       "generali_immagina_adesso": "Generali-Immagina_Adesso-SET_INFORMATIVO-29a54c.pdf",
-       "italiana_risparmio": "Italiana Risparmio&Investimento+.pdf",
-       "zurich_impresa": "ZURICH-Zurich_Impresa-SET_INFORMATIVO-8435ac.pdf",
-       "zurich_salute": "ZURICH-Zurich_Salute-SET_INFORMATIVO-ad05f1.pdf"}
 SCRATCH = OUTPUT / "silver_pages"
 ROOT = DATA / "silver"
 

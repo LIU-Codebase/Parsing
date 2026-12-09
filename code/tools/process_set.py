@@ -17,7 +17,7 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from benchmark import documents  # noqa: E402
+from sets import documents  # noqa: E402
 from navisio_parsing.parsers import ocr_sidecars  # noqa: E402
 from navisio_parsing.process import process  # noqa: E402
 from navisio_parsing.profiles import Memory, file_hash  # noqa: E402

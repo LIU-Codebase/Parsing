@@ -103,12 +103,12 @@ def _body_size(blocks) -> float:
     return Counter(sizes).most_common(1)[0][0] if sizes else 0.0
 
 
-def _font_name(font: str) -> str:
+def font_name(font: str) -> str:
     """Font name without the subset prefix ("ABCDEF+Arial-Bold" -> "Arial-Bold")."""
     return re.sub(r"^[A-Z]{6}\+", "", font or "")
 
 
-def _is_bold(span) -> bool:
+def is_bold(span) -> bool:
     return bool(span["flags"] & 16 or "bold" in span["font"].lower())
 
 
@@ -119,7 +119,7 @@ def _bold_prefix(lines) -> str:
             continue
         run = []
         for s in line["spans"]:
-            if s["text"].strip() and not _is_bold(s):
+            if s["text"].strip() and not is_bold(s):
                 break
             if s["text"].strip() or run:        # skip blanks before the first bold span
                 run.append(s["text"])
@@ -184,8 +184,8 @@ def parse_pymupdf(pdf_path: str | Path, find_tables: bool = True, min_text_share
                     k = len(s["text"].strip())
                     all_chars += k
                     sizes.append(s["size"])
-                    fonts[_font_name(s["font"])] += k
-                    if _is_bold(s):
+                    fonts[font_name(s["font"])] += k
+                    if is_bold(s):
                         bold_chars += k
             text = "\n".join(lines).strip()
             if not text:
