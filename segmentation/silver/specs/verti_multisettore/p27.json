@@ -1,0 +1,18 @@
+[
+ {
+  "id": "all3",
+  "type": "part",
+  "number": "3",
+  "head": "1",
+  "text": null,
+  "parent": null
+ },
+ {
+  "id": "t_all3",
+  "type": "table",
+  "number": null,
+  "head": null,
+  "text": null,
+  "parent": "all3"
+ }
+]

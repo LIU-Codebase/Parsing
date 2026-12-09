@@ -1,0 +1,106 @@
+[
+ {
+  "id": "g",
+  "type": "part",
+  "number": null,
+  "head": "5",
+  "text": "6",
+  "parent": null
+ },
+ {
+  "id": "d_arbitrato",
+  "type": "definition",
+  "number": null,
+  "head": "9",
+  "text": "10",
+  "parent": "g"
+ },
+ {
+  "id": "d_assicurato",
+  "type": "definition",
+  "number": null,
+  "head": "12",
+  "text": "13",
+  "parent": "g"
+ },
+ {
+  "id": "d_assicurazione",
+  "type": "definition",
+  "number": null,
+  "head": "14",
+  "text": "15",
+  "parent": "g"
+ },
+ {
+  "id": "d_ass_giudiziale",
+  "type": "definition",
+  "number": null,
+  "head": "17",
+  "text": "18",
+  "parent": "g"
+ },
+ {
+  "id": "d_ass_stragiudiziale",
+  "type": "definition",
+  "number": null,
+  "head": "19",
+  "text": "20",
+  "parent": "g"
+ },
+ {
+  "id": "d_classe1",
+  "type": "definition",
+  "number": null,
+  "head": "22",
+  "text": "23",
+  "parent": "g"
+ },
+ {
+  "id": "d_classe2",
+  "type": "definition",
+  "number": null,
+  "head": "29",
+  "text": "30",
+  "parent": "g"
+ },
+ {
+  "id": "d_condominio",
+  "type": "definition",
+  "number": null,
+  "head": "36",
+  "text": "37",
+  "parent": "g"
+ },
+ {
+  "id": "d_conduttore",
+  "type": "definition",
+  "number": null,
+  "head": "39",
+  "text": "40",
+  "parent": "g"
+ },
+ {
+  "id": "d_contraente",
+  "type": "definition",
+  "number": null,
+  "head": "41",
+  "text": "42",
+  "parent": "g"
+ },
+ {
+  "id": "d_contravvenzione",
+  "type": "definition",
+  "number": null,
+  "head": "43",
+  "text": "44",
+  "parent": "g"
+ },
+ {
+  "id": "d_corpo",
+  "type": "definition",
+  "number": null,
+  "head": "45",
+  "text": "46",
+  "parent": "g"
+ }
+]

@@ -1,0 +1,42 @@
+[
+ {
+  "id": "d_perfezionamento",
+  "type": "definition",
+  "number": null,
+  "head": "4",
+  "text": "5",
+  "parent": "g"
+ },
+ {
+  "id": "d_premio",
+  "type": "definition",
+  "number": null,
+  "head": "9",
+  "text": "10",
+  "parent": "g"
+ },
+ {
+  "id": "d_proposta",
+  "type": "definition",
+  "number": null,
+  "head": "12",
+  "text": "13",
+  "parent": "g"
+ },
+ {
+  "id": "d_recesso",
+  "type": "definition",
+  "number": null,
+  "head": "18",
+  "text": "19",
+  "parent": "g"
+ },
+ {
+  "id": "d_revoca",
+  "type": "definition",
+  "number": null,
+  "head": "22",
+  "text": "23",
+  "parent": "g"
+ }
+]

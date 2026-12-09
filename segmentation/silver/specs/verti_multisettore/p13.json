@@ -1,0 +1,42 @@
+[
+ {
+  "id": "a1.7",
+  "type": "article",
+  "number": "1.7",
+  "head": "139",
+  "text": "140",
+  "parent": "g_gestione"
+ },
+ {
+  "id": "a1.8",
+  "type": "article",
+  "number": "1.8",
+  "head": "17-23",
+  "text": "24",
+  "parent": "g_gestione"
+ },
+ {
+  "id": "a1.9",
+  "type": "article",
+  "number": "1.9",
+  "head": "63-64",
+  "text": "65",
+  "parent": "g_gestione"
+ },
+ {
+  "id": "a1.10",
+  "type": "article",
+  "number": "1.10",
+  "head": "97",
+  "text": "98",
+  "parent": "g_gestione"
+ },
+ {
+  "id": "a1.11",
+  "type": "article",
+  "number": "1.11",
+  "head": "131-132",
+  "text": "133",
+  "parent": "g_gestione"
+ }
+]

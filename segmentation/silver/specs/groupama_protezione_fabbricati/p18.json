@@ -1,0 +1,66 @@
+[
+ {
+  "id": "ng",
+  "type": "part",
+  "number": null,
+  "head": "5",
+  "text": null,
+  "parent": null
+ },
+ {
+  "id": "a1",
+  "type": "article",
+  "number": "1",
+  "head": "6-7",
+  "text": "8",
+  "parent": "ng"
+ },
+ {
+  "id": "a2",
+  "type": "article",
+  "number": "2",
+  "head": "12-13",
+  "text": "14",
+  "parent": "ng"
+ },
+ {
+  "id": "a3",
+  "type": "article",
+  "number": "3",
+  "head": "18-19",
+  "text": "20",
+  "parent": "ng"
+ },
+ {
+  "id": "a4",
+  "type": "article",
+  "number": "4",
+  "head": "23-24",
+  "text": "25",
+  "parent": "ng"
+ },
+ {
+  "id": "a5",
+  "type": "article",
+  "number": "5",
+  "head": "33-34",
+  "text": "35",
+  "parent": "ng"
+ },
+ {
+  "id": "a6",
+  "type": "article",
+  "number": "6",
+  "head": "44-45",
+  "text": "46",
+  "parent": "ng"
+ },
+ {
+  "id": "a7",
+  "type": "article",
+  "number": "7",
+  "head": "48-49",
+  "text": "50",
+  "parent": "ng"
+ }
+]

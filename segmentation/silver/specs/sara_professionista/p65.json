@@ -1,0 +1,18 @@
+[
+ {
+  "id": "rcl3_sindacale",
+  "type": "clause",
+  "number": null,
+  "head": "20",
+  "text": "21",
+  "parent": "rcl3"
+ },
+ {
+  "id": "rcl3_asseverazione",
+  "type": "clause",
+  "number": null,
+  "head": "48",
+  "text": "49",
+  "parent": "rcl3"
+ }
+]

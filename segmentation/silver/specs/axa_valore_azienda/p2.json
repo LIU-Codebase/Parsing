@@ -1,0 +1,106 @@
+[
+ {
+  "id": "g",
+  "type": "part",
+  "number": null,
+  "head": "4",
+  "text": "5",
+  "parent": null
+ },
+ {
+  "id": "d_assicurato",
+  "type": "definition",
+  "number": null,
+  "head": "6",
+  "text": "7",
+  "parent": "g"
+ },
+ {
+  "id": "d_beneficiario",
+  "type": "definition",
+  "number": null,
+  "head": "8",
+  "text": "9",
+  "parent": "g"
+ },
+ {
+  "id": "d_capitale",
+  "type": "definition",
+  "number": null,
+  "head": "11",
+  "text": "12",
+  "parent": "g"
+ },
+ {
+  "id": "d_compagnia",
+  "type": "definition",
+  "number": null,
+  "head": "15",
+  "text": "16",
+  "parent": "g"
+ },
+ {
+  "id": "d_contraente",
+  "type": "definition",
+  "number": null,
+  "head": "17",
+  "text": "18",
+  "parent": "g"
+ },
+ {
+  "id": "d_contratto",
+  "type": "definition",
+  "number": null,
+  "head": "20",
+  "text": "21",
+  "parent": "g"
+ },
+ {
+  "id": "d_costi",
+  "type": "definition",
+  "number": null,
+  "head": "25",
+  "text": "26",
+  "parent": "g"
+ },
+ {
+  "id": "d_decorrenza",
+  "type": "definition",
+  "number": null,
+  "head": "27-28",
+  "text": "29",
+  "parent": "g"
+ },
+ {
+  "id": "d_scadenza",
+  "type": "definition",
+  "number": null,
+  "head": "31",
+  "text": "32",
+  "parent": "g"
+ },
+ {
+  "id": "d_diritti",
+  "type": "definition",
+  "number": null,
+  "head": "33",
+  "text": "34",
+  "parent": "g"
+ },
+ {
+  "id": "d_durata",
+  "type": "definition",
+  "number": null,
+  "head": "37",
+  "text": "38",
+  "parent": "g"
+ },
+ {
+  "id": "d_esclusioni",
+  "type": "definition",
+  "number": null,
+  "head": "40",
+  "text": "41",
+  "parent": "g"
+ }
+]

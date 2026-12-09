@@ -1,0 +1,178 @@
+[
+ {
+  "id": "d_notifica",
+  "type": "definition",
+  "number": null,
+  "head": "=Notifica",
+  "text": "1",
+  "parent": "g"
+ },
+ {
+  "id": "d_oblazione",
+  "type": "definition",
+  "number": null,
+  "head": "=Oblazione",
+  "text": "2",
+  "parent": "g"
+ },
+ {
+  "id": "d_occlusione",
+  "type": "definition",
+  "number": null,
+  "head": "=Occlusione",
+  "text": "4",
+  "parent": "g"
+ },
+ {
+  "id": "d_operatore_sanitario",
+  "type": "definition",
+  "number": null,
+  "head": "=Operatore Sanitario",
+  "text": "6",
+  "parent": "g"
+ },
+ {
+  "id": "d_organismo_di_mediazione",
+  "type": "definition",
+  "number": null,
+  "head": "=Organismo di Mediazione",
+  "text": "10",
+  "parent": "g"
+ },
+ {
+  "id": "d_pandemia",
+  "type": "definition",
+  "number": null,
+  "head": "=Pandemia",
+  "text": "13",
+  "parent": "g"
+ },
+ {
+  "id": "d_partita",
+  "type": "definition",
+  "number": null,
+  "head": "=Partita",
+  "text": "20",
+  "parent": "g"
+ },
+ {
+  "id": "d_patteggiamento_applicazione_de",
+  "type": "definition",
+  "number": null,
+  "head": "=Patteggiamento-Applicazione della pena su richiesta delle Parti",
+  "text": "21",
+  "parent": "g"
+ },
+ {
+  "id": "d_perdita_patrimoniale",
+  "type": "definition",
+  "number": null,
+  "head": "=Perdita patrimoniale",
+  "text": "24",
+  "parent": "g"
+ },
+ {
+  "id": "d_periodo_assicurativo",
+  "type": "definition",
+  "number": null,
+  "head": "=Periodo assicurativo",
+  "text": "26",
+  "parent": "g"
+ },
+ {
+  "id": "d_polizza",
+  "type": "definition",
+  "number": null,
+  "head": "=Polizza",
+  "text": "31",
+  "parent": "g"
+ },
+ {
+  "id": "d_porta_antintrusione",
+  "type": "definition",
+  "number": null,
+  "head": "=Porta antintrusione",
+  "text": "32",
+  "parent": "g"
+ },
+ {
+  "id": "d_premio",
+  "type": "definition",
+  "number": null,
+  "head": "=Premio",
+  "text": "33",
+  "parent": "g"
+ },
+ {
+  "id": "d_prescrizione",
+  "type": "definition",
+  "number": null,
+  "head": "=Prescrizione",
+  "text": "34",
+  "parent": "g"
+ },
+ {
+  "id": "d_primo_rischio_assoluto",
+  "type": "definition",
+  "number": null,
+  "head": "=Primo rischio assoluto",
+  "text": "36",
+  "parent": "g"
+ },
+ {
+  "id": "d_procedimento_penale",
+  "type": "definition",
+  "number": null,
+  "head": "=Procedimento penale",
+  "text": "39",
+  "parent": "g"
+ },
+ {
+  "id": "d_processo_civile",
+  "type": "definition",
+  "number": null,
+  "head": "=Processo civile",
+  "text": "42",
+  "parent": "g"
+ },
+ {
+  "id": "d_proscioglimento",
+  "type": "definition",
+  "number": null,
+  "head": "=Proscioglimento",
+  "text": "45",
+  "parent": "g"
+ },
+ {
+  "id": "d_rapina",
+  "type": "definition",
+  "number": null,
+  "head": "=Rapina",
+  "text": "47",
+  "parent": "g"
+ },
+ {
+  "id": "d_reato",
+  "type": "definition",
+  "number": null,
+  "head": "=Reato",
+  "text": "49",
+  "parent": "g"
+ },
+ {
+  "id": "d_recesso",
+  "type": "definition",
+  "number": null,
+  "head": "=Recesso",
+  "text": "53",
+  "parent": "g"
+ },
+ {
+  "id": "d_recupero_di_somme",
+  "type": "definition",
+  "number": null,
+  "head": "=Recupero di somme",
+  "text": "55",
+  "parent": "g"
+ }
+]

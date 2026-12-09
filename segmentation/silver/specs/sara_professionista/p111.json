@@ -1,0 +1,50 @@
+[
+ {
+  "id": "allA",
+  "type": "part",
+  "number": "A",
+  "head": "1",
+  "text": null,
+  "parent": null
+ },
+ {
+  "id": "allA_mezzi",
+  "type": "article",
+  "number": null,
+  "head": "3",
+  "text": "4",
+  "parent": "allA"
+ },
+ {
+  "id": "allA_armadio",
+  "type": "clause",
+  "number": null,
+  "head": "9",
+  "text": "10",
+  "parent": "allA_mezzi"
+ },
+ {
+  "id": "allA_gradoA",
+  "type": "clause",
+  "number": null,
+  "head": "22",
+  "text": "23",
+  "parent": "allA_mezzi"
+ },
+ {
+  "id": "allA_gradoB",
+  "type": "clause",
+  "number": null,
+  "head": "35",
+  "text": "36",
+  "parent": "allA_mezzi"
+ },
+ {
+  "id": "allA_gradoC",
+  "type": "clause",
+  "number": null,
+  "head": "50",
+  "text": "51",
+  "parent": "allA_mezzi"
+ }
+]

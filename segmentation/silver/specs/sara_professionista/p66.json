@@ -1,0 +1,50 @@
+[
+ {
+  "id": "rcl3_amministratore",
+  "type": "clause",
+  "number": null,
+  "head": "5",
+  "text": "6",
+  "parent": "rcl3"
+ },
+ {
+  "id": "rcl3_sanzioni",
+  "type": "clause",
+  "number": null,
+  "head": "22",
+  "text": "23",
+  "parent": "rcl3"
+ },
+ {
+  "id": "rcl3_revisione",
+  "type": "clause",
+  "number": null,
+  "head": "38",
+  "text": "39",
+  "parent": "rcl3"
+ },
+ {
+  "id": "rcl_g3",
+  "type": "group",
+  "number": null,
+  "head": "57",
+  "text": null,
+  "parent": "rcl"
+ },
+ {
+  "id": "rcl4",
+  "type": "article",
+  "number": "RCL. 4",
+  "head": "58",
+  "text": "59",
+  "parent": "rcl_g3"
+ },
+ {
+  "id": "rcl5",
+  "type": "article",
+  "number": "RCL. 5",
+  "head": "74",
+  "text": "75",
+  "parent": "rcl_g3"
+ }
+]

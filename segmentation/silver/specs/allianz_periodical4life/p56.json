@@ -1,0 +1,90 @@
+[
+ {
+  "id": "d_età_assicurativa",
+  "type": "definition",
+  "number": null,
+  "head": "=Età Assicurativa",
+  "text": "=L’età dell’assicurato si determina ad anni interi",
+  "parent": "g"
+ },
+ {
+  "id": "d_fondo_armonizzato",
+  "type": "definition",
+  "number": null,
+  "head": "=Fondo armonizzato",
+  "text": "=Fondo d’investimento di diritto italiano ed estero",
+  "parent": "g"
+ },
+ {
+  "id": "d_fondo_interno",
+  "type": "definition",
+  "number": null,
+  "head": "=Fondo interno",
+  "text": "=Fondo di investimento assicurativo",
+  "parent": "g"
+ },
+ {
+  "id": "d_gestore",
+  "type": "definition",
+  "number": null,
+  "head": "=Gestore",
+  "text": "=Persona, istituzione o società che gestisce",
+  "parent": "g"
+ },
+ {
+  "id": "d_giorno_di_valorizzazione",
+  "type": "definition",
+  "number": null,
+  "head": "=Giorno di valorizzazione",
+  "text": "=Giorno in cui si calcola",
+  "parent": "g"
+ },
+ {
+  "id": "d_grado_di_rischio",
+  "type": "definition",
+  "number": null,
+  "head": "=Grado di rischio",
+  "text": "=Indicatore sintetico qualitativo",
+  "parent": "g"
+ },
+ {
+  "id": "d_imposta_sostitutiva",
+  "type": "definition",
+  "number": null,
+  "head": "=Imposta Sostitutiva",
+  "text": "=Imposta applicata alle prestazioni",
+  "parent": "g"
+ },
+ {
+  "id": "d_ivass",
+  "type": "definition",
+  "number": null,
+  "head": "=IVASS",
+  "text": "=Istituto per la Vigilanza sulle Assicurazioni",
+  "parent": "g"
+ },
+ {
+  "id": "d_kid",
+  "type": "definition",
+  "number": null,
+  "head": "=KID",
+  "text": "=Acronimo di Key Information Document",
+  "parent": "g"
+ },
+ {
+  "id": "d_lettera_di_conferma_di_inves",
+  "type": "definition",
+  "number": null,
+  "head": "=Lettera di conferma di investimento dei premi",
+  "text": "=Lettera con cui la Società ti comunica",
+  "parent": "g"
+ },
+ {
+  "id": "d_libera_prestazione_di_serviz",
+  "type": "definition",
+  "number": null,
+  "head": "=Libera prestazione di servizi",
+  "text": "=Facoltà concessa alla Società",
+  "parent": "g"
+ }
+]

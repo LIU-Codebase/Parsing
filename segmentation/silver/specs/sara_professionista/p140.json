@@ -1,0 +1,74 @@
+[
+ {
+  "id": "sx",
+  "type": "part",
+  "number": null,
+  "head": "1",
+  "text": "2",
+  "parent": null
+ },
+ {
+  "id": "sxrc",
+  "type": "part",
+  "number": "SXRC",
+  "head": "6",
+  "text": null,
+  "parent": "sx"
+ },
+ {
+  "id": "sxrc1",
+  "type": "article",
+  "number": "SXRC. 1",
+  "head": "7",
+  "text": null,
+  "parent": "sxrc"
+ },
+ {
+  "id": "sxrc1.1",
+  "type": "clause",
+  "number": "SXRC. 1.1",
+  "head": "8-9",
+  "text": "10",
+  "parent": "sxrc1"
+ },
+ {
+  "id": "sxrc1.2",
+  "type": "clause",
+  "number": "SXRC. 1.2",
+  "head": "15-16",
+  "text": "17",
+  "parent": "sxrc1"
+ },
+ {
+  "id": "sxrc2",
+  "type": "article",
+  "number": "SXRC. 2",
+  "head": "32",
+  "text": "33",
+  "parent": "sxrc"
+ },
+ {
+  "id": "sxrc3",
+  "type": "article",
+  "number": "SXRC. 3",
+  "head": "42",
+  "text": "43",
+  "parent": "sxrc"
+ },
+ {
+  "id": "sxinc",
+  "type": "part",
+  "number": "SXINC",
+  "head": "59",
+  "text": null,
+  "parent": "sx"
+ },
+ {
+  "id": "sxinc1",
+  "type": "article",
+  "number": "SXINC. 1",
+  "head": "60",
+  "text": "61",
+  "parent": "sxinc"
+ }
+]

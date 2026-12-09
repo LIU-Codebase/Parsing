@@ -1,0 +1,42 @@
+[
+ {
+  "id": "a8",
+  "type": "article",
+  "number": "8",
+  "head": "5-6",
+  "text": "7",
+  "parent": "ng"
+ },
+ {
+  "id": "a9",
+  "type": "article",
+  "number": "9",
+  "head": "11-12",
+  "text": "13",
+  "parent": "ng"
+ },
+ {
+  "id": "a10",
+  "type": "article",
+  "number": "10",
+  "head": "14-15",
+  "text": "16",
+  "parent": "ng"
+ },
+ {
+  "id": "a11",
+  "type": "article",
+  "number": "11",
+  "head": "18-19",
+  "text": "20",
+  "parent": "ng"
+ },
+ {
+  "id": "a12",
+  "type": "article",
+  "number": "12",
+  "head": "54-55",
+  "text": "56",
+  "parent": "ng"
+ }
+]

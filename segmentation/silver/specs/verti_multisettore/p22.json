@@ -1,0 +1,26 @@
+[
+ {
+  "id": "all1",
+  "type": "part",
+  "number": "1",
+  "head": "2-4",
+  "text": null,
+  "parent": null
+ },
+ {
+  "id": "t_all1_coeff",
+  "type": "table",
+  "number": null,
+  "head": "109-113",
+  "text": null,
+  "parent": "all1"
+ },
+ {
+  "id": "t_all1_var",
+  "type": "table",
+  "number": null,
+  "head": "47-48",
+  "text": null,
+  "parent": "all1"
+ }
+]

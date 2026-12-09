@@ -1,0 +1,242 @@
+[
+ {
+  "id": "d_indennizzo",
+  "type": "definition",
+  "number": null,
+  "head": "1",
+  "text": "2",
+  "parent": "g"
+ },
+ {
+  "id": "d_iur_identificativo_univoco_d",
+  "type": "definition",
+  "number": null,
+  "head": "9",
+  "text": "10",
+  "parent": "g"
+ },
+ {
+  "id": "d_ivass",
+  "type": "definition",
+  "number": null,
+  "head": "16-22",
+  "text": "23",
+  "parent": "g"
+ },
+ {
+  "id": "d_locatario",
+  "type": "definition",
+  "number": null,
+  "head": "25",
+  "text": "26",
+  "parent": "g"
+ },
+ {
+  "id": "d_marciante",
+  "type": "definition",
+  "number": null,
+  "head": "27",
+  "text": "28",
+  "parent": "g"
+ },
+ {
+  "id": "d_massimale",
+  "type": "definition",
+  "number": null,
+  "head": "31",
+  "text": "32",
+  "parent": "g"
+ },
+ {
+  "id": "d_perdita_totale",
+  "type": "definition",
+  "number": null,
+  "head": "34",
+  "text": "35",
+  "parent": "g"
+ },
+ {
+  "id": "d_periodo_di_osservazione",
+  "type": "definition",
+  "number": null,
+  "head": "38",
+  "text": "39",
+  "parent": "g"
+ },
+ {
+  "id": "d_polizza_o_contratto",
+  "type": "definition",
+  "number": null,
+  "head": "42",
+  "text": "43",
+  "parent": "g"
+ },
+ {
+  "id": "d_p_r_a_",
+  "type": "definition",
+  "number": null,
+  "head": "54",
+  "text": "55",
+  "parent": "g"
+ },
+ {
+  "id": "d_premio",
+  "type": "definition",
+  "number": null,
+  "head": "56",
+  "text": "57",
+  "parent": "g"
+ },
+ {
+  "id": "d_procedura_di_riciclo_dei_sin",
+  "type": "definition",
+  "number": null,
+  "head": "61",
+  "text": "62",
+  "parent": "g"
+ },
+ {
+  "id": "d_proprietario",
+  "type": "definition",
+  "number": null,
+  "head": "66",
+  "text": "67",
+  "parent": "g"
+ },
+ {
+  "id": "d_proprietà_privata",
+  "type": "definition",
+  "number": null,
+  "head": "69",
+  "text": "70",
+  "parent": "g"
+ },
+ {
+  "id": "d_rapina",
+  "type": "definition",
+  "number": null,
+  "head": "73",
+  "text": "74",
+  "parent": "g"
+ },
+ {
+  "id": "d_r_c_auto_responsabilità_civi",
+  "type": "definition",
+  "number": null,
+  "head": "78",
+  "text": "79",
+  "parent": "g"
+ },
+ {
+  "id": "d_residenza",
+  "type": "definition",
+  "number": null,
+  "head": "81",
+  "text": "82",
+  "parent": "g"
+ },
+ {
+  "id": "d_richiesta_danni",
+  "type": "definition",
+  "number": null,
+  "head": "84",
+  "text": "85",
+  "parent": "g"
+ },
+ {
+  "id": "d_risarcimento",
+  "type": "definition",
+  "number": null,
+  "head": "98",
+  "text": "99",
+  "parent": "g"
+ },
+ {
+  "id": "d_risarcimento_diretto",
+  "type": "definition",
+  "number": null,
+  "head": "101",
+  "text": "102",
+  "parent": "g"
+ },
+ {
+  "id": "d_rischio",
+  "type": "definition",
+  "number": null,
+  "head": "105",
+  "text": "106",
+  "parent": "g"
+ },
+ {
+  "id": "d_rivalsa",
+  "type": "definition",
+  "number": null,
+  "head": "107",
+  "text": "108",
+  "parent": "g"
+ },
+ {
+  "id": "d_scoperto",
+  "type": "definition",
+  "number": null,
+  "head": "112",
+  "text": "113",
+  "parent": "g"
+ },
+ {
+  "id": "d_sinistro",
+  "type": "definition",
+  "number": null,
+  "head": "121",
+  "text": "122",
+  "parent": "g"
+ },
+ {
+  "id": "d_sinistro_tardivo",
+  "type": "definition",
+  "number": null,
+  "head": "124",
+  "text": "125",
+  "parent": "g"
+ },
+ {
+  "id": "d_somma_assicurata",
+  "type": "definition",
+  "number": null,
+  "head": "136",
+  "text": "137",
+  "parent": "g"
+ },
+ {
+  "id": "d_stanza_di_compensazione",
+  "type": "definition",
+  "number": null,
+  "head": "139",
+  "text": "140",
+  "parent": "g"
+ },
+ {
+  "id": "d_strada",
+  "type": "definition",
+  "number": null,
+  "head": "143",
+  "text": "144",
+  "parent": "g"
+ },
+ {
+  "id": "d_surrogazione",
+  "type": "definition",
+  "number": null,
+  "head": "148",
+  "text": "149",
+  "parent": "g"
+ },
+ {
+  "id": "d_valore_commerciale",
+  "type": "definition",
+  "number": null,
+  "head": "153",
+  "text": "154",
+  "parent": "g"
+ }
+]

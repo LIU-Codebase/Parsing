@@ -1,0 +1,90 @@
+[
+ {
+  "id": "g2",
+  "type": "part",
+  "number": null,
+  "head": "=Glossario",
+  "text": "=Data ultimo aggiornamento: Ottobre 2022",
+  "parent": null
+ },
+ {
+  "id": "d_appendice_2",
+  "type": "definition",
+  "number": null,
+  "head": "=Appendice",
+  "text": "=Documento che forma parte integrante del contratto",
+  "parent": "g2"
+ },
+ {
+  "id": "d_area_dedicata_2",
+  "type": "definition",
+  "number": null,
+  "head": "=Area dedicata",
+  "text": "=Area del sito web della Società te dedicata",
+  "parent": "g2"
+ },
+ {
+  "id": "d_asset_allocation_2",
+  "type": "definition",
+  "number": null,
+  "head": "=Asset Allocation",
+  "text": "=Rappresenta la ripartizione di un investimento",
+  "parent": "g2"
+ },
+ {
+  "id": "d_assicurato_2",
+  "type": "definition",
+  "number": null,
+  "head": "=Assicurato",
+  "text": "=Persona fisica sulla cui vita è stipulato il Contratto",
+  "parent": "g2"
+ },
+ {
+  "id": "d_beneficiario_2",
+  "type": "definition",
+  "number": null,
+  "head": "=Beneficiario",
+  "text": "=Ogni persona fisica o altro soggetto giuridico",
+  "parent": "g2"
+ },
+ {
+  "id": "d_capitale_assicurato_2",
+  "type": "definition",
+  "number": null,
+  "head": "=Capitale Assicurato",
+  "text": "=È l’importo assicurato che viene indennizzato",
+  "parent": "g2"
+ },
+ {
+  "id": "d_capitale_investito_2",
+  "type": "definition",
+  "number": null,
+  "head": "=Capitale investito",
+  "text": "=Parte dell’importo versato che viene effettivamente investito",
+  "parent": "g2"
+ },
+ {
+  "id": "d_central_bank_of_ireland_2",
+  "type": "definition",
+  "number": null,
+  "head": "=Central Bank of Ireland",
+  "text": "=Organo incaricato di vigilare",
+  "parent": "g2"
+ },
+ {
+  "id": "d_cessione_pegno_e_vincolo_2",
+  "type": "definition",
+  "number": null,
+  "head": "=Cessione, pegno e vincolo",
+  "text": "=La tua facoltà di cedere a terzi il Contratto",
+  "parent": "g2"
+ },
+ {
+  "id": "d_commissioni_di_gestione_o_am_2",
+  "type": "definition",
+  "number": null,
+  "head": "=Commissioni di gestione (o amministrativi)",
+  "text": "=Compensi pagati alla Società",
+  "parent": "g2"
+ }
+]

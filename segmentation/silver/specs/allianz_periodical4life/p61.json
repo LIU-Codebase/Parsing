@@ -1,0 +1,42 @@
+[
+ {
+  "id": "s1",
+  "type": "part",
+  "number": "I",
+  "head": "=SEZIONE I OGGETTO DEL CONTRATTO E TUOI DIRITTI",
+  "text": "=Nella Sezione che segue vengono descritte",
+  "parent": null
+ },
+ {
+  "id": "a1",
+  "type": "article",
+  "number": "1",
+  "head": "=Art. 1 – Qual è l’Oggetto del tuo Contratto?",
+  "text": "=1.1 Allianz Periodical4Life è un Contratto",
+  "parent": "s1"
+ },
+ {
+  "id": "a2",
+  "type": "article",
+  "number": "2",
+  "head": "=Art. 2 – Chi può concludere il Contratto e a quali condizioni e/o limiti?",
+  "text": "=2.1 Il Contratto può essere concluso",
+  "parent": "s1"
+ },
+ {
+  "id": "a3",
+  "type": "article",
+  "number": "3",
+  "head": "=Art. 3 – Chi può essere assicurato con questo Contratto?",
+  "text": "=3.1 Può essere Assicurato solo colui",
+  "parent": "s1"
+ },
+ {
+  "id": "a4",
+  "type": "article",
+  "number": "4",
+  "head": "=Art. 4 – Come posso stipulare il Contratto?",
+  "text": "=4.1 La sottoscrizione del Contratto può essere effettuata",
+  "parent": "s1"
+ }
+]

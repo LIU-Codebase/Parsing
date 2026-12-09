@@ -1,0 +1,26 @@
+[
+ {
+  "id": "cA2",
+  "type": "clause",
+  "number": "A.2",
+  "head": "5",
+  "text": "6",
+  "parent": "a17"
+ },
+ {
+  "id": "cA3",
+  "type": "clause",
+  "number": "A.3",
+  "head": "40",
+  "text": "41",
+  "parent": "a17"
+ },
+ {
+  "id": "cA4",
+  "type": "clause",
+  "number": "A.4",
+  "head": "44",
+  "text": "45",
+  "parent": "a17"
+ }
+]

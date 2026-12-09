@@ -1,0 +1,26 @@
+[
+ {
+  "id": "s10",
+  "type": "part",
+  "number": "X",
+  "head": "=SEZIONE X DOCUMENTI DA FORNIRE ALLA SOCIETÀ",
+  "text": "=In questa sezione sono indicati i documenti",
+  "parent": null
+ },
+ {
+  "id": "a42",
+  "type": "article",
+  "number": "42",
+  "head": "=Art. 42 – Quali sono le regole per la trasmissione dei documenti?",
+  "text": "=42.1 Ogni documento richiesto dalla Società",
+  "parent": "s10"
+ },
+ {
+  "id": "a43",
+  "type": "article",
+  "number": "43",
+  "head": "=Art. 43 – Quali sono i Documenti richiesti dalla Società?",
+  "text": "=43.1 Al fine di ottenere il pagamento",
+  "parent": "s10"
+ }
+]

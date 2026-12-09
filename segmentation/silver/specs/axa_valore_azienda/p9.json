@@ -1,0 +1,26 @@
+[
+ {
+  "id": "s3",
+  "type": "part",
+  "number": "3",
+  "head": "5",
+  "text": null,
+  "parent": null
+ },
+ {
+  "id": "a3.1",
+  "type": "article",
+  "number": "3.1",
+  "head": "14",
+  "text": "15",
+  "parent": "s3"
+ },
+ {
+  "id": "a3.2",
+  "type": "article",
+  "number": "3.2",
+  "head": "56",
+  "text": "57",
+  "parent": "s3"
+ }
+]

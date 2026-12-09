@@ -1,0 +1,34 @@
+[
+ {
+  "id": "ng",
+  "type": "part",
+  "number": null,
+  "head": "1",
+  "text": null,
+  "parent": null
+ },
+ {
+  "id": "premessa",
+  "type": "article",
+  "number": null,
+  "head": "2",
+  "text": "3",
+  "parent": "ng"
+ },
+ {
+  "id": "nc1",
+  "type": "article",
+  "number": "NC. 1",
+  "head": "34",
+  "text": "35",
+  "parent": "ng"
+ },
+ {
+  "id": "nc2",
+  "type": "article",
+  "number": "NC. 2",
+  "head": "46",
+  "text": "47",
+  "parent": "ng"
+ }
+]

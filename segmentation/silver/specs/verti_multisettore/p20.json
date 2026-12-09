@@ -1,0 +1,90 @@
+[
+ {
+  "id": "a2.3",
+  "type": "article",
+  "number": "2.3",
+  "head": "1",
+  "text": null,
+  "parent": "s2"
+ },
+ {
+  "id": "c2.3_scuola",
+  "type": "clause",
+  "number": null,
+  "head": "143-147",
+  "text": "148",
+  "parent": "a2.3"
+ },
+ {
+  "id": "c2.3_locazione",
+  "type": "clause",
+  "number": null,
+  "head": "11",
+  "text": "12",
+  "parent": "a2.3"
+ },
+ {
+  "id": "c2.3_cingoli",
+  "type": "clause",
+  "number": null,
+  "head": "15",
+  "text": "16",
+  "parent": "a2.3"
+ },
+ {
+  "id": "c2.3_gatti",
+  "type": "clause",
+  "number": null,
+  "head": "19",
+  "text": "20",
+  "parent": "a2.3"
+ },
+ {
+  "id": "c2.3_rimorchi",
+  "type": "clause",
+  "number": null,
+  "head": "23",
+  "text": "24",
+  "parent": "a2.3"
+ },
+ {
+  "id": "c2.3_handicap",
+  "type": "clause",
+  "number": null,
+  "head": "36",
+  "text": "37",
+  "parent": "a2.3"
+ },
+ {
+  "id": "a2.4",
+  "type": "article",
+  "number": "2.4",
+  "head": "42",
+  "text": "43",
+  "parent": "s2"
+ },
+ {
+  "id": "a2.5",
+  "type": "article",
+  "number": "2.5",
+  "head": "65",
+  "text": "66",
+  "parent": "s2"
+ },
+ {
+  "id": "a2.6",
+  "type": "article",
+  "number": "2.6",
+  "head": "76",
+  "text": "77",
+  "parent": "s2"
+ },
+ {
+  "id": "a2.7",
+  "type": "article",
+  "number": "2.7",
+  "head": "133",
+  "text": "134",
+  "parent": "s2"
+ }
+]

@@ -1,0 +1,18 @@
+[
+ {
+  "id": "a15",
+  "type": "article",
+  "number": "15",
+  "head": "11-12",
+  "text": "13",
+  "parent": "gA1"
+ },
+ {
+  "id": "a16",
+  "type": "article",
+  "number": "16",
+  "head": "50-51",
+  "text": "52",
+  "parent": "gA1"
+ }
+]

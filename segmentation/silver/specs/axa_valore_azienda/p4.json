@@ -1,0 +1,18 @@
+[
+ {
+  "id": "s1",
+  "type": "part",
+  "number": "1",
+  "head": "7",
+  "text": null,
+  "parent": null
+ },
+ {
+  "id": "a1.1",
+  "type": "article",
+  "number": "1.1",
+  "head": "26",
+  "text": "27",
+  "parent": "s1"
+ }
+]

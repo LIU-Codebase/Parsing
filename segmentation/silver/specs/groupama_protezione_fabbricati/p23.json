@@ -1,0 +1,50 @@
+[
+ {
+  "id": "c16a",
+  "type": "clause",
+  "number": "a",
+  "head": "7",
+  "text": "8",
+  "parent": "a16"
+ },
+ {
+  "id": "c16b",
+  "type": "clause",
+  "number": "b",
+  "head": "9-11",
+  "text": "12",
+  "parent": "a16"
+ },
+ {
+  "id": "c16c",
+  "type": "clause",
+  "number": "c",
+  "head": "16-18",
+  "text": "19",
+  "parent": "a16"
+ },
+ {
+  "id": "gA2",
+  "type": "group",
+  "number": null,
+  "head": "26-27",
+  "text": null,
+  "parent": "sA"
+ },
+ {
+  "id": "a17",
+  "type": "article",
+  "number": "17",
+  "head": "28-29",
+  "text": "30",
+  "parent": "gA2"
+ },
+ {
+  "id": "cA1",
+  "type": "clause",
+  "number": "A.1",
+  "head": "31",
+  "text": "32",
+  "parent": "a17"
+ }
+]

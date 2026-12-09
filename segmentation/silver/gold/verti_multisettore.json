@@ -1,0 +1,954 @@
+{
+ "doc": "verti_multisettore",
+ "split": "dev",
+ "pages": [
+  8,
+  9,
+  12,
+  13,
+  14,
+  15,
+  19,
+  20,
+  21,
+  22,
+  27
+ ],
+ "context": [
+  {
+   "id": "s1",
+   "type": "part",
+   "number": "1",
+   "title": "1. Norme generali"
+  }
+ ],
+ "units": [
+  {
+   "id": "g",
+   "type": "part",
+   "number": null,
+   "title": "GLOSSARIO",
+   "page": 8,
+   "start": "Il Glossario è un documento che ha valore contrattuale e che contiene le definiz",
+   "parent": null
+  },
+  {
+   "id": "d_alienazione_del_veicolo",
+   "type": "definition",
+   "number": null,
+   "title": "» Alienazione del Veicolo",
+   "page": 8,
+   "start": "Vendita, consegna in conto vendita, demolizione,",
+   "parent": "g"
+  },
+  {
+   "id": "d_appropriazione_indebita",
+   "type": "definition",
+   "number": null,
+   "title": "» Appropriazione indebita",
+   "page": 8,
+   "start": "Il reato, di cui all’art. 646 del Codice Penale, commesso",
+   "parent": "g"
+  },
+  {
+   "id": "d_assicurato",
+   "type": "definition",
+   "number": null,
+   "title": "» Assicurato",
+   "page": 8,
+   "start": "Soggetto il cui interesse è protetto dall’Assicurazione",
+   "parent": "g"
+  },
+  {
+   "id": "d_assicurazione",
+   "type": "definition",
+   "number": null,
+   "title": "» Assicurazione",
+   "page": 8,
+   "start": "Garanzia prestata con il Contratto di Assicurazione ai",
+   "parent": "g"
+  },
+  {
+   "id": "d_attestazione_sullo_stato_del",
+   "type": "definition",
+   "number": null,
+   "title": "» Attestazione sullo stato del Rischio o Attestato di Rischio",
+   "page": 8,
+   "start": "Documento elettronico nel quale sono indicate le",
+   "parent": "g"
+  },
+  {
+   "id": "d_aventi_diritto",
+   "type": "definition",
+   "number": null,
+   "title": "» Aventi diritto",
+   "page": 8,
+   "start": "Soggetti diversi dal Contraente cui deve essere messo a",
+   "parent": "g"
+  },
+  {
+   "id": "d_banca_dati_degli_attestati_d",
+   "type": "definition",
+   "number": null,
+   "title": "» Banca dati degli attestati di Rischio (ATRC)",
+   "page": 8,
+   "start": "Banca dati elettronica che le Compagnie hanno l’obbligo",
+   "parent": "g"
+  },
+  {
+   "id": "d_banca_dati_sita_sistema_inte",
+   "type": "definition",
+   "number": null,
+   "title": "» Banca dati SITA (Sistema Integrato Targhe assicurate)",
+   "page": 8,
+   "start": "Banca dati elettronica che le Compagnie hanno l’obbligo",
+   "parent": "g"
+  },
+  {
+   "id": "d_bonus_familiare_o_rc_familia",
+   "type": "definition",
+   "number": null,
+   "title": "» Bonus Familiare o RC Familiare",
+   "page": 8,
+   "start": "Secondo quanto previsto dall’art. 134 comma 4-bis del D.",
+   "parent": "g"
+  },
+  {
+   "id": "d_box",
+   "type": "definition",
+   "number": null,
+   "title": "» Box",
+   "page": 8,
+   "start": "Luogo chiuso, coperto e adibito ad uso esclusivo per la",
+   "parent": "g"
+  },
+  {
+   "id": "d_card",
+   "type": "definition",
+   "number": null,
+   "title": "» Card",
+   "page": 8,
+   "start": "Convenzione tra assicuratori per il Risarcimento diretto",
+   "parent": "g"
+  },
+  {
+   "id": "d_carta_verde",
+   "type": "definition",
+   "number": null,
+   "title": "» Carta Verde",
+   "page": 8,
+   "start": "Certificato internazionale di Assicurazione che attesta",
+   "parent": "g"
+  },
+  {
+   "id": "d_cessionario_",
+   "type": "definition",
+   "number": null,
+   "title": "» Cessionario:",
+   "page": 8,
+   "start": "Soggetto a cui viene trasferita la titolarità del Contratto",
+   "parent": "g"
+  },
+  {
+   "id": "d_circolazione",
+   "type": "definition",
+   "number": null,
+   "title": "» Circolazione",
+   "page": 8,
+   "start": "Movimento, fermata e sosta del Veicolo",
+   "parent": "g"
+  },
+  {
+   "id": "d_classe_di_merito_universale_",
+   "type": "definition",
+   "number": null,
+   "title": "» Classe di merito Universale / Classe Universale (CU)",
+   "page": 8,
+   "start": "Il sistema usato dalle Compagnie di Assicurazione per",
+   "parent": "g"
+  },
+  {
+   "id": "d_classe_di_merito_interna_ci_",
+   "type": "definition",
+   "number": null,
+   "title": "» Classe di merito Interna (CI) o Classe di merito di Compagnia",
+   "page": 8,
+   "start": "La classe CI è la Classe di merito interna dell’impresa e",
+   "parent": "g"
+  },
+  {
+   "id": "d_codice_della_strada",
+   "type": "definition",
+   "number": null,
+   "title": "» Codice della Strada",
+   "page": 8,
+   "start": "Decreto Legislativo 30 aprile 1992 n. 285 e successive",
+   "parent": "g"
+  },
+  {
+   "id": "d_codice_delle_assicurazioni",
+   "type": "definition",
+   "number": null,
+   "title": "» Codice delle Assicurazioni",
+   "page": 8,
+   "start": "D.L gs 7 settembre 2005, n. 209 del Codice delle",
+   "parent": "g"
+  },
+  {
+   "id": "d_compagnia",
+   "type": "definition",
+   "number": null,
+   "title": "» Compagnia",
+   "page": 8,
+   "start": "Verti Assicurazioni S.p.A.",
+   "parent": "g"
+  },
+  {
+   "id": "d_contraente",
+   "type": "definition",
+   "number": null,
+   "title": "» Contraente",
+   "page": 8,
+   "start": "Persona fisica o giuridica che stipula la Polizza",
+   "parent": "g"
+  },
+  {
+   "id": "d_consap_s_p_a_",
+   "type": "definition",
+   "number": null,
+   "title": "» Consap S.p.A.",
+   "page": 8,
+   "start": "Concessionaria servizi assicurativi pubblici",
+   "parent": "g"
+  },
+  {
+   "id": "d_cose",
+   "type": "definition",
+   "number": null,
+   "title": "» Cose",
+   "page": 8,
+   "start": "Oggetti materiali o animali",
+   "parent": "g"
+  },
+  {
+   "id": "d_denuncia_sinistro",
+   "type": "definition",
+   "number": null,
+   "title": "» Denuncia Sinistro",
+   "page": 8,
+   "start": "Comunicazione, verbale o scritta, che informa riguardo",
+   "parent": "g"
+  },
+  {
+   "id": "d_documento_unico_di_circolazi",
+   "type": "definition",
+   "number": null,
+   "title": "» Documento unico di Circolazione (DUC)",
+   "page": 8,
+   "start": "Documento emesso ai sensi del Decreto Legislativo 98",
+   "parent": "g"
+  },
+  {
+   "id": "d_franchigia_e_minimo_di_scope",
+   "type": "definition",
+   "number": null,
+   "title": "» Franchigia e Minimo di Scoperto",
+   "page": 8,
+   "start": "Importo, fisso espresso in euro, che rimane a carico",
+   "parent": "g"
+  },
+  {
+   "id": "d_furto",
+   "type": "definition",
+   "number": null,
+   "title": "» Furto",
+   "page": 8,
+   "start": "Reato,",
+   "parent": "g"
+  },
+  {
+   "id": "d_garage",
+   "type": "definition",
+   "number": null,
+   "title": "» Garage",
+   "page": 8,
+   "start": "Luogo custodito e gestito da Imprese di vigilanza",
+   "parent": "g"
+  },
+  {
+   "id": "d_incidente",
+   "type": "definition",
+   "number": null,
+   "title": "» Incidente",
+   "page": 8,
+   "start": "Qualsiasi evento accidentale connesso alla Circolazione",
+   "parent": "g"
+  },
+  {
+   "id": "d_indennizzo",
+   "type": "definition",
+   "number": null,
+   "title": "» Indennizzo",
+   "page": 9,
+   "start": "Importo dovuto dalla Compagnia all’Assicurato in caso di",
+   "parent": "g"
+  },
+  {
+   "id": "d_iur_identificativo_univoco_d",
+   "type": "definition",
+   "number": null,
+   "title": "» IUR (Identificativo Univoco del Rischio)",
+   "page": 9,
+   "start": "Codice univoco che identifica il Rischio relativo al Veicolo",
+   "parent": "g"
+  },
+  {
+   "id": "d_ivass",
+   "type": "definition",
+   "number": null,
+   "title": "» IVASS (Istituto per la Vigilanza sulle Assicurazioni, prima chiamata ISVAP)",
+   "page": 9,
+   "start": "Autorità istituita con Decreto Legge 6 luglio 2012 n. 95",
+   "parent": "g"
+  },
+  {
+   "id": "d_locatario",
+   "type": "definition",
+   "number": null,
+   "title": "» Locatario",
+   "page": 9,
+   "start": "Persona o ente che prende in locazione il Veicolo",
+   "parent": "g"
+  },
+  {
+   "id": "d_marciante",
+   "type": "definition",
+   "number": null,
+   "title": "» Marciante",
+   "page": 9,
+   "start": "Riferito a un Veicolo in grado di muoversi e funzionare",
+   "parent": "g"
+  },
+  {
+   "id": "d_massimale",
+   "type": "definition",
+   "number": null,
+   "title": "» Massimale",
+   "page": 9,
+   "start": "Somma massima che la Compagnia è tenuta a pagare in",
+   "parent": "g"
+  },
+  {
+   "id": "d_perdita_totale",
+   "type": "definition",
+   "number": null,
+   "title": "» Perdita totale",
+   "page": 9,
+   "start": "Avviene nel caso in cui il costo delle riparazioni è",
+   "parent": "g"
+  },
+  {
+   "id": "d_periodo_di_osservazione",
+   "type": "definition",
+   "number": null,
+   "title": "» Periodo di osservazione",
+   "page": 9,
+   "start": "Periodo contrattuale rilevante ai fini della variazione della",
+   "parent": "g"
+  },
+  {
+   "id": "d_polizza_o_contratto",
+   "type": "definition",
+   "number": null,
+   "title": "» Polizza o Contratto",
+   "page": 9,
+   "start": "Documento contrattuale che prova e disciplina i rapporti",
+   "parent": "g"
+  },
+  {
+   "id": "d_p_r_a_",
+   "type": "definition",
+   "number": null,
+   "title": "» P.R.A.",
+   "page": 9,
+   "start": "Pubblico Registro Automobilistico",
+   "parent": "g"
+  },
+  {
+   "id": "d_premio",
+   "type": "definition",
+   "number": null,
+   "title": "» Premio",
+   "page": 9,
+   "start": "Importo complessivamente dovuto dal Contraente alla",
+   "parent": "g"
+  },
+  {
+   "id": "d_procedura_di_riciclo_dei_sin",
+   "type": "definition",
+   "number": null,
+   "title": "» Procedura di riciclo dei Sinistri tardivi",
+   "page": 9,
+   "start": "Procedura automatizzata che, tramite il codice IUR,",
+   "parent": "g"
+  },
+  {
+   "id": "d_proprietario",
+   "type": "definition",
+   "number": null,
+   "title": "» Proprietario",
+   "page": 9,
+   "start": "Intestatario al P.R.A. o colui che possa legittimamente",
+   "parent": "g"
+  },
+  {
+   "id": "d_proprietà_privata",
+   "type": "definition",
+   "number": null,
+   "title": "» Proprietà privata",
+   "page": 9,
+   "start": "Luogo anche all’aperto, ma circondato da recinzione o",
+   "parent": "g"
+  },
+  {
+   "id": "d_rapina",
+   "type": "definition",
+   "number": null,
+   "title": "» Rapina",
+   "page": 9,
+   "start": "Reato previsto dall’art. 628 del Codice Penale e",
+   "parent": "g"
+  },
+  {
+   "id": "d_r_c_auto_responsabilità_civi",
+   "type": "definition",
+   "number": null,
+   "title": "» R.C. Auto (Responsabilità Civile Auto)",
+   "page": 9,
+   "start": "Assicurazione obbligatoria che copre la Responsabilità",
+   "parent": "g"
+  },
+  {
+   "id": "d_residenza",
+   "type": "definition",
+   "number": null,
+   "title": "» Residenza",
+   "page": 9,
+   "start": "Luogo in cui l’Assicurato risiede abitualmente e ha",
+   "parent": "g"
+  },
+  {
+   "id": "d_richiesta_danni",
+   "type": "definition",
+   "number": null,
+   "title": "» Richiesta danni",
+   "page": 9,
+   "start": "Comunicazione scritta effettuata ai sensi di Legge, in",
+   "parent": "g"
+  },
+  {
+   "id": "d_risarcimento",
+   "type": "definition",
+   "number": null,
+   "title": "» Risarcimento",
+   "page": 9,
+   "start": "Somma corrisposta per reintegrare il patrimonio del",
+   "parent": "g"
+  },
+  {
+   "id": "d_risarcimento_diretto",
+   "type": "definition",
+   "number": null,
+   "title": "» Risarcimento diretto",
+   "page": 9,
+   "start": "Procedura per ottenere il Risarcimento dei danni subiti in",
+   "parent": "g"
+  },
+  {
+   "id": "d_rischio",
+   "type": "definition",
+   "number": null,
+   "title": "» Rischio",
+   "page": 9,
+   "start": "Probabilità che si verifichi un Sinistro",
+   "parent": "g"
+  },
+  {
+   "id": "d_rivalsa",
+   "type": "definition",
+   "number": null,
+   "title": "» Rivalsa",
+   "page": 9,
+   "start": "Diritto della Compagnia di recuperare, dal Contraente o",
+   "parent": "g"
+  },
+  {
+   "id": "d_scoperto",
+   "type": "definition",
+   "number": null,
+   "title": "» Scoperto",
+   "page": 9,
+   "start": "Importo, contrattualmente pattuito, calcolato in misura",
+   "parent": "g"
+  },
+  {
+   "id": "d_sinistro",
+   "type": "definition",
+   "number": null,
+   "title": "» Sinistro",
+   "page": 9,
+   "start": "Verificarsi del fatto dannoso per il quale è prestata",
+   "parent": "g"
+  },
+  {
+   "id": "d_sinistro_tardivo",
+   "type": "definition",
+   "number": null,
+   "title": "» Sinistro tardivo",
+   "page": 9,
+   "start": "Sinistro pagato, anche parzialmente, dopo il termine del",
+   "parent": "g"
+  },
+  {
+   "id": "d_somma_assicurata",
+   "type": "definition",
+   "number": null,
+   "title": "» Somma assicurata",
+   "page": 9,
+   "start": "Importo indicato sulla Polizza, che rappresenta il limite",
+   "parent": "g"
+  },
+  {
+   "id": "d_stanza_di_compensazione",
+   "type": "definition",
+   "number": null,
+   "title": "» Stanza di compensazione",
+   "page": 9,
+   "start": "Ufficio, istituito presso la CONSAP, che gestisce il",
+   "parent": "g"
+  },
+  {
+   "id": "d_strada",
+   "type": "definition",
+   "number": null,
+   "title": "» Strada",
+   "page": 9,
+   "start": "Via pubblica o privata aperta alla libera Circolazione,",
+   "parent": "g"
+  },
+  {
+   "id": "d_surrogazione",
+   "type": "definition",
+   "number": null,
+   "title": "» Surrogazione",
+   "page": 9,
+   "start": "Diritto della Compagnia di sostituirsi all’Assicurato o al",
+   "parent": "g"
+  },
+  {
+   "id": "d_valore_commerciale",
+   "type": "definition",
+   "number": null,
+   "title": "» Valore commerciale",
+   "page": 9,
+   "start": "Valore del Veicolo secondo la quotazione riportata da",
+   "parent": "g"
+  },
+  {
+   "id": "a1.2",
+   "type": "article",
+   "number": "1.2",
+   "title": "1.2. Durata contrattuale",
+   "page": 12,
+   "start": "La Polizza Verti Multisettore ha durata annuale e non",
+   "parent": "s1"
+  },
+  {
+   "id": "a1.3",
+   "type": "article",
+   "number": "1.3",
+   "title": "1.3. Modalità di pagamento del Premio",
+   "page": 12,
+   "start": "Le modalità di pagamento ammesse sono:",
+   "parent": "s1"
+  },
+  {
+   "id": "a1.4",
+   "type": "article",
+   "number": "1.4",
+   "title": "1.4. Conservazione della Classe di merito maturata",
+   "page": 12,
+   "start": "Se acquisto un altro Veicolo, posso",
+   "parent": "s1"
+  },
+  {
+   "id": "a1.5",
+   "type": "article",
+   "number": "1.5",
+   "title": "1.5. Invio documentazione e comunicazioni",
+   "page": 12,
+   "start": "La documentazione e le comunicazioni contrattuali sono",
+   "parent": "s1"
+  },
+  {
+   "id": "g_gestione",
+   "type": "group",
+   "number": null,
+   "title": "GESTIONE DEL CONTRATTO E CONDIZIONI GENERALI",
+   "page": 12,
+   "start": null,
+   "parent": "s1"
+  },
+  {
+   "id": "a1.6",
+   "type": "article",
+   "number": "1.6",
+   "title": "1.6. Consegna e controllo documenti",
+   "page": 12,
+   "start": "Come indicato al precedente paragrafo 1.1, Verti, ai fini",
+   "parent": "g_gestione"
+  },
+  {
+   "id": "a1.7",
+   "type": "article",
+   "number": "1.7",
+   "title": "1.7. Mancata consegna dei documenti",
+   "page": 13,
+   "start": "Ricorda di inviare gli eventuali documenti",
+   "parent": "g_gestione"
+  },
+  {
+   "id": "a1.8",
+   "type": "article",
+   "number": "1.8",
+   "title": "1.8. Dichiarazioni inesatte o non veritiere scoperte successivamente alla stipula, ma prima dell’accadimento di un Sinistro",
+   "page": 13,
+   "start": "Successivamente alla stipula del Contratto, ma prima",
+   "parent": "g_gestione"
+  },
+  {
+   "id": "a1.9",
+   "type": "article",
+   "number": "1.9",
+   "title": "1.9. Dichiarazioni inesatte e reticenze scoperte successivamente al Sinistro",
+   "page": 13,
+   "start": "Nel caso di dichiarazioni inesatte o reticenze scoperte",
+   "parent": "g_gestione"
+  },
+  {
+   "id": "a1.10",
+   "type": "article",
+   "number": "1.10",
+   "title": "1.10. Aggravamento di Rischio",
+   "page": 13,
+   "start": "Per l’intera durata della Polizza, il Contraente è tenuto a",
+   "parent": "g_gestione"
+  },
+  {
+   "id": "a1.11",
+   "type": "article",
+   "number": "1.11",
+   "title": "1.11. Carta internazionale di Assicurazione dei veicoli a motore (Carta Verde)",
+   "page": 13,
+   "start": "La Carta Verde è il certificato internazionale di",
+   "parent": "g_gestione"
+  },
+  {
+   "id": "a1.12",
+   "type": "article",
+   "number": "1.12",
+   "title": "1.12. Duplicato del Certificato e della Carta Verde",
+   "page": 14,
+   "start": null,
+   "parent": "g_gestione"
+  },
+  {
+   "id": "a1.13",
+   "type": "article",
+   "number": "1.13",
+   "title": "1.13. Obbligo distruzione di Certificato e Carta Verde",
+   "page": 14,
+   "start": "In caso di modifiche al Contratto, la Compagnia può",
+   "parent": "g_gestione"
+  },
+  {
+   "id": "a1.14",
+   "type": "article",
+   "number": "1.14",
+   "title": "1.14. Attestazione dello stato di Rischio",
+   "page": 14,
+   "start": "L’Attestato di Rischio è utilizzato nell’ambito delle",
+   "parent": "g_gestione"
+  },
+  {
+   "id": "g_modifiche",
+   "type": "group",
+   "number": null,
+   "title": "MODIFICHE AL CONTRATTO",
+   "page": 14,
+   "start": null,
+   "parent": "s1"
+  },
+  {
+   "id": "a1.15",
+   "type": "article",
+   "number": "1.15",
+   "title": "1.15. Adempimenti necessari",
+   "page": 14,
+   "start": "Il Contraente può apportare delle modifiche al Contratto",
+   "parent": "g_modifiche"
+  },
+  {
+   "id": "a1.16",
+   "type": "article",
+   "number": "1.16",
+   "title": "1.16. Sostituzione con un altro Veicolo",
+   "page": 14,
+   "start": "Le garanzie saranno operanti dalla data di decorrenza",
+   "parent": "g_modifiche"
+  },
+  {
+   "id": "a1.17",
+   "type": "article",
+   "number": "1.17",
+   "title": "1.17. Sospensione delle garanzie in corso di Polizza",
+   "page": 15,
+   "start": "L’Avente diritto può richiedere la sospensione se:",
+   "parent": "g_modifiche"
+  },
+  {
+   "id": "a1.18",
+   "type": "article",
+   "number": "1.18",
+   "title": "1.18. Riattivazione delle garanzie",
+   "page": 15,
+   "start": "La data di riattivazione viene comunicata dal Cliente con",
+   "parent": "g_modifiche"
+  },
+  {
+   "id": "a1.19",
+   "type": "article",
+   "number": "1.19",
+   "title": "1.19. Trasferimento di proprietà del Veicolo assicurato",
+   "page": 15,
+   "start": "In caso di trasferimento di proprietà del Veicolo assicurato,",
+   "parent": "g_modifiche"
+  },
+  {
+   "id": "a1.20",
+   "type": "article",
+   "number": "1.20",
+   "title": "1.20. Risoluzione del Contratto",
+   "page": 15,
+   "start": "1) Il Contratto può essere risolto:",
+   "parent": "g_modifiche"
+  },
+  {
+   "id": "s2",
+   "type": "part",
+   "number": "2",
+   "title": "2. Responsabilità Civile Auto",
+   "page": 19,
+   "start": "La garanzia Responsabilità Civile Auto è sempre",
+   "parent": null
+  },
+  {
+   "id": "a2.1",
+   "type": "article",
+   "number": "2.1",
+   "title": "2.1. Soggetti esclusi",
+   "page": 19,
+   "start": "Per legge non sono considerati Terzi e non sono coperti",
+   "parent": "s2"
+  },
+  {
+   "id": "a2.2",
+   "type": "article",
+   "number": "2.2",
+   "title": "2.2. Condizioni aggiuntive sempre operanti senza pagamento di un Premio aggiuntivo",
+   "page": 19,
+   "start": null,
+   "parent": "s2"
+  },
+  {
+   "id": "c2.2_ebbrezza",
+   "type": "clause",
+   "number": null,
+   "title": "» Parziale rinuncia alla Rivalsa in caso di ebbrezza",
+   "page": 19,
+   "start": "A parziale deroga di quanto previsto dalle Condizioni di",
+   "parent": "a2.2"
+  },
+  {
+   "id": "c2.2_trasportati",
+   "type": "clause",
+   "number": null,
+   "title": "» Responsabilità civile trasportati",
+   "page": 19,
+   "start": "La Polizza copre la Responsabilità civile dei trasportati",
+   "parent": "a2.2"
+  },
+  {
+   "id": "c2.2_patente",
+   "type": "clause",
+   "number": null,
+   "title": "» Guida con patente scaduta o con patente estera non convertita",
+   "page": 19,
+   "start": "A parziale deroga di quanto disposto al successivo",
+   "parent": "a2.2"
+  },
+  {
+   "id": "a2.3",
+   "type": "article",
+   "number": "2.3",
+   "title": "2.3. CONDIZIONI PARTICOLARI",
+   "page": 20,
+   "start": null,
+   "parent": "s2"
+  },
+  {
+   "id": "c2.3_scuola",
+   "type": "clause",
+   "number": null,
+   "title": "» Autoveicoli adibiti a scuola guida",
+   "page": 20,
+   "start": "L’Assicurazione copre anche",
+   "parent": "a2.3"
+  },
+  {
+   "id": "c2.3_locazione",
+   "type": "clause",
+   "number": null,
+   "title": "» Locazione senza Conducente",
+   "page": 20,
+   "start": "Il Contraente dichiara e Verti ne prende atto, che il",
+   "parent": "a2.3"
+  },
+  {
+   "id": "c2.3_cingoli",
+   "type": "clause",
+   "number": null,
+   "title": "» Macchine su cingoli",
+   "page": 20,
+   "start": "Sono sempre esclusi dalla garanzia i danni provocati",
+   "parent": "a2.3"
+  },
+  {
+   "id": "c2.3_gatti",
+   "type": "clause",
+   "number": null,
+   "title": "» Gatti delle nevi con traino",
+   "page": 20,
+   "start": "Sono esclusi dalla garanzia i danni derivanti dal",
+   "parent": "a2.3"
+  },
+  {
+   "id": "c2.3_rimorchi",
+   "type": "clause",
+   "number": null,
+   "title": "» Rischio statico rimorchi",
+   "page": 20,
+   "start": "La garanzia è operante per i",
+   "parent": "a2.3"
+  },
+  {
+   "id": "c2.3_handicap",
+   "type": "clause",
+   "number": null,
+   "title": "» Veicoli speciali per portatori di handicap",
+   "page": 20,
+   "start": "La garanzia è valida, per i trasportati che",
+   "parent": "a2.3"
+  },
+  {
+   "id": "a2.4",
+   "type": "article",
+   "number": "2.4",
+   "title": "2.4. Estensione territoriale",
+   "page": 20,
+   "start": "La garanzia R.C. Auto è operante nei seguenti stati:",
+   "parent": "s2"
+  },
+  {
+   "id": "a2.5",
+   "type": "article",
+   "number": "2.5",
+   "title": "2.5. Gestione delle vertenze",
+   "page": 20,
+   "start": "Verti assume a nome dell’Assicurato la gestione",
+   "parent": "s2"
+  },
+  {
+   "id": "a2.6",
+   "type": "article",
+   "number": "2.6",
+   "title": "2.6. Esclusioni e Rivalse",
+   "page": 20,
+   "start": "La garanzia R.C. Auto non è valida:",
+   "parent": "s2"
+  },
+  {
+   "id": "a2.7",
+   "type": "article",
+   "number": "2.7",
+   "title": "2.7. Norme per la liquidazione dei danni",
+   "page": 20,
+   "start": "Procedura per il Risarcimento del danno",
+   "parent": "s2"
+  },
+  {
+   "id": "a2.8",
+   "type": "article",
+   "number": "2.8",
+   "title": "2.8. Facoltà del Contraente di rimborsare l’importo liquidato per un Sinistro R.C. Auto",
+   "page": 21,
+   "start": "Al fine di evitare le maggiorazioni di Premio derivanti",
+   "parent": "s2"
+  },
+  {
+   "id": "all1",
+   "type": "part",
+   "number": "1",
+   "title": "Allegato 1 - Disciplina del Bonus Malus (forma tariffaria applicabile per il solo Rischio taxi)",
+   "page": 22,
+   "start": null,
+   "parent": null
+  },
+  {
+   "id": "t_all1_coeff",
+   "type": "table",
+   "number": null,
+   "title": "Evoluzione delle Classi di Bonus Malus Coefficienti di determinazione del Premio",
+   "page": 22,
+   "start": null,
+   "parent": "all1"
+  },
+  {
+   "id": "t_all1_var",
+   "type": "table",
+   "number": null,
+   "title": "VARIAZIONI PERCENTUALI IN ASSENZA DI SINISTRI",
+   "page": 22,
+   "start": null,
+   "parent": "all1"
+  },
+  {
+   "id": "all3",
+   "type": "part",
+   "number": "3",
+   "title": "Allegato 3 – Sintesi Massimali, Scoperti e Franchigie",
+   "page": 27,
+   "start": null,
+   "parent": null
+  },
+  {
+   "id": "t_all3",
+   "type": "table",
+   "number": null,
+   "title": null,
+   "page": 27,
+   "start": null,
+   "parent": "all3"
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+[
+ {
+  "id": "nc7",
+  "type": "article",
+  "number": "NC. 7",
+  "head": "15-17",
+  "text": "18",
+  "parent": "ng"
+ },
+ {
+  "id": "nc7a",
+  "type": "clause",
+  "number": "a",
+  "head": "18",
+  "text": "19",
+  "parent": "nc7"
+ },
+ {
+  "id": "nc7b",
+  "type": "clause",
+  "number": "b",
+  "head": "34",
+  "text": "35",
+  "parent": "nc7"
+ },
+ {
+  "id": "nc7c",
+  "type": "clause",
+  "number": "c",
+  "head": "40",
+  "text": "41",
+  "parent": "nc7"
+ },
+ {
+  "id": "nc7d",
+  "type": "clause",
+  "number": "d",
+  "head": "44",
+  "text": "45",
+  "parent": "nc7"
+ },
+ {
+  "id": "nc8",
+  "type": "article",
+  "number": "NC. 8",
+  "head": "59",
+  "text": "60",
+  "parent": "ng"
+ }
+]
