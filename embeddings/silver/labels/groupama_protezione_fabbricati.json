@@ -1,0 +1,116 @@
+{
+ "a1": [
+  "Dichiarazioni_Rischio"
+ ],
+ "a2": [
+  "Dichiarazioni_Rischio"
+ ],
+ "a3": [
+  "Dichiarazioni_Rischio"
+ ],
+ "a4": [
+  "Dichiarazioni_Rischio"
+ ],
+ "a5": [
+  "Premio",
+  "Validita_Temporale"
+ ],
+ "a6": [
+  "Norme_Legali"
+ ],
+ "a7": [
+  "Durata_Recesso"
+ ],
+ "a8": [
+  "Durata_Recesso"
+ ],
+ "a9": [
+  "Premio"
+ ],
+ "a10": [
+  "Norme_Legali"
+ ],
+ "a11": [
+  "Premio",
+  "Limiti_Franchigie"
+ ],
+ "a12": [
+  "Premio",
+  "Durata_Recesso"
+ ],
+ "a13": [
+  "Norme_Legali"
+ ],
+ "a14": [
+  "Oggetto_Garanzia"
+ ],
+ "a15": [
+  "Esclusioni"
+ ],
+ "a16": [
+  "Validita_Temporale"
+ ],
+ "c16a": [
+  "Validita_Temporale"
+ ],
+ "c16b": [
+  "Validita_Temporale"
+ ],
+ "c16c": [
+  "Validita_Temporale"
+ ],
+ "a17": [
+  "Estensioni"
+ ],
+ "cA1": [
+  "Estensioni",
+  "Oggetto_Garanzia"
+ ],
+ "cA2": [
+  "Estensioni",
+  "Oggetto_Garanzia"
+ ],
+ "cA3": [
+  "Estensioni",
+  "Limiti_Franchigie"
+ ],
+ "cA4": [
+  "Estensioni",
+  "Esclusioni"
+ ],
+ "a42": [
+  "Denuncia_Sinistro"
+ ],
+ "a43": [
+  "Liquidazione_Danno"
+ ],
+ "a44": [
+  "Limiti_Franchigie"
+ ],
+ "a45": [
+  "Liquidazione_Danno"
+ ],
+ "a46": [
+  "Liquidazione_Danno",
+  "Limiti_Franchigie"
+ ],
+ "cc1893": [
+  "Dichiarazioni_Rischio",
+  "Norme_Legali"
+ ],
+ "cc1894": [
+  "Dichiarazioni_Rischio",
+  "Persone_Assicurate"
+ ],
+ "cc1896": [
+  "Durata_Recesso",
+  "Premio"
+ ],
+ "cc1897": [
+  "Dichiarazioni_Rischio",
+  "Premio"
+ ],
+ "cc1898": [
+  "Dichiarazioni_Rischio"
+ ]
+}

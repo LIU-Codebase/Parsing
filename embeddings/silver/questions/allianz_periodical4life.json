@@ -1,0 +1,75 @@
+[
+ {
+  "id": "q1",
+  "question": "Dopo aver firmato posso ripensarci e uscire dal contratto?",
+  "answers": [
+   "a10",
+   "a9"
+  ]
+ },
+ {
+  "id": "q2",
+  "question": "Posso versare altri soldi dopo il primo versamento?",
+  "answers": [
+   "a12"
+  ]
+ },
+ {
+  "id": "q3",
+  "question": "Come vengono investiti i soldi che verso?",
+  "answers": [
+   "a13"
+  ]
+ },
+ {
+  "id": "q4",
+  "question": "Posso ritirare tutto il capitale prima della fine e cosa ricevo?",
+  "answers": [
+   "a16",
+   "a17"
+  ]
+ },
+ {
+  "id": "q5",
+  "question": "Ci sono penali se chiedo indietro i soldi?",
+  "answers": [
+   "a19"
+  ]
+ },
+ {
+  "id": "q6",
+  "question": "Posso spostare l'investimento da un comparto a un altro?",
+  "answers": [
+   "a22",
+   "a23"
+  ]
+ },
+ {
+  "id": "q7",
+  "question": "Le somme della polizza possono essere pignorate dai creditori?",
+  "answers": [
+   "a33"
+  ]
+ },
+ {
+  "id": "q8",
+  "question": "Quali tasse si pagano su questo contratto?",
+  "answers": [
+   "a36"
+  ]
+ },
+ {
+  "id": "q9",
+  "question": "Dopo quanto tempo perdo il diritto di chiedere le somme?",
+  "answers": [
+   "a38"
+  ]
+ },
+ {
+  "id": "q10",
+  "question": "Quali documenti servono per farsi pagare?",
+  "answers": [
+   "a43"
+  ]
+ }
+]

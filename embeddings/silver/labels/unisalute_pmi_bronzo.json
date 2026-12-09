@@ -1,0 +1,110 @@
+{
+ "a1": [
+  "Validita_Temporale",
+  "Premio"
+ ],
+ "a2": [
+  "Validita_Temporale"
+ ],
+ "a3": [
+  "Durata_Recesso"
+ ],
+ "a4": [
+  "Norme_Legali"
+ ],
+ "a5": [
+  "Durata_Recesso"
+ ],
+ "a6": [
+  "Persone_Assicurate"
+ ],
+ "a7": [
+  "Premio"
+ ],
+ "a8": [
+  "Dichiarazioni_Rischio"
+ ],
+ "a9": [
+  "Dichiarazioni_Rischio"
+ ],
+ "a19": [
+  "Oggetto_Garanzia"
+ ],
+ "a20": [
+  "Oggetto_Garanzia"
+ ],
+ "c20.1": [
+  "Oggetto_Garanzia"
+ ],
+ "c20.1a": [
+  "Oggetto_Garanzia"
+ ],
+ "c20.1b": [
+  "Oggetto_Garanzia"
+ ],
+ "c20.1c": [
+  "Oggetto_Garanzia"
+ ],
+ "c20.1d": [
+  "Oggetto_Garanzia",
+  "Esclusioni"
+ ],
+ "c20.1e": [
+  "Oggetto_Garanzia"
+ ],
+ "c20.1f": [
+  "Oggetto_Garanzia",
+  "Limiti_Franchigie"
+ ],
+ "c20.1g": [
+  "Oggetto_Garanzia"
+ ],
+ "c20.2": [
+  "Oggetto_Garanzia",
+  "Limiti_Franchigie"
+ ],
+ "c20.3": [
+  "Oggetto_Garanzia"
+ ],
+ "c20.4": [
+  "Oggetto_Garanzia",
+  "Limiti_Franchigie"
+ ],
+ "c20.5": [
+  "Oggetto_Garanzia",
+  "Limiti_Franchigie"
+ ],
+ "c20.6": [
+  "Liquidazione_Danno",
+  "Assistenza"
+ ],
+ "c20.6a": [
+  "Liquidazione_Danno",
+  "Assistenza"
+ ],
+ "c20.6b": [
+  "Liquidazione_Danno",
+  "Limiti_Franchigie"
+ ],
+ "c20.6c": [
+  "Liquidazione_Danno"
+ ],
+ "c20.7": [
+  "Oggetto_Garanzia",
+  "Limiti_Franchigie"
+ ],
+ "c20.8": [
+  "Limiti_Franchigie"
+ ],
+ "a32": [
+  "Denuncia_Sinistro"
+ ],
+ "a33": [
+  "Denuncia_Sinistro",
+  "Liquidazione_Danno"
+ ],
+ "a34": [
+  "Liquidazione_Danno",
+  "Denuncia_Sinistro"
+ ]
+}

@@ -130,6 +130,12 @@ labels, not a measure (the new segments have no labels):
   rely mostly on their description. Labelling clauses with the Italian labels would measure them.
 - Two example documents are in English.
 
+## Silver set (Dec 2026)
+
+`silver/`: labels (primary + optional secondary) of the 262 articles/clauses of the segmentation silver and 80
+retrieval questions (10 per PDF); `embed_silver_bench.py <main.py outputs>` measures labels and recall@5 through
+the knowledge base's search. Conventions and protocol: `silver/README.md`.
+
 ## Layout
 
 ```

@@ -1,0 +1,75 @@
+[
+ {
+  "id": "q1",
+  "question": "Alla scadenza il contratto si rinnova da solo?",
+  "answers": [
+   "a1.2"
+  ]
+ },
+ {
+  "id": "q2",
+  "question": "Posso pagare con PayPal o con un bonifico?",
+  "answers": [
+   "a1.3"
+  ]
+ },
+ {
+  "id": "q3",
+  "question": "Se compro un'altra macchina mi tengo la classe bonus malus?",
+  "answers": [
+   "a1.4"
+  ]
+ },
+ {
+  "id": "q4",
+  "question": "Cosa succede se non mando i documenti che mi chiedete?",
+  "answers": [
+   "a1.7",
+   "a1.6"
+  ]
+ },
+ {
+  "id": "q5",
+  "question": "Posso fermare l'assicurazione per qualche mese se non uso il veicolo?",
+  "answers": [
+   "a1.17"
+  ]
+ },
+ {
+  "id": "q6",
+  "question": "Se vendo l'auto cosa succede al contratto?",
+  "answers": [
+   "a1.19",
+   "a1.20"
+  ]
+ },
+ {
+  "id": "q7",
+  "question": "Se chi guida ha bevuto, l'assicurazione poi chiede i soldi a me?",
+  "answers": [
+   "c2.2_ebbrezza",
+   "a2.6"
+  ]
+ },
+ {
+  "id": "q8",
+  "question": "In quali Paesi fuori dall'Italia vale l'RC auto?",
+  "answers": [
+   "a2.4"
+  ]
+ },
+ {
+  "id": "q9",
+  "question": "Per evitare il malus posso restituire io la somma pagata per un incidente?",
+  "answers": [
+   "a2.8"
+  ]
+ },
+ {
+  "id": "q10",
+  "question": "Se il conducente ha la patente scaduta l'assicurazione paga?",
+  "answers": [
+   "c2.2_patente"
+  ]
+ }
+]

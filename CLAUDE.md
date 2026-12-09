@@ -187,8 +187,10 @@ unseen, unseen2).
 - `embeddings/embed_auto.py`: one vector per retrieval chunk from the chunk text only (no headings or document
   names); a segment's label is the prototype nearest to the mean of its chunk vectors. Output `vectors.npy` +
   `records.jsonl` (one KB row per chunk). Its test fixture `tests/fixtures/` is a real `segment_auto` output.
-- Accuracy evaluation was deliberately removed (user's decision, 3 Dec): don't re-add evaluation scripts or
-  accuracy tests unless asked.
+- Accuracy evaluation was removed on 3 Dec; on 9 Dec the user asked for the embeddings silver set instead:
+  `embeddings/silver/` (labels + retrieval questions on the segmentation silver units), measured with
+  `embed_silver_bench.py` (labels strict/loose, recall@5 in the document and over all, via `KnowledgeBase.search`).
+  Don't add other evaluation scripts unless asked.
 
 ## knowledge_base
 
