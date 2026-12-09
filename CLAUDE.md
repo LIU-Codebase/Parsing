@@ -40,11 +40,24 @@ export PYTHONPATH=code                                   # needed for "python -m
 
 # validate a carrier file
 .venv/bin/python -m navisio_parsing check-carrier zurich --pdf data/inputs/doc.pdf
+
+# whole pipeline with the model on a set (one shared memory), then money and time per page
+set -a; . ~/.config/navisio/openai.env; set +a           # NAVISIO_LLM_API_KEY, outside the repo: never read or print it
+.venv/bin/python code/tools/process_set.py --set unseen --out output/runs/<NN>_<step>/unseen --memory output/runs/<NN>_<step>/memory \
+    --provider openai --url https://api.openai.com/v1 --model gpt-6.2-sol      # or the default: gpt-oss:20b via Ollama
+.venv/bin/python code/tools/run_cost.py output/runs/<NN>_<step>/unseen output/runs/<NN>_<step>/unseen2 \
+    --conversion-cost output/unseen/baseline/cost/docling.jsonl output/runs/05_text_bbox/unseen2/cost/docling.jsonl
 ```
 
 Other subcommands of `cli.py`: `quality`, `eval`, `gold`, `bench`. PDFs are in `data/inputs/` (gitignored;
-`NAVISIO_PDF_DIR` overrides): `known` = 5 PDFs with silver standard + carrier files, `unseen` = `data/inputs/unseen/`
-(no carrier, no gold; quality checks only, plus `data/silver_new/`).
+`NAVISIO_PDF_DIR` overrides): `known` = 5 PDFs with silver standard + carrier files; `unseen` (15) and `unseen2` (8)
+= `data/inputs/unseen*/`, no carrier, silver of a few pages each in `data/silver_new/`. Saved Docling conversions of
+all three sets (with OCR parts): `output/runs/10_process/<set>/docling/json`.
+
+`benchmark.py` measures the general rules (+ evidence) only, never the model; the model is measured with
+`process_set.py` runs. Reference runs: `16_evidence` (rules), `17_process_evidence` (gpt-oss), `18_process_openai`
+(gpt-6.2-sol: unseen definitions F1 0.98, headings 0.64, about 0.0009 $ and 2 s per page). Prices of the models are
+in `code/config/prices.yaml` (gpt-6.2-sol: 2 $ / 10 $ per million tokens input/output, confirmed by the user).
 
 ## Architecture
 
@@ -59,7 +72,10 @@ Other subcommands of `cli.py`: `quality`, `eval`, `gold`, `bench`. PDFs are in `
 - `dynamic.py`: a model (gpt-oss via Ollama, or an OpenAI-compatible cloud endpoint with key in
   `NAVISIO_LLM_API_KEY`) proposes carrier-file fragments; each is validated (`carrier_check.check_overrides`), run,
   and scored without gold per aspect (margins, headings, definitions, text). A version is accepted only if no
-  aspect worsens and one improves. Cloud mode sends no page text unless `--share-pages`.
+  aspect worsens and one improves. Cloud mode sends no page text unless `--share-pages`. Every call records its
+  tokens and seconds (`report.process.rules.model_usage`, priced by `code/tools/run_cost.py`). Known weakness: this
+  gold-free check sometimes accepts a version the silver judges worse (CA, UniSalute headings in runs 17-18), which is
+  why headings stay around 0.64 with either model.
 - `evidence.py` (run in `structure()`, after `_toc`/`_forms`/`_key_values`): deterministic self-configuration from the
   document's own evidence — PDF bookmarks, printed toc (page offset learnt), typography signatures learnt from sure
   headings (Docling blocks get `layer_font/size/bold` from the PDF spans; kept apart from `size`/`bold` so the
@@ -90,3 +106,6 @@ Other subcommands of `cli.py`: `quality`, `eval`, `gold`, `bench`. PDFs are in `
   `code/tools/benchmark.py`.
 - Commit messages follow `type(scope): description` (feat, fix, refactoring). `STATO_LAVORI.md` (Italian status
   notes) is gitignored.
+- Next stage (decided Dec 2026): parsing is good enough; work moves to segmentation and embeddings
+  (`../code/segmentation_embedding`, `../knowledge_base`, status in `../PIPELINE_STATUS.md`), then an end-to-end
+  retrieval measurement. Return to parsing only for errors that measurement shows matter.
