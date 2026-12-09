@@ -118,6 +118,9 @@ class RuleNormalizer:
     def _in_margin(self, b: Block, pages) -> bool:
         h = pages[b.page][1] or 1
         m = self.cfg["margins"]
+        if m.get("band", "inside") == "starts":     # starts in the band, ends within 1.5 bands
+            return (b.bbox[1] <= h * m["top"] + 1 and b.bbox[3] <= h * m["top"] * 1.5 + 1) or \
+                (b.bbox[3] >= h * (1 - m["bottom"]) - 1 and b.bbox[1] >= h * (1 - m["bottom"] * 1.5) - 1)
         return b.bbox[3] <= h * m["top"] + 1 or b.bbox[1] >= h * (1 - m["bottom"]) - 1
 
     def _match_heading(self, text: str):

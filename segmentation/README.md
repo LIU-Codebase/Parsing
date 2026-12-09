@@ -107,21 +107,32 @@ The inferred profile uses only what the parser gives and general layout facts, n
 |---|---|
 | start of the conditions (`body_start_page`) | the first definition, glossary heading followed by a definition, or run of numbered headings (4 within 3 pages), not on an index page. Index pages: marked by the parser (`toc_entry`), or many numbered headings with almost no text. Earlier pages (cover, DIP, index) are front matter: kept and audited, their headings not flagged |
 | sections | the parser's `section` marker |
-| articles and clauses | the parser's `article` / `clause` markers and the depth of their number: the shallowest depth used by at least 10% of the numbered headings is the article ("Art. 3" or "2.4"), deeper ones are clauses nested by number. A numbered list item citing an article (`2.5 "Eventi assicurati";`) is not one |
-| glossaries | a heading "Glossario" / "Definizioni", the parser's glossary titles, and, with no heading at all, the glossary the parser assigned each definition to (new key `glossary_from_parser`) |
+| articles and clauses | the parser's `article` / `clause` markers and the depth of their number: the shallowest depth used by at least 10% of the numbered headings is the article ("Art. 3" or "2.4"), deeper ones are clauses nested by number. A numbered list item citing an article (`2.5 "Eventi assicurati";`) is not one. A heading that is only its number ("ART. 1", "Art. 3 -", "2.4") takes the next heading block on the page as its title ("ART. 1" + "DICHIARAZIONI …" → "ART. 1 DICHIARAZIONI …"), even when that block looks like a title in capitals |
+| glossaries | a heading "Glossario" / "Definizioni", the parser's glossary titles, and, with no heading at all, the glossary the parser assigned each definition to (new key `glossary_from_parser`). A title, question, article or clause ends an open glossary (key `glossary_closes`), so the conditions after it are not its children; definitions after a heading inside the glossary go back to it |
 | groups | titles in capitals; IVASS questions ("Che cosa è assicurato?") |
 | other headings | sub-headings of the unit they are in; lead-ins, list items, sentences and lines over 120 characters stay body text |
 
 New engine keys, off by default (the WP2 results do not change): rule `depth` (the number of parts of the hint
-number), `number_from_hint` also with a regex without groups, profile `match` and `glossary_from_parser`.
+number), `number_from_hint` also with a regex without groups, profile `match`, `glossary_from_parser`,
+`glossary_closes` (rule types that end an open glossary) and, in `title_continuation`, `over_types` (rule types
+the next block may match and still be taken as the title).
 Index entries (`toc_entry`) are now child segments of type `toc`, kept out of the retrieval chunks; a
 `key_value` block keeps its label in the text.
 
 **State.** `failed`: blocks missing or duplicated, or fewer than 5 numbered articles/clauses (no structure
 found). `uncertain`: numbering gaps in over 10% of the articles/clauses (a restart from 1 is a new part, not a
-gap), over 10% of the segments to review, over 20% of the conditions' text under no heading, or a failed
-parsing. Otherwise `safe`. It checks the structure, not that boundaries are right: there is no segmentation
+gap), over 10% of the numbered articles/clauses with no text and no children (a title split from its
+number, or index entries read as articles), over 10% of the segments to review, over 20% of the conditions' text
+under no heading, or a failed parsing. Otherwise `safe`. `../main.py` gives the document the worst of this state,
+the parsing's own state and the embedding's. It checks the structure, not that boundaries are right: there is no segmentation
 gold for these PDFs.
+
+**9 Dec, after the end-to-end test on Groupama Protezione Fabbricati** (titles split from "ART. n", every
+article under the glossary): with the number-title join and the glossary end, Groupama goes from 88 empty
+articles and 128 loose titles to 0 and 40; no segment is under a glossary any more in the 16 documents where some
+were (Reale Casamia 237, Reale Protetti 136, Linear 113 ...); the other counts and the two product profiles are
+unchanged. AXA Valore Azienda becomes `uncertain`: 9 of 39 articles are empty (each chapter opens with an index of
+its articles, read as articles). The numbers below are from before.
 
 **On the 28 PDFs parsed in run 10** (known, unseen, unseen2): 2 with a product profile, 26 with an inferred
 one; 25 `safe`, 3 `uncertain` (numbering gaps: Allianz Periodical4Life 17/58, Verti 7/29, Sara 13/94 with

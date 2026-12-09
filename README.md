@@ -29,6 +29,11 @@ rule versions: `OLLAMA_CONTEXT_LENGTH=24576 ollama serve`, or `--provider openai
 Segmentation and embeddings: `--profiles`, `--embed-model bge-m3|tfidf`, `--labels it|wp2`. Knowledge base:
 `--db` (default `knowledge_base/db`, the demo), `--no-kb`.
 
+`main.py` works in stages, each over all the documents: first the parsing of every PDF (the local model,
+`gpt-oss:20b` via Ollama, stays loaded), then the model is unloaded to free the GPU (13 GB: it does not fit next to
+BGE-M3 on a 16 GB card), then segmentation and embeddings of every document (BGE-M3 loaded once), then the
+knowledge base. A PDF whose parsing fails is reported and the others go on.
+
 For each document `knowledge_base/out/<name>/` (`-o`) gets `parsed.json` (the parser's JSON), `document.json`
 (doc_id, carrier, parser, pages, state, seconds per step), `segmentation/` (`segments.json`,
 `segments_audit.json`, `chunks.json`, `report.json`, `segments_outline.txt`, `profile.yaml`: the profile used)

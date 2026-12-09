@@ -17,7 +17,7 @@ from segment_rules import LONG_CHARS, ROLES, RULE_KEYS, add_flags, segment
 
 PROFILE_KEYS = {"doc_id", "document", "match", "rules", "long_chars", "pre_note", "suspect_heading_regex",
                 "cross_reference_regex", "title_joiner", "text_heading_regex", "body_start_page",
-                "glossary_from_parser"}
+                "glossary_from_parser", "glossary_closes"}
 
 
 def load_parsed(path):

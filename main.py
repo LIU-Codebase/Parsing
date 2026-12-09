@@ -4,7 +4,7 @@
         [--carrier zurich] [--no-model] [--model gpt-oss:20b] [--provider ollama|openai] [--url ...]
         [--embed-model bge-m3|tfidf] [--labels it|wp2] [--profiles segmentation/profiles] [--no-kb]
 
-For each document:
+In stages, each over all the documents (each model is loaded once: the parsing model, then the embedding one):
   01 parsing/       navisio_parsing.process.process  -> <out>/<name>/parsed.json   (skipped for a parser JSON)
   02 segmentation/  segment_auto: product profile when one matches, else a profile inferred from the document;
                     segments, audit, retrieval chunks, state safe / uncertain / failed -> <out>/<name>/segmentation/
@@ -15,8 +15,9 @@ plus <out>/<name>/document.json (doc_id, carrier, parser, pages, state, seconds 
 documents, <out>/summary.csv.
 
 The document's name in the knowledge base (and its insurer, when the parser has no carrier) is the file name.
-Its state is the worst of steps 02 and 03. A document whose segmentation failed is still added (structure only,
-no vectors). Exit code 1 when a document failed.
+Its state is the worst of parsing (its quality state), segmentation and embedding, with the reasons. A document
+whose segmentation failed is still added (structure only, no vectors); a PDF whose parsing fails is reported and
+the others go on. Exit code 1 when a document failed.
 From Python: labeler = Labeler("bge-m3"); result = run_document(parsed_dict, labeler); write_document(result, out_dir).
 """
 import argparse
@@ -46,18 +47,23 @@ def run_document(data, labeler, profiles_dir=PROFILES):
     emb = None
     if seg["report"]["state"] != "failed":
         emb = embed_document(seg["chunks"], seg["segments"], seg["report"], labeler)
-    state = max([seg["report"]["state"]] + ([emb["report"]["state"]] if emb else []), key=STATES.index)
     report = data.get("report") or {}
+    parsing = ((report.get("process") or {}).get("state") or {})     # the parser's own quality state, if any
+    states = [seg["report"]["state"]] + ([emb["report"]["state"]] if emb else [])
+    if parsing.get("state") in STATES:
+        states.append(parsing["state"])
+    state = max(states, key=STATES.index)
+    reasons = [f"parsing: {r}" for r in parsing.get("reasons", [])] + list(seg["report"]["reasons"])
     document = dict(doc_id=data["doc_id"], carrier=data.get("carrier"), parser=data.get("parser"),
                     mode=data.get("mode"), n_pages=report.get("n_pages") or len(data.get("pages") or []))
-    return dict(document=document, segmentation=seg, embedding=emb, state=state,
+    return dict(document=document, segmentation=seg, embedding=emb, state=state, reasons=reasons,
                 seconds=dict(segmentation=round(t1 - t0, 2), embedding=round(time.time() - t1, 2)))
 
 
 def write_document(result, out_dir):
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    doc = dict(result["document"], state=result["state"], seconds=result["seconds"])
+    doc = dict(result["document"], state=result["state"], reasons=result["reasons"], seconds=result["seconds"])
     (out_dir / "document.json").write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
     write_segmentation(result["segmentation"], out_dir / "segmentation")
     if result["embedding"]:
@@ -73,6 +79,19 @@ def parse_pdf(pdf, out_dir, args):
     path = out_dir / "parsed.json"
     path.write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
     return path
+
+
+def unload_ollama(url, model):
+    """Free the GPU before the embeddings: Ollama keeps a model loaded for 5 minutes after its last answer, and
+    gpt-oss:20b (about 13 GB) leaves no room for BGE-M3 on a 16 GB card. No server, no model: nothing to do."""
+    import urllib.request
+    req = urllib.request.Request(f"{url.rstrip('/')}/api/generate", method="POST",
+                                 data=json.dumps({"model": model, "keep_alive": 0}).encode(),
+                                 headers={"Content-Type": "application/json"})
+    try:
+        urllib.request.urlopen(req, timeout=60).read()
+    except OSError:
+        pass
 
 
 def main():
@@ -101,42 +120,59 @@ def main():
     files = sorted([*src.glob("*.pdf"), *src.glob("*.json")]) if src.is_dir() else [src]
     if not files:
         raise SystemExit(f"no PDF or parser JSON in {src}")
-    labeler = Labeler(args.embed_model, labels=args.labels)
-    kb = None if args.no_kb else KnowledgeBase(args.db)
-    rows = []
-    try:
-        for f in files:
-            out_dir = args.output / f.stem
-            t0 = time.time()
-            print(f"=== {f.name}")
-            parsed = parse_pdf(f, out_dir, args) if f.suffix.lower() == ".pdf" else f
-            t_parse = round(time.time() - t0, 2)
-            try:
-                result = run_document(load_parsed(parsed), labeler, args.profiles)
-            except ValueError as err:                 # not a parser JSON, or an unsupported schema
-                rows.append(dict(name=f.stem, state="failed", reasons=str(err)))
-                print(f"{f.stem}: failed - {err}")
-                continue
-            write_document(result, out_dir)
-            if kb:
-                kb.add_document(out_dir)
-            s = result["segmentation"]["report"]
-            e = result["embedding"]["report"] if result["embedding"] else {}
-            rows.append(dict(name=f.stem, state=result["state"], profile=s["profile"], parsing_state=s["parsing_state"],
-                             segmentation_state=s["state"], segments=s["segments"],
-                             chunks=len(result["segmentation"]["chunks"]), records=e.get("records", 0),
-                             segments_labelled=e.get("segments_labelled", 0), model=e.get("model"),
-                             seconds_parsing=t_parse, seconds_segmentation=result["seconds"]["segmentation"],
-                             seconds_embedding=result["seconds"]["embedding"],
-                             labels="; ".join(f"{k} {v}" for k, v in e.get("segment_labels", {}).items()),
-                             reasons="; ".join(s["reasons"])))
-            print(f"{f.stem}: {result['state']} ({s['segments']} segments, {e.get('records', 0)} vectors; parsing "
-                  f"{t_parse} s, segmentation {result['seconds']['segmentation']} s, embeddings "
-                  f"{result['seconds']['embedding']} s)" + (f" - {'; '.join(s['reasons'])}" if s["reasons"] else ""))
-        if kb:
+    rows, parsed = [], {}                         # parsed: name -> parser JSON path
+
+    # stage 01: parse every PDF first (the parsing model is loaded once for all of them)
+    pdfs = [f for f in files if f.suffix.lower() == ".pdf"]
+    for i, f in enumerate(files, 1):
+        if f.suffix.lower() != ".pdf":
+            parsed[f.stem] = (f, 0.0)
+            continue
+        print(f"=== 01 parsing {i}/{len(files)}: {f.name}")
+        t0 = time.time()
+        try:
+            parsed[f.stem] = (parse_pdf(f, args.output / f.stem, args), round(time.time() - t0, 2))
+        except Exception as err:                   # one PDF failing must not stop the others
+            rows.append(dict(name=f.stem, state="failed", reasons=f"parsing: {err}"))
+            print(f"{f.stem}: parsing failed - {err}")
+    if pdfs and not args.no_model and args.provider == "ollama":
+        unload_ollama(args.url, args.model)       # free the GPU for the embeddings
+
+    # stages 02-03: segment and embed every parsed document (the embedding model is loaded once)
+    labeler, results = Labeler(args.embed_model, labels=args.labels), []
+    for i, (name, (path, t_parse)) in enumerate(parsed.items(), 1):
+        print(f"=== 02-03 segmentation and embeddings {i}/{len(parsed)}: {name}")
+        try:
+            result = run_document(load_parsed(path), labeler, args.profiles)
+        except ValueError as err:                 # not a parser JSON, or an unsupported schema
+            rows.append(dict(name=name, state="failed", reasons=str(err)))
+            print(f"{name}: failed - {err}")
+            continue
+        write_document(result, args.output / name)
+        results.append(name)
+        s = result["segmentation"]["report"]
+        e = result["embedding"]["report"] if result["embedding"] else {}
+        rows.append(dict(name=name, state=result["state"], profile=s["profile"], parsing_state=s["parsing_state"],
+                         segmentation_state=s["state"], segments=s["segments"],
+                         chunks=len(result["segmentation"]["chunks"]), records=e.get("records", 0),
+                         segments_labelled=e.get("segments_labelled", 0), model=e.get("model"),
+                         seconds_parsing=t_parse, seconds_segmentation=result["seconds"]["segmentation"],
+                         seconds_embedding=result["seconds"]["embedding"],
+                         labels="; ".join(f"{k} {v}" for k, v in e.get("segment_labels", {}).items()),
+                         reasons="; ".join(result["reasons"])))
+        print(f"{name}: {result['state']} ({s['segments']} segments, {e.get('records', 0)} vectors; parsing "
+              f"{t_parse} s, segmentation {result['seconds']['segmentation']} s, embeddings "
+              f"{result['seconds']['embedding']} s)" + (f" - {'; '.join(result['reasons'])}" if result["reasons"] else ""))
+
+    # stage 04: every document into the knowledge base
+    if not args.no_kb and results:
+        print(f"=== 04 knowledge base: {len(results)} documents")
+        kb = KnowledgeBase(args.db)
+        try:
+            for name in results:
+                kb.add_document(args.output / name)
             print("knowledge base: " + ", ".join(f"{k} {v}" for k, v in kb.stats().items()))
-    finally:
-        if kb:
+        finally:
             kb.close()
     if len(files) > 1:
         args.output.mkdir(parents=True, exist_ok=True)

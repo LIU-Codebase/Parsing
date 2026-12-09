@@ -20,7 +20,9 @@ and the reason for each choice): read the relevant section before changing behav
 
 `main.py` chains the steps by calling each one's own entry point (`navisio_parsing.process.process`,
 `segment_auto`, `embed_document`, `KnowledgeBase.add_document`); it also holds `run_document`/`write_document`
-(steps 02+03 on a parser JSON, state = worst of the two, a `failed` segmentation is not embedded). Keep it a thin
+(steps 02+03 on a parser JSON, state = worst of the two, a `failed` segmentation is not embedded). It runs in stages over all
+documents (parse all → `unload_ollama` → segment/embed all → add all to the KB) because gpt-oss:20b (~13 GB) and
+BGE-M3 do not fit together on the 16 GB GPU: keep the Labeler created after the parsing stage. Keep it a thin
 link: logic belongs in the steps. Each folder is put on `sys.path` by whoever imports it (`main.py`, the tests,
 `kb.EMBEDDINGS`), so module names must stay unique across folders.
 

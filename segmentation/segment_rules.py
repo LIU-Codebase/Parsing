@@ -49,7 +49,7 @@ def classify(block, rules):
 
 def segment(blocks, P):
     """Segments of the blocks with profile P (doc_id, document, rules, optional pre_note, suspect_heading_regex,
-    text_heading_regex, body_start_page and glossary_from_parser)."""
+    text_heading_regex, body_start_page, glossary_from_parser and glossary_closes)."""
     rules = P["rules"]
     segs, stack, sec = [], {}, 0
     cur, i = None, 0
@@ -108,6 +108,9 @@ def segment(blocks, P):
                 toc["_blocks"].append(b)
             elif b["block_type"] == "definition":                 # kept apart, with the parser's exact term
                 owner = next((s for s in reversed(segs) if s["id"] in stack.values() and s["type"] == "glossary"), None)
+                if owner is None and P.get("glossary_closes") and b.get("glossary"):
+                    # a glossary closed by a heading inside it (glossary_closes): its definitions go back to it
+                    owner = next((s for s in segs if s["type"] == "glossary" and s["label"] == b["glossary"].strip()), None)
                 if owner is None and P.get("glossary_from_parser") and b.get("glossary"):
                     # no glossary heading recognised: the glossary the parser assigned the definition to
                     owner = create(dict(type="glossary", role="part", level=1), f"glossary_{b['block_id']}",
@@ -153,7 +156,8 @@ def segment(blocks, P):
                     break
                 if spec.get("heading_regex") and not re.search(spec["heading_regex"], heads[-1]["text"]):
                     break
-                if classify(nxt, rules) is not None:
+                hit = classify(nxt, rules)                         # another heading ends the title, unless
+                if hit is not None and hit[0]["type"] not in spec.get("over_types", ()):   # over_types allows it
                     break
                 heads.append(nxt)
                 title = (title or "") + " " + nxt["text"]
@@ -162,6 +166,9 @@ def segment(blocks, P):
         if r["role"] == "part":
             sec += 1
             number_index = {}
+        elif r["type"] in P.get("glossary_closes", ()):          # the conditions after a glossary are not in it
+            for k in [k for k, v in stack.items() if next(s for s in segs if s["id"] == v)["type"] == "glossary"]:
+                del stack[k]
         sid = f"{r['type']}_{num or b['block_id']}_{b['block_id']}"
         label = b["text"] + (P.get("title_joiner", " - ") + " ".join(x["text"] for x in heads[1:]) if len(heads) > 1 else "")
         lower = [k for k in stack if k < lv]

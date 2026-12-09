@@ -19,4 +19,6 @@ rules:
   - {type: clause, role: clause, level: 3, regex: '^(\d+\.\d+)\s+(\S.*)$', parent_by_number: true, min_page: 10}
   # number_from_hint: true takes the number from the parser's heading_hint (with no regex, or a regex without
   # groups); depth: [2] keeps only numbers of that many parts ("2.4"). segment_auto.py infers such a profile.
-  # A title split over two blocks: title_continuation: {markers: [other], regex: '^.{1,110}$', max_blocks: 1}
+  # A title split over two blocks: title_continuation: {markers: [other], regex: '^.{1,110}$', max_blocks: 1};
+  # with over_types: [title] the next block may also match those rule types ("ART. 1" + "TITLE IN CAPITALS").
+# glossary_closes: [title, article]  # optional: rule types whose headings end an open glossary

@@ -54,5 +54,13 @@ class Tests(unittest.TestCase):
         self.assertEqual(result["state"], "failed")
 
 
+    def test_the_parsing_state_counts_in_the_document_state(self):
+        data = load_parsed(EXAMPLES / "docling_generali.json")
+        report = {**data.get("report", {}), "process": {"state": {"state": "uncertain", "reasons": ["doubtful pages 8 of 59"]}}}
+        result = run_document({**data, "report": report}, self.labeler)
+        self.assertEqual(result["segmentation"]["report"]["state"], "safe")
+        self.assertEqual(result["state"], "uncertain")
+        self.assertEqual(result["reasons"], ["parsing: doubtful pages 8 of 59"])
+
 if __name__ == "__main__":
     unittest.main()

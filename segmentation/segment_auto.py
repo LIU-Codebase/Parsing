@@ -43,10 +43,16 @@ SUBHEADING = r"^(?![a-z(•·\-–]|\d+\)|[a-z]\)|[a-z]\.\s)(?!.*[:.;,]$).{1,120
 GLOSSARY = r"(?i)^(?:glossario|definizioni)\b"
 QUESTION = r"^[A-ZÀ-Ù][^?]{2,135}\?(?:\s.*)?$"        # IVASS layout: "Che cosa è assicurato?"
 CAPITALS = r"^(?=[^a-zà-ù]*$)(?=(?:.*[A-ZÀ-Ù]){4})[A-ZÀ-Ù].{3,100}$"   # an unnumbered title in capitals
+# A numbered heading that is only its number ("ART. 1", "Art. 3 -", "2.4"): its title is the next heading block
+NUMBER_ONLY = r"(?i)^(?:art(?:icolo)?\.?\s*)?\d+(?:[.\-/]\d+)*[.)]?\s*[-–:.]?\s*$"
+TITLE_AFTER_NUMBER = dict(heading_regex=NUMBER_ONLY, block_types=["heading"], max_blocks=1,
+                          over_types=["title", "question", "subheading"])
+GLOSSARY_CLOSES = ["title", "question", "article", "clause"]   # headings that end an open glossary
 # State thresholds
 MIN_UNITS = 5                        # fewer numbered articles/clauses: the structure was not found
 MAX_GAP_SHARE = 0.10                 # numbering gaps per numbered unit
 MAX_REVIEW_SHARE = 0.10              # segments flagged for review
+MAX_EMPTY_SHARE = 0.10               # numbered articles/clauses with no text and no children (title split off)
 MIN_BODY_SHARE = 0.80                # text of the conditions inside a heading's segment (not in front matter)
 
 
@@ -109,7 +115,8 @@ def body_start_page(data):
 def infer_profile(data):
     """A profile built from the document: sections from the parser's section marker; articles at the most
     common shallow numbering depth ("Art. 3" or "2.4"), clauses below it by depth; glossaries; IVASS questions
-    and titles in capitals as groups; other headings as sub-headings of the unit they are in."""
+    and titles in capitals as groups; other headings as sub-headings of the unit they are in. A heading that is
+    only a number takes the next heading as its title; a title, question, article or clause ends a glossary."""
     start = body_start_page(data)
     depths = collections.Counter(d for b, m, d in _numbered_headings(data)
                                  if m != "section" and d and b["prov"][0]["page"] >= start)
@@ -128,13 +135,14 @@ def infer_profile(data):
         level = 4 + max(0, d - base)
         rules.append(dict(type="article" if d <= base else "clause", role="article" if d <= base else "clause",
                           level=level, markers=["article", "clause"], depth=[d], number_from_hint=True,
-                          regex=CITATION, **on,
+                          regex=CITATION, title_continuation=TITLE_AFTER_NUMBER, **on,
                           **({"parent_by_number": True} if d > base else {})))
     rules += [dict(type="title", role="group", level=2, regex=CAPITALS, **on),    # after the numbered rules:
               dict(type="question", role="group", level=3, regex=QUESTION, **on)]  # "ART. 1 - OGGETTO" is numbered
     rules.append(dict(type="subheading", role="clause", level=5 + deepest - base, regex=SUBHEADING, **on))
     return check_profile(dict(document=data.get("doc_id"), long_chars=5000, title_joiner=" ", body_start_page=start,
-                              text_heading_regex=TEXT_HEADING, glossary_from_parser=True, rules=rules))
+                              text_heading_regex=TEXT_HEADING, glossary_from_parser=True,
+                              glossary_closes=GLOSSARY_CLOSES, rules=rules))
 
 
 def state(segments, audit, cfg):
@@ -149,6 +157,10 @@ def state(segments, audit, cfg):
                for s in units)                    # numbering that restarts from 1 is a new part, not a gap
     if gaps > MAX_GAP_SHARE * len(units):
         reasons.append(f"numbering gaps in {gaps}/{len(units)} articles/clauses")
+    kids = collections.Counter(s["parent"] for s in segments)
+    empty = sum(1 for s in units if not s["text"].strip() and not kids[s["id"]])
+    if empty > MAX_EMPTY_SHARE * len(units):
+        reasons.append(f"{empty}/{len(units)} numbered articles/clauses with no text")
     if audit["review_segments"] > MAX_REVIEW_SHARE * len(segments):
         reasons.append(f"{audit['review_segments']}/{len(segments)} segments to review")
     start = cfg.get("body_start_page", 1)

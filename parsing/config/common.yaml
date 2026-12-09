@@ -8,6 +8,10 @@ margins:
   repeat_min_pages: 3    # a margin text must repeat on at least N pages...
   repeat_min_ratio: 0.3  # ...and on at least this share of pages
   repeat_min_run: 5      # ...or on this many consecutive pages (the running header of one section)
+  band: inside           # inside: a block is in a band when it lies wholly in it; starts: when it starts in it and
+                         # does not reach past 1.5 bands (a two-line header crossing the band's edge)
+                         # starts was measured on 9 Dec (run 19_margin_band): fewer suspect definitions (Groupama,
+                         # Allianz) but worse headings (zurich_impresa -0.024, axa_protezione_auto -0.109): not default
 margin_patterns:         # removed in the margin bands even if not repeated
   - '^\s*pag(\.|ina)?\s*\d+(\s*(di|/)\s*\d+)?\s*$'
   - '^\s*\d+\s*(di|/)\s*\d+\s*$'

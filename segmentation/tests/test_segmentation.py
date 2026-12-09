@@ -99,7 +99,9 @@ class Tests(unittest.TestCase):
                   h("b7", "1.1 Fabbricato", 3, "clause", "1.1"), h("b8", "Sono esclusi i danni:", 3),
                   block("b9", "list_item", "- da guerra", 3), h("b10", "Art. 2 - Esclusioni", 4, "article", "2"),
                   h("b11", '2.1 "Eventi assicurati";', 4, "clause", "2.1"), h("b12", "Art. 3 - Foro", 4, "article", "3"),
-                  h("b13", "Art. 4 - Recesso", 4, "article", "4"), h("b14", "Art. 5 - Proroga", 4, "article", "5")]
+                  block("b15", "text", "Roma.", 4), h("b13", "Art. 4 - Recesso", 4, "article", "4"),
+                  block("b16", "text", "30 giorni.", 4), h("b14", "Art. 5 - Proroga", 4, "article", "5"),
+                  block("b17", "text", "Un anno.", 4)]                 # articles with text: none is empty
         data = {"doc_id": "x", "schema_version": "1.0", "pages": [], "blocks": blocks}
         cfg = infer_profile(data)
         self.assertEqual(cfg["body_start_page"], 2)
@@ -122,6 +124,37 @@ class Tests(unittest.TestCase):
             segment_auto({**data, "schema_version": "9"})
         empty = segment_auto({**data, "blocks": blocks[:2]}, profiles_dir=ROOT / "tests")
         self.assertEqual(empty["report"]["state"], "failed")
+
+    def test_a_number_heading_takes_the_next_heading_as_title_and_a_glossary_ends(self):
+        """'ART. 1' and its title in two heading blocks are one article; the conditions after the glossary are not in
+        it; numbered articles with no text make the state uncertain."""
+        h = lambda bid, text, page, marker="other", number=None: block(
+            bid, "heading", text, page, heading_hint=dict(marker=marker, number=number))
+        blocks = [h("g", "GLOSSARIO", 1), block("d", "definition", "the insured person", 1, term="Assicurato"),
+                  h("n", "NORME CHE REGOLANO L'ASSICURAZIONE", 2)]
+        for k in range(1, 6):
+            blocks += [h(f"a{k}", f"ART. {k}", 2, "article", str(k)), h(f"t{k}", f"TITOLO DELL'ARTICOLO {k}", 2),
+                       block(f"x{k}", "text", f"Testo dell'articolo {k}.", 2)]
+        blocks += [h("a6", "ART. 6 - FORO COMPETENTE", 3, "article", "6"), block("y6", "text", "Roma.", 3),
+                   h("t6", "SEZIONE NON COLLEGATA", 3), block("x6", "text", "Testo.", 3)]
+        data = {"doc_id": "x", "schema_version": "1.0", "pages": [], "blocks": blocks}
+        r = segment_auto(data, profiles_dir=ROOT / "tests")
+        by = {bid: s for s in r["segments"] for bid in s["heading_block_ids"] + s["source_block_ids"]}
+        seg = {s["id"]: s for s in r["segments"]}
+        for k in range(1, 6):
+            art = by[f"a{k}"]
+            self.assertIs(by[f"t{k}"], art)                                    # the title is the article's
+            self.assertEqual((art["type"], art["label"]), ("article", f"ART. {k} TITOLO DELL'ARTICOLO {k}"))
+            self.assertEqual(art["text"], f"Testo dell'articolo {k}.")
+            self.assertEqual(seg[art["parent"]]["label"], "NORME CHE REGOLANO L'ASSICURAZIONE")
+        self.assertEqual(seg[by["n"]["id"]]["parent"], None)                  # the glossary was closed
+        self.assertEqual(seg[by["d"]["parent"]]["type"], "glossary")
+        self.assertIsNot(by["t6"], by["a6"])                                   # a title on the line: no continuation
+        self.assertEqual(r["report"]["state"], "safe")
+        bare = [b for b in blocks if not b["id"].startswith(("t", "x"))]      # numbered headings with no text
+        rs = segment_auto({**data, "blocks": bare}, profiles_dir=ROOT / "tests")
+        self.assertEqual(rs["report"]["state"], "uncertain")
+        self.assertTrue(any("with no text" in x for x in rs["report"]["reasons"]))
 
     def test_auto_chooses_the_product_profile_or_infers_the_same_units(self):
         for n in ("zurich", "generali"):
