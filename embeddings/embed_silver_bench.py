@@ -26,6 +26,7 @@ from kb import KnowledgeBase, build  # noqa: E402
 
 SILVER = HERE / "silver"
 K = 5
+DEMOTE = ()                              # segment types ranked last by the search (--demote)
 
 
 def load(doc):
@@ -70,8 +71,8 @@ def measure_doc(kb, folder, doc, info):
             ret["unanswerable"] += 1
             ret["misses"].append(f"{q['id']} (no segment for {q['answers']}): {q['question']}")
             continue
-        in_doc = [h["segment_id"] for h in kb.search(q["question"], K, document=out_dir.name)]
-        over_all = [h["segment_id"] for h in kb.search(q["question"], K)]
+        in_doc = [h["segment_id"] for h in kb.search(q["question"], K, document=out_dir.name, demote=DEMOTE)]
+        over_all = [h["segment_id"] for h in kb.search(q["question"], K, demote=DEMOTE)]
         ret["doc_hits"] += bool(targets & set(in_doc))
         ret["all_hits"] += bool(targets & set(over_all))
         if not targets & set(in_doc):
@@ -84,7 +85,10 @@ def main():
     ap.add_argument("folder", type=Path)
     ap.add_argument("--split", default="dev", choices=["dev", "test", "all"])
     ap.add_argument("-o", "--output", type=Path)
+    ap.add_argument("--demote", default="", help="comma-separated segment types the search ranks last (kb.search demote)")
     a = ap.parse_args()
+    global DEMOTE
+    DEMOTE = tuple(t for t in a.demote.split(",") if t)
     docs = {d: i for d, i in seg_tools.documents().items() if a.split == "all" or i["split"] == a.split}
     with tempfile.TemporaryDirectory() as tmp:
         kb = KnowledgeBase(Path(tmp))

@@ -81,3 +81,31 @@ class Tests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class LLMLabelTests(unittest.TestCase):
+    def test_model_labels_definitions_by_type_and_fallback_to_the_prototype(self):
+        from llm_labeler import LLMLabeler
+        llm = LLMLabeler()
+        answers = {"a1": "Premio", "a2": None}                     # a2: the model fails
+        llm.ask = lambda seg: answers[seg["id"]]
+        segs = [dict(id="a1", type="article", text="Il premio si paga in rate semestrali."),
+                dict(id="a2", type="article", text="Testo di un articolo qualsiasi del contratto."),
+                dict(id="d1", type="definition", text="Contraente: chi stipula il contratto."),
+                dict(id="t1", type="title", text="")]
+        sl = [dict(id=s["id"], label="Oggetto_Garanzia", label_wp2="Coverage", margin=0.01, scores=[], chunks=1) for s in segs]
+        rec = [dict(logical_segment_id=s["id"], label="Esclusioni", label_wp2="Exclusions", segment_label="Oggetto_Garanzia")
+               for s in segs]
+        source = llm.relabel(segs, sl, rec)
+        self.assertEqual([s["label"] for s in sl], ["Premio", "Oggetto_Garanzia", "Definizioni", "Oggetto_Garanzia"])
+        self.assertEqual([s["label_source"] for s in sl], ["llm", "centroid", "type", "centroid"])
+        self.assertEqual(dict(source), {"llm": 1, "centroid": 2, "type": 1})
+        self.assertEqual(rec[0]["label"], "Premio")
+        self.assertEqual(rec[1]["label"], "Esclusioni")             # a chunk keeps its prototype label on fallback
+        self.assertEqual(sl[0]["label_centroid"], "Oggetto_Garanzia")
+        self.assertTrue(all(s["label_wp2"] for s in sl))
+
+    def test_altro_is_the_residual_label(self):
+        altro = next(t for t in read_taxonomy() if t["label"] == "Altro")["description"]
+        self.assertIn("residua", altro)
+        self.assertNotIn("note legali", altro)

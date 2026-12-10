@@ -66,3 +66,65 @@ Both below threshold. What the misses show (a look, not a measure):
 - Allianz: several answering articles are segments with empty text (Art. 12, 23, 33, 38): nothing to retrieve;
 - Verti: 3 questions unanswerable (the answer was not segmented as its own unit); 19 of 36 units unmatched.
 Counting the answer segment's children too changes recall in the document only from 0.60 to 0.62.
+
+### Point 1: heading in the vector, preamble and definitions ranked last (9 Dec, dev)
+
+Same parsing and segmentation, vectors recomputed (`embed_auto.py --title`), search with `kb.search(demote=...)`:
+
+| vectors \ search | plain | preamble last | preamble + definition last |
+|---|---|---|---|
+| text only (WP2, current) | 0.515 · 0.60 / 0.40 | 0.515 · 0.62 / 0.44 | 0.515 · 0.64 / 0.46 |
+| heading path for search only (`retrieval`) | 0.515 · 0.62 / 0.44 | 0.515 · 0.62 / 0.46 | 0.515 · 0.64 / 0.46 |
+| heading path for search and labels (`all`) | **0.560** · 0.62 / 0.44 | 0.560 · 0.62 / 0.46 | **0.560 · 0.64 / 0.46** |
+
+(labels strict · recall@5 in the document / over all). Small gains: 2 questions of 50, 6 units of 134; on so
+few items none is significant. Of the 18 questions still missed with the best setting, 9 are segmentation
+(answer segment empty: 5, Allianz 4; answer not segmented: 4, Verti 3) and 9 ranking (answer at rank 6-10: 4).
+
+### Run from scratch (9 Dec)
+
+The earlier outputs of the 8 PDFs (runs and their parsing memory: cache, Docling conversions, profiles) were
+deleted and `main.py` run again on them from nothing, with the defaults (OpenAI parsing, structure check,
+BGE-M3, Italian labels, `--title off`, no demote): `knowledge_base/out/silver_runs/fresh_run` (+ `fresh_run_db`,
+about 0.54 $ of model calls). Dev results equal to the ones above: labels strict 0.515 / loose 0.634, recall@5
+0.600 in the document and 0.400 over all; segmentation article F1 0.903.
+
+### Labels: what limits them (9 Dec, dev, `fresh_run`)
+
+On the 134 matched units: the right label is in the centroid's top 3 for 0.769, but the margin between the first
+two prototypes is tiny (0.041 cosine when right, 0.022 when wrong). Coarser labels do not help (the 11 WP2
+parents: strict 0.552), nor in-domain examples: centroids from the silver labels of the other 4 dev PDFs 0.500,
+a logistic regression on them 0.425 (diagnosis only, leave one document out). The 180 example clauses have few
+examples of the frequent general-condition topics (Premium 8, Obligations 10, Duration 11) and none of their own
+for Vita_Investimento, Norme_Legali, Persone_Assicurate.
+
+A local model choosing the label (gpt-oss:20b via Ollama, think low, temperature 0; heading path, title, text
+up to 3,000 characters and the 18 fixed descriptions; nothing leaves the machine):
+
+| | strict | loose |
+|---|---|---|
+| centroid (current) | 0.515 | 0.634 |
+| gpt-oss, all 18 labels | **0.657** | 0.761 |
+| gpt-oss, the centroid's top 3 | 0.649 | 0.769 |
+
+Per PDF (18 labels): Groupama 0.87, AXA 0.62, Sara 0.59, Verti 0.59, Allianz 0.57. Most frequent errors:
+Norme_Legali → Altro 4, Dichiarazioni_Rischio → Oggetto_Garanzia 3, Vita_Investimento → Altro 2. About 0.5-2 s
+per segment on the GPU. Still below the 0.80 threshold.
+
+### Labels by the local model in the pipeline (9 Dec, dev)
+
+Stage 03b (`llm_labeler.py`) on `knowledge_base/out/silver_runs/fresh_run_llm` (same parsing as `fresh_run`).
+Altro rewritten by the user's decision as the residual label; the same 134 units:
+
+| Altro description | strict | loose | units labelled Altro |
+|---|---|---|---|
+| original (centroid labels, for reference) | 0.515 | 0.634 | 0 |
+| original, model | 0.649 | 0.746 | 11 |
+| residual, naming the other labels' subjects (dropped) | 0.642 | 0.739 | 21 |
+| **residual, neutral (kept)**: dev-only run / full pipeline run | **0.679 / 0.649** | 0.776 / 0.776 | 20 |
+
+The same prompt and descriptions gave 0.679 and 0.649 in two runs (temperature 0, still not deterministic on
+the GPU): differences of about 0.03 (4 units) are noise, so the three descriptions are not distinguishable.
+Per PDF (full run): Groupama 0.935, Sara 0.649, AXA 0.577, Allianz 0.478, Verti 0.471. Most frequent errors:
+Norme_Legali → Altro 4, Premio → Norme_Legali 3, Dichiarazioni_Rischio → Altro 3. Retrieval is unchanged
+(labels are not used by the search). Still below the 0.80 threshold.

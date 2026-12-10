@@ -35,11 +35,23 @@ def _scores(names, s):
     return [dict(label=names[j], cosine=round(float(s[j]), 4)) for j in order[:TOP]], float(s[order[0]] - s[order[1]])
 
 
-def embed_document(chunks, segments, seg_report, labeler):
+TITLE_MODES = ("off", "retrieval", "all")
+
+
+def titled(c):
+    """The text embedded with title on: the chunk's heading path, then its text (the stored text is unchanged)."""
+    return f"{c['heading_path']}\n{c['text']}" if c.get("heading_path") else c["text"]
+
+
+def embed_document(chunks, segments, seg_report, labeler, title="off"):
+    """title: off = vectors from the chunk text only (WP2); retrieval = the stored (search) vectors also read the
+    heading path, labels still from the text only; all = labels from those vectors too."""
+    if title not in TITLE_MODES:
+        raise ValueError(f"title must be one of {TITLE_MODES}")
     t0 = time.time()
     chunks = [c for c in chunks if c["text"].strip()]
     seg_by_id = {s["id"]: s for s in segments}
-    X = labeler.vectors([c["text"] for c in chunks]) if chunks else np.zeros((0, 0), "float32")
+    X = labeler.vectors([titled(c) if title == "all" else c["text"] for c in chunks]) if chunks else np.zeros((0, 0), "float32")
     labels, S = labeler.label(X) if chunks else ([], None)
     rows = collections.defaultdict(list)                     # logical segment -> its chunk rows
     for i, c in enumerate(chunks):
@@ -51,6 +63,8 @@ def embed_document(chunks, segments, seg_report, labeler):
         seg = seg_by_id.get(sid, {})
         seg_labels[sid] = dict(id=sid, type=seg.get("type"), path=seg.get("path"), pages=seg.get("pages"),
                                label=str(lab[0]), label_wp2=labeler.wp2[str(lab[0])], scores=top, margin=round(margin, 4), chunks=len(ii))
+    if title == "retrieval" and chunks:
+        X = labeler.vectors([titled(c) for c in chunks])      # search vectors; the labels above stay text-only
     records = []
     for i, c in enumerate(chunks):
         top, margin = _scores(labeler.names, S[i])
@@ -62,7 +76,7 @@ def embed_document(chunks, segments, seg_report, labeler):
     state = "failed" if not records else seg_report.get("state", "uncertain")
     reasons = ["no chunk to embed"] if not records else list(seg_report.get("reasons", []))
     report = dict(doc_id=seg_report.get("doc_id"), carrier=seg_report.get("carrier"), model=labeler.model,
-                  labels=labeler.labels,
+                  labels=labeler.labels, title=title,
                   examples=labeler.n_examples, dimensions=int(X.shape[1]) if records else 0, records=len(records),
                   segments_labelled=len(seg_labels),
                   segment_labels=dict(collections.Counter(v["label"] for v in seg_labels.values()).most_common()),
@@ -95,6 +109,8 @@ def main():
     ap.add_argument("--model", default="bge-m3", choices=sorted(MODELS))
     ap.add_argument("--labels", default="it", choices=["it", "wp2"],
                     help="it: 18 Italian labels with descriptions (default); wp2: the 11 WP2 labels")
+    ap.add_argument("--title", default="off", choices=TITLE_MODES,
+                    help="give the chunk's heading path to the vectors: off (WP2), retrieval (search vectors only), all")
     args = ap.parse_args()
     one = (args.segmentation / "chunks.json").exists()
     folders = [args.segmentation] if one else sorted(p.parent for p in args.segmentation.glob("*/chunks.json"))
@@ -102,7 +118,7 @@ def main():
         raise SystemExit(f"no segmentation output (chunks.json) in {args.segmentation}")
     labeler, rows = Labeler(args.model, labels=args.labels), []
     for folder in folders:
-        result = embed_document(*read_segmentation(folder), labeler)
+        result = embed_document(*read_segmentation(folder), labeler, title=args.title)
         write_result(result, args.output / folder.name)
         r = result["report"]
         rows.append(dict(name=folder.name, state=r["state"], model=r["model"], records=r["records"],

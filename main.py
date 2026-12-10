@@ -2,7 +2,7 @@
 
     .venv/bin/python main.py <PDF, parser JSON, or a folder of them> [-o knowledge_base/out] [--db knowledge_base/db]
         [--carrier zurich] [--no-model] [--provider openai|ollama] [--model gpt-6.2-sol] [--url ...] [--no-structure-check]
-        [--embed-model bge-m3|tfidf] [--labels it|wp2] [--profiles segmentation/profiles] [--no-kb]
+        [--embed-model bge-m3|tfidf] [--labels it|wp2] [--no-label-model] [--profiles segmentation/profiles] [--no-kb]
 
 In stages, each over all the documents (each model is loaded once: the parsing model, then the embedding one):
   01 parsing/       navisio_parsing.process.process  -> <out>/<name>/parsed.json   (skipped for a parser JSON)
@@ -10,6 +10,8 @@ In stages, each over all the documents (each model is loaded once: the parsing m
                     segments, audit, retrieval chunks, state safe / uncertain / failed -> <out>/<name>/segmentation/
   03 embeddings/    embed_document on the chunks of step 02: a vector and a label per chunk, a label per logical
                     segment; skipped when the segmentation failed                     -> <out>/<name>/embedding/
+  03b labels        llm_labeler: the local model (gpt-oss:20b via Ollama) picks each segment's label, definitions
+                    get Definizioni; without Ollama the prototype labels stay        (unless --no-label-model)
   04 knowledge_base/ KnowledgeBase.add_document(<out>/<name>)                          (unless --no-kb)
 plus <out>/<name>/document.json (doc_id, carrier, parser, pages, state, seconds per step) and, for several
 documents, <out>/summary.csv.
@@ -33,6 +35,7 @@ sys.path[:0] = [str(ROOT / d) for d in ("parsing", "segmentation", "embeddings",
 from embed_auto import embed_document, write_result as write_embedding                # noqa: E402  03
 from kb import DB, KnowledgeBase                                                      # noqa: E402  04
 from labeler import MODELS, Labeler                                                   # noqa: E402  03
+from llm_labeler import DEFAULT_MODEL as LABEL_MODEL, DEFAULT_URL as LABEL_URL, LLMLabeler, relabel_folder   # noqa: E402  03
 from segment_auto import PROFILES, segment_auto, structure_check, write_result as write_segmentation   # noqa: E402  02
 from segment_parsed import load_parsed                                                # noqa: E402  02
 
@@ -93,6 +96,18 @@ def load_key(path=Path.home() / ".config" / "navisio" / "openai.env"):
             os.environ["NAVISIO_LLM_API_KEY"] = value.strip().strip("'\"")
 
 
+def free_gpu():
+    """Release the memory of the embedding model once it is no longer referenced (no GPU, no torch: nothing)."""
+    import gc
+    gc.collect()
+    try:
+        import torch
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
+    except ImportError:
+        pass
+
+
 def unload_ollama(url, model):
     """Free the GPU before the embeddings: Ollama keeps a model loaded for 5 minutes after its last answer, and
     gpt-oss:20b (about 13 GB) leaves no room for BGE-M3 on a 16 GB card. No server, no model: nothing to do."""
@@ -130,6 +145,10 @@ def main():
     e.add_argument("--embed-model", default="bge-m3", choices=sorted(MODELS))
     e.add_argument("--labels", default="it", choices=["it", "wp2"],
                    help="it: 18 Italian labels with descriptions (default); wp2: the 11 WP2 labels")
+    e.add_argument("--label-model", default=LABEL_MODEL,
+                   help=f"local Ollama model that picks the segment labels (default {LABEL_MODEL}; Italian labels only)")
+    e.add_argument("--label-url", default=LABEL_URL)
+    e.add_argument("--no-label-model", action="store_true", help="keep the nearest-prototype labels")
     args = ap.parse_args()
     local = args.provider == "ollama"
     args.model = args.model or ("gpt-oss:20b" if local else "gpt-6.2-sol")
@@ -184,6 +203,21 @@ def main():
         print(f"{name}: {result['state']} ({s['segments']} segments, {e.get('records', 0)} vectors; parsing "
               f"{t_parse} s, segmentation {result['seconds']['segmentation']} s, embeddings "
               f"{result['seconds']['embedding']} s)" + (f" - {'; '.join(result['reasons'])}" if result["reasons"] else ""))
+
+    # stage 03b: labels chosen by the local model (BGE-M3 freed first: the two do not fit together on the GPU)
+    if results and args.labels == "it" and not args.no_label_model:
+        del labeler
+        free_gpu()
+        llm = LLMLabeler(args.label_model, args.label_url)
+        if llm.available():
+            for i, name in enumerate(results, 1):
+                if not (args.output / name / "embedding").is_dir():
+                    continue
+                r = relabel_folder(args.output / name, llm)
+                print(f"=== 03b labels {i}/{len(results)}: {name}: {r['label_source']} in {r['label_seconds']} s")
+            unload_ollama(args.label_url, args.label_model)
+        else:
+            print(f"labels: Ollama at {args.label_url} has no {args.label_model}; nearest-prototype labels kept")
 
     # stage 04: every document into the knowledge base
     if not args.no_kb and results:

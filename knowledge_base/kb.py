@@ -218,8 +218,10 @@ class KnowledgeBase:
             self._encoder = Labeler(m["model"], labels=m["labels"])
         return self._encoder.vectors(texts)
 
-    def search(self, query, k=5, insurer=None, document=None, label=None, type=None):
-        """The k segments closest to the query (best chunk per segment), with document, insurer, label and position."""
+    def search(self, query, k=5, insurer=None, document=None, label=None, type=None, demote=()):
+        """The k segments closest to the query (best chunk per segment), with document, insurer, label and position.
+        demote: segment types ranked after all the others (e.g. preamble, definition): they fill the k places
+        only when the other types do not."""
         if self._matrix is None:
             self._load_matrix()
         X, seg_of, chunk_of = self._matrix
@@ -247,13 +249,17 @@ class KnowledgeBase:
         if not len(idx):
             return []
         sims = X[idx] @ self._embed([query])[0]
-        best = {}                                        # segment -> (cosine, chunk id)
+        low = {r[0] for r in self.kb.execute(
+            f"SELECT id FROM segments WHERE type IN ({','.join('?' * len(demote))})", list(demote))} if demote else set()
+        best, later = {}, {}                             # segment -> (cosine, chunk id); later = demoted types
         for j in np.argsort(-sims):
             sid = seg_of[idx[j]]
-            if sid not in best:
-                best[sid] = (float(sims[j]), int(chunk_of[idx[j]]))
+            into = later if sid in low else best
+            if sid not in best and sid not in later:
+                into[sid] = (float(sims[j]), int(chunk_of[idx[j]]))
                 if len(best) == k:
                     break
+        best.update(list(later.items())[:k - len(best)])
         return [self.segment(sid, score=score, chunk_id=c) for sid, (score, c) in best.items()]
 
     def segment(self, segment_id, score=None, chunk_id=None):

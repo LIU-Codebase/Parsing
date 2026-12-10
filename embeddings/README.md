@@ -52,6 +52,24 @@ its description vector), the hybrid declared in advance in WP2; a label without 
 description alone, which in WP2 gave 0.48 accuracy with BGE-M3 against 0.51 for the examples. Each record keeps
 the Italian label and its WP2 label (`label_wp2`). `--labels wp2` gives the 11 WP2 labels with the examples only.
 
+## Labels chosen by a local model (9 Dec 2026)
+
+`llm_labeler.py`, stage 03b of `main.py` (default; `--no-label-model` keeps the prototypes): after the vectors,
+BGE-M3 is freed and gpt-oss:20b (Ollama, local: nothing leaves the machine) picks each segment's label among
+the 18, from its heading path, title and text (first 3,000 characters), with the descriptions of
+`labels/taxonomy_it.json` in the prompt (think low, temperature 0, answer constrained to the 18 names).
+Definitions and glossary entries get Definizioni from their type; a segment with less than 20 characters of
+text, or a model failure, keeps the prototype's label. `segment_labels.json` records `label_centroid` and
+`label_source` (llm / type / centroid); vectors, margins and scores stay the prototypes'. Without the Ollama
+model the prototype labels stay, with a message. Why: on the embeddings silver set (dev) the prototypes get
+0.515 of the articles/clauses right, the model about 0.65-0.68 (`silver/README.md`). Time: 30-310 s per PDF
+(8 PDFs about 16 minutes on an RTX 5070 Ti).
+
+**Altro** was rewritten on 9 Dec by the user's decision (after results, so an exception to "descriptions fixed
+before results"): it is the residual label, for what has none of the other labels' subjects; it no longer
+mentions "note legali generali", which overlapped Norme_Legali. A first rewrite that also named the other
+labels' subjects (communications, jurisdiction, ...) drew those texts into Altro and was dropped.
+
 ## What was kept, and why
 
 | Kept | WP2 evidence |

@@ -31,7 +31,7 @@ link: logic belongs in the steps. Each folder is put on `sys.path` by whoever im
 `kb.EMBEDDINGS`), so module names must stay unique across folders.
 
 ```bash
-.venv/bin/python main.py <PDF, parser JSON, or folder> [--no-model] [--provider openai|ollama] [--no-structure-check] [--no-kb] [-o knowledge_base/out] [--db knowledge_base/db]
+.venv/bin/python main.py <PDF, parser JSON, or folder> [--no-model] [--provider openai|ollama] [--no-structure-check] [--no-label-model] [--no-kb] [-o knowledge_base/out] [--db knowledge_base/db]
 ```
 
 Without `--db` documents go into the demo DB (same PDF = same `doc_id` = rows replaced). Parsing also stores its
@@ -46,6 +46,40 @@ recovered text, page check) → rules (`parsing/config/common.yaml` + optional c
 links → JSON (`parsing/schema/parsed_document.schema.json`). Grouping blocks into clauses is **not** done there
 (headings only get a `heading_hint`); that is step 02. SLMs and Granite-Docling live at tag `wp2`. Folders come
 from `parsing/navisio_parsing/paths.py` (`DATA`, `OUTPUT`, `INPUT`, `PDF_DIR`).
+
+## Status and next steps (9 Dec 2026)
+
+Roadmap agreed with the user: (1) segmentation silver → (2) embeddings silver → (3) test on a few PDFs →
+(4) final run on all PDFs plus new ones. Silver sets: 8 PDFs, dev = Groupama, Sara, Verti, Allianz, AXA; test =
+UniSalute, Poste, Reale (`segmentation/silver/pages.yaml`). The test split is measured once, after the fixes;
+never tune on it. Rules must be general: no per-PDF fitting (the company cannot check PDFs one by one).
+
+Done so far:
+- Segmentation silver: gold frozen (dev + test), `segmentation/silver_bench.py`.
+- Parsing: `only_if_no` heading patterns (caps-numbered articles only when no "Art." headings); the rule version
+  chosen by the model is rejected if the segmentation's gold-free signals worsen (`structure_check`); OpenAI
+  `gpt-6.2-sol` the default parsing model (the model stays, for unknown PDFs); memory in production documented.
+- Embeddings silver: 262 labelled articles/clauses (primary + optional secondary) and 80 retrieval questions,
+  user-reviewed and frozen (`embeddings/silver/`, `embed_silver_bench.py`).
+- Point 1 (options, default off, uncommitted until the user decides): heading path in the vectors
+  (`embed_auto.py --title off|retrieval|all`) and segment types ranked last by the search
+  (`kb.search(demote=...)`, `embed_silver_bench.py --demote`): dev recall@5 0.60 → 0.64, labels 0.515 → 0.560.
+- From-scratch run of the 8 PDFs (memory entries and old runs deleted): `knowledge_base/out/silver_runs/fresh_run`
+  (+ `fresh_run_db`), identical dev numbers: segmentation article F1 0.903, clause F1 0.39.
+- Labels: stage 03b with local gpt-oss (below); Altro rewritten as the residual label.
+
+Dev results now (`knowledge_base/out/silver_runs/fresh_run_llm`): labels strict 0.649-0.679 / loose 0.776
+(threshold 0.80; prototypes 0.515), gpt-oss run-to-run noise about 0.03; retrieval recall@5 in the document
+0.60 (threshold 0.70), over all 0.40. Diagnosis: coarser labels (0.552) or in-domain centroids (0.500) /
+logistic regression (0.425) do not help; of the 18 questions still missed, 9 are segmentation (empty answer
+segments in Allianz, clauses not segmented in Verti) and 9 ranking.
+
+Open next steps (user to choose):
+1. Labels: accept about 0.65 strict / 0.78 loose for a single label on such ambiguous texts and revisit the
+   threshold, or try OpenAI on the clause text (this would send text to the cloud: needs the user's consent;
+   parsing sends no page text unless `--share-pages`).
+2. Segmentation of Allianz (question-style "Art. N – ...?" headings giving empty segments) and Verti (inner
+   clauses not segmented): the main lever for retrieval, and it would also lift the labels on the two worst PDFs.
 
 ## Parsing: commands
 
@@ -161,6 +195,9 @@ $PY segment_parsed.py examples/docling_zurich.json --profile profiles/zurich_imp
 cd ../embeddings
 $PY -m unittest discover -s tests -v
 $PY embed_auto.py <segment_auto output> -o out/                        # --model bge-m3 (default) | tfidf
+$PY llm_labeler.py <main.py output folder(s)>                          # stage 03b alone: gpt-oss labels (Ollama)
+$PY embed_silver_bench.py <main.py outputs> [--split dev] [--demote preamble,definition]   # embeddings silver
+$PY embed_silver_tools.py check                                        # validate silver labels/questions
 ```
 
 Parser outputs to feed them: `parsing/output/runs/10_process/<set>/outputs` (local, not in git; sets: known,
@@ -187,6 +224,9 @@ unseen, unseen2).
 - `embeddings/embed_auto.py`: one vector per retrieval chunk from the chunk text only (no headings or document
   names); a segment's label is the prototype nearest to the mean of its chunk vectors. Output `vectors.npy` +
   `records.jsonl` (one KB row per chunk). Its test fixture `tests/fixtures/` is a real `segment_auto` output.
+- Stage 03b `embeddings/llm_labeler.py` (since 9 Dec, user's decision): local gpt-oss:20b via Ollama picks each
+  segment's label (definitions by type, prototype label as fallback); main.py frees BGE-M3 before it.
+  `--no-label-model` keeps the prototypes. The Altro description was rewritten by the user's decision (residual).
 - Accuracy evaluation was removed on 3 Dec; on 9 Dec the user asked for the embeddings silver set instead:
   `embeddings/silver/` (labels + retrieval questions on the segmentation silver units), measured with
   `embed_silver_bench.py` (labels strict/loose, recall@5 in the document and over all, via `KnowledgeBase.search`).
