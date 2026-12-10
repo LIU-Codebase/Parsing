@@ -1,6 +1,6 @@
-"""Folders of the parsing step: parsing/ (this package, config, schema, tests, tools), parsing/data/ (silver and
-gold sets, test samples) and parsing/output/ (everything the parsing code writes, ignored by git). The PDFs to
-parse go in input/ at the repository root (ignored by git)."""
+"""Folders of the parsing step: parsing/ (this package, config, schema, tests, tools), parsing/data/ (test samples;
+the silver and gold sets are in branch main) and parsing/output/ (everything the parsing code writes: memory,
+cache, conversions; ignored by git). The PDFs to parse go in input/ at the repository root (ignored by git)."""
 import os
 from pathlib import Path
 

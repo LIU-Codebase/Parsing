@@ -5,14 +5,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## What this is
 
 The whole pipeline from Italian insurance policy PDFs to knowledge-base rows (branch `pipeline`: code, the demo
-database, test samples and silver/gold; the experiment outputs and benchmark reports are only in branch `rules`).
+test samples; branch `production`: the development material is in `main`, the parsing experiments in `rules`).
 `README.md` gives the overview; each folder's `README.md` is the full reference for its step (every rule, metric
 and the reason for each choice): read the relevant section before changing behaviour, keep it in sync after.
 
 | Folder | Step | |
 |---|---|---|
-| `input/` | | the PDFs (local, gitignored; sets: 5 known at the top, `unseen/`, `unseen2/`) |
-| `parsing/` | 01 | package `navisio_parsing`, `config/`, `schema/`, `tests/`, `tools/`, `data/` (silver, gold, samples), `output/` (local, gitignored) |
+| `input/` | | the PDFs, all at the top of the folder (local, gitignored) |
+| `parsing/` | 01 | package `navisio_parsing`, `config/`, `schema/`, `tests/`, `tools/` (promote, run_cost), `data/samples` (test PDFs), `output/` (memory, cache; local, gitignored) |
 | `segmentation/` | 02 | plain scripts, no package |
 | `embeddings/` | 03 | plain scripts, no package |
 | `knowledge_base/` | 04 | `kb.py`; `db/` = demo DB (28 PDFs of run 10); `out/` = per-document outputs of `main.py` (gitignored) |
@@ -47,44 +47,17 @@ links → JSON (`parsing/schema/parsed_document.schema.json`). Grouping blocks i
 (headings only get a `heading_hint`); that is step 02. SLMs and Granite-Docling live at tag `wp2`. Folders come
 from `parsing/navisio_parsing/paths.py` (`DATA`, `OUTPUT`, `INPUT`, `PDF_DIR`).
 
-## Status and next steps (10 Dec 2026)
+## Status (10 Dec 2026)
 
-Roadmap agreed with the user: (1) segmentation silver → (2) embeddings silver → (3) test on a few PDFs →
-(4) final run on all PDFs plus new ones. Silver sets: 8 PDFs, dev = Groupama, Sara, Verti, Allianz, AXA; test =
-UniSalute, Poste, Reale (`segmentation/silver/pages.yaml`). The test split is measured once, after the fixes;
-never tune on it. Rules must be general: no per-PDF fitting (the company cannot check PDFs one by one).
+Branch `production`, cut from `main` after the silver-set work: only what the application needs. Development
+material (silver/gold sets, benchmarks `silver_bench.py` / `embed_silver_bench.py`, parsing experiment tools,
+measurements) is in branch `main`; parsing experiments in `rules`; local outputs of the development were moved to
+`../archivio_sviluppo/` (next to the repo, not in git). Rules must stay general: no per-PDF fitting.
 
-Done so far:
-- Segmentation silver: gold frozen (dev + test), `segmentation/silver_bench.py`.
-- Parsing: `only_if_no` heading patterns (caps-numbered articles only when no "Art." headings); the rule version
-  chosen by the model is rejected if the segmentation's gold-free signals worsen (`structure_check`); OpenAI
-  `gpt-6.2-sol` the default parsing model (the model stays, for unknown PDFs); memory in production documented.
-- Embeddings silver: 262 labelled articles/clauses (primary + optional secondary) and 80 retrieval questions,
-  user-reviewed and frozen (`embeddings/silver/`, `embed_silver_bench.py`).
-- Point 1 (options, default off until the user decides): heading path in the vectors
-  (`embed_auto.py --title off|retrieval|all`) and segment types ranked last by the search
-  (`kb.search(demote=...)`, `embed_silver_bench.py --demote`): dev recall@5 0.60 → 0.64, labels 0.515 → 0.560.
-- From-scratch run of the 8 PDFs (memory entries and old runs deleted): `knowledge_base/out/silver_runs/fresh_run`
-  (+ `fresh_run_db`), identical dev numbers: segmentation article F1 0.903, clause F1 0.39.
-- Labels: stage 03b with local gpt-oss (below); Altro rewritten as the residual label.
-- 10 Dec, segmentation of Allianz and Verti (user's choice of next step): general layout/OCR repairs in
-  `segment_auto.repair_parser_blocks` (`segmentation/README.md`): dev article F1 0.903 → 0.948, boundary 0.836 →
-  0.903; retrieval recall@5 in the document 0.60 → 0.68 (0.74 with demote), over all 0.40 → 0.44
-  (`knowledge_base/out/silver_runs/seg_fix`, prototype labels; gpt-oss labels not yet re-measured).
-
-Dev results now (`knowledge_base/out/silver_runs/fresh_run_llm`): labels strict 0.649-0.679 / loose 0.776
-(threshold 0.80; prototypes 0.515), gpt-oss run-to-run noise about 0.03; retrieval recall@5 in the document
-0.60 (threshold 0.70), over all 0.40. Diagnosis: coarser labels (0.552) or in-domain centroids (0.500) /
-logistic regression (0.425) do not help; of the 18 questions still missed, 9 are segmentation (empty answer
-segments in Allianz, clauses not segmented in Verti) and 9 ranking.
-
-Open next steps (user to choose):
-1. Labels: accept about 0.65 strict / 0.78 loose for a single label on such ambiguous texts and revisit the
-   threshold, or try OpenAI on the clause text (this would send text to the cloud: needs the user's consent;
-   parsing sends no page text unless `--share-pages`).
-2. Segmentation: Allianz and Verti done (10 Dec); open in Verti: FAQ/example boxes, named "» …" conditions.
-3. Test split measured once (10 Dec): segmentation article F1 1.000, boundary 0.930; recall@5 in the document 0.833
-   (0.867 with demote). Demote and how definitions reach the answer: decided with the answering model (user, 10 Dec).
+Quality at the cut (silver, branch `main`): test split article F1 1.000, boundary 0.930, recall@5 in the document
+0.833; dev article F1 0.948, recall@5 0.68, gpt-oss labels about 0.65 strict / 0.78 loose (threshold 0.80 not met).
+Open (user, 10 Dec): how definitions and the demote option (`kb.search(demote=...)`, off) are used is decided with
+the answering model; labels below threshold.
 
 ## Parsing: commands
 
@@ -100,37 +73,21 @@ export PYTHONPATH=parsing                                   # needed for "python
 
 # parse one PDF / a saved Docling conversion (seconds instead of minutes; the PDF is still needed)
 .venv/bin/python -m navisio_parsing parse input/doc.pdf --carrier zurich -o parsing/output/doc.json
-.venv/bin/python -m navisio_parsing parse parsing/output/wp3/docling/json/doc.json --pdf input/doc.pdf --carrier zurich -o parsing/output/doc.json
+.venv/bin/python -m navisio_parsing parse parsing/output/<docling conversion>.json --pdf input/doc.pdf --carrier zurich -o parsing/output/doc.json
 
 # full pipeline for one PDF (memory, model-chosen rules); needs `OLLAMA_CONTEXT_LENGTH=24576 ollama serve`, else --no-model
 .venv/bin/python -m navisio_parsing process doc.pdf -o doc.json
 
-# measure a rules change on saved conversions, then compare with the baseline
-.venv/bin/python parsing/tools/benchmark.py --set known  --docling-json parsing/output/wp3/docling/json --out parsing/output/runs/<NN>_<step>/known
-.venv/bin/python parsing/tools/benchmark.py --set unseen --docling-json parsing/output/unseen/baseline/docling/json --out parsing/output/runs/<NN>_<step>/unseen
-.venv/bin/python parsing/tools/compare.py parsing/output/runs/00_baseline/unseen parsing/output/runs/<NN>_<step>/unseen
-.venv/bin/python parsing/tools/compare.py --progress        # rebuilds parsing/output/runs/PROGRESS.md
 
 # validate a carrier file
 .venv/bin/python -m navisio_parsing check-carrier zurich --pdf input/doc.pdf
 
-# whole pipeline with the model on a set (one shared memory), then money and time per page
-set -a; . ~/.config/navisio/openai.env; set +a           # NAVISIO_LLM_API_KEY, outside the repo: never read or print it
-.venv/bin/python parsing/tools/process_set.py --set unseen --out parsing/output/runs/<NN>_<step>/unseen --memory parsing/output/runs/<NN>_<step>/memory \
-    --provider openai --url https://api.openai.com/v1 --model gpt-6.2-sol      # or the default: gpt-oss:20b via Ollama
-.venv/bin/python parsing/tools/run_cost.py parsing/output/runs/<NN>_<step>/unseen parsing/output/runs/<NN>_<step>/unseen2 \
-    --conversion-cost parsing/output/unseen/baseline/cost/docling.jsonl parsing/output/runs/05_text_bbox/unseen2/cost/docling.jsonl
 ```
 
-Other subcommands of `cli.py`: `quality`, `eval`. PDFs are in `input/` (gitignored;
-`NAVISIO_PDF_DIR` overrides): `known` = 5 PDFs with silver standard + carrier files; `unseen` (15) and `unseen2` (8)
-= `input/unseen*/`, no carrier, silver of a few pages each in `parsing/data/silver_new/`. Saved Docling conversions of
-all three sets (with OCR parts): `parsing/output/runs/10_process/<set>/docling/json`.
-
-`benchmark.py` measures the general rules (+ evidence) only, never the model; the model is measured with
-`process_set.py` runs. Reference runs: `16_evidence` (rules), `17_process_evidence` (gpt-oss), `18_process_openai`
-(gpt-6.2-sol: unseen definitions F1 0.98, headings 0.64, about 0.0009 $ and 2 s per page). Prices of the models are
-in `parsing/config/prices.yaml` (gpt-6.2-sol: 2 $ / 10 $ per million tokens input/output, confirmed by the user).
+Other subcommands of `cli.py`: `quality`, `eval`. `parsing/tools/run_cost.py <main.py output folders>` gives money and
+time per page; `parsing/tools/promote.py` turns settings recurring in the memory into proposals (never into
+`parsing/config/`). Prices of the models: `parsing/config/prices.yaml` (gpt-6.2-sol: 2 $ / 10 $ per million tokens
+input/output, confirmed by the user).
 
 ## Parsing: architecture
 
@@ -170,17 +127,10 @@ in `parsing/config/prices.yaml` (gpt-6.2-sol: 2 $ / 10 $ per million tokens inpu
 - Text is never rewritten: block text must stay an exact substring of the PDF text (values like amounts/dates are
   added as `values` with spans; definition `term`/`text` are exact substrings). `verbatim_rate` checks this.
 - The goal is general rules, not per-insurer ones: prefer fixing `common.yaml`/`rules.py` over adding to carrier
-  files. A change is kept when the target metric improves on `unseen` and `known` silver accuracy does not drop by
-  more than 0.02 (`compare.py` flags regressions).
-- `benchmark.py --extra-rules <yaml>` applies a fragment to every PDF: the way to measure a proposal or an
-  ablation (e.g. `evidence: {enabled: false}`) without editing `common.yaml`.
-- Each experiment goes in a new `parsing/output/runs/<NN>_<step>/{known,unseen}` folder; never overwrite `00_baseline`,
-  `parsing/output/wp3` or `parsing/output/wp2`. Without `--out`, `benchmark.py` writes to `parsing/output/wp3`. In this branch `parsing/output/` is
-  not in git: the reports of runs 00-18 and the `compare.py` baselines are committed only in branch `rules`.
+  files; measure a change on the silver sets of branch `main` before bringing it here.
 - Synthetic test samples were built for these rules: perfect test scores prove the code works, not that rules
   generalise. Sample builders: `parsing/tests/make_*.py`.
-- Adding a parser: one function in `parsers.py` returning a `Document`, register in `PARSERS` and in `SYSTEMS` in
-  `parsing/tools/benchmark.py`.
+- Adding a parser: one function in `parsers.py` returning a `Document`, register in `PARSERS`.
 - Commit messages follow `type(scope): description` (feat, fix, refactoring). `STATO_LAVORI.md` (Italian status
   notes) is gitignored.
 
@@ -193,7 +143,6 @@ cd segmentation; PY=../.venv/bin/python
 $PY -m unittest discover -s tests -v
 $PY -m unittest tests.test_segmentation.Tests.test_docling_profiles   # a single test
 $PY segment_auto.py <parser JSON or folder> -o out/                    # profile chosen or inferred
-$PY silver_bench.py <folder of segment_auto/main.py outputs>         # silver set (silver/README.md), dev split
 $PY segment_parsed.py examples/docling_zurich.json --profile profiles/zurich_impresa.yaml \
     -o out/segments.json --retrieval-output out/chunks.json            # with an explicit profile
 
@@ -201,12 +150,9 @@ cd ../embeddings
 $PY -m unittest discover -s tests -v
 $PY embed_auto.py <segment_auto output> -o out/                        # --model bge-m3 (default) | tfidf
 $PY llm_labeler.py <main.py output folder(s)>                          # stage 03b alone: gpt-oss labels (Ollama)
-$PY embed_silver_bench.py <main.py outputs> [--split dev] [--demote preamble,definition]   # embeddings silver
-$PY embed_silver_tools.py check                                        # validate silver labels/questions
 ```
 
-Parser outputs to feed them: `parsing/output/runs/10_process/<set>/outputs` (local, not in git; sets: known,
-unseen, unseen2).
+Parser outputs to feed them: `knowledge_base/out/<name>/parsed.json` of a `main.py` run.
 
 ## segmentation and embeddings: architecture
 
@@ -233,10 +179,8 @@ unseen, unseen2).
 - Stage 03b `embeddings/llm_labeler.py` (since 9 Dec, user's decision): local gpt-oss:20b via Ollama picks each
   segment's label (definitions by type, prototype label as fallback); main.py frees BGE-M3 before it.
   `--no-label-model` keeps the prototypes. The Altro description was rewritten by the user's decision (residual).
-- Accuracy evaluation was removed on 3 Dec; on 9 Dec the user asked for the embeddings silver set instead:
-  `embeddings/silver/` (labels + retrieval questions on the segmentation silver units), measured with
-  `embed_silver_bench.py` (labels strict/loose, recall@5 in the document and over all, via `KnowledgeBase.search`).
-  Don't add other evaluation scripts unless asked.
+- Accuracy is measured in branch `main` (segmentation and embeddings silver sets); don't add evaluation scripts
+  here unless asked.
 
 ## knowledge_base
 
