@@ -4,6 +4,7 @@ __pycache__/
 *.pyc
 parsing/output/
 knowledge_base/out/
+knowledge_base/db/
 embeddings/cache/
 # input PDFs stay local; the synthetic samples are small and needed by the tests
 *.pdf
