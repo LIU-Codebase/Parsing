@@ -71,6 +71,7 @@ it stands then; not used to tune anything.
 |---|---|---|---|---|---|---|---|
 | first measurement (frozen gold, code of the dev work) | **0.594** | 0.880 | 0.891 | 0.209 | 0.235 | 0.675 | 0.667 |
 | second, after the parsing rule `only_if_no` "1. TITOLO IN MAIUSCOLO" | **1.000** | 0.880 | 0.891 | 0.829 | 0.235 | 0.963 | 0.815 |
+| 10 Dec, OpenAI parsing + layout/OCR repairs (`seg_fix`; the repairs fire on none of the 3 test PDFs) | **1.000** | 0.930 | 1.000 | 0.829 | 0.222 | 0.963 | 0.815 |
 
 The first measurement found UniSalute and Reale Casamia with levels inverted (articles "1. OBBLIGHI…" given no
 number by the parser, so "1.1" was taken as the article). The parsing rule that fixes it was chosen on that
@@ -88,6 +89,13 @@ Same run, dev split: article F1 0.882 (Sara 0.700): gpt-oss chose this time its 
 | parsing run 10 + segmentation of 9 Dec morning | 0.851 | 0.728 | 0.641 | 0.261 | 0.615 | 0.705 | 0.743 |
 | current parsing (main.py, gpt-oss local) | 0.794 | 0.674 | 0.657 | 0.222 | 0.650 | 0.697 | 0.743 |
 | + `repair_parser_blocks` | **0.915** | 0.829 | 0.877 | 0.366 | 0.650 | 0.871 | 0.772 |
+| OpenAI parsing, from scratch (`fresh_run`) | 0.903 | 0.836 | 0.913 | 0.392 | 0.714 | 0.877 | 0.785 |
+| + layout/OCR repairs (10 Dec: key_value headings, index evidence, numbered paragraphs, running lines, "Art." splits) | **0.948** | 0.903 | 0.924 | 0.487 | 0.809 | 0.950 | 0.842 |
+
+The 10 Dec repairs (`../README.md`) on the same parser outputs: Allianz boundary F1 0.774 → 0.963 (numbered
+paragraphs no longer clauses, OCR-merged "Art." headings), Verti 0.709 → 0.864 (article F1 0.826 → 1.000: headings
+the parser had paired with the other column as key_value), Groupama, Sara, AXA unchanged. Still open in Verti: FAQ
+and example boxes read as headings/definitions, the named "» …" conditions inside clauses, "»" glossary entries.
 
 Numbers are compared without their prefix ("NC. 1" = "1"). Open errors, by kind: parts the parser gives as plain
 headings, typed as groups (Groupama "SETTORE A", "NORME CHE REGOLANO…", Sara "NORME…"); lettered or named clauses

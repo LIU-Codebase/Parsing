@@ -192,6 +192,59 @@ class Tests(unittest.TestCase):
                                                              numbered_definitions_as_text=1, mini_index_entries=3))
         self.assertTrue(r["audit"]["complete_block_accounting"])
 
+    def test_layout_and_ocr_misreadings_are_repaired(self):
+        """Numbered paragraphs marked as clause headings are text where the document numbers its paragraphs; a
+        running line is a page header when repeated as a definition or at the head of a heading; an article
+        heading after the end of a sentence is split off; 'Art. 1 2' is article 12; a key_value whose key is a
+        numbered heading is that heading; the index's parts and unit titles are found in the body; a long numbered
+        heading is still numbered."""
+        h = lambda bid, text, page, marker="other", number=None: block(
+            bid, "heading", text, page, heading_hint=dict(marker=marker, number=number))
+        run = "Compagnia Esempio – Sede secondaria"
+        blocks = [block("t1", "toc_entry", "1. Norme generali ....... 3", 1), block("t2", "toc_entry", "1.1 Oggetto ....... 3", 1),
+                  block("t3", "toc_entry", "1.3. Obbligo di distruzione dei documenti ....... 4", 1),
+                  block("t4", "toc_entry", "Allegato 1 - Tabelle ....... 9", 1)]
+        for k in range(1, 7):                                       # running line, and a definition repeated on every page
+            blocks += [block(f"r{k}", "text", run, k + 1),
+                       block(f"d{k}", "definition", "Sede di Trieste", k + 1, term="Esempio Vita", glossary="GLOSSARIO")]
+        blocks += [h("p1", "1. Norme generali", 2), h("a1", "Art. 1 – Che cosa assicuro?", 2, "article", "1")]
+        blocks += [block(f"q{k}", "text", f"1.{k} Il Contratto prevede che la Società paghi la somma {k}.", 2) for k in range(1, 6)]
+        blocks += [h("c1", "1.6 Non è ammesso il versamento di premi aggiuntivi.", 2, "clause", "1.6"),
+                   h("a2", "Art. 2 – Quanto dura?", 3, "article", "2"),
+                   h("x", "inviata dal Contraente. Art. 3 – Posso recedere?", 3), block("x1", "text", "3.1 Puoi recedere entro 30 giorni.", 3),
+                   h("a4", "Art. 4 – Chi paga?", 4, "article", "4"), h("a5", "Art. 5 – Quando?", 4, "article", "5"),
+                   h("a12", "Art. 1 2 – Come?", 4, "article", "1"),
+                   block("k", "key_value", "testo dell'altra colonna", 5, key="1.2. Durata contrattuale"),
+                   block("u", "text", "1.3. Obbligo di distruzione dei documenti In caso di modifiche il Contraente distrugge.", 5),
+                   h("p1b", "1. Norme generali", 6), h("hr", f"{run} SEZIONE II CLAUSOLE", 6),
+                   block("an", "definition", "Tabelle", 7, term="Allegato 1", glossary="GLOSSARIO")]
+        data = {"doc_id": "x", "schema_version": "1.0", "pages": [], "blocks": blocks}
+        r = segment_auto(data, profiles_dir=ROOT / "tests")
+        by = {bid: s for s in r["segments"] for bid in s["heading_block_ids"] + s["source_block_ids"]}
+        self.assertEqual(by["r1"]["type"], "preamble")               # repeated text alone stays (clauses repeat too)
+        self.assertNotIn("d1", by)                                   # page headers are left out of the segments
+        self.assertIs(by["c1"], by["a1"])                            # 1.6 is a paragraph of Art. 1
+        self.assertEqual((by["x"]["number"], by["x"]["label"]), ("3", "Art. 3 – Posso recedere?"))
+        self.assertIs(by["x_pre"], by["a2"])                         # the sentence ends Art. 2
+        self.assertEqual(by["a12"]["number"], "12")
+        self.assertEqual((by["k_key"]["number"], by["k_key"]["label"]), ("1.2", "1.2. Durata contrattuale"))
+        self.assertEqual((by["u_title"]["label"], by["u_title"]["text"]),
+                         ("1.3. Obbligo di distruzione dei documenti", "In caso di modifiche il Contraente distrugge."))
+        self.assertEqual((by["p1"]["type"], by["p1"]["number"]), ("section", "1"))
+        self.assertNotIn("p1b", by)                                  # the part's title again: a running banner
+        self.assertEqual((by["hr"]["type"], by["hr"]["label"]), ("section", "SEZIONE II CLAUSOLE"))
+        self.assertEqual((by["an"]["type"], by["an"]["label"]), ("section", "Allegato 1 - Tabelle"))
+        self.assertEqual(r["report"]["parser_repairs"], dict(
+            numbered_keys_as_headings=1, toc_parts_as_sections=2, toc_parts_repeated_as_headers=1, toc_titles_split=1,
+            numbered_paragraphs_as_text=1, running_definitions_as_headers=6,
+            running_lines_split=1, article_numbers_joined=1, article_headings_split=1))
+        self.assertTrue(r["audit"]["complete_block_accounting"])
+        long = "1.4. Dichiarazioni inesatte o non veritiere scoperte successivamente alla stipula ma prima " \
+               "dell'accadimento di un Sinistro"                     # in a document without numbered paragraphs
+        blocks = [h(f"c{k}", f"1.{k} Titolo {k}", 1, "clause", f"1.{k}") for k in range(1, 4)] + [h("l", long, 1)]
+        r = segment_auto({"doc_id": "y", "schema_version": "1.0", "pages": [], "blocks": blocks}, profiles_dir=ROOT / "tests")
+        self.assertEqual(next(s["number"] for s in r["segments"] if "l" in s["heading_block_ids"]), "1.4")
+
     def test_auto_chooses_the_product_profile_or_infers_the_same_units(self):
         for n in ("zurich", "generali"):
             with self.subTest(n=n):

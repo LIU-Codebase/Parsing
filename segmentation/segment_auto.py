@@ -120,7 +120,8 @@ MINI_INDEX = 3                        # consecutive numbered headings with no te
 
 
 def repair_parser_blocks(data):
-    """Two parser misreadings that change the structure, undone on a copy of the blocks (inferred profiles only):
+    """Parser misreadings that change the structure, undone on a copy of the blocks (inferred profiles only;
+    besides the two below: section mini-indexes, _mini_indexes, and numbered paragraphs, _numbered_paragraphs):
     - a "definition" whose term is a unit number ("NC. 1 - Dichiarazioni…": a glossary the parser never closed)
       is the heading of an article/clause: one heading block "NC. 1 - Dichiarazioni…", or, when the term already
       holds the title and the text is the body, a heading (the term) followed by a text block `<id>_body`;
@@ -166,8 +167,250 @@ def repair_parser_blocks(data):
             elif marker in NUMBERED or re.match(CAPITALS, text) or re.match(QUESTION, text):
                 glossary = None
         blocks.append(b)
+    blocks = _numbered_keys(blocks, counts)
+    blocks = _toc_titles(blocks, counts)
+    blocks = _long_numbered_headings(blocks, counts)
     blocks = _mini_indexes(blocks, counts)
+    blocks = _numbered_paragraphs(blocks, counts)
+    blocks = _running_lines(blocks, counts)
+    blocks = _article_headings(blocks, counts)
     return {**data, "blocks": blocks}, dict(counts)
+
+
+# The parser's numbered heading patterns (parsing/config/common.yaml heading_patterns): marker, regex
+NUMBERED_HEADINGS = (
+    ("section", r"^(?:SEZIONE|Sezione|SEZ\.|Sez\.|CAPITOLO|Capitolo|PARTE|Parte)\s+([IVXLC]+|\d+|[A-Z])\b"),
+    ("article", r"^(?:ART\.|Art\.|ARTICOLO|Articolo)\s*(\d+(?:[.\-/]\d+)*)"),
+    ("clause", r"^(\d+\.\d+(?:\.\d+)*)\.?\s+\S"))
+KEY_CHARS = 120                       # a key longer than this is not a title (the parser's max_chars)
+
+
+def _numbered_keys(blocks, counts):
+    """A key_value whose key is a numbered heading ("1.2. Durata contrattuale": the parser paired the heading
+    with a block of the other column as its value) is the heading followed by the value as text, as the
+    parser's own evaluation reads a key_value."""
+    out = []
+    for b in blocks:
+        key = _norm(b.get("key") or "") if b["type"] == "key_value" else ""
+        hit = next(((mk, m) for mk, rx in NUMBERED_HEADINGS for m in [re.match(rx, key)] if m), None) \
+            if key and len(key) <= KEY_CHARS else None
+        if hit:
+            base = {k: v for k, v in b.items() if k not in ("key", "text", "heading_hint", "children")}
+            out.append({**base, "id": f"{b['id']}_key", "type": "heading", "text": b["key"],
+                        "heading_hint": dict(marker=hit[0], number=hit[1].group(1), source="numbered_key")})
+            out.append({**base, "type": "text", "text": b["text"], "heading_hint": None,
+                        "flags": list(b.get("flags", [])) + ["split_numbered_key"]})
+            counts["numbered_keys_as_headings"] = counts.get("numbered_keys_as_headings", 0) + 1
+            continue
+        out.append(b)
+    return out
+
+
+TOC_LEADER = r"\s*(?:\.{3,}|…+)\s*\d*\s*$|\s+\d+\s*$"   # dot leaders and the page number of an index line
+# A top part in the index: "2. Responsabilità Civile Auto" (followed by its "2.1 …" entries), "Allegato 1 - …"
+TOC_PART = r"^(?:(\d{1,2})\.\s+\S.*|(?:ALLEGATO|Allegato|APPENDICE|Appendice)\s+(\d+|[A-Z])\b.*)$"
+TOC_UNIT = r"^(?:(?:ART\.|Art\.|ARTICOLO|Articolo)\s*)?(\d+(?:\.\d+)+)\.?\s+\S"   # "1.13. Obbligo …"
+
+
+def _alnum(text):
+    """Letters and digits only, lower case: "Allegato 3 – Sintesi" = "Allegato 3 - Sintesi"."""
+    return re.sub(r"[\W_]+", "", text).lower()
+
+
+def _toc_titles(blocks, counts):
+    """The document's own index as evidence for headings the parser missed:
+    - a top part of the index (TOC_PART: a "N. Title" entry followed by "N.1 …" entries, or an annex) printed in
+      the body as a block (heading, text, definition, key of a key_value) with the same text, outside the index,
+      is that part (a section heading) the first time (compared on letters and digits; a definition "Allegato 1"
+      + "Disciplina…" reads as "Allegato 1 - Disciplina…"); the same text again is a running banner (page header);
+    - a body text block that starts with a numbered index entry and goes on ("1.13. Obbligo distruzione di
+      Certificato e Carta Verde In caso di modifiche…") is that heading followed by its text."""
+    toc = [re.sub(TOC_LEADER, "", _norm(b["text"])) for b in blocks if b["type"] == "toc_entry"]
+    parts, parts_num = {}, {}                        # letters and digits of the title -> title; title -> number
+    for k, t in enumerate(toc):
+        m = re.match(TOC_PART, t)
+        if m and (m.group(2) or (k + 1 < len(toc) and re.match(rf"^{m.group(1)}\.\d", toc[k + 1]))):
+            parts[_alnum(t)], parts_num[t] = t, m.group(1) or m.group(2)
+    units = {t: re.match(TOC_UNIT, t).group(1) for t in toc if re.match(TOC_UNIT, t) and len(t) <= KEY_CHARS}
+    if not parts and not units:
+        return blocks
+    seen, out = set(), []
+    for b in blocks:
+        hint = b.get("heading_hint") or {}
+        if b["type"] == "toc_entry" or hint.get("marker") in NUMBERED:
+            out.append(b)
+            continue
+        text = _norm(b["text"])
+        key = _norm(b.get("key") or "") if b["type"] == "key_value" else ""
+        term = f"{b['term']} - {b['text']}" if b["type"] == "definition" and b.get("term") else ""   # "Allegato 1"
+        base = {k: v for k, v in b.items() if k not in ("key", "text", "heading_hint", "term", "glossary", "children")}
+        title = parts.get(_alnum(text)) or parts.get(_alnum(key)) or parts.get(_alnum(term))
+        if title:
+            head_text = b["key"] if key and _alnum(key) in parts else term or b["text"]
+            if title not in seen:
+                hint = dict(marker="section", number=parts_num[title], source="toc_part")
+                head = {**base, "type": "heading", "text": head_text, "heading_hint": hint}
+                counts["toc_parts_as_sections"] = counts.get("toc_parts_as_sections", 0) + 1
+            else:
+                head = {**base, "type": "page_header", "text": head_text, "heading_hint": None}
+                counts["toc_parts_repeated_as_headers"] = counts.get("toc_parts_repeated_as_headers", 0) + 1
+            seen.add(title)
+            if key and _alnum(key) in parts:
+                out.append({**head, "id": f"{b['id']}_key"})
+                out.append({**base, "type": "text", "text": b["text"], "heading_hint": None})
+            else:
+                out.append(head)
+            continue
+        unit = next((t for t in units if text.startswith(t + " ")), None) if b["type"] in ("text", "list_item") else None
+        if unit:
+            start = re.match(r"\s*" + r"\s+".join(map(re.escape, unit.split())), b["text"]).end()   # exact text
+            out.append({**base, "id": f"{b['id']}_title", "type": "heading", "text": b["text"][:start].strip(),
+                        "heading_hint": dict(marker="clause" if "." in units[unit] else "article", number=units[unit],
+                                             source="toc_unit")})
+            out.append({**base, "type": b["type"], "text": b["text"][start:].strip(), "heading_hint": None,
+                        "flags": list(b.get("flags", [])) + ["split_toc_title"]})
+            counts["toc_titles_split"] = counts.get("toc_titles_split", 0) + 1
+            continue
+        out.append(b)
+    return out
+
+
+def _long_numbered_headings(blocks, counts):
+    """A heading block "1.8. Dichiarazioni inesatte … di un Sinistro" longer than the parser's numbered-heading
+    limit (KEY_CHARS) and not ending as a sentence is still that numbered heading."""
+    out = []
+    for b in blocks:
+        hint, text = b.get("heading_hint") or {}, _norm(b["text"])
+        m = re.match(NUMBERED_HEADINGS[2][1], text) if b["type"] == "heading" and hint.get("marker") not in NUMBERED else None
+        if m and len(text) > KEY_CHARS and not re.search(r"[.:;,]$", text):
+            b = {**b, "heading_hint": dict(marker="clause", number=m.group(1), source="long_numbered_heading")}
+            counts["long_numbered_headings"] = counts.get("long_numbered_headings", 0) + 1
+        out.append(b)
+    return out
+
+
+RUNNING_PAGES = 5                   # a line printed alone on this many pages is a running header/footer
+RUNNING_CHARS = 15                    # ... and at least this long (not "-" or "Fabbricati")
+# The parser's section heading pattern (parsing/config/common.yaml heading_patterns, marker section)
+SECTION = r"^(?:SEZIONE|Sezione|SEZ\.|Sez\.|CAPITOLO|Capitolo|PARTE|Parte)\s+([IVXLC]+(?:\s[IVXLC]+)?|\d+|[A-Z])\b"
+
+
+def _norm(text):
+    return " ".join(text.split())
+
+
+def _page(b):
+    return min(p["page"] for p in b["prov"]) if b.get("prov") else None
+
+
+def _running_lines(blocks, counts):
+    """Running headers/footers the parser kept as content (OCR pages: "Allianz Global Life dac – Sede secondaria
+    di Trieste" on every page):
+    - a glossary definition repeated with the same term and text on RUNNING_PAGES pages is a page header;
+    - a heading that starts with a running line (a text block printed alone on RUNNING_PAGES pages) and goes on
+      is split: the running line (page header) and the heading after it, a section when it reads as one.
+    Plain repeated text and repeated headings are left alone: lead-ins and garanzia titles repeat too."""
+    alone, defs = collections.defaultdict(set), collections.defaultdict(set)
+    for b in blocks:
+        if b["type"] in ("text", "caption") and len(_norm(b["text"])) >= RUNNING_CHARS:
+            alone[_norm(b["text"])].add(_page(b))
+        elif b["type"] == "definition":
+            defs[(_norm(b.get("term") or ""), _norm(b["text"]))].add(_page(b))
+    running = sorted((t for t, p in alone.items() if len(p) >= RUNNING_PAGES), key=len, reverse=True)
+    out = []
+    for b in blocks:
+        text = _norm(b["text"])
+        if b["type"] == "definition" and len(defs[(_norm(b.get("term") or ""), text)]) >= RUNNING_PAGES:
+            out.append({**b, "type": "page_header", "heading_hint": None})
+            counts["running_definitions_as_headers"] = counts.get("running_definitions_as_headers", 0) + 1
+            continue
+        head = next((t for t in running if text.startswith(t + " ")), None) if b["type"] == "heading" else None
+        if head:
+            rest = text[len(head):].strip()
+            m = re.match(SECTION, rest)
+            hint = dict(marker="section", number=m.group(1).replace(" ", ""), source="split_running_line") if m \
+                else b.get("heading_hint")
+            base = {k: v for k, v in b.items() if k not in ("text", "heading_hint")}
+            out.append({**base, "id": f"{b['id']}_running", "type": "page_header", "text": head, "heading_hint": None})
+            out.append({**base, "text": rest, "heading_hint": hint,
+                        "flags": list(b.get("flags", [])) + ["split_running_line"]})
+            counts["running_lines_split"] = counts.get("running_lines_split", 0) + 1
+            continue
+        out.append(b)
+    return out
+
+
+# An article heading "Art. 10 – Posso recedere…" after the end of the previous sentence or stray punctuation
+# in the same block ("…inviata dal Contraente. Art. 10 –…", ". Art. 3 –…"), as OCR pages give them
+ART_IN_BLOCK = r"^(.*?[.;:?]|)\s*((?:ART\.|Art\.|ARTICOLO|Articolo)\s*(\d+(?:\s\d)?)\s*[-–].*)$"
+SPLIT_NUMBER = r"^(?:ART\.|Art\.|ARTICOLO|Articolo)\s*(\d)\s(\d)\s*[-–]"   # "Art. 3 3 –": number 33 split by OCR
+MIN_ARTICLES = 5                      # "Art. N" headings the parser found, for the document to number that way
+
+
+def _article_headings(blocks, counts):
+    """In a document whose articles are "Art. N –" headings (MIN_ARTICLES found by the parser): a heading the
+    parser did not mark as an article because the article heading follows the end of a sentence or stray
+    punctuation in the same block is split (the sentence as text, then the article heading); an article number
+    split by a space ("Art. 3 3 –") is joined."""
+    arts = sum(1 for b in blocks if b["type"] == "heading" and (b.get("heading_hint") or {}).get("marker") == "article"
+               and re.match(r"(?i)^art", _norm(b["text"])))
+    if arts < MIN_ARTICLES:
+        return blocks
+    out = []
+    for b in blocks:
+        hint, text = b.get("heading_hint") or {}, _norm(b["text"])
+        if b["type"] == "heading" and hint.get("marker") == "article" and re.match(SPLIT_NUMBER, text):
+            m = re.match(SPLIT_NUMBER, text)
+            if str(hint.get("number")) == m.group(1):
+                b = {**b, "heading_hint": {**hint, "number": m.group(1) + m.group(2), "source": "joined_number"}}
+                counts["article_numbers_joined"] = counts.get("article_numbers_joined", 0) + 1
+            out.append(b)
+            continue
+        m = re.match(ART_IN_BLOCK, text) if b["type"] == "heading" and hint.get("marker") not in NUMBERED else None
+        if m:
+            pre, head, num = m.group(1).strip(), m.group(2), m.group(3).replace(" ", "")
+            base = {k: v for k, v in b.items() if k not in ("text", "heading_hint")}
+            if re.search(r"\w", pre):                             # the end of the previous paragraph
+                out.append({**base, "id": f"{b['id']}_pre", "type": "text", "text": pre, "heading_hint": None,
+                            "flags": list(b.get("flags", [])) + ["split_article_heading"]})
+            out.append({**base, "text": head,
+                        "heading_hint": dict(marker="article", number=num, source="split_article_heading"),
+                        "flags": list(b.get("flags", [])) + ["split_article_heading"]})
+            counts["article_headings_split"] = counts.get("article_headings_split", 0) + 1
+            continue
+        out.append(b)
+    return out
+
+
+# A paragraph numbered inside its article ("2.3 La sussistenza del requisito…"): number, then the sentence
+NUMBERED_PARAGRAPH = r"^[.\s]*\d+\s*\.\s*\d+(?:\s*\.\s*\d+)*\.?\s+(\S.*)$"
+SENTENCE_WORDS = 8                    # a heading text after its number this long, or ending in . : ;, is a sentence
+MIN_PARAGRAPHS = 5                    # numbered paragraphs in the body text needed to call it the document's style
+
+
+def _numbered_paragraphs(blocks, counts):
+    """A document that numbers the paragraphs of its articles ("Art. 2 - …", then "2.1 Il Contratto…", "2.2 …"
+    in the body text) has no clauses there: the few such paragraphs the parser marked as clause headings are text
+    of their article. The style is the document's: more numbered paragraphs in the body text (MIN_PARAGRAPHS at
+    least) than clause headings that read as titles. Only clause headings that read as sentences are changed."""
+    def sentence(b):
+        m = re.match(NUMBERED_PARAGRAPH, " ".join(b["text"].split()))
+        return bool(m) and (len(m.group(1).split()) >= SENTENCE_WORDS or bool(re.search(r"[.:;]$", m.group(1))))
+    clause = lambda b: b["type"] == "heading" and (b.get("heading_hint") or {}).get("marker") == "clause" \
+        and (number_depth((b.get("heading_hint") or {}).get("number")) or 0) >= 2
+    body = sum(1 for b in blocks if b["type"] in ("text", "list_item")
+               and re.match(NUMBERED_PARAGRAPH, " ".join(b["text"].split())))
+    titles = sum(1 for b in blocks if clause(b) and not sentence(b))
+    if body < MIN_PARAGRAPHS or body <= titles:
+        return blocks
+    out = []
+    for b in blocks:
+        if clause(b) and sentence(b):
+            b = {**b, "type": "text", "heading_hint": None,
+                 "flags": list(b.get("flags", [])) + ["numbered_paragraph"]}
+            counts["numbered_paragraphs_as_text"] = counts.get("numbered_paragraphs_as_text", 0) + 1
+        out.append(b)
+    return out
 
 
 def _mini_indexes(blocks, counts):

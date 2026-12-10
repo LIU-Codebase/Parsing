@@ -128,3 +128,19 @@ the GPU): differences of about 0.03 (4 units) are noise, so the three descriptio
 Per PDF (full run): Groupama 0.935, Sara 0.649, AXA 0.577, Allianz 0.478, Verti 0.471. Most frequent errors:
 Norme_Legali → Altro 4, Premio → Norme_Legali 3, Dichiarazioni_Rischio → Altro 3. Retrieval is unchanged
 (labels are not used by the search). Still below the 0.80 threshold.
+
+### After the segmentation repairs of 10 Dec (dev)
+
+Same parser outputs, steps 02-04 again (`knowledge_base/out/silver_runs/seg_fix`, prototype labels: Ollama was not
+running): units matched to a segment 134 → 152 of 172; recall@5 in the document **0.60 → 0.68** (Allianz 0.20 →
+0.50, Verti 0.40 → 0.50), over all 0.40 → 0.44; with `--demote preamble,definition` **0.74** in the document
+(threshold 0.70) and 0.54 over all. Labels (prototypes) strict 0.493 on 152 units (0.515 on 134 before): the newly
+matched units are counted too, so the two are not comparable; the gpt-oss labels are to be measured again.
+
+## Results (test split, measured once, 10 Dec 2026)
+
+`knowledge_base/out/silver_runs/seg_fix` (OpenAI parsing, the segmentation of 10 Dec, BGE-M3, prototype labels),
+after the dev work and before the final run: recall@5 in the document **0.833** (UniSalute 0.80, Poste 0.90, Reale
+0.80; 2 questions unanswerable), over all 0.567; with `--demote preamble,definition` 0.867 / 0.633. Labels
+(prototypes) strict 0.536 / loose 0.623 on 69 of 90 units. Not used to change anything.
+

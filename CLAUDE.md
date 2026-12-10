@@ -47,7 +47,7 @@ links → JSON (`parsing/schema/parsed_document.schema.json`). Grouping blocks i
 (headings only get a `heading_hint`); that is step 02. SLMs and Granite-Docling live at tag `wp2`. Folders come
 from `parsing/navisio_parsing/paths.py` (`DATA`, `OUTPUT`, `INPUT`, `PDF_DIR`).
 
-## Status and next steps (9 Dec 2026)
+## Status and next steps (10 Dec 2026)
 
 Roadmap agreed with the user: (1) segmentation silver → (2) embeddings silver → (3) test on a few PDFs →
 (4) final run on all PDFs plus new ones. Silver sets: 8 PDFs, dev = Groupama, Sara, Verti, Allianz, AXA; test =
@@ -61,12 +61,16 @@ Done so far:
   `gpt-6.2-sol` the default parsing model (the model stays, for unknown PDFs); memory in production documented.
 - Embeddings silver: 262 labelled articles/clauses (primary + optional secondary) and 80 retrieval questions,
   user-reviewed and frozen (`embeddings/silver/`, `embed_silver_bench.py`).
-- Point 1 (options, default off, uncommitted until the user decides): heading path in the vectors
+- Point 1 (options, default off until the user decides): heading path in the vectors
   (`embed_auto.py --title off|retrieval|all`) and segment types ranked last by the search
   (`kb.search(demote=...)`, `embed_silver_bench.py --demote`): dev recall@5 0.60 → 0.64, labels 0.515 → 0.560.
 - From-scratch run of the 8 PDFs (memory entries and old runs deleted): `knowledge_base/out/silver_runs/fresh_run`
   (+ `fresh_run_db`), identical dev numbers: segmentation article F1 0.903, clause F1 0.39.
 - Labels: stage 03b with local gpt-oss (below); Altro rewritten as the residual label.
+- 10 Dec, segmentation of Allianz and Verti (user's choice of next step): general layout/OCR repairs in
+  `segment_auto.repair_parser_blocks` (`segmentation/README.md`): dev article F1 0.903 → 0.948, boundary 0.836 →
+  0.903; retrieval recall@5 in the document 0.60 → 0.68 (0.74 with demote), over all 0.40 → 0.44
+  (`knowledge_base/out/silver_runs/seg_fix`, prototype labels; gpt-oss labels not yet re-measured).
 
 Dev results now (`knowledge_base/out/silver_runs/fresh_run_llm`): labels strict 0.649-0.679 / loose 0.776
 (threshold 0.80; prototypes 0.515), gpt-oss run-to-run noise about 0.03; retrieval recall@5 in the document
@@ -78,8 +82,9 @@ Open next steps (user to choose):
 1. Labels: accept about 0.65 strict / 0.78 loose for a single label on such ambiguous texts and revisit the
    threshold, or try OpenAI on the clause text (this would send text to the cloud: needs the user's consent;
    parsing sends no page text unless `--share-pages`).
-2. Segmentation of Allianz (question-style "Art. N – ...?" headings giving empty segments) and Verti (inner
-   clauses not segmented): the main lever for retrieval, and it would also lift the labels on the two worst PDFs.
+2. Segmentation: Allianz and Verti done (10 Dec); open in Verti: FAQ/example boxes, named "» …" conditions.
+3. Test split measured once (10 Dec): segmentation article F1 1.000, boundary 0.930; recall@5 in the document 0.833
+   (0.867 with demote). Demote and how definitions reach the answer: decided with the answering model (user, 10 Dec).
 
 ## Parsing: commands
 
@@ -209,7 +214,8 @@ unseen, unseen2).
   `segment_parsed.py` (reads the parser JSON blocks, validates profiles, builds retrieval chunks ≤1,800 chars,
   whole paragraphs, tables never split) ← `segment_auto.py` (checks `schema_version`, picks a product profile via
   its `match` key or **infers** one from parser markers and number depth, after `repair_parser_blocks` undoes
-  three parser misreadings (numbered "definitions", bulleted glossary headings, section mini-indexes), audits that every block is in exactly
+  parser misreadings (numbered "definitions", bulleted glossary headings, section mini-indexes, and since 10 Dec
+  layout/OCR ones: numbered key_value keys, index parts/titles, numbered paragraphs, running lines), audits that every block is in exactly
   one segment, sets state `safe`/`uncertain`/`failed`).
 - **Profiles** (`segmentation/profiles/*.yaml`) are per product edition, not per insurer. New product = copy
   `profiles/_template.yaml`; code does not change. Unknown profile keys are an error. `profiles/wp2/` are the

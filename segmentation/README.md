@@ -101,7 +101,7 @@ For each parser JSON:
    profile, so two editions of a product never share ids). An inferred profile is the starting point of a product profile: copy
    it to `profiles/`, add `match`, correct it. For a folder, also `summary.csv`.
 
-Before inferring, `repair_parser_blocks` undoes, on a copy of the blocks, three parser misreadings that change
+Before inferring, `repair_parser_blocks` undoes, on a copy of the blocks, parser misreadings that change
 the structure (counted in `report.json` → `parser_repairs`; a product profile gets the blocks as they are):
 
 - a definition whose **term is a unit number** ("NC. 1", "Art. 3", "RCL. 2.1": a glossary the parser never
@@ -113,6 +113,26 @@ the structure (counted in `report.json` → `parser_repairs`; a product profile 
 - a section's **own index**: 3 or more numbered headings with nothing between them, whose numbers are headings
   again later (the run is cut where a number repeats, and the first real unit right after it is left out), are
   index entries (`toc`), not empty articles.
+
+Since 10 Dec 2026, layout and OCR misreadings (found on the dev split, Verti and Allianz; each rule is triggered by
+the document's own evidence, and on the 8 silver PDFs fires only where the misreading is):
+
+- a **key_value whose key is a numbered heading** ("1.2. Durata contrattuale" paired with a block of the other
+  column) is that heading followed by the value as text, as the parser's own evaluation reads a key_value;
+- the **document's index as evidence**: a top part of the index ("2. Responsabilità Civile Auto" followed by its
+  "2.1" entries, "Allegato 1 - …") printed in the body as a heading, text, definition ("Allegato 1" + "Disciplina…")
+  or key is that section the first time, a running banner (page header) when repeated; a text block starting with
+  a numbered index entry ("1.13. Obbligo distruzione di Certificato e Carta Verde In caso di…") is that heading +
+  its text;
+- a heading "1.8. …" longer than the parser's 120-character limit, not ending as a sentence, is still numbered;
+- **numbered paragraphs**: where the body text numbers the paragraphs of its articles ("2.3 La sussistenza…", at
+  least 5, more than the clause headings that read as titles), clause headings that read as sentences (8 words
+  or more, or ending in . : ;) are text of their article (Allianz: no clauses, the gold's convention);
+- **running lines**: a definition repeated with the same term and text on 5 pages, and the running line (a text
+  block printed alone on 5 pages) at the head of a heading are page headers; the rest of such a heading is a section
+  when it reads as one. Repeated text alone is left as it is: lead-ins and clauses repeat too;
+- where articles are "Art. N –" headings, an article heading after the end of a sentence or stray punctuation in
+  one block is split off, and a number split by OCR ("Art. 3 3 –") is joined.
 
 The inferred profile uses only what the parser gives and general layout facts, nothing of an insurer:
 
